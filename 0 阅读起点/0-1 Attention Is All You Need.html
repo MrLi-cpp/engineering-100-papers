@@ -1,0 +1,287 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>0-1 · 河边的 crane，到底是一台起重机还是一只鹤？ · Attention Is All You Need</title><style>
+:root{--c:#3d4b63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 300 230" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="196" x2="280" y2="196" stroke="#ffffff55" stroke-width="2.5"/><path d="M56 196 V58 M56 58 L30 74 H232 L202 58 Z M56 58 L92 26 L180 58" stroke="#fff" stroke-width="2.6"/><line x1="168" y1="74" x2="168" y2="132" stroke="#ffe4af" stroke-width="2.4"/><rect x="134" y="132" width="68" height="14" rx="2" fill="#ffe4af33" stroke="#ffe4af" stroke-width="2.6"/><path d="M222 104 Q244 82 272 78 Q254 102 240 112 Q256 118 274 114" stroke="#ffffffcc" stroke-width="2.4"/><path d="M72 176 C108 118 146 118 168 150" stroke="#ffe4af" stroke-width="2.4" stroke-dasharray="5 4"/><circle cx="72" cy="176" r="5" fill="#fff"/><circle cx="168" cy="150" r="5" fill="#ffe4af"/></g></svg>
+<span class="kicker">0-1　阅读起点</span>
+<h1>河边的 crane，<br>到底是一台起重机还是一只鹤？</h1>
+<p>前半句一字不差，谜底却藏在十几个词开外。拆开这台不用循环也不靠卷积的序列机器，看远处的线索怎样一步直达。</p>
+<small><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need ↗</a><br>Ashish Vaswani · Noam Shazeer · Niki Parmar 等 · Advances in Neural Information Processing Systems (NIPS) · 2017</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b><a href="#s0"><span>一</span>半句话悬在河边，线索却在句尾</a><a href="#s1"><span>二</span>传话游戏里的两道枷锁：路太长，还得排队</a><a href="#s2"><span>三</span>三张卡片的分工：谁在找、凭什么找、交出什么</a><a href="#s3"><span>四</span>亲手算完公式一：为什么非要除以根号六十四</a><a href="#s4"><span>五</span>八双眼睛同时看同一行字，各自盯住了什么</a><a href="#s5"><span>六</span>把词袋倒在桌上以后，怎样找回先后次序</a><a href="#s6"><span>七</span>读懂原文与落笔成文：编码器、解码器与单向百叶窗</a><a href="#s7"><span>八</span>八块显卡跑三天半，成绩单背后哪几处最耐读</a><a href="#s8"><span>九</span>不用排队不等于不用买单：平方增长的账本</a><a href="#s9"><span>十</span>当句子变成传感器流与机械臂动作，这台机器怎么变形</a><a href="#s10"><span>十一</span>在一切皆可注意力之前，先问哪三件事它并不包办</a></nav>
+<main>
+<p class="epigraph">We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.<small>2017 年会议版摘要。作者提出一种仅依靠注意力机制建立序列联系的新架构 Transformer，一举省去了循环与卷积结构。</small></p>
+<section id="s0"><div class="index">第一节</div><h2>半句话悬在河边，线索却在句尾</h2>
+<p>假设你在一家港口自动化公司实习，手头有一叠英文现场巡检记录要翻成中文。读到下面这一行开头时，你的笔尖多半会在半空停住两秒钟：</p>
+<div class="eq">The crane near the river, after three rainy days on the muddy bank, ...</div>
+<p>词典里明明白白印着两个互不相干的义项：crane 既可以指工地上吊钢梁的起重机，也可以指浅滩上梳理羽毛的长颈鹤。只看前半句，河岸、雨天、淤泥，两边都讲得通。如果有人遮住句尾，逼你在读到第三个词时就立刻拍板把中文写死，无论你多精通外语，也只能猜硬币。</p>
+<p>只有等目光越过中间那串冗长的状语，落到句尾最后几个词上，悬念才会瞬间落地。倘若结尾写的是 lifted a rusted steel beam（吊起了一根生锈的钢梁），前头的词立刻变成钢铁机械；倘若结尾写的是 spread its white wings（展开了白色的翅膀），河岸边站着的就成了水鸟。</p>
+<figure><div class="pic"><svg viewBox="0 0 640 246" role="img" aria-label="同一句英文前缀接上两种结尾，句尾的钢梁或翅膀跨越中间长状语直接决定句首 crane 的译法"><rect width="640" height="246" rx="10" fill="#f4f5f7"/><rect x="20" y="22" width="136" height="46" rx="7" fill="#3d4b63"/><text x="88" y="51" font-size="18" font-weight="bold" text-anchor="middle" fill="#fff">The crane</text><rect x="172" y="22" width="214" height="46" rx="7" fill="#e5e8ee"/><text x="279" y="50" font-size="15" text-anchor="middle" fill="#465368">near the river ... muddy bank</text><rect x="404" y="14" width="216" height="42" rx="7" fill="#fff" stroke="#3d4b63" stroke-width="2"/><text x="512" y="40" font-size="16" font-weight="bold" text-anchor="middle" fill="#3d4b63">... lifted a steel beam.</text><rect x="404" y="68" width="216" height="42" rx="7" fill="#fff" stroke="#b45521" stroke-width="2"/><text x="512" y="94" font-size="16" font-weight="bold" text-anchor="middle" fill="#b45521">... spread its wings.</text><path d="M512 14 C380 -12 190 -8 88 22" fill="none" stroke="#3d4b63" stroke-width="2.6"/><path d="M512 110 C380 148 190 140 88 68" fill="none" stroke="#b45521" stroke-width="2.6" stroke-dasharray="6 4"/><rect x="38" y="164" width="264" height="58" rx="8" fill="#fff" stroke="#d5dae2"/><text x="170" y="189" font-size="15" text-anchor="middle" fill="#3d4b63">由钢梁回指 → 译作“起重机”</text><text x="170" y="211" font-size="13" text-anchor="middle" fill="#687382">跨越十余词直接调取机械特征</text><rect x="338" y="164" width="264" height="58" rx="8" fill="#fff" stroke="#ead5c7"/><text x="470" y="189" font-size="15" text-anchor="middle" fill="#b45521">由翅膀回指 → 译作“鹤”</text><text x="470" y="211" font-size="13" text-anchor="middle" fill="#687382">同一前缀因远端宾语而改写</text></svg></div><figcaption>图 1　决定词义的关键线索往往不在隔壁，而在十几甚至几十个位置之外。中间隔了多少修饰语，并不改变钢梁与起重机之间的直接牵连。</figcaption></figure>
+<p>把这件小事放进自动化与具身智能的视野里看，你会发现它根本不只是语言学家的烦恼。一台轮式机器人在走廊里穿行，五分钟前路过拐角时瞥见左边的防火门锁着，五分钟后抵达尽头需要决定往哪边绕；一段机械臂装配录像里，第一秒手指拈起螺母的角度，决定了第八十帧拧入螺杆时该顺时针还是逆时针发力。但凡处理按顺序铺开的一串符号、一串传感器采样或一串动作指令，机器都绕不开同一道题：<strong>站在眼下这个位置，怎样跨过漫长的中间过程，把真正要紧的那条远方线索准确捞回来？</strong></p>
+<p>二〇一七年夏天，阿希什·瓦斯瓦尼（Ashish Vaswani）和同事们在神经信息处理系统大会上交出了一篇只有十一页正文的机器翻译论文。在当时几乎所有主流序列模型都离不开循环状态传递或局部卷积核的背景下，他们做了一次异常干脆的减法：把循环链条整根抽掉，把卷积窗口也一并拿走，只留下一种按内容直接寻址的加权平均机制——注意力（Attention）。后来的故事众所周知，从大语言模型、视觉骨干网到今天直接输出机械臂连续轨迹的动作生成器，全都长在这套骨架之上。作为整本小书的阅读起点，我们不妨把一切时髦光环先搁在一边，只带上线代课学过的向量点积和自动控制课熟悉的状态演化，亲手把这台机器拆开重装一遍。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>传话游戏里的两道枷锁：路太长，还得排队</h2>
+<p>在拆新机器之前，先替老办法算一算账。要是让你给计算机设计一套读长句子的程序，最顺理成章的念头，是模仿人类做读书笔记：手里捧一个小本子，每读进一个新词，就把旧笔记和眼前的新词揉在一起，改写成一页新笔记，再把本子递给下一刻的自己。</p>
+<div class="eq">循环状态更新　h<sub>t</sub> ＝ f(h<sub>t−1</sub>, x<sub>t</sub>)　　对照离散线性系统　x(k＋1) ＝ A x(k) ＋ B u(k)</div>
+<p>学过现代控制理论的读者一眼就会认出这行式子。循环神经网络（RNN）里的隐藏向量 h<sub>t</sub>，扮演的正是系统内部状态的脚色。在控制一台真实电机时，这套写法天经地义——下一毫秒的转速本来就由这一毫秒的转速和电压推出来，物理时间只能一拍接一拍往前走。可一旦把这套“单线交班”搬来读一段已经完整摆在内存里的句子，或者训练一整段历史已知的传感器日志，两道硬伤立刻浮出水面。</p>
+<p>第一道硬伤是路太长。想让第 1 个词和第 100 个词通上话，消息必须老老实实穿过中间 99 次非线性改写。就像车间里一百个人排成一列传口信，把“三号桥式起重机主卷扬减速箱油温偏高四度”一路传到队尾，哪怕每个人都尽力记住重点，经过九十九道压缩与转述，最后剩下的往往只有“那边有台设备发热了”。后来人们给状态本子装上了带开关的门控结构（如长短期记忆网络 LSTM 与门控循环单元 GRU），好比允许传话人把紧要字条锁进铁盒子里一路递过去。铁盒子确实缓和了梯度在反向传播时连乘衰减的毛病，可盒子的格子终究有限：在还没读到句尾的“钢梁”之前，第 3 个位置上的模型怎么未卜先知地判断，刚才那个不起眼的形容词该锁进铁盒，还是该随手腾出地方扔掉？</p>
+<figure><div class="pic"><svg viewBox="0 0 640 248" role="img" aria-label="三种序列通信拓扑对比：循环链必须逐站串行接力，局部卷积需叠多层树状扩张视野，自注意力在一层之内任意两点一步直连"><rect width="640" height="248" rx="10" fill="#f4f5f7"/><g transform="translate(14,16)"><rect width="194" height="216" rx="8" fill="#fff" stroke="#d8dde5"/><text x="97" y="26" font-size="16" font-weight="bold" text-anchor="middle" fill="#3d4b63">循环链 · 逐站排队</text><g transform="translate(22,88)"><circle cx="14" cy="24" r="11" fill="#3d4b63"/><circle cx="54" cy="24" r="11" fill="#8d99ae"/><circle cx="94" cy="24" r="11" fill="#8d99ae"/><circle cx="136" cy="24" r="11" fill="#b45521"/><path d="M26 24 H41 M66 24 H81 M106 24 H123" stroke="#3d4b63" stroke-width="2.5"/></g><text x="97" y="166" font-size="13.5" text-anchor="middle" fill="#4f5b69">第 n 步必须等 n−1 步算完</text><text x="97" y="188" font-size="13.5" text-anchor="middle" fill="#b45521">最长路径 O(n) · 串行 O(n)</text></g><g transform="translate(223,16)"><rect width="194" height="216" rx="8" fill="#fff" stroke="#d8dde5"/><text x="97" y="26" font-size="16" font-weight="bold" text-anchor="middle" fill="#3d4b63">局部卷积 · 叠层扩野</text><g transform="translate(22,58)"><circle cx="14" cy="76" r="9" fill="#3d4b63"/><circle cx="54" cy="76" r="9" fill="#8d99ae"/><circle cx="94" cy="76" r="9" fill="#8d99ae"/><circle cx="136" cy="76" r="9" fill="#b45521"/><circle cx="34" cy="42" r="8" fill="#6b7a94"/><circle cx="74" cy="42" r="8" fill="#6b7a94"/><circle cx="115" cy="42" r="8" fill="#6b7a94"/><circle cx="74" cy="10" r="8" fill="#3d4b63"/><path d="M14 67 L34 50 M54 67 L34 50 M54 67 L74 50 M94 67 L74 50 M94 67 L115 50 M136 67 L115 50 M34 34 L74 18 M74 34 L74 18 M115 34 L74 18" stroke="#6b7a94" stroke-width="1.8"/></g><text x="97" y="166" font-size="13.5" text-anchor="middle" fill="#4f5b69">同层可并行，远距需爬树</text><text x="97" y="188" font-size="13.5" text-anchor="middle" fill="#5e6b7a">最长路径 O(n/k) 或 O(log n)</text></g><g transform="translate(432,16)"><rect width="194" height="216" rx="8" fill="#fff" stroke="#d8dde5"/><text x="97" y="26" font-size="16" font-weight="bold" text-anchor="middle" fill="#b45521">自注意力 · 一步直达</text><g transform="translate(22,62)"><circle cx="14" cy="72" r="10" fill="#3d4b63"/><circle cx="54" cy="72" r="10" fill="#8d99ae"/><circle cx="94" cy="72" r="10" fill="#8d99ae"/><circle cx="136" cy="72" r="10" fill="#b45521"/><circle cx="14" cy="16" r="10" fill="#3d4b63"/><path d="M14 62 L14 26" stroke="#3d4b63" stroke-width="2"/><path d="M54 62 L14 26 M94 62 L14 26" stroke="#8d99ae" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M136 62 L14 26" stroke="#b45521" stroke-width="3.4"/></g><text x="97" y="166" font-size="13.5" text-anchor="middle" fill="#4f5b69">同层全并行，远近皆一步</text><text x="97" y="188" font-size="13.5" text-anchor="middle" fill="#3d4b63">最长路径 O(1) · 串行 O(1)</text></g></svg></div><figcaption>图 2　三种序列通信结构的路径账本。自注意力把任意两个位置之间的信号跳数压到了常数一步，同时解除同一层内的先后等待。</figcaption></figure>
+<p>第二道硬伤更让现代硬件头疼：后面的计算必须排队等前面的结果。图形处理器（GPU）是一座拥有几千名工人的大车间，最擅长同时搬运和相乘整块大矩阵；可碰到 h<sub>100</sub> 依赖 h<sub>99</sub>、h<sub>99</sub> 又依赖 h<sub>98</sub> 的串行链条，几千名工人只好眼睁睁看着一个人算完交棒给下一个人。当时也有研究者尝试用一维卷积（如 ByteNet 与 ConvS2S）替代循环：每次拿一个宽为 k 的小窗口在整句话上同时滑过，车间总算能并行开工了；可窗口每次只够得着左右邻居，想让相距一百个词的首尾握手，还是得像搭金字塔一样叠起许多层。瓦斯瓦尼等人在论文第四节立下了一个极清醒的工程判据：<strong>能不能找一种结构，既让同一层的所有位置同时开工，又让相隔任意远的两个位置只花一步就直接对上话？</strong></p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>三张卡片的分工：谁在找、凭什么找、交出什么</h2>
+<p>想让远处的词一步直达，先从你最熟悉的传感器加权平均想起。假设电机轴承座上装了三只探头，分别量温度、振动和电流，先把读数都折算成零到一之间的异常指数：此刻温度 0.8，振动 0.9，电流 0.2。现在两位工程师同时凑过来看这张表。第一位专门排查轴承磨损，他给振动打六成权重、温度三成、电流一成，算出的综合异常度是 0.3×0.8 ＋ 0.6×0.9 ＋ 0.1×0.2 ＝ 0.80；第二位专门排查负载堵转，他给电流打七成权重、温度两成五、振动只留半成，同一批读数算出来只有 0.385。</p>
+<p>看清楚刚才发生了什么：底下的三只探头一个数字也没变，只是提问的人怀里揣着不同的关切，分出去的权重便跟着翻了个身，拿回来的汇总判断也截然不同。自注意力做的事，不过是把这个“按关切分权重”的过程搬进句子内部，让每一个位置轮流当一回提问的工程师，同时又替全句其他位置充当一回被查阅的探头。</p>
+<p>为了不让“提问的身份”和“被查的身份”搅成一团，论文让每个位置上的输入向量 x（基础版里是一串长度为 512 的数字）各自乘上三张不同的可学习投影矩阵 W<sup>Q</sup>、W<sup>K</sup>、W<sup>V</sup>，拆成三张职责分明的小卡片：</p>
+<figure><div class="pic"><svg viewBox="0 0 640 242" role="img" aria-label="输入词向量乘以三个投影矩阵分别生成查询向量 Q、键向量 K 与值向量 V，Q 与各位置 K 点积算相关性权重，再对 V 加权求和"><rect width="640" height="242" rx="10" fill="#f4f5f7"/><rect x="22" y="88" width="108" height="58" rx="8" fill="#3d4b63"/><text x="76" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">位置输入 x</text><text x="76" y="134" font-size="12.5" text-anchor="middle" fill="#dce2ec">512 维向量</text><path d="M130 102 L192 48 M130 117 L192 117 M130 132 L192 186" stroke="#3d4b63" stroke-width="2.2" fill="none"/><rect x="192" y="22" width="152" height="52" rx="7" fill="#fff" stroke="#3d4b63" stroke-width="2"/><text x="268" y="45" font-size="15" font-weight="bold" text-anchor="middle" fill="#3d4b63">Q · 查询 (Query)</text><text x="268" y="64" font-size="12.5" text-anchor="middle" fill="#5a6573">“我此刻缺什么线索”</text><rect x="192" y="91" width="152" height="52" rx="7" fill="#fff" stroke="#62728c" stroke-width="2"/><text x="268" y="114" font-size="15" font-weight="bold" text-anchor="middle" fill="#3d4b63">K · 键 (Key)</text><text x="268" y="133" font-size="12.5" text-anchor="middle" fill="#5a6573">“我身上贴着什么标签”</text><rect x="192" y="160" width="152" height="52" rx="7" fill="#fbf3e6" stroke="#b45521" stroke-width="2"/><text x="268" y="183" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45521">V · 值 (Value)</text><text x="268" y="202" font-size="12.5" text-anchor="middle" fill="#6b5344">“选中我后交出什么内容”</text><circle cx="422" cy="82" r="24" fill="#fff" stroke="#3d4b63" stroke-width="2"/><text x="422" y="87" font-size="14" font-weight="bold" text-anchor="middle" fill="#3d4b63">Q · Kᵀ</text><rect x="484" y="62" width="134" height="42" rx="7" fill="#e6ebf2"/><text x="551" y="88" font-size="14" font-weight="bold" text-anchor="middle" fill="#3d4b63">归一化权重 α</text><rect x="484" y="158" width="134" height="54" rx="8" fill="#3d4b63"/><text x="551" y="182" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">加权汇总 ∑ α V</text><text x="551" y="201" font-size="12" text-anchor="middle" fill="#ffe4af">融合语境的新表示</text><path d="M344 48 H422 V58 M344 117 H422 V106 M446 82 H484 M551 104 V158 M344 186 H484" stroke="#3d4b63" stroke-width="2" fill="none"/></svg></div><figcaption>图 3　同一份输入拆出三张卡片。Q 与各位置的 K 比对算出该听谁的，最后真正搬回家去相加的则是 V 里的内容。</figcaption></figure>
+<p>初学者最常问的一句话是：既然都是从同一个词变出来的，直接拿词向量自己跟自己做点积不就省事了吗，何苦非要拆出 Q、K、V 三份？你可以去图书馆书架前想一想。你脑子里揣着问题“直流电机怎么调速”（这是 Q），书脊上印着分类号和书名《电机调速与自动控制系统》（这是 K），而翻开书页里面写着的电枢电压方程与推导（这是 V）。书脊上的标签是为了让你在三秒钟内一眼认出它和你的问题对不对路，书页里的正文才是你认准之后真正要抄回笔记本的干货。<strong>把“用来检索的目录”和“用来交付的内容”拆开，同一个词在面对不同提问者时，既能凭标签被精准认领，又能只把自己身上有用的那一部分信息递出去。</strong>再者，若直接拿原向量和自己点积，整张匹配表天然是对称的——甲有多关注乙，乙就得一模一样地关注甲；而现实语言里，“起重机”急需看“钢梁”来定身份，“钢梁”却未必同样指望“起重机”来解释自己。Q 和 K 各自用不同的矩阵投射，恰好打破了这层不必要的对称捆绑。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>亲手算完公式一：为什么非要除以根号六十四</h2>
+<p>卡片备齐了，现在把全句所有位置的查询向量按行叠成矩阵 Q，键向量叠成 K，值向量叠成 V。翻到原刊第 4 页的公式（1），整台机器最核心的运算只有短短半行：</p>
+<div class="eq">Attention(Q, K, V) ＝ softmax( Q K<sup>T</sup> ÷ √d<sub>k</sub> ) V</div>
+<p>分四步就能在草稿纸上心算到底。第一步是点积打分：拿当前词的查询行向量 q，依次去和句中每个位置的键向量 k<sub>j</sub> 做内积，方向越合拍得分越高。第二步是除以缩放因子 √d<sub>k</sub>，其中 d<sub>k</sub> 是单个键向量的维数（原论文基础版取 d<sub>k</sub> ＝ 64，所以正好除以 8）。第三步是对这一行得分做指数归一化（Softmax），把可正可负的原始分数变成一排非负且总和严格等于 1 的百分比权重：w<sub>j</sub> ＝ exp(s<sub>j</sub>) ÷ ∑ exp(s<sub>m</sub>)。假设缩放后的三个候选得分依次是 1、2、3，取指数大约是 2.72、7.39、20.09，加起来 30.20，那么得 3 分的那条线索自己就拿走了 20.09 ÷ 30.20 ≈ 66.5% 的话语权，前两条只分到 9.0% 和 24.5%。第四步最朴素：按这组百分比，把各位置的值向量 v<sub>j</sub> 乘权相加，合成当前位置的新向量。</p>
+<p>这里藏着一个极容易被一带而过的小问题：点积明明已经算出了谁高谁低，为什么非要多此一举除以 √d<sub>k</sub>？不除它，训练会出什么乱子？</p>
+<p>不妨做一道一分钟的概率心算。假设向量 q 和 k 的每一维分量都是相互独立、均值为 0、方差为 1 的随机数。一维相乘 q<sub>1</sub>k<sub>1</sub> 的均值是 0，方差是 1。当你把 d<sub>k</sub> ＝ 64 个这样的独立乘积加在一起做成点积 q·k 时，均值依然是 0，可总方差是 64 项方差之和，直接涨到了 64，标准差变成了 √64 ＝ 8；要是换成一个 d<sub>k</sub> ＝ 512 的宽头，点积标准差会涨到约 22.6。这意味着句中几个原本只是随手碰上的候选词，算出的原始点积动辄就会拉开 ＋25 与 −15 这样悬殊的差距。</p>
+<p>一旦把相差几十的分数直接塞进指数函数 exp(s)，灾难就来了：exp(25) 比 exp(10) 大出三百多万倍，Softmax 算出来的权重瞬间退化成死板的 [0, 0, ..., 1]——赢家独吞百分之百，其余位置连百万分之一的汤都喝不上。更致命的是反向传播：Softmax 函数在某一项接近 1、其余项接近 0 的平坦饱和区里，输出对输入分数的偏导数几乎处处为零。参数哪怕往正确方向微调一点，传回来的梯度也是死水一潭，网络根本学不动。<strong>除以 √d<sub>k</sub>，正是把点积的标准差重新摁回 1 附近，让指数归一化留在既有主次区分、又对参数微调保持灵敏的温和区间里。</strong></p>
+
+<figure class="lab" id="attnLab">
+<div class="controls">
+<button type="button" data-end="beam" class="on">句尾：lifted a steel beam</button>
+<button type="button" data-end="wing">句尾：spread its wings</button>
+<button type="button" class="reset">还原</button>
+</div>
+<div class="opts">
+<label>近处干扰词 river 的未缩放点积　<strong>8</strong><input aria-label="干扰词原始点积" type="range" min="0" max="36" step="2" value="8"></label>
+<label>缩放除数（1 为不除，8 为 √64）　<strong>8</strong><input aria-label="缩放除数" type="range" min="1" max="12" step="1" value="8"></label>
+</div>
+<div class="vis"></div>
+<output aria-live="polite"></output>
+<figcaption>图 4　三条线索向 crane 汇集（固定动词与宾语原始点积为 16 与 24）。把缩放除数调回 1，可观察未缩放分数如何令权重硬化饱和。</figcaption>
+</figure>
+<script>(()=>{
+const box=document.getElementById('attnLab'),rs=[...box.querySelectorAll('input')],btns=[...box.querySelectorAll('[data-end]')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+let wing=false;
+function run(){
+  const [rawR,scale]=rs.map((r,i)=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  const raw=[rawR,16,24],sc=raw.map(x=>x/scale),mx=Math.max(...sc),ex=sc.map(x=>Math.exp(x-mx)),sum=ex.reduce((a,b)=>a+b,0),w=ex.map(x=>x/sum);
+  const sgn=wing?-1:1,vals=[0,0.5*sgn,1.0*sgn],agg=w[0]*vals[0]+w[1]*vals[1]+w[2]*vals[2];
+  const names=['river（河岸）',wing?'spread（展开）':'lifted（吊起）',wing?'wings（翅膀）':'steel beam（钢梁）'];
+  const maxGrad=w.reduce((m,wi)=>Math.max(m,wi*(1-wi)),0);
+  const tiles='<div class="tiles"><div>缩放后最高分<br><b>'+Math.max(...sc).toFixed(1)+'</b></div><div>句尾宾语权重<br><b>'+(w[2]*100).toFixed(1)+'%</b></div><div>汇总语义读数<br><b>'+(agg>=0?'+':'')+agg.toFixed(3)+'</b></div></div>';
+  const cx=[108,310,512];
+  const nodes=names.map((nm,i)=>'<rect x="'+(cx[i]-86)+'" y="16" width="172" height="58" rx="8" fill="#fff" stroke="'+(i===2?'#b45521':'#cfd6e0')+'" stroke-width="'+(i===2?2.2:1.5)+'"/><text x="'+cx[i]+'" y="39" font-size="14" font-weight="bold" text-anchor="middle" fill="#2c3a4e">'+nm+'</text><text x="'+cx[i]+'" y="60" font-size="13" text-anchor="middle" fill="#596575">s='+(sc[i]).toFixed(1)+' ｜ V='+(vals[i]>0?'+':'')+vals[i]+' ｜ '+(w[i]*100).toFixed(1)+'%</text>').join('');
+  const arcs=cx.map((x,i)=>'<path d="M'+x+' 74 C'+x+' 122 310 110 310 154" fill="none" stroke="'+(i===2?'#b45521':'#3d4b63')+'" stroke-width="'+(1.2+w[i]*11).toFixed(1)+'" opacity="'+(0.28+0.72*w[i]).toFixed(2)+'"/>').join('');
+  const meterX=150+((agg+1)/2)*320;
+  const svg='<svg viewBox="0 0 620 228" role="img" aria-label="注意力权重连线与汇总语义指针"><rect width="620" height="228" rx="10" fill="#f4f5f7"/>'+nodes+arcs+'<rect x="218" y="154" width="184" height="34" rx="7" fill="#3d4b63"/><text x="310" y="176" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">crane 汇总表示：'+(agg>=0?'+':'')+agg.toFixed(3)+'</text><line x1="150" y1="208" x2="470" y2="208" stroke="#c5ccd6" stroke-width="6" stroke-linecap="round"/><line x1="310" y1="200" x2="310" y2="216" stroke="#667282" stroke-width="2"/><circle cx="'+meterX.toFixed(1)+'" cy="208" r="7.5" fill="#b45521" stroke="#fff" stroke-width="2"/><text x="136" y="213" font-size="13" text-anchor="end" fill="#b45521">−1 水鸟</text><text x="484" y="213" font-size="13" fill="#3d4b63">+1 起重机</text></svg>';
+  vis.innerHTML=tiles+svg;
+  out.textContent=(scale<=2?'缩放除数过小，指数差距悬殊，权重几乎锁死在单一位置（局部最大斜率 w(1−w) 仅 '+maxGrad.toFixed(4)+'），反向传播梯度接近干涸。':'经除数 '+scale+' 缩放后，各线索按温和比例分摊权重（局部斜率 '+maxGrad.toFixed(3)+'）。')+'当前汇总值偏向'+(Math.abs(agg)<0.18?'中性模糊（近处河岸抢走过多权重）':(agg>0?'机械起重机。':'水鸟长颈鹤。'));
+}
+btns.forEach(b=>b.onclick=()=>{wing=b.dataset.end==='wing';btns.forEach(x=>x.classList.toggle('on',x===b));run()});
+box.querySelector('.reset').onclick=()=>{wing=false;btns.forEach(x=>x.classList.toggle('on',x.dataset.end==='beam'));rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run();
+})();</script>
+
+<p>对照图 4 里的两层变化，可以把公式（1）最容易混淆的两件事厘清：切换句尾的“钢梁”与“翅膀”时，哪怕三条连线的粗细比例纹丝不动，汇总指针照样能从正端翻到负端，因为送进来的值信号 V 换了；反过来，即使句尾明明摆着钢梁，一旦近处中性的 river 匹配分异常飙高、抢走了八九成权重，汇总结果也会被冲淡到零附近。关注谁，与从它身上听到了什么，在矩阵里沿着两条正交的支路各自演化。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>八双眼睛同时看同一行字，各自盯住了什么</h2>
+<p>如果每一层只算一次上面的加权平均，很快又会遇到一桩新烦恼。还是看句首的 crane：为了把它准确译成中文并接上后面的谓语，它其实同时惦记着三件完全不同的事——第一，句尾的受事宾语到底是不是重物（决定自身词义）；第二，紧挨着它的介词短语 near the river 修饰的是谁（决定定语归属）；第三，整句话的时态落在过去还是现在。要是硬把这三股线索塞进同一组归一化权重里一锅煮，要么此消彼长互相摊薄，要么干脆被最强的一处高分独占，其余关系全被挤掉。</p>
+<p>瓦斯瓦尼等人给出的解法，叫作<strong>多头注意力（Multi-Head Attention）</strong>。与其拿整条 512 维的大向量只算一轮点积，不如把 512 维劈成 h ＝ 8 份独立的 64 维小空间。每一份小空间各配一套自己的投影矩阵 W<sub>i</sub><sup>Q</sup>、W<sub>i</sub><sup>K</sup>、W<sub>i</sub><sup>V</sup>，相当于派出八名口味不同的观察员同时扫视同一句话：一号观察员专门顺着动词找宾语，二号专门盯紧相邻介词边界，三号专门核对代词指代。八个人各自在 64 维里算完加权汇总，再把八条 64 维的结果首尾拼回一条 512 维长向量，最后乘上一张汇总矩阵 W<sup>O</sup> 交由本层统一消化。</p>
+<figure><div class="pic"><svg viewBox="0 0 640 236" role="img" aria-label="多头注意力结构：512维输入并行投射到8个64维子空间独立计算注意力，拼接回512维后再经线性层融合"><rect width="640" height="236" rx="10" fill="#f4f5f7"/><rect x="20" y="88" width="102" height="58" rx="8" fill="#3d4b63"/><text x="71" y="114" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#fff">输入表示 X</text><text x="71" y="133" font-size="12" text-anchor="middle" fill="#dce2ec">d_model = 512</text><g transform="translate(166,18)"><rect x="0" y="0" width="184" height="42" rx="6" fill="#fff" stroke="#3d4b63" stroke-width="1.8"/><text x="92" y="26" font-size="13.5" text-anchor="middle" fill="#3d4b63">头 1（64 维）· 动宾语义</text><rect x="0" y="54" width="184" height="42" rx="6" fill="#fff" stroke="#62728c" stroke-width="1.8"/><text x="92" y="80" font-size="13.5" text-anchor="middle" fill="#3d4b63">头 2（64 维）· 邻近修饰</text><text x="92" y="124" font-size="16" font-weight="bold" text-anchor="middle" fill="#6b7788">⋮　共 8 个并行子空间</text><rect x="0" y="148" width="184" height="42" rx="6" fill="#fbf3e6" stroke="#b45521" stroke-width="1.8"/><text x="92" y="174" font-size="13.5" text-anchor="middle" fill="#b45521">头 8（64 维）· 指代与时态</text></g><rect x="392" y="76" width="98" height="82" rx="8" fill="#e6ebf2" stroke="#3d4b63" stroke-width="1.6"/><text x="441" y="112" font-size="14" font-weight="bold" text-anchor="middle" fill="#3d4b63">按列拼接</text><text x="441" y="133" font-size="12.5" text-anchor="middle" fill="#526070">8 × 64 = 512</text><rect x="522" y="76" width="98" height="82" rx="8" fill="#3d4b63"/><text x="571" y="112" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">线性融合 Wᴼ</text><text x="571" y="133" font-size="12" text-anchor="middle" fill="#ffe4af">输出 512 维</text><path d="M122 104 L166 39 M122 114 L166 75 M122 130 L166 169 M350 39 L392 98 M350 75 L392 112 M350 169 L392 136 M490 117 H522" stroke="#3d4b63" stroke-width="2" fill="none"/></svg></div><figcaption>图 5　把宽度拆成八份换取多重视角。八个 64 维子空间的总乘法工作量，与单独算一个 512 维大头几乎持平。</figcaption></figure>
+<p>这笔账在工程上算得极为精明：因为每个头的维数缩到了 d<sub>k</sub> ＝ 512 ÷ 8 ＝ 64，八个头加起来的参数总量和矩阵乘法次数，与只用一个 512 维单头相差无几，并没有把计算开销翻上八倍。而在原刊附录图 3 至图 5 给出的真实模型注意力热力图里，确实能抓到这种自然分化出的默契——没有任何人工语法标签逼着它们分工，训练结束之后，第五层里有的头专门跨过十几个政治法律名词，把动词 making 和远处的补语 more difficult 牢牢牵在一起；另有两个头则像语法老师一样，在碰到物主代词 its 时，干脆利落地把权重投向了前文它所指代的 The Law。</p>
+<p>当然，头也不是切得越碎越好。原刊表 3 的第一组对照特意把总维数 512 锁死，只改头数做消融：单头（h＝1，每头 512 维）在英德开发集上拿到 24.9 分；切成 8 头（每头 64 维）升至峰值 25.8 分；可要是贪心切到 32 头，每个头手里只剩可怜的 16 个数字，表达一把钥匙的空间过于局促，容易发生误匹配，分数反而跌回 25.4 分。多视角与单视角的分辨率之间，同样存在着清晰的几何折中。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>把词袋倒在桌上以后，怎样找回先后次序</h2>
+<p>看到这儿，细心的读者大概已经察觉出一处要命的漏洞。翻回公式（1）仔细检查一遍：假如有人恶作剧，把“电机 带动 风扇”和“风扇 带动 电机”这两句话输进刚才的自注意力层，除了词的排列顺序调了个头，三个词向量一模一样。请问 crane 式的点积打分能分辨出这两句截然相反的物理因果吗？</p>
+<p>完全分不出来。只要不额外做记号，自注意力天生是一台“集合处理器”：你把输入矩阵的行顺序任意洗牌，它算出来的输出也只是跟着照样洗牌，每个词收到的加权和连小数点后第十位都不会变。在循环网络里，顺序是免费附赠的，因为第 1 个词先进门、第 2 个词后进门；而在把整句话一口气摊在桌面上并行读取的新机器里，先后顺序必须由设计者亲手刻回向量里去。</p>
+<p>怎么刻？最省事的笨办法是直接给第 1 个位置编 1、第 2 个位置编 2……可句子一长，第 500 个词顶着一个孤零零的 500 加进零点几量级的词向量里，早把原有的词义冲得面目全非；要是改成除以句子总长折算成 0 到 1 的比例，那么同一个位置“第 3 个词”在五词短句和五十词长句里的编号又对不上了。瓦斯瓦尼等人想出了一招令所有学过信号与傅里叶分析的同学倍感亲切的妙计——<strong>用一排转速按几何级数递减的正弦与余弦钟表，给每个位置拍一张多频相位快照</strong>：</p>
+<div class="eq">PE(pos, 2i) ＝ sin( pos ÷ 10000<sup>2i / d</sup> )　　PE(pos, 2i＋1) ＝ cos( pos ÷ 10000<sup>2i / d</sup> )</div>
+<p>把这组式子想成一排并列挂在墙上的机械表盘：第 0 对表针转得飞快，波长只有 2π（约六个位置就转完一整圈），专门分辨紧挨着的左右邻居谁先谁后；越往高维走，分母里的 10000<sup>2i/d</sup> 越大，表针转得越慢，最慢的一对波长拉长到两万π个位置，足以给整篇长文提供平滑不重样的大尺度坐标。所有分量的幅值永远规规矩矩地待在 −1 到 ＋1 之间，直接叠加上词向量，既不撑爆数值，也无需多学一个参数。</p>
+
+<figure class="lab" id="posLab">
+<div class="opts">
+<label>当前考察位置 pos　<strong>12</strong><input aria-label="当前位置" type="range" min="0" max="48" step="1" value="12"></label>
+<label>相对偏移步数 Δ　<strong>5</strong><input aria-label="相对偏移" type="range" min="-15" max="15" step="1" value="5"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div>
+<output aria-live="polite"></output>
+<figcaption>图 6　三组不同波长的正余弦位置波（上方三条曲线）及位置编码之间的内积相似度随距离衰减曲线（下方）。无论基准位置 pos 移到何处，它与相隔固定步数 Δ 处的编码内积始终保持同一数值。</figcaption>
+</figure>
+<script>(()=>{
+const box=document.getElementById('posLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+const omegas=[1/1.3, 1/3.8, 1/11.0];
+const fullOmegas=Array.from({length:16},(_,i)=>Math.pow(10000,-i/16));
+function peDot(p1,p2){
+  let s=0;
+  for(const w of fullOmegas) s += Math.cos(w*(p1-p2));
+  return s/fullOmegas.length;
+}
+function run(){
+  const [pos,delta]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  const pos2=Math.max(0,Math.min(60,pos+delta));
+  const realDelta=pos2-pos;
+  const X=t=>44+t*(546/60);
+  let waves='';
+  const cols=['#3d4b63','#6a7d9b','#b45521'];
+  omegas.forEach((w,idx)=>{
+    const y0=34+idx*42;
+    let d='';
+    for(let k=0;k<=180;k++){
+      const t=k/3, x=X(t), y=y0-15*Math.sin(w*t);
+      d+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1);
+    }
+    const yp1=y0-15*Math.sin(w*pos), yp2=y0-15*Math.sin(w*pos2);
+    waves+='<line x1="44" y1="'+y0+'" x2="590" y2="'+y0+'" stroke="#e1e5ec"/><path d="'+d+'" fill="none" stroke="'+cols[idx]+'" stroke-width="2.3"/><circle cx="'+X(pos).toFixed(1)+'" cy="'+yp1.toFixed(1)+'" r="4.8" fill="#3d4b63"/><circle cx="'+X(pos2).toFixed(1)+'" cy="'+yp2.toFixed(1)+'" r="4.8" fill="#b45521"/>';
+  });
+  let simPath='';
+  for(let dlt=-20;dlt<=20;dlt++){
+    const sx=317+dlt*12.5, sy=222-56*peDot(pos,pos+dlt);
+    simPath+=(dlt===-20?'M':'L')+sx.toFixed(1)+','+sy.toFixed(1);
+  }
+  const curSim=peDot(pos,pos2);
+  const dotX=317+Math.max(-20,Math.min(20,realDelta))*12.5, dotY=222-56*curSim;
+  const svg='<svg viewBox="0 0 620 250" role="img" aria-label="正弦位置编码多频采样与平移不变内积"><rect width="620" height="250" rx="10" fill="#f4f5f7"/><line x1="'+X(pos).toFixed(1)+'" y1="14" x2="'+X(pos).toFixed(1)+'" y2="140" stroke="#3d4b63" stroke-dasharray="4 3" stroke-width="1.6"/><line x1="'+X(pos2).toFixed(1)+'" y1="14" x2="'+X(pos2).toFixed(1)+'" y2="140" stroke="#b45521" stroke-dasharray="4 3" stroke-width="1.6"/>'+waves+'<rect x="44" y="152" width="546" height="84" rx="7" fill="#fff" stroke="#dce1e8"/><text x="60" y="171" font-size="12.5" fill="#526070">位置编码内积相似度（仅取决于间距 Δ，与起点 pos 无关）</text><path d="'+simPath+'" fill="none" stroke="#3d4b63" stroke-width="2.5"/><circle cx="'+dotX.toFixed(1)+'" cy="'+dotY.toFixed(1)+'" r="5.5" fill="#b45521"/><text x="317" y="231" font-size="12" text-anchor="middle" fill="#687482">← 往前 20 步 ｜ Δ = 0 ｜ 往后 20 步 →</text></svg>';
+  vis.innerHTML=svg;
+  out.textContent='利用三角和角恒等式 sin(ω(pos+Δ)) = sin(ω·pos)cos(ωΔ) + cos(ω·pos)sin(ωΔ)，相距 '+realDelta+' 步的目标位置编码可由当前位置编码经固定旋转矩阵线性表出，两处位置向量的归一化内积恒为 '+curSim.toFixed(3)+'。';
+}
+box.querySelector('.reset').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run();
+})();</script>
+
+<p>这排正余弦钟表还有一个极讨喜的代数性质：由中学三角函数的和角公式可知，往后平移固定 Δ 步的那一对 [sin(ω(pos＋Δ)), cos(ω(pos＋Δ))]，恰好等于当前位置的 [sin(ω·pos), cos(ω·pos)] 乘上一张只跟偏移量 Δ 有关的二乘二旋转矩阵。换句话说，“找我前面第三个词”这件事，在线性投影矩阵 W<sup>Q</sup> 和 W<sup>K</sup> 眼里只是一次现成的线性旋转，学起来毫不费力。作者在原刊第 3.5 节也老老实实地做了对照：要是不用正余弦公式，干脆把每个位置的坐标也当成可训练参数让网络自己学，在句子长度差不多的翻译测试集上，两者的最终得分几乎打平（25.7 对 25.8）。正弦公式真正的念想在于外推——万一将来遇到比训练时更长的序列，周期函数依然有明确的定义；后来大模型时代风靡一时的旋转位置编码（RoPE），正是顺着这层旋转内积只依赖相对距离 Δ 的几何直觉继续往下挖出来的。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>读懂原文与落笔成文：编码器、解码器与单向百叶窗</h2>
+<p>有了自注意力与位置钟表，现在可以把原刊第 3 页那幅著名的总装图（Figure 1）稳稳立起来了。做机器翻译需要干成两件事：先把整句英文读透，再一个词接一个词地写出中文译文。原版 Transformer 左右对称地立起两座六层高塔——左边叫<strong>编码器（Encoder）</strong>，右边叫<strong>解码器（Decoder）</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 640 276" role="img" aria-label="Transformer 编码器与解码器总装结构及解码器下三角因果遮挡矩阵"><rect width="640" height="276" rx="10" fill="#f4f5f7"/><rect x="20" y="18" width="186" height="240" rx="9" fill="#fff" stroke="#cfd6e0" stroke-width="1.6"/><text x="113" y="42" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">编码器（叠 6 层）</text><rect x="36" y="186" width="154" height="36" rx="6" fill="#e6ebf2"/><text x="113" y="209" font-size="13.5" text-anchor="middle" fill="#3d4b63">原文嵌入 ＋ 位置波</text><rect x="36" y="128" width="154" height="40" rx="6" fill="#3d4b63"/><text x="113" y="153" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#fff">① 双向多头自注意力</text><rect x="36" y="68" width="154" height="40" rx="6" fill="#637491"/><text x="113" y="93" font-size="13.5" text-anchor="middle" fill="#fff">逐位置前馈网 ＋ 残差归一</text><rect x="234" y="18" width="194" height="240" rx="9" fill="#fff" stroke="#cfd6e0" stroke-width="1.6"/><text x="331" y="42" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#b45521">解码器（叠 6 层）</text><rect x="250" y="198" width="162" height="34" rx="6" fill="#fbf3e6" stroke="#b45521"/><text x="331" y="220" font-size="13" text-anchor="middle" fill="#8f4218">已写译文右移输入</text><rect x="250" y="148" width="162" height="36" rx="6" fill="#b45521"/><text x="331" y="171" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">② 带遮挡单向自注意力</text><rect x="250" y="100" width="162" height="36" rx="6" fill="#3d4b63"/><text x="331" y="123" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">③ 编码—解码交叉注意力</text><rect x="250" y="54" width="162" height="34" rx="6" fill="#637491"/><text x="331" y="76" font-size="12.5" text-anchor="middle" fill="#fff">前馈网 → 词表概率输出</text><path d="M190 88 H222 V118 H250" fill="none" stroke="#3d4b63" stroke-width="2.4"/><text x="215" y="78" font-size="12" text-anchor="middle" fill="#3d4b63">提供 K, V</text><g transform="translate(448,18)"><rect width="172" height="240" rx="9" fill="#fff" stroke="#cfd6e0" stroke-width="1.6"/><text x="86" y="26" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">② 的单向百叶窗</text><g transform="translate(24,48)" font-size="12" text-anchor="middle"><rect x="0" y="0" width="28" height="28" fill="#3d4b63"/><rect x="31" y="0" width="28" height="28" fill="#eceff3"/><rect x="62" y="0" width="28" height="28" fill="#eceff3"/><rect x="93" y="0" width="28" height="28" fill="#eceff3"/><rect x="0" y="31" width="28" height="28" fill="#3d4b63"/><rect x="31" y="31" width="28" height="28" fill="#3d4b63"/><rect x="62" y="31" width="28" height="28" fill="#eceff3"/><rect x="93" y="31" width="28" height="28" fill="#eceff3"/><rect x="0" y="62" width="28" height="28" fill="#3d4b63"/><rect x="31" y="62" width="28" height="28" fill="#3d4b63"/><rect x="62" y="62" width="28" height="28" fill="#3d4b63"/><rect x="93" y="62" width="28" height="28" fill="#eceff3"/><rect x="0" y="93" width="28" height="28" fill="#3d4b63"/><rect x="31" y="93" width="28" height="28" fill="#3d4b63"/><rect x="62" y="93" width="28" height="28" fill="#3d4b63"/><rect x="93" y="93" width="28" height="28" fill="#3d4b63"/><text x="14" y="19" fill="#fff">✓</text><text x="14" y="50" fill="#fff">✓</text><text x="45" y="50" fill="#fff">✓</text><text x="14" y="81" fill="#fff">✓</text><text x="45" y="81" fill="#fff">✓</text><text x="76" y="81" fill="#fff">✓</text><text x="14" y="112" fill="#fff">✓</text><text x="45" y="112" fill="#fff">✓</text><text x="76" y="112" fill="#fff">✓</text><text x="107" y="112" fill="#fff">✓</text><text x="62" y="146" fill="#526070">右上角置 −∞（权重归零）</text><text x="62" y="166" fill="#b45521">训练可并行，生成仍逐词</text></g></g></svg></div><figcaption>图 7　同一套点积注意力在整机里分饰三角。解码器自注意力借下三角遮挡拦住未来答案，交叉注意力则让正在落笔的译文随时回查编码好的英文。</figcaption></figure>
+<p>整座双塔里，完全相同的注意力公式在三个接口上各司其职。第一处是编码器内部的双向自注意力：整句英文既然已经摆在面前，句首的 crane 尽管大大方方往句尾看，句尾的 beam 也能往回看，经过六层反复核对，每个英文位置都拿到了融汇全句语境的深层表示。第二处是解码器底层的单向自注意力：训练时整句标准中文译文（比如“河边 的 起重机 吊起 钢梁”）虽然都在老师手里，但倘若允许预测第三个词“起重机”时直接偷看右边的标准答案，网络只要学会原样照抄隔壁就能拿满分，一遇真实新句子便寸步难行。作者为此在 Softmax 之前给右上角所有“未来列”的匹配分统一填上负无穷大（−∞），取完指数恰好变成严格的零——就像装了一扇只许往前看、不许往后瞄的单向百叶窗。正因为遮挡只是一张固定的下三角掩码，训练时整句译文的所有时间步照样能打包进一次矩阵乘法里同时算完；只有到部署上线翻译新句子时，未来的中文词确实还没生出来，解码器才必须写完一个词、塞回入口、再写下一个词。为了不在每吐一个新字时把前面几十个旧字冤枉重算一遍，工程实现会把每一层已经算好的历史键向量 K 与值向量 V 顺手存进一片专门的显存缓存区（KV Cache），下一拍只算最新这一个位置的查询向量 Q，去跟缓存里的旧卡片做点积。第三处则是连接两座塔的交叉注意力：由解码器当前正在落笔的位置发出查询 Q，去编码器顶层交出的那排英文记录里检索 K 和 V，把“中文语法该接个名词”与“英文那边对应的是吊钢梁的 crane”合二为一。</p>
+<p>读总装图时，别因为论文标题只提了注意力，就把每个模块里紧跟着的那层逐位置前馈网络（Position-wise Feed-Forward Network）当成可有可无的配角。注意力层干的活儿，是各位置之间的“跨站通信与线性搬运”；真正对搬回来的汇总特征做非线性消化与记忆提取的，恰恰是后面那两层先从 512 维撑宽到 2048 维、过一次非线性激活、再压回 512 维的全连接层——它独自占去了整台模型约三分之二的参数量。再配上每个子层外面的残差直通线 x ＋ Sublayer(x) 与层归一化（LayerNorm），梯度才能顺着直通干道畅通无阻地穿过六层编码与六层解码而不跑偏。</p>
+<p>就连双塔最底下的词表入口和最顶上的词表出口，原刊第 3.4 节也埋了一处极精打细算的对称手笔。英语和德语里常有大量罕见的复合工业术语，如果按完整单词建词表，几十万个词也未必够用，还会占掉惊人的参数矩阵。作者改用字节对编码（Byte-Pair Encoding），把英德双语共用词表压缩到约三万七千个高频词根与子词片段——生僻长词自动拆成几枚常见词根拼起来，从此再无“未登录生词”的死角。更妙的是，编码器入口查表用的那张词嵌入矩阵、解码器入口用的词嵌入矩阵，以及解码器最顶端把 512 维向量打分成三万七千个候选词概率的那张线性输出矩阵，三者干脆共用同一套权重参数（仅在嵌入查找后乘上 √d<sub>model</sub> 平衡方差与位置波的量级）。一举省下几千万参数不说，还逼着“读进来的词义坐标”与“写出去的词义坐标”在同一个几何空间里对齐。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>八块显卡跑三天半，成绩单背后哪几处最耐读</h2>
+<p>在二〇一七年的机器翻译界，想劝大家扔掉用了好几年的循环加卷积主力架构，光讲通信路径的漂亮算术远远不够，必须拿出硬碰硬的翻译成绩和电费账单。原刊表 2 把战火直接烧到了当时公认最难啃的两块标准试金石——WMT 2014 英语译德语（约四百五十万句对）和英语译法语（约三千六百万句对）上。</p>
+<figure><div class="wrap"><table><tr><td>模型架构与代表系统</td><td>英译德 BLEU</td><td>英译法 BLEU</td><td>英译法训练浮点运算量</td></tr><tr><td>循环加注意力（GNMT ＋ 强化学习微调）</td><td>24.6</td><td>39.92</td><td>约 2.3 × 10¹⁹</td></tr><tr><td>深层卷积序列模型（ConvS2S 单模型）</td><td>25.16</td><td>40.46</td><td>约 9.6 × 10¹⁸</td></tr><tr><td>此前最佳多模型集成（ConvS2S Ensemble）</td><td>26.36</td><td>41.29</td><td>约 7.7 × 10¹⁹</td></tr><tr><td>Transformer 基础版（6500 万参数 · 8 卡 12 小时）</td><td>27.3</td><td>38.1</td><td>约 3.3 × 10¹⁸</td></tr><tr><td>Transformer 大型版（2.13 亿参数 · 8 卡 3.5 天）</td><td>28.4</td><td>41.0</td><td>约 2.3 × 10¹⁹</td></tr></table></div><figcaption>图 8　摘自 2017 年 NIPS 会议正式版表 2（arXiv 后期修订版在英译法上进一步报告为 41.8）。BLEU 衡量机器译文与人工参考译文的词组重合度，并非逐句语义正确率。</figcaption></figure>
+<p>盯住表里倒数第二行看三秒钟：参数量仅六千五百万、在八块 P100 显卡上只跑了十二个小时的基础版 Transformer，单枪匹马就在英译德上拿下了 27.3 分——不仅赢了此前所有的循环与卷积单模型，甚至把八个大模型投票拼出来的集成冠军（26.36 分）也甩开近一分；而跑满三天半的大型版更是推高到 28.4 分，训练算力却不到旧集成方案的零头。为了验证这套骨架不是只会死磕双语对齐的“偏科生”，作者还在论文第 6.3 节把它搬去做了英语成分句法分析（把一句话拆成嵌套的语法树），几乎没改超参数，就在华尔街日报语料上追平甚至压过了专门定制的句法解析器。</p>
+<p>不过，真正动手复现过这篇论文的人都知道，这台撤掉了循环阻尼的高并行机器其实脾气相当烈，全靠原文第 5 节两处看似不起眼的训练工艺才稳住了阵脚。第一处是“先慢爬坡、再按平方根降温”的学习率预热（Warmup）：刚开训的前四千步里，层归一化和点积方差还没摸清深浅，如果一上来就给大步长，注意力权重极易在头几百步发生剧烈震荡甚至直接发散；必须先把学习率从零一丝丝线性推高，等各层统计量站稳后再按步数的负二分之一次方平缓收小。第二处是标签平滑（Label Smoothing，取 ε ＝ 0.1）：不许模型对词表里的唯一标准词押上百分之百的绝对把握，故意把十分之一的概率余量分摊给其他候选。这一招在训练日志上会让交叉熵损失显得“不够好看”，却有效管住了指数输出的盲目自信，在测试集上实打实地换回了更高的翻译流畅度。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>不用排队不等于不用买单：平方增长的账本</h2>
+<p>读完漂亮的成绩单，现在该翻回原刊第 6 页的表 1，替这台机器算一算它暗中签下的代价契约。没有任何一种工程架构能白捡便宜。自注意力之所以能让任意两个位置一步直通，靠的是在每一层、每一个头里，老老实实摆开一张 n 乘 n 的全连接配对打分表——序列里有 n 个位置，就要算 n² 次两两点积，还要在显存里存下这张 n² 大小的权重表供反向传播查账。</p>
+<p>原刊表 1 把自注意力层（每层计算复杂度 O(n²·d)）与传统循环层（每层每次状态乘一张 d×d 矩阵，走 n 步共 O(n·d²)）并排摆在了一起。很多二手解读只背住了“注意力是平方复杂度，所以很慢”，却漏掉了原文紧跟着算出的那个极关键的分界点：<strong>到底谁更贵，取决于序列长度 n 和特征维数 d 谁更大。</strong></p>
+
+<figure class="lab" id="costLab">
+<div class="opts">
+<label>序列位置数 n（词数／图像块数）　<strong>60</strong><input aria-label="序列位置数" type="range" min="20" max="2400" step="20" value="60"></label>
+<label>模型特征维数 d　<strong>512</strong><input aria-label="模型特征维数" type="range" min="128" max="1024" step="128" value="512"></label>
+</div>
+<div class="controls">
+<button type="button" data-p="nmt" class="on">日常翻译短句 (n=40)</button>
+<button type="button" data-p="vit">高清图像切块 (n=1024)</button>
+<button type="button" data-p="vid">多帧视频＋动作流 (n=2400)</button>
+<button type="button" class="reset">还原</button>
+</div>
+<div class="vis"></div>
+<output aria-live="polite"></output>
+<figcaption>图 9　单层跨位置交互的乘加规模对比（自注意力按 2n²d 估算 QKᵀ 与 αV 两步矩阵乘，循环层核心状态转移按 nd² 估算，均略去各自相同的投影常数项）。留意 n 越过 d 前后的主次反转。</figcaption>
+</figure>
+<script>(()=>{
+const box=document.getElementById('costLab'),rs=[...box.querySelectorAll('input')],btns=[...box.querySelectorAll('[data-p]')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+function fmtM(v){return v>=1e9?(v/1e9).toFixed(2)+' G':v>=1e6?(v/1e6).toFixed(2)+' M':(v/1e3).toFixed(1)+' K'}
+function run(){
+  const [n,d]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  const attnOps=2*n*n*d, rnnOps=n*d*d, ratio=attnOps/rnnOps;
+  const memMB=(8*n*n*4)/(1024*1024); // 8 heads fp32 attention matrix
+  const X=x=>58+(x/2400)*516, maxY=Math.max(2*2400*2400*d, 2400*d*d)*0.42;
+  const Y=v=>202-156*Math.min(1,v/maxY);
+  let pA='',pR='';
+  for(let k=20;k<=2400;k+=40){
+    pA+=(k===20?'M':'L')+X(k).toFixed(1)+','+Y(2*k*k*d).toFixed(1);
+    pR+=(k===20?'M':'L')+X(k).toFixed(1)+','+Y(k*d*d).toFixed(1);
+  }
+  const crossN=Math.round(d/2);
+  const svg='<svg viewBox="0 0 620 236" role="img" aria-label="序列长度增长时自注意力平方曲线与循环层线性曲线的交会反转"><rect width="620" height="236" rx="10" fill="#f4f5f7"/><rect x="46" y="24" width="542" height="184" rx="7" fill="#fff" stroke="#dce1e8"/><line x1="'+X(crossN).toFixed(1)+'" y1="28" x2="'+X(crossN).toFixed(1)+'" y2="202" stroke="#9aa5b5" stroke-dasharray="4 4"/><text x="'+Math.min(520,X(crossN)+6).toFixed(1)+'" y="44" font-size="12" fill="#5e6b7c">交界 n ≈ d/2 ('+crossN+')</text><path d="'+pR+'" fill="none" stroke="#3d4b63" stroke-width="2.6" stroke-dasharray="6 4"/><path d="'+pA+'" fill="none" stroke="#b45521" stroke-width="3"/><circle cx="'+X(n).toFixed(1)+'" cy="'+Y(attnOps).toFixed(1)+'" r="5.5" fill="#b45521"/><circle cx="'+X(n).toFixed(1)+'" cy="'+Y(rnnOps).toFixed(1)+'" r="5" fill="#3d4b63"/><text x="486" y="64" font-size="13" fill="#b45521">实线：自注意力 O(n²d)</text><text x="486" y="84" font-size="13" fill="#3d4b63">虚线：循环转移 O(nd²)</text><text x="317" y="225" font-size="12.5" text-anchor="middle" fill="#5a6573">序列位置数 n（20 → 2400）</text></svg>';
+  vis.innerHTML=svg;
+  out.textContent=n<=crossN?'短序列区间（n＝'+n+' ≤ '+crossN+'）：自注意力交互量 '+fmtM(attnOps)+'，仅占循环转移 '+fmtM(rnnOps)+' 的 '+(ratio*100).toFixed(0)+'%，并行与总算力两头占优。':'长序列区间（n＝'+n+' ＞ '+crossN+'）：自注意力交互量 '+fmtM(attnOps)+' 涨至循环层 '+fmtM(rnnOps)+' 的 '+ratio.toFixed(1)+' 倍，单层 8 头注意力表需占约 '+memMB.toFixed(1)+' MB 显存。';
+}
+btns.forEach(b=>b.onclick=()=>{
+  const p=b.dataset.p;
+  if(p==='nmt'){rs[0].value=40;rs[1].value=512;}
+  else if(p==='vit'){rs[0].value=1024;rs[1].value=512;}
+  else if(p==='vid'){rs[0].value=2400;rs[1].value=512;}
+  btns.forEach(x=>{if(x.dataset.p)x.classList.toggle('on',x===b)});
+  run();
+});
+box.querySelector('.reset').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);btns.forEach(x=>{if(x.dataset.p)x.classList.toggle('on',x.dataset.p==='nmt')});run()};
+rs.forEach(r=>r.oninput=run);run();
+})();</script>
+
+<p>这就是为什么在二〇一七年的机器翻译任务上，自注意力几乎没有显出任何算力吃亏的迹象：日常英语句子大多只有三十到六十个词块（n ≈ 40），而特征维数高达 d ＝ 512，n 比 d 小了一整个数量级，n²·d 算下来反而比 n·d² 更轻巧。可一旦后来人们把高清图像切成上千个十六乘十六像素的小方格、把几分钟的高清视频切成上万个时空块、或者想把机械臂过去半小时的力矩记录全塞进上下文窗口，n 跨过几千大关，那张膨胀了百万倍的 n² 分数表就会迅速塞满显卡内存。原刊在第四节末尾其实早已预见到了这一天，顺手埋下了“受限局部窗口注意力”的伏笔；后来无论是硬件层面不分块落地显存的 FlashAttention，还是重新向控制论状态方程借灵感的线性注意力与结构化状态空间模型，全都是在替这张 n² 账单寻找更省钱的结账办法。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>当句子变成传感器流与机械臂动作，这台机器怎么变形</h2>
+<p>合上机器翻译的实验表，站在整本书的门口往后看，你会发现二〇一七年搭起的这座双塔并没有原封不动地留在一处，而是像一套标准积木一样被拆成三支脉络，一路走进了今天你能在实验室里摸到的视觉与机器人系统。</p>
+<p>先把自注意力放回信号处理课的坐标上审视一眼。你在本科课上最熟悉的有限脉冲响应（FIR）数字滤波器，输出写成 y<sub>t</sub> ＝ ∑ b<sub>k</sub> x<sub>t−k</sub>：不管今天进来的是平滑正弦波还是突发方波，往前第 k 拍拿到的权重 b<sub>k</sub> 都是在设计滤波器那天就焊死的常数。自注意力写的同样是一行加权和 y<sub>i</sub> ＝ ∑ α<sub>ij</sub>(x) V<sub>j</sub>，唯一的改动，是权重 α<sub>ij</sub> 不再由时间距离单方面说了算，而是由这一刻的输入内容当场现算出来。<strong>从控制论的眼光看，它是一台由数据自身实时重配连线权重的时变双线性路由器。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 640 242" role="img" aria-label="2017原版编码器-解码器拆分为三条具身智能演进支路：纯编码器视觉表征、纯解码器自回归语言与离散动作、条件去噪与流匹配连续动作块生成"><rect width="640" height="242" rx="10" fill="#f4f5f7"/><rect x="224" y="16" width="192" height="50" rx="8" fill="#3d4b63"/><text x="320" y="38" font-size="15" font-weight="bold" text-anchor="middle" fill="#fff">2017 原版编码—解码双塔</text><text x="320" y="56" font-size="12" text-anchor="middle" fill="#ffe4af">按内容寻址的并行序列骨架</text><path d="M268 66 L108 108 M320 66 V108 M372 66 L532 108" stroke="#3d4b63" stroke-width="2.2" fill="none"/><rect x="16" y="108" width="188" height="114" rx="8" fill="#fff" stroke="#cfd6e0" stroke-width="1.6"/><text x="110" y="132" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">左塔单飞 · 双向编码器</text><text x="110" y="156" font-size="13" text-anchor="middle" fill="#4f5c6b">图像切块与时空掩码预测</text><text x="110" y="178" font-size="12.5" text-anchor="middle" fill="#687482">ViT → MAE → V-JEPA 2</text><text x="110" y="202" font-size="12" text-anchor="middle" fill="#3d4b63">充当机器人的视觉与世界表征</text><rect x="226" y="108" width="188" height="114" rx="8" fill="#fff" stroke="#cfd6e0" stroke-width="1.6"/><text x="320" y="132" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">右塔单飞 · 因果解码器</text><text x="320" y="156" font-size="13" text-anchor="middle" fill="#4f5c6b">单向自回归生成符号与离散动作</text><text x="320" y="178" font-size="12.5" text-anchor="middle" fill="#687482">GPT 系列 → RT-2 动作词元</text><text x="320" y="202" font-size="12" text-anchor="middle" fill="#3d4b63">把机械臂位移印成词表里的字</text><rect x="436" y="108" width="188" height="114" rx="8" fill="#fbf3e6" stroke="#b45521" stroke-width="1.8"/><text x="530" y="132" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#b45521">交叉条件＋整段并行改稿</text><text x="530" y="156" font-size="13" text-anchor="middle" fill="#5c483a">视觉作条件，连续去噪动作块</text><text x="530" y="178" font-size="12.5" text-anchor="middle" fill="#7a5b47">Diffusion Policy · DreamZero · π₀.₇</text><text x="530" y="202" font-size="12" text-anchor="middle" fill="#b45521">兼顾多模态语义与高频连续控制</text></svg></div><figcaption>图 10　一座双塔拆出的三条后学路线。后面各章里形态各异的具身模型，几乎都能在这三格里找回最初的接线方式。</figcaption></figure>
+<p>正因这套路由器并不挑剔送进来的向量到底是英文单词还是别的什么测量值，三条演化支路便顺理成章地长了出来。第一支只留左边的双向编码塔：把一张图片切成十六乘十六像素的小块排成一列，每块当成一个“词”加上位置编码送进去，便成了视觉 Transformer（ViT）；再把视频切成三维时空小块、遮住大半让它在特征空间里补缺，就长成了后面第三章要读的 V-JEPA 2 世界模型。第二支只留右边带百叶窗的因果解码塔：沿着“给定前文猜下一个符号”一路把参数和语料推大，不仅长出了大语言模型，还催生了早期的视觉—语言—动作模型（如 RT-2）——干脆把机械臂末端在三维空间里的位移量化成 256 个离散格子，借词表里现成的编号，像吐字造句一样把动作一个符号接一个符号吐出来。第三支则把双塔的交叉查询与连续扩散或流匹配揉在了一起：如后面第四章要细读的扩散策略（Diffusion Policy）、DreamZero 与 π<sub>0.7</sub>，它们让视觉与语言塔先读懂桌面和任务指令，再由动作 Transformer 一次性并行打磨未来十几拍的连续关节轨迹草稿，既避开了离散网格的锯齿感，又把推演延迟压进了百毫秒级的实时闭环。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>在一切皆可注意力之前，先问哪三件事它并不包办</h2>
+<p>越是一篇改写了整个领域版图的奠基之作，读完合卷时越值得保持一份冷静。把任意两点的通信跳数降到一步，并不等于替真实的物理控制系统解开了所有死结。带着这台机器往后读整本书之前，先在备忘录上给它划清三条不包办的边界。</p>
+<p>第一，<strong>连得上，不等于找对了因果</strong>。注意力热力图上某两个位置之间亮起一条粗线，只说明当前这一层从那边搬了较大比例的向量分量过来；倘若训练数据里每次机械臂成功抓起蓝杯时，背景墙上的指示灯恰好都亮着绿光，自注意力会毫不犹豫地在“夹爪闭合”和“背景绿灯”之间修起一条宽阔的高速公路。一步直达同样为虚假关联敞开了大门。后面读到 DAgger 的闭环分布漂移与因果干预章节时，你会看到单靠静态数据里的相关性寻址，在自己动手改写环境的闭环里有多容易踩空。</p>
+<p>第二，有限窗口内的回查，不是无穷时间上的物理状态。卡尔曼滤波器哪怕在地下隧道里跑上十个小时，只要维护好当前那一小张状态与协方差表，十小时前的初值影响依然丝毫不差地留在递推式里；而标准 Transformer 的记忆全仰仗眼前这扇长度为 n 的上下文窗口——一旦关键事件滑出窗口左边界，又没有专门的状态摘要替它接棒，那条线索就随之蒸发了。反过来，若把窗口无限制拉长，每一步推理耗时又会随历史增长而变慢，这在严格要求固定毫秒采样周期的底层伺服回路里是决不能轻率放行的。</p>
+<p>第三，会排布符号顺序，不等于懂得身体的力学顺应。语言翻译写错半个词，至多让读者皱一下眉；机械臂接触坚硬桌面时位置指令若多顶下去五毫米，刚性伺服瞬间激起的接触冲击力就可能撞坏传感器。这也是为什么本书紧接着就要回到麦克斯韦的调速器、奈奎斯特的回环相位、霍根的阻抗控制与雷伯特的弹簧独腿——只有先把物理世界里的时间延迟、能量耗散和接触稳定摸出质感，你才能看清今天最前沿的具身大模型究竟在哪些地方借上了注意力的东风，又在哪些地方必须老老实实向经典控制低头。</p>
+
+<details><summary>假如某一行里所有可见位置的匹配分算出来一模一样，自注意力会输出什么？</summary><p>经过指数归一化后，所有未被遮挡的位置会分到完全相等的权重（若有 m 个可见位置，每处各占 1/m），被填了负无穷遮挡的未来位置权重仍为零。最终输出退化为所有可见位置值向量 V 的简单算术平均。</p></details>
+<details><summary>既然位置编码是直接加在词向量上的，两种信号混进同一串数字里，不会彼此搅乱吗？</summary><p>在三四维的狭窄空间里确实容易打架，但在 512 维乃至更高维的向量空间里，随机初始化的词嵌入向量与结构规整的多频正余弦向量近似接近正交，后续不同的线性投影矩阵 W<sup>Q</sup>、W<sup>K</sup>、W<sup>V</sup> 完全有充裕的子空间把“内容特征”与“位置相位”分别提取或组合利用。</p></details>
+<details><summary>为什么训练解码器时整句话可以一次算完，真正上线生成动作或译文时却还要一步一步走？</summary><p>训练时标准答案序列已经完整存在内存里，只需整体右移一格配上下三角掩码，就能在防止偷看未来的前提下同时算出每一个位置的预测损失；而真实推理时，第 t 步的真实输出必须等第 t−1 步抽样落定后才揭晓，输入尚不存在，自然只能自回归地逐拍推进。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>　Ashish Vaswani · Noam Shazeer · Niki Parmar · Jakob Uszkoreit · Llion Jones · Aidan N. Gomez · Łukasz Kaiser · Illia Polosukhin · Advances in Neural Information Processing Systems 30 (NIPS 2017), pp. 5998–6008</p>
+<p>对照原刊细读时，建议先翻第 3 页图 1 摸清编码—解码双塔的信号流向，再对读第 3.2 节图 2 与公式（1）核算缩放点积与八头并行子空间，随后细看第 4 节表 1 比较自注意力、循环层与卷积层在单层计算量、串行步数及最长路径上的三项权衡；实测成绩与头数、位置编码消融见第 6 节表 2 与表 3（注：2017 年会议正式版与 2023 年更新的 arXiv v7 版本在个别英法分数与附录注意力可视化页码上略有差异，正文实验表以会议正式版为准）。</p>
+<p>追溯神经机器翻译中注意力机制的早期形态，可参看 Bahdanau、Cho 与 Bengio（2015）在循环编码—解码器之间引入对齐权重的开山论文；读完本篇后，可顺着本书第三、四章继续对照 V-JEPA 2、扩散策略与 π<sub>0.7</sub>，观察同一套按内容寻址的运算如何在视觉网格与连续机器人动作块上生长出不同的分工。</p>
+<p class="note">文中的河岸巡检译例、传感器异常加权及交互算例均为便于心算而设，原文机器翻译指标与训练开销均已在正文中据实标明。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

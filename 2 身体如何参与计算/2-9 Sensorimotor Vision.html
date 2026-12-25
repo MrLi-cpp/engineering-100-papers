@@ -1,0 +1,380 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2-9 · 视网膜破了两个洞，你眼前的世界为什么没黑一块？ · Sensorimotor Vision</title><style>
+:root{--c:#35573f;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 272" aria-hidden="true"><circle cx="104" cy="136" r="72" fill="#233b2a" stroke="#8eb39a" stroke-width="3"/><path d="M40 108 Q104 152 168 108" fill="none" stroke="#ffcb77" stroke-width="3.5"/><path d="M34 136 H174" fill="none" stroke="#9fd8cb" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="104" cy="136" r="8" fill="#e3b16a"/><circle cx="142" cy="136" r="10" fill="#15241a" stroke="#8eb39a" stroke-width="1.5"/><path d="M178 118 L244 82 M178 154 L244 188" stroke="#bfd6c6" stroke-width="2" stroke-dasharray="5 4"/><rect x="234" y="72" width="64" height="128" rx="10" fill="#233b2a" stroke="#9fd8cb" stroke-width="2.5"/><g fill="#ffcb77"><circle cx="252" cy="96" r="5"/><circle cx="278" cy="96" r="5" opacity="0.3"/><circle cx="265" cy="122" r="6"/><circle cx="252" cy="148" r="5" opacity="0.3"/><circle cx="278" cy="148" r="5"/><circle cx="265" cy="174" r="6"/></g></svg>
+<span class="kicker">2-9　身体如何参与计算</span>
+<h1>视网膜破了两个洞，<br>你眼前的世界为什么没黑一块？</h1>
+<p>每一只眼睛都有一片寸草不生的盲区，外围画面糊成灰影，眼球每秒还要猛跳三次。可你抬头望向窗外，看到的却是一整幅安静、清晰、无缝的风景。</p>
+<small><a href="https://doi.org/10.1017/S0140525X01000115" target="_blank" rel="noopener">A Sensorimotor Account of Vision and Visual Consciousness ↗</a><br>J. Kevin O’Regan · Alva Noë · Behavioral and Brain Sciences 24 (5), 939–973 · 2001</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b><a href="#s0"><span>一</span>一台处处漏风的相机，怎么拍出了无缝全景？</a><a href="#s1"><span>二</span>闭上眼握住冰水瓶，指缝中间的瓶身去了哪里？</a><a href="#s2"><span>三</span>客机引擎凭空蒸发，盯着照片的人为什么毫无察觉？</a><a href="#s3"><span>四</span>眼球往上一抬，墙上的直线为什么在视网膜上弯了？</a><a href="#s4"><span>五</span>捏一块洗碗海绵，“柔软”和“鲜红”藏在哪根神经里？</a><a href="#s5"><span>六</span>把镜头接在后背皮肤上，盲人什么时候才算看见？</a><a href="#s6"><span>七</span>懂了变化规律就有意识吗？走神开车与巡航导引头</a><a href="#s7"><span>八</span>肌肉麻痹的志愿者与十毫秒闪光：六十位同行的反击</a><a href="#s8"><span>九</span>看遍天下录像却从未动过一根手指，它能学会什么？</a><a href="#s9"><span>十</span>只看不动的观察者，会在哪三堵墙前停下？</a><a href="#s10"><span>十一</span>关掉画面只留九根振动针，怎么摸出眼前的东西？</a><a href="#s11"><span>十二</span>砍掉脑内高清底片之后，给具身智能留下了什么？</a></nav>
+<main>
+<p class="epigraph">Seeing is a way of acting. It is a particular way of exploring the environment.<small>原刊第 939 页。看见是一种行动方式，是用一套特定的办法去探索周围环境。</small></p>
+<section id="s0"><div class="index">第一节</div><h2>一台处处漏风的相机，怎么拍出了无缝全景？</h2>
+<p>假如同事抱来一只刚拆封的摄像头，说是打算装在双足机器人头上，你翻开参数表扫了一眼，多半会怀疑厂家发错了残次品。</p>
+<p>这只传感器只有正中央约两度的一小块圆斑拍得清细节与色彩。两度有多窄？把手臂伸直竖起大拇指，指尖离眼约五十七厘米，一厘米宽的指甲盖刚好张开一度角；两根拇指并排挡住的一小块，就是它全部的高清取景窗。往外偏出二十度，分辨率跌掉近九成，色彩也褪成灰影。更古怪的是布线：血管和神经纤维居然铺在感光层前面，常年往底片上投出树枝状暗影；离中心约十五度处，视神经穿壁而出，干脆留下一块宽五度、高七度的生理盲区——满月张角不过半度，这个窟窿塞进十个满月还绰绰有余。末了，云台每秒还要以几百度的角速度猛甩三次，甩动途中画面糊成一片油彩。</p>
+<p>这台处处漏风的设备此刻正长在你的眼眶里。真正叫人起疑的不是硬件简陋，而是你的主观体验：从书页上抬起头望一望书桌、窗框与树梢——哪儿有黑窟窿？哪儿有血管暗影？哪儿有中央清楚、四周模糊的边界？你明明觉得面前铺开了一幅无缝衔接、色彩均匀的全景画。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 264" role="img" aria-label="单次注视的视网膜真实采样与脑内全景画布假说的两难"><rect width="620" height="264" rx="10" fill="#f2f6f3"/><g transform="translate(14,14)"><rect width="288" height="236" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="144" y="29" font-size="16" font-weight="bold" text-anchor="middle" fill="#35573f">单次注视的视网膜真实采样</text><rect x="22" y="44" width="244" height="148" rx="8" fill="#c8cfc9"/><rect x="34" y="72" width="220" height="96" rx="6" fill="#aeb7b0" opacity="0.7"/><path d="M22 118 Q92 98 150 118 T266 94 M192 44 Q182 104 205 192 M186 102 L152 74 M196 134 L236 164" stroke="#857a7e" stroke-width="2.2" fill="none" opacity="0.55"/><circle cx="118" cy="118" r="27" fill="#fff9ec" stroke="#b45521" stroke-width="2.5"/><rect x="105" y="106" width="26" height="24" rx="3" fill="#35573f"/><circle cx="118" cy="118" r="6" fill="#d96b27"/><ellipse cx="204" cy="118" rx="20" ry="26" fill="#18221b"/><text x="204" y="123" font-size="12" fill="#f4e8d8" text-anchor="middle">盲点</text><text x="118" y="160" font-size="12.5" fill="#35573f" text-anchor="middle">中央凹 2° 清晰区</text><text x="144" y="216" font-size="13" fill="#4e5d53" text-anchor="middle">外围低清 · 血管投影 · 15° 处无感光细胞</text></g><g transform="translate(318,14)"><rect width="288" height="236" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="144" y="29" font-size="16" font-weight="bold" text-anchor="middle" fill="#35573f">脑内真有一块修图画布吗？</text><rect x="28" y="50" width="144" height="96" rx="7" fill="#eef4f0" stroke="#35573f" stroke-width="2"/><rect x="42" y="66" width="38" height="58" rx="4" fill="#35573f"/><rect x="90" y="78" width="64" height="46" rx="4" fill="#d96b27"/><text x="100" y="139" font-size="11.5" fill="#35573f" text-anchor="middle">假想的内部高清底片</text><path d="M178 98 H208" stroke="#b45521" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="234" cy="86" r="18" fill="#fbe9df" stroke="#b45521" stroke-width="2"/><text x="234" y="92" font-size="18" text-anchor="middle" fill="#b45521">?</text><text x="234" y="124" font-size="12" text-anchor="middle" fill="#8f4822">谁坐在脑中</text><text x="234" y="140" font-size="12" text-anchor="middle" fill="#8f4822">看这块屏幕</text><text x="144" y="182" font-size="13" fill="#35573f" text-anchor="middle">传统猜想：多帧拼接＋脑补填平盲点</text><text x="144" y="216" font-size="13" font-weight="bold" fill="#b45521" text-anchor="middle">关键诘问：没有内屏观众，何必白补像素</text></g></svg></div><figcaption>图 1　输入端残缺不全，体验端却完整清晰。若假设视觉皮层在内部画布上把盲点“涂满”，就得回答这幅画是涂给脑子里的哪位观众看的。</figcaption></figure>
+<p>过去一百年里，教科书常把大脑比作后台修图程序：眼球每跳一次（眼跳，saccade），皮层就把采到的两度碎片拼进内部全景缓存，顺手拿邻近花纹把盲点涂平（filling-in）。可掰着手指算笔时间账，这说法就悬了：哪怕只用两度见方的清晰块铺满六十度乘六十度的核心视野，也得拼九百块；按每秒眼跳三次算，扫完一轮要三百秒，整整五分钟。还没拼完第一张底片，街上的车早开过三条街了。</p>
+<p>二〇〇一年秋，巴黎第五大学的实验心理学家凯文·奥雷根（J. Kevin O’Regan）与加州大学圣克鲁兹分校的哲学家阿尔瓦·诺伊（Alva Noë）在《行为与脑科学》上发表三十五页靶子长文，索性抽掉了那块“脑内画布”。他们反问：脑子里并没有坐着一个小人看内部屏幕，神经系统何必白花能量去给盲点补像素？<strong>“看见”并不是脑内亮起了一张静态图片，而是你掌握了一整套“我怎么动，感官信号就会怎么变”的探索本领。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>闭上眼握住冰水瓶，指缝中间的瓶身去了哪里？</h2>
+<p>不在脑子里存完整大图，人怎么会生出“满屋细节全在眼前”的踏实感？奥雷根和诺伊没有急着谈眼球，而是先请你闭上眼，伸手握住桌上一只冰凉的玻璃水瓶。</p>
+<p>手指贴稳后定住不动，清点一回此刻皮肤真正送进脊髓的信号：只有五根指肚压住的五小块冷硬玻璃。指缝悬在空中什么也没碰着，瓶背和瓶底更是连汗毛都没挨上。可你此刻的触觉，难道是“半空飘着五块互不相连的碎玻璃，指缝中间全是黑洞”吗？</p>
+<p>当然不会。你清楚地感到手里握着一整只浑圆连贯的瓶子。体感皮层并没有替指缝间的空气伪造冰凉放电；你之所以觉得整只瓶子都在，是因为运动系统心里有底——只要拇指往左滑一厘米，或手腕微转一个角度，那股冰凉光滑感随时都会准时迎上来。</p>
+<blockquote>The outside world serves as its own, external, representation.<small>原刊第 939 页摘要。外部世界本身就充当着它自己的外部表征。</small></blockquote>
+<p>奥雷根早在一九九二年就把这个道理浓缩成一个极省算力的主意：<strong>真实世界本身就是它自己的“外部存储器”（outside memory）。</strong>书架、茶杯和窗框稳稳摆在半米外，反射光每时每刻都在往瞳孔里涌。只要眼外肌和脖子熟知“往哪边转几度，就能在三十毫秒内取回哪处的精细纹理”，大脑何必花高昂的代谢代价在颅骨里再抄一份高分辨率副本？</p>
+<figure><div class="wrap"><table><tr><td>对比问题</td><td>脑内全景底片假说</td><td>外部世界即存储器（奥雷根与诺伊）</td></tr><tr><td>周边视野为何显得清楚？</td><td>把前几次眼跳采到的高清小块拼成大图存进脑内缓存</td><td>无需存大图；眼球三十毫秒即可跳过去现查，随叫随到便觉得全在</td></tr><tr><td>生理盲点为何不显黑洞？</td><td>初级视觉皮层像修图工具一样用邻近纹理把窟窿涂平</td><td>盲点本无采样器，也从不发缺货警报；微转眼球即可取回真实细节</td></tr><tr><td>日常经验类比</td><td>把整座图书馆扫描进随身硬盘带回家翻阅</td><td>每次拉开冰箱门灯都亮着，久而久之便觉得冰箱里的灯长明不灭</td></tr><tr><td>遮住闪烁后的关键预言</td><td>若趁眨眼撤走画面里一件大物体，新旧缓存一比对立刻报警</td><td>只要掩盖吸引眼跳的局部亮度跳变，哪怕飞机引擎消失也会漏看</td></tr></table></div><figcaption>图 2　两种视觉观的正面分歧。日常看房间时两套说法似乎都能自圆其说，但面对“偷换画面”实验，它们给出了相反的预言。</figcaption></figure>
+<p>原刊里“冰箱灯”的比方颇为传神：小孩总怀疑冰箱关门后灯还亮着，每次猛拉开冰箱门偷看，灯果然都亮着。你的中央凹就是那只拉门的手——你刚起念头想看清墙角绿萝的叶片，眼球已在几十毫秒内跳过去对好了焦。每次查询都有细节应答，人自然把“随时可查”体验成“时刻全在”。要检验脑子里到底有没有那张全景缓存，趁你眨眼时撤走画面里一件大东西，看大脑报不报警就知道了。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>客机引擎凭空蒸发，盯着照片的人为什么毫无察觉？</h2>
+<p>把停机坪照片里波音客机机翼下那台巨大的引擎整台抹掉，或者把桌上的厚词典抽走，只要睁眼盯着屏幕，怎么可能看不见？</p>
+<p>九十年代末，奥雷根与伦辛克（Ronald Rensink）、克拉克（James Clark）合作的一组实验，偏偏在这件事上让受试者栽了跟头。平时屏幕上飞机引擎突然消失，你零点二秒就能逮住它；但替你报信的并不是全景缓存比对，而是早期视觉通路上的瞬态检测器（transient detectors）——局部亮度骤变像黑夜里有人晃了下手电筒，底层回路自动把中央凹拽了过去。</p>
+<p>掐断这只门铃有两种办法。第一种是一九九七年三人在《心理科学》（<em>Psychological Science</em>）上提出的闪烁范式：原图亮 240 毫秒，插进 80 毫秒的均匀灰屏，再亮 240 毫秒改后图、又接 80 毫秒灰屏，如此循环往复。那 80 毫秒模仿的正是人眨眼或眼跳时的短暂遮断，全屏像素同时亮暗，局部跳变立刻被淹没在全局刷新里；许多受试者对着循环闪烁的画面足足找上十几秒、来回扫过三四十次眼跳，也没发现飞机机翼底下的引擎正在一明一暗地消失又重现，而一旦撤掉那 80 毫秒灰屏，同一处变化不到半秒钟就会跳进眼里。一九九九年，三人又在《自然》上发表了更巧妙的第二种做法：连灰屏都不插，照片一直亮在眼前，只在偷改大物体的同一瞬间，往画面别处的空白地方溅上几小块毫不相干的黑白“泥点”（mudsplashes），闪现几十毫秒便撤走。</p>
+<figure class="lab" id="changeLab">
+<div class="controls">
+<button type="button" data-mode="mud" class="on">泥点闪烁遮蔽</button>
+<button type="button" data-mode="blink">眨眼灰屏间隔</button>
+<button type="button" data-mode="raw">无遮蔽直接切换</button>
+</div>
+<div class="opts">
+<label>遮蔽持续时长（毫秒）<strong>90</strong><input aria-label="遮蔽持续时长" type="range" min="40" max="200" step="10" value="90"></label>
+</div>
+<div class="controls">
+<button type="button" data-act="flip">切换一次画面</button>
+<button type="button" data-act="next">换一处变化（共四处）</button>
+<button type="button" data-act="reveal">标出变化位置</button>
+</div>
+<div class="vis"></div><output aria-live="polite"></output>
+<button type="button" class="reset">还原</button>
+<figcaption>图 3　桌面场景的瞬态遮蔽对照。目光停在中央橙色十字上切换画面，可比较泥点闪烁、短暂灰屏与直接切换三种情形下的察觉难度。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('changeLab'),slider=box.querySelector('input'),vis=box.querySelector('.vis'),out=box.querySelector('output'),mBtns=[...box.querySelectorAll('[data-mode]')],rst=box.querySelector('.reset');
+let mode='mud', stateB=false, puzzle=0, showAns=false, splashOn=false, blankOn=false, timer=null;
+const names=['书立中间那本橙色厚书整本消失了','机械臂夹爪张开幅度与底座铭牌变了颜色','桌面中央示波器的波形上下翻转了','墙上圆形挂钟的外圈颜色与指针朝向变了'];
+function draw(){
+  slider.previousElementSibling.textContent=slider.value;
+  if(blankOn){
+    vis.innerHTML='<svg viewBox="0 0 576 244" role="img" aria-label="短暂灰屏遮蔽全屏瞬态"><rect width="576" height="244" rx="10" fill="#b7bfb9"/><line x1="280" y1="122" x2="296" y2="122" stroke="#4e5d53" stroke-width="2"/><line x1="288" y1="114" x2="288" y2="130" stroke="#4e5d53" stroke-width="2"/></svg>';
+    return;
+  }
+  let b=stateB;
+  let badgeCol = (puzzle===1 && b) ? '#2c6e58' : '#b45521';
+  let clawGap = (puzzle===1 && b) ? 16 : 6;
+  let clockCol = (puzzle===3 && b) ? '#b45521' : '#35573f';
+  let clockHand = (puzzle===3 && b) ? 'M430 66 L414 66' : 'M430 66 L446 66';
+  let scopePath = (puzzle===2 && b) ? 'M234 150 Q254 176 274 150 T314 150' : 'M234 150 Q254 124 274 150 T314 150';
+  let bookHtml = (puzzle===0 && b) ? '' : '<rect x="488" y="114" width="22" height="72" rx="3" fill="#d96b27"/>';
+  let hiBoxes = ['<rect x="482" y="108" width="34" height="84" fill="none" stroke="#b45521" stroke-width="3.2" stroke-dasharray="6 4"/>',
+                 '<rect x="52" y="88" width="128" height="104" fill="none" stroke="#b45521" stroke-width="3.2" stroke-dasharray="6 4"/>',
+                 '<rect x="216" y="112" width="116" height="78" fill="none" stroke="#b45521" stroke-width="3.2" stroke-dasharray="6 4"/>',
+                 '<rect x="398" y="34" width="64" height="64" fill="none" stroke="#b45521" stroke-width="3.2" stroke-dasharray="6 4"/>'];
+  let muds = splashOn ? [
+    [38,42],[196,52],[348,48],[522,56],[168,198],[376,196],[532,202]
+  ].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="24" height="16" rx="2" fill="#18241c" stroke="#fff" stroke-width="1.5"/>').join('') : '';
+  let s='<svg viewBox="0 0 576 244" role="img" aria-label="桌面场景变化盲视对照图"><rect width="576" height="244" rx="10" fill="#eef3ef"/><rect x="18" y="186" width="540" height="42" rx="6" fill="#c7bfb5"/><rect x="64" y="166" width="76" height="20" rx="4" fill="#35573f"/><rect x="88" y="156" width="28" height="8" rx="2" fill="'+badgeCol+'"/><path d="M102 166 V110 L148 98" fill="none" stroke="#536b5a" stroke-width="10" stroke-linecap="round"/><line x1="148" y1="'+(98-clawGap)+'" x2="168" y2="'+(98-clawGap)+'" stroke="#213026" stroke-width="5"/><line x1="148" y1="'+(98+clawGap)+'" x2="168" y2="'+(98+clawGap)+'" stroke="#213026" stroke-width="5"/><rect x="222" y="118" width="104" height="68" rx="7" fill="#29382e"/><rect x="230" y="126" width="88" height="46" rx="4" fill="#dff0e6"/><path d="'+scopePath+'" fill="none" stroke="#236349" stroke-width="3"/><circle cx="430" cy="66" r="26" fill="#fff" stroke="'+clockCol+'" stroke-width="5"/><path d="M430 66 V48 '+clockHand+'" fill="none" stroke="#213026" stroke-width="3" stroke-linecap="round"/><rect x="462" y="106" width="22" height="80" rx="3" fill="#35573f"/>'+bookHtml+'<rect x="514" y="124" width="20" height="62" rx="3" fill="#5b7562"/><line x1="280" y1="100" x2="296" y2="100" stroke="#b45521" stroke-width="2.2"/><line x1="288" y1="92" x2="288" y2="108" stroke="#b45521" stroke-width="2.2"/>'+(showAns?hiBoxes[puzzle]:'')+muds+'</svg>';
+  vis.innerHTML=s;
+}
+function flip(){
+  clearTimeout(timer);
+  let dur=+slider.value;
+  if(mode==='raw'){
+    stateB=!stateB; draw();
+    out.textContent='无遮蔽直接切换（第 '+(puzzle+1)+' 组，共 4 组）：没有其他闪烁分流注意，变化处的单一局部跳变会立刻把视线拉过去。';
+  }else if(mode==='blink'){
+    blankOn=true; draw();
+    timer=setTimeout(()=>{blankOn=false; stateB=!stateB; draw();}, dur);
+    out.textContent='经过 '+dur+' 毫秒灰屏间隔后画面已完成切换（第 '+(puzzle+1)+' 组）：全屏同时刷新淹没了局部跳变，未提前盯住目标时很容易漏看。';
+  }else{
+    splashOn=true; stateB=!stateB; draw();
+    timer=setTimeout(()=>{splashOn=false; draw();}, dur);
+    out.textContent='伴随 '+dur+' 毫秒泥点闪烁，画面已完成切换（第 '+(puzzle+1)+' 组）：七小块黑斑抢走了底层瞬态信号，未被遮挡的大物件变化反而难以察觉。';
+  }
+}
+mBtns.forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;
+  mBtns.forEach(x=>x.classList.toggle('on',x===b));
+  let msg={mud:'泥点遮蔽会在切换瞬间闪现七小块不相干的黑斑，不遮挡变化物体本身。',blink:'灰屏间隔会在原图与改后图之间插入短暂均匀灰画面，模拟眨眼或眼跳时的全屏刷新。',raw:'无遮蔽切换不在两幅画面之间插入干扰，发生变化的区域产生单一局部亮度跳变。'};
+  out.textContent=msg[mode];
+});
+box.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+  let a=b.dataset.act;
+  if(a==='flip') flip();
+  else if(a==='next'){puzzle=(puzzle+1)%4; stateB=false; showAns=false; draw(); out.textContent='已换到第 '+(puzzle+1)+' 组桌面场景，视线停在中央十字准星时更容易体会周边视野的变化盲视。';}
+  else if(a==='reveal'){showAns=!showAns; draw(); out.textContent=showAns?('虚线框标出了变化位置：'+names[puzzle]+'。'):'已收起虚线标记框。';}
+});
+rst.onclick=()=>{
+  clearTimeout(timer); mode='mud'; puzzle=0; stateB=false; showAns=false; splashOn=false; blankOn=false;
+  slider.value=slider.defaultValue; mBtns.forEach(x=>x.classList.toggle('on',x.dataset.mode==='mud'));
+  draw(); out.textContent='画面中央设有橙色十字准星，四组场景中每次都有一件显眼物品改变颜色、朝向或整件消失。';
+};
+slider.oninput=()=>{slider.previousElementSibling.textContent=slider.value; out.textContent='遮蔽持续时长设为 '+slider.value+' 毫秒，切换画面时将按该时长施加泥点或灰屏干扰。';};
+draw(); out.textContent='画面中央设有橙色十字准星，四组场景中每次都有一件显眼物品改变颜色、朝向或整件消失。';})();</script>
+<p>那几个泥点根本没有挡住发生变化的物体，画面也从未黑屏，光子照常打在视网膜上。仅仅因为七个小黑块同时一闪，像走廊里七个人一块儿拍巴掌，搅乱了眼球赖以定向的局部瞬态线索，受试者盯着画面找上十几秒，也常看不出大引擎或厚书正在凭空消失——这就是变化盲视（change blindness）。</p>
+<p>再加上同年西蒙斯与查布里斯（Simons &amp; Chabris，1999）的传球实验——观众专心数传球次数时，有人穿黑猩猩皮套走到画面中央捶胸顿足再离开，近半数人竟浑然不觉（不注意盲视，inattentional blindness）——两条证据指向同一个结论：真正进入精细加工的，只有你此刻主动探查的那一小撮对象；满屋纤毫毕现的感觉，只是世界随时听候调遣带来的错觉。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>眼球往上一抬，墙上的直线为什么在视网膜上弯了？</h2>
+<p>拆掉脑内画布之后，还得交出正面答卷：不靠读取内部图片，人凭什么认出一条直线或一只立体茶杯？奥雷根与诺伊给出的核心概念叫感觉运动偶联规律（laws of sensorimotor contingency），即主动发出的动作与随之而来的感官输入变化之间的对应法则。</p>
+<p>原刊第二节把这套法则分成两层。第一层由感觉器官自身的物理与几何构造决定，划定了你此刻是在“看”而非“听”：合上眼皮，光信号归零而雨声照旧；头往左转十度，光学阵列整体右移，双耳收到的则是相位差与响度比的消长。</p>
+<p>两位作者在原刊第 941 页算了一道常被机器视觉忽略的球面几何题：站在白墙前一米处，墙上与眼齐高的位置画了一条两米长的水平直绿线。你凭什么知道它是直的？若按“底片复刻形状”的老想法，当然是因为它照亮了一排成直线的感光细胞。可硅芯片是平的，眼球后壁却是一只球壳。</p>
+<p>不妨心算这只球壳上的投影账。设眼睛光心距前墙中央恰好 100 厘米。平视正前方（仰角 α = 0°）时，水平线与光心张成的平面切过球面视网膜“赤道”，轨迹确是一条直横线。现在头不动，只把眼珠上抬 30°（sin 30° = 0.5）去看天花板边线。此时墙中央离你最近的那点（100 厘米），落到视线正下方整整 30° 处；而左右两端各偏开 100 厘米，到眼睛的斜距成了 √(100² + 100²) ≈ 141 厘米。同样的垂直落差摆在 141 厘米外，张开的下俯角缩成了 arcsin(−50 / 141) ≈ −20.7°。中央下偏 30°，两头只下偏 20.7°，相差 9.3°——墙上笔直的横线，投在球面视网膜上当场弯成了一道圆弧。</p>
+<figure class="lab" id="retinalLab">
+<div class="opts">
+<label>眼球俯仰注视角 α（度）<strong>24</strong><input aria-label="眼球俯仰角" type="range" min="-32" max="32" step="4" value="24"></label>
+<label>墙上横线高度 h（厘米）<strong>0</strong><input aria-label="横线高度" type="range" min="-35" max="35" step="5" value="0"></label>
+</div>
+<div class="controls">
+<button type="button" data-look="zero">平视横线（α = 0°）</button>
+<button type="button" data-look="up">仰视上方（α = +28°）</button>
+</div>
+<div class="vis"></div><output aria-live="polite"></output>
+<button type="button" class="reset">还原</button>
+<figcaption>图 4　距离前墙一米处，墙面水平直线在球面视网膜经纬网上的投影轨迹。把眼球注视角抬高或压低，观察感光轨迹的曲率变化。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('retinalLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output'),rst=box.querySelector('.reset');
+function run(){
+  let [alphaDeg,hCm]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  let a=alphaDeg*Math.PI/180, D=100;
+  let pts=[], wallY=124-hCm*1.4, gazeY=124-Math.tan(a)*100*1.1;
+  for(let X=-95;X<=95;X+=5){
+    let Xe=X, Ye=hCm*Math.cos(a)-D*Math.sin(a), Ze=hCm*Math.sin(a)+D*Math.cos(a);
+    let lon=Math.atan2(Xe,Ze), lat=Math.atan2(Ye,Math.hypot(Xe,Ze));
+    pts.push([430+lon*145, 124-lat*145, lat*180/Math.PI]);
+  }
+  let midLat = pts[Math.floor(pts.length/2)][2], endLat = pts[0][2];
+  let bendDeg = Math.abs(midLat - endLat);
+  let arcStr = pts.map(p=>p[0].toFixed(1)+','+Math.max(38,Math.min(210,p[1])).toFixed(1)).join(' ');
+  let left='<g><rect x="12" y="12" width="268" height="220" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="146" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#35573f">前墙实景（固定水平直线）</text><rect x="34" y="48" width="224" height="152" rx="6" fill="#f4f7f5" stroke="#cdd9d0"/><line x1="46" y1="'+Math.max(56,Math.min(192,wallY))+'" x2="246" y2="'+Math.max(56,Math.min(192,wallY))+'" stroke="#2c6e58" stroke-width="4.5"/><circle cx="146" cy="'+Math.max(54,Math.min(194,gazeY))+'" r="6" fill="none" stroke="#b45521" stroke-width="2.5"/><line x1="136" y1="'+Math.max(54,Math.min(194,gazeY))+'" x2="156" y2="'+Math.max(54,Math.min(194,gazeY))+'" stroke="#b45521" stroke-width="1.8"/><text x="146" y="218" font-size="12.5" text-anchor="middle" fill="#4e5d53">绿线保持水平 · 橙圈为当前注视点</text></g>';
+  let grid=[-45,0,45].map(d=>'<line x1="322" y1="'+(124+d)+'" x2="538" y2="'+(124+d)+'" stroke="#e4ece6"/><line x1="'+(430+d*1.6)+'" y1="48" x2="'+(430+d*1.6)+'" y2="200" stroke="#e4ece6"/>').join('');
+  let right='<g><rect x="294" y="12" width="270" height="220" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="429" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#35573f">摊平的球面视网膜经纬网</text><circle cx="430" cy="124" r="78" fill="#f8fbf9" stroke="#bfd0c3" stroke-width="2"/>'+grid+'<circle cx="430" cy="124" r="5" fill="#b45521"/><polyline points="'+arcStr+'" fill="none" stroke="#2c6e58" stroke-width="4.2"/><text x="429" y="218" font-size="12.5" text-anchor="middle" fill="#4e5d53">橙点为中央凹 · 中央与两端纬度差 '+bendDeg.toFixed(1)+'°</text></g>';
+  vis.innerHTML='<svg viewBox="0 0 576 244" role="img" aria-label="墙面水平直线与球面视网膜弯曲投影"><rect width="576" height="244" rx="10" fill="#f2f6f3"/>'+left+right+'</svg>';
+  out.textContent=bendDeg<0.8?'视线恰好落在横线与眼睛光心张成的平面内，球面大圆正穿视网膜赤道，感光轨迹呈一条笔直横线，沿线扫视时轨迹始终平移重合并自我接替。':'眼球注视角 α 为 '+alphaDeg+'°，墙高 '+hCm+' 厘米处的水平直线在视网膜中央与两端之间产生 '+bendDeg.toFixed(1)+'° 的纬度差，感光轨迹弯成圆弧。';
+}
+box.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{
+  let k=b.dataset.look;
+  if(k==='zero'){rs[0].value=0;rs[1].value=0;}
+  else if(k==='up'){rs[0].value=28;rs[1].value=0;}
+  run();
+});
+rst.onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run();};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>既然一抬头直线就在视网膜上变弯，为什么墙上的门框和踢脚线从不在你眼里忽弯忽直？因为对球面眼睛来说，“外部是一条直线”本来就由运动不变律定义：当我把中央凹跳到线上、顺着它的走向转眼时，感光轨迹始终自我接替重合；当我朝垂直方向抬头低头时，弧度又严格按球面大圆规律涨落。</p>
+<p>在这层器具几何之上，再叠加上第二层“物体属性偶联”：往左跨半步，真瓷杯上的白色高光会在釉面花纹上滑移，杯把会挡住后头的钢笔；而印着茶杯的明信片只会整张缩窄。器具偶联告诉你“我在看”，物体偶联告诉你“我看着一只真杯子”。</p></section>
+<section id="s4"><div class="index">第五节</div><h2>捏一块洗碗海绵，“柔软”和“鲜红”藏在哪根神经里？</h2>
+<p>要是奥雷根和诺伊只讲到“转眼迈步帮人认出直线与茶杯”，读者顶多夸一句漂亮的主动视觉几何课——吉布森讲生态光学与光流的文章早就在这条路上开过荒了。真正让二〇〇一年这篇长文在学界掀起风浪的，是他们在第五、六节把矛头对准了意识研究最难啃的硬骨头：主观感受质（qualia）。为什么看见一抹鲜红会有那样独特的“红的滋味”，跟听见一声铜铃响、闻到一股薄荷凉截然不同？</p>
+<p>不少研究者一直在皮层里翻找哪一簇特殊细胞放电、或者哪一段四十赫兹同步振荡能“分泌”出红色的主观质感。两位作者却递过来一块洗碗用的软海绵，请你在手心捏一捏，顺便反问：“柔软的感觉”到底分泌自哪一根手指神经？</p>
+<p>把动作定格到一毫秒来想。要是把食指固定死、不许发力下压，只截取某一毫秒指腹压力感受器的静态放电快照，世上根本不存在什么“柔软的信号”——轻搁在指尖上的薄铁皮，和被你轻轻挨着的软海绵，可以在那一毫秒给出分毫不差的微弱压强。你之所以感到“软”，是因为你主动加力下压时，海绵顺从地往里塌陷退让；要是按下去对方寸步不让，你体会到的便是“硬”。<strong>柔软不是藏在某根神经里的内部颜料，柔软就是“施压便退让”这条动作偶联规律本身。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 620 236" role="img" aria-label="三种主观质感的动作偶联拆解：海绵的柔软、瓷釉的光泽与色卡的鲜红"><rect width="620" height="236" rx="10" fill="#f2f6f3"/><g transform="translate(12,14)"><rect width="190" height="208" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="95" y="27" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#35573f">触觉的“柔软”</text><line x1="34" y1="146" x2="162" y2="146" stroke="#8a988e" stroke-width="1.5"/><line x1="34" y1="146" x2="34" y2="54" stroke="#8a988e" stroke-width="1.5"/><path d="M34 138 L152 64" fill="none" stroke="#2c6e58" stroke-width="3"/><path d="M34 138 L152 134" fill="none" stroke="#b45521" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="34" cy="138" r="4.5" fill="#22303a"/><text x="128" y="60" font-size="11.5" fill="#2c6e58">海绵退让</text><text x="128" y="126" font-size="11.5" fill="#b45521">铁片顶死</text><text x="95" y="166" font-size="11.5" text-anchor="middle" fill="#4e5d53">横轴：下压力 F · 纵轴：凹陷量</text><text x="95" y="191" font-size="12" text-anchor="middle" fill="#35573f">零毫秒静态接触点两者重合</text></g><g transform="translate(215,14)"><rect width="190" height="208" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="95" y="27" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#35573f">视觉的“光泽”</text><rect x="34" y="62" width="122" height="68" rx="8" fill="#dce8df" stroke="#35573f" stroke-width="2"/><line x1="64" y1="62" x2="64" y2="130" stroke="#9ab0a0" stroke-width="1.5"/><line x1="96" y1="62" x2="96" y2="130" stroke="#9ab0a0" stroke-width="1.5"/><line x1="128" y1="62" x2="128" y2="130" stroke="#9ab0a0" stroke-width="1.5"/><ellipse cx="74" cy="94" rx="11" ry="18" fill="#fff" opacity="0.7" stroke="#b45521" stroke-dasharray="3 2"/><ellipse cx="114" cy="94" rx="11" ry="18" fill="#fff" stroke="#b45521" stroke-width="2"/><path d="M84 94 H102" stroke="#b45521" stroke-width="2"/><text x="95" y="166" font-size="11.5" text-anchor="middle" fill="#4e5d53">头部横移时高光跨过底纹滑移</text><text x="95" y="191" font-size="12" text-anchor="middle" fill="#35573f">哑光白漆则与底纹锁死不动</text></g><g transform="translate(418,14)"><rect width="190" height="208" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="95" y="27" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#35573f">视觉的“鲜红”</text><rect x="36" y="68" width="44" height="54" rx="4" fill="#c94a38" transform="rotate(-10 58 95)"/><path d="M90 96 C112 66, 136 68, 156 116" fill="none" stroke="#b45521" stroke-width="3"/><circle cx="94" cy="92" r="4" fill="#35573f"/><circle cx="126" cy="76" r="4" fill="#35573f"/><circle cx="152" cy="108" r="4" fill="#35573f"/><text x="95" y="166" font-size="11.5" text-anchor="middle" fill="#4e5d53">移眼越过黄斑或倾斜迎向天光</text><text x="95" y="191" font-size="12" text-anchor="middle" fill="#35573f">三种视锥细胞沿专属轨迹协变</text></g></svg></div><figcaption>图 5　三种主观质感的动作偶联拆解。静态单点快照无法区分软硬与光泽，唯有施加按压、移头或转眼，物体专属的变化轨迹才会浮现。</figcaption></figure>
+<p>顺着海绵搭起的台阶，作者走到了光泽与色彩上。印在纸上的白斑和瓷杯上的反光，单帧像素可以一模一样；可脑袋横移两厘米，真高光便滑过杯面青花，假白斑却粘在原处，“发亮”就住在这滑移里。哪怕看一张静止的红纸，眼睛也没闲着：中央凹覆着滤蓝光的黄斑色素，外围却没有，晶状体还带色差。目光扫过红纸边缘，或把纸面微倾去迎向窗外天光与室内灯光时，长、中、短三种视锥细胞的响应比例便沿着“红表面”特有的轨道协变——五年后菲利波纳与奥雷根（Philipona &amp; O’Regan，2006）还从自然表面反射光谱的奇异值结构里，算出了红黄绿蓝四色在光照变换下格外稳定的数学根源。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>把镜头接在后背皮肤上，盲人什么时候才算看见？</h2>
+<p>照这套逻辑推下去，立刻会冒出一个大胆的推论：假如区分“看”与“摸”的是信号随动作变化的函数结构而非神经通道，那把摄像机画面转成振动信号送到后背皮肤上，后背莫非也能“看见”东西？</p>
+<p>神经科学家保罗·巴赫-伊-里塔（Paul Bach-y-Rita）自一九六九年起就把这台装置搬进了实验室，称为触觉—视觉感官替代系统（TVSS）。他把黑白相机的画面降采样成二十乘二十网格，接到贴在盲人后背或腹部皮肤上的四百根微型振动针（后来改成舌面电极片）上：亮处针振，暗处针停。原刊第四节复盘了这台机器引发的鲜明转折。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 252" role="img" aria-label="巴赫-伊-里塔感官替代实验对照：固定相机被动接收时只觉得后背皮肤发麻，头手联动主动操纵镜头后感知到前方三维物体并在镜头意外变焦放大时本能后仰躲闪"><rect width="620" height="252" rx="10" fill="#f2f6f3"/><g transform="translate(14,14)"><rect width="288" height="224" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="144" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#4e5d53">相机固定在桌面（被动接收信号）</text><rect x="26" y="88" width="44" height="30" rx="5" fill="#637368"/><circle cx="72" cy="103" r="8" fill="#2c3b31"/><path d="M84 103 H134" stroke="#8fa194" stroke-width="2" stroke-dasharray="4 3"/><circle cx="188" cy="72" r="18" fill="#cfe0d3"/><path d="M188 92 V156" stroke="#35573f" stroke-width="10" stroke-linecap="round"/><g fill="#b45521"><circle cx="177" cy="110" r="3"/><circle cx="177" cy="122" r="3"/><circle cx="177" cy="134" r="3"/></g><text x="144" y="188" font-size="13" text-anchor="middle" fill="#35573f">只觉得后背皮肤一阵阵发麻发痒</text><text x="144" y="208" font-size="12" text-anchor="middle" fill="#68756c">需像摸盲文一样费力推算图案轮廓</text></g><g transform="translate(318,14)"><rect width="288" height="224" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="144" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#35573f">相机随头手联动（主动闭环探索）</text><circle cx="196" cy="70" r="18" fill="#cfe0d3"/><rect x="172" y="62" width="18" height="11" rx="3" fill="#2c6e58"/><path d="M196 90 L208 154" stroke="#35573f" stroke-width="10" stroke-linecap="round"/><g fill="#2c6e58"><circle cx="206" cy="108" r="3"/><circle cx="208" cy="120" r="3"/><circle cx="210" cy="132" r="3"/></g><circle cx="66" cy="98" r="24" fill="none" stroke="#b45521" stroke-width="3" stroke-dasharray="5 3"/><path d="M96 98 H158 l-10 -7 m10 7 l-10 7" fill="none" stroke="#b45521" stroke-width="2.5"/><text x="66" y="140" font-size="12" text-anchor="middle" fill="#b45521">前方一米处浮现立体物</text><text x="144" y="188" font-size="13" font-weight="bold" text-anchor="middle" fill="#2c6e58">误碰变焦推杆放大 → 本能后仰护脸</text><text x="144" y="208" font-size="12" text-anchor="middle" fill="#4e5d53">物理刺激在后背，躲避方向却朝正前</text></g></svg></div><figcaption>图 6　感官替代实验的分水岭。决定阵列信号被体验成“后背发痒”还是“面前有物体”的关键，在于受试者能否亲手控制镜头的转向与推拉。</figcaption></figure>
+<p>起初相机固定在桌面上，由实验员拿球在镜头前晃，受试者静坐不动。此时问他感受到了什么，回答高度一致：后背皮肤上一片细针发麻，得费力默算哪几排针在振。可一旦把微型相机装到受试者的眼镜框上，或把云台与变焦杆交到他自己手里，让他亲自扭头、探身、推拉镜头，练上几个钟头，受试者便不再注意后背的麻痒，而是指着前方一米外的半空说，球和电话机就摆在那儿。</p>
+<p>最传神的一幕出在一次误操作里：有人不小心碰到了变焦推杆，画面骤然放大，后背上的振动图形从中心向四周急速扩张——恰似吉布森分析过的迎面迫近光流。受试者当即猛地往后缩脖子、抬手护脸。细想这个躲闪方向：<strong>四百根针明明扎在后背上，若是皮肤触觉，背后遇袭理应往前扑才对；他往后仰头护脸，说明“转头即平移、逼近即扩张”的主动偶联闭环，已经把一路躯体触觉重塑成了指向前方空间的准视觉体验。</strong>十九世纪末斯特拉顿（George Stratton）与二十世纪科勒（Ivo Kohler）戴上下颠倒棱镜眼镜的记录也是同理：头两天抓物扑空、天地翻覆，只要坚持亲自端水、走路、骑车，把颠倒后的“动作—视网膜偏移表”重新练熟，眼前的世界便又恢复了端正。</p>
+<details><summary>用后背或舌头阵列“看见”物体时，盲人真的能体会到色彩和细腻纹理吗？</summary><p>并不会。四百个黑白振动点没有波长分辨力，空间采样也极粗糙，受试者不会生出油画般的色彩质感。实验真正证实的是，远距空间投射感（觉得物体在前方而非贴在皮肤上）、遮挡判断与迫近闪避反应，源自“主动动作—阵列变化”的偶联几何，并非视神经独享的专利。</p></details></section>
+
+<section id="s6"><div class="index">第七节</div><h2>懂了变化规律就有意识吗？走神开车与巡航导引头</h2>
+<p>读到这里，学控制与机器人的读者多半已经攒好了一记反问：照此定义，一枚红外寻的导引头或一台沿黑胶带跑的巡线小车，不也把“光斑偏右→舵机右打→光斑回中”的偶联规律执行得分毫不差吗？总不能说巡线小车也有视觉意识吧？</p>
+<p>奥雷根与诺伊当然不会认领“导弹也有意识”的结论。首先，导引头只死守一条单向度的误差归零律，既不知道自己眯起光圈会怎样，也不知道绕到目标侧面会看到什么，偶联图谱薄得像一根独木桥；更要紧的是，在原刊第三节与第六节，两位作者还给理论打了一层高阶补丁，把掌握偶联规律拆成底层执行与全局整合两级台阶。</p>
+<figure><div class="flow"><div><b>底层偶联闭环</b><br>动作与感官反馈自动咬合<br>（导引头追踪／走神跟车）</div><b>→</b><div><b>注意定向与探查</b><br>遇到意外瞬态时把目光与<br>探查资源调往该通道</div><b>→</b><div><b>接入全局规划与推理</b><br>服务于路径重选、记忆与<br>言语汇报（有意识地看见）</div></div><figcaption>图 7　区分自动控制回路与有意识视觉的三级台阶。仅有底层闭环尚不构成视觉意识，偶联能力还需接入全局规划、推理与言语报告系统。</figcaption></figure>
+<p>他们举了一个人人熟悉的片段：走神开高速。你在熟路上握着方向盘，嘴里跟副驾驶争论下周的实验方案。一连三分钟，你顺畅地随弯道微调方向盘、与前车保持车距——底层视觉运动闭环一刻没停。可副驾驶冷不丁问一句“刚才路边那块红广告牌上写了什么”，你脑子里一片空白；直到前车刹车灯陡然亮起，把你的思绪和规划拽回路面，你才重新“有意识地看见”了前车。</p>
+<p>按作者的划分，导弹和走神时的司机只停在第一级台阶；唯有当感觉运动偶联随时向全脑的高层规划、目标选择与言语汇报敞开调用，才算跨进视觉意识。这个补丁合情合理，却也在评审中落下了口实。多位学者追问：开篇才宣称“无需神秘的脑内表征，单凭感觉运动探索就能解释视觉意识”，怎么一被导弹逼问，又把“高层规划、工作记忆与言语推理接入”（即内德·布洛克所说的通达意识，access consciousness）从后门请了回来？<strong>倘若最后拍板“有没有意识”的仍是高层认知整合，那感觉运动偶联究竟是意识的全部谜底，还是替高层认知打前站的一门主动采样手艺？</strong></p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>肌肉麻痹的志愿者与十毫秒闪光：六十位同行的反击</h2>
+<p>《行为与脑科学》有一项延续数十年的传统：每登一篇立论鲜明的靶子长文，后面紧跟着附上几十位同行毫不留情的公开质询，再由原作者逐一答复。二〇〇一年十月那期从第 973 页排到第 1031 页，六十多位神经科学家、临床医生与哲学家轮番上阵。许多读者初读这篇论文，都会惊讶于两位作者把话说得如此锋利、如此引人争辩；而争论的火力究竟集中在哪些地方，翻开这五十八页评议便一目了然。</p>
+<figure><div class="wrap"><table><tr><td>同行亮出的反例</td><td>临床或实验室证据</td><td>奥雷根与诺伊的答辩</td><td>筛除修辞后留下的判断</td></tr><tr><td>箭毒肌麻痹与梦境</td><td>用箭毒使清醒志愿者眼外肌与全身暂时麻痹（Stevens 等, 1976），撑开眼皮仍能看清房间；闭眼做梦也有画面</td><td>辩称看见不要求此刻真在动，只要调动“假如我动了画面会怎么变”的潜在知识即可</td><td>一动不动仍能凭条件规律看世界，这套规律在物理上就得存成内部前向模型</td></tr><tr><td>暗室十毫秒闪光</td><td>暗室里把陌生复杂照片只闪现 10 毫秒便灭灯，远短于 150 毫秒眼跳潜伏期，人仍能认出大致布局与色彩</td><td>承认单次闪光能唤醒既有偶联预期，但认为此时体验比自由扫视时单薄得多</td><td>前馈视觉通路在一帧之内确能提取丰富的结构特征，并非一切全靠眼跳现查</td></tr><tr><td>双视觉通路分离</td><td>米尔纳与古代尔（1995）：腹侧受损病人 DF 说不出槽口横竖，手却能把信插准；背侧受损者手抓不准却看得清楚</td><td>区分“只服务手部抓取的底层偶联”与“接入全局推理汇报的高层偶联”</td><td>“手能顺着视觉动”与“有意识看清形状”在解剖上可双向拆开，不能简单画等号</td></tr><tr><td>稀疏工作记忆</td><td>后续测验显示，人虽易漏看未注视处的变化，但对场景空间格局、类别及刚看过的几个目标仍留有记忆</td><td>澄清并非主张脑内“零记忆”，反对的只是像素级全幅高清重绘底片</td><td>砍掉全幅高清内屏站得住脚；保留稀疏、任务相关的内部潜在状态必不可少</td></tr></table></div><figcaption>图 8　原刊公开同行评议（第 973–1031 页）中的四场核心交锋。经得起反例敲打的理论，退一步往往能露出最结实的骨架。</figcaption></figure>
+<p>不妨把第一行“箭毒麻痹实验”细想半分钟。一九七六年，史蒂文斯（John Stevens）与同事为探明眼跳受阻时的空间知觉，请清醒志愿者注射箭毒衍生物，令包括眼外肌在内的骨骼肌暂时失去收缩力。此刻眼球一微米也转不动，物理动作完全归零；可撑开眼皮看着房间时，志愿者眼里的仪器和人脸照样清晰端正，并没有退化成两度小圆斑。奥雷根和诺伊为了接住这一拳，退守到了一个关键表述上：看见并不要求这一秒肌肉真在收缩，只要神经系统激活了“倘若我往左转眼，光阵列将会如何滑移”的潜在条件知识，视觉体验照样成立。</p>
+<p>哲学家安迪·克拉克（Andy Clark）等评议人当即点破了这层窗户纸：全身麻痹一动不动时，那份“若发运动指令 a，感官输入便从 s 变为 s'”的条件知识总不能飘在半空，它只能编码在大脑突触里。而一台专门回答“给定动作 a 会迎来什么感觉后果 s'”的神经装置，不正是沃尔珀特（Daniel Wolpert）等人在一九九五年暗室伸手定位实验里证实的<strong>内部前向模型（internal forward model）</strong>吗？捅破这层纸，两篇看似唱反调的经典突然握上了手：奥雷根和诺伊干净利落地拆毁了“脑内时刻存着静态高清位图”的幻觉；而要把“掌握感觉运动偶联”落到真实神经元或机器人身上，系统里恰恰需要一台以动作为条件的前向预测模型，配上一套向外部世界按需现查的探查策略。</p></section>
+<section id="s8"><div class="index">第九节</div><h2>看遍天下录像却从未动过一根手指，它能学会什么？</h2>
+<p>二〇〇一年奥雷根与诺伊争辩“不亲自探索算不算看见”时，多半没想到二十五年后的人工智能界会把这道假想题变成每天都在机房里运转的真问题。今天的大型自监督视频模型与视频生成网络，恰恰就是这样一位观察者：看过上千万小时的人类第一视角录像、街景记录与家务片段，却从头到尾没有长过一根肌肉，也没有自己发出过一条电机指令。</p>
+<p>不妨认真问一句：这样一个看遍天下录像、却从未自己移动过分毫的智能体，究竟能通过什么样的测试？</p>
+<p>谈这个问题最忌走两个极端：既不必轻敌，以为它没长手脚就连三维遮挡和海绵软硬都认不出；也不必轻信，以为喂完公开视频就自动懂了具身控制。只要测试考的是纯观测序列里的条件分布 P(下一帧｜历史画面)，这位银幕前的观察者能拿高分的项目其实相当可观。</p>
+<p>给它放一段两秒短片，画面里别人的手指按向黄海绵令其凹陷，或玻璃杯滚落桌沿摔碎，问它哪件软、哪件脆，它答得稳稳当当——录像里那只手已经替它按了海绵，形变随时间演化的视觉统计早就写进了帧间转移。给它一段摄影师绕茶杯走半圈的视频，让它预测新视角下的遮挡或区分真杯与贴画，它也能过关——背景流过的光流早已暴露了镜头移动方向，有了连续视差，神经辐射场（NeRF）一类的几何方法足以反解三维形状。至于台球碰撞这类不受观察者干预的物理续写，或是预测普通人看街景照片时的平均注视热区，海量被动视频更是得心应手。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 250" role="img" aria-label="被动观看录像流与主动具身干预的因果结构对照：他人录像可提供视差与形变线索，但切断了智能体自身电机接线并引入演示者混杂偏差"><rect width="620" height="250" rx="10" fill="#f2f6f3"/><g transform="translate(14,14)"><rect width="288" height="222" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="144" y="28" font-size="15" font-weight="bold" text-anchor="middle" fill="#35573f">被动录像流 P(o' | o) 能给出的线索</text><rect x="22" y="54" width="70" height="36" rx="6" fill="#e8efe9" stroke="#35573f"/><text x="57" y="77" font-size="12.5" text-anchor="middle" fill="#35573f">画面 o<tspan dy="3" font-size="9.5">t</tspan></text><path d="M96 72 H134" stroke="#35573f" stroke-width="2"/><rect x="138" y="54" width="126" height="36" rx="6" fill="#e8efe9" stroke="#35573f"/><text x="201" y="77" font-size="12.5" text-anchor="middle" fill="#35573f">下一帧 o<tspan dy="3" font-size="9.5">t+1</tspan></text><rect x="44" y="114" width="200" height="34" rx="6" fill="#fbf3e6" stroke="#b45521" stroke-dasharray="4 3"/><text x="144" y="136" font-size="12" text-anchor="middle" fill="#8f4822">摄影师迈步与他人的手已混入画面</text><path d="M144 114 L184 92" stroke="#b45521" stroke-width="1.8" stroke-dasharray="3 2"/><text x="144" y="176" font-size="12.5" text-anchor="middle" fill="#35573f">可学会：他人镜头视差 · 碰撞续写</text><text x="144" y="198" font-size="12.5" text-anchor="middle" fill="#4e5d53">动态材质分类 · 人类平均注视热区</text></g><g transform="translate(318,14)"><rect width="288" height="222" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="144" y="28" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45521">纯看录像缺失的两条因果链</text><rect x="20" y="56" width="84" height="34" rx="6" fill="#fbe9df" stroke="#b45521"/><text x="62" y="78" font-size="12" text-anchor="middle" fill="#8f4822">自身指令 a<tspan dy="3" font-size="9.5">t</tspan></text><path d="M108 73 H156" stroke="#b45521" stroke-width="2" stroke-dasharray="4 3"/><text x="132" y="67" font-size="14" font-weight="bold" text-anchor="middle" fill="#b45521">×</text><rect x="160" y="56" width="108" height="34" rx="6" fill="#eef3ef" stroke="#8a988e"/><text x="214" y="78" font-size="12" text-anchor="middle" fill="#4e5d53">未知电机接线</text><rect x="52" y="114" width="184" height="34" rx="6" fill="#eef3ef" stroke="#35573f"/><text x="144" y="136" font-size="12" text-anchor="middle" fill="#35573f">隐藏真值 W（如罐子轻重）</text><text x="144" y="176" font-size="12.5" text-anchor="middle" fill="#8f4822">W 同时决定演示者手势与画面结果</text><text x="144" y="198" font-size="12.5" text-anchor="middle" fill="#4e5d53">不亲自干预 do(a) 便无法拆开混杂</text></g></svg></div><figcaption>图 9　纯观测序列与主动干预的边界。他人的动作录像能把三维视差和海绵形变喂给模型，却无法替它标定自身电机，也拆不开演示者造成的因果混杂。</figcaption></figure>
+<p>所以，拿“播一段绕茶杯走的视频问立不立体”是考不倒它的——摄影师迈的那一步早把视差喂到了它嘴边。<strong>真正能把“被动看遍录像的观察者”与“掌握自身感觉运动偶联的行动者”切开的测试，必须踩在观测条件概率 P(o'｜o) 与主动干预概率 P(o'｜o, do(a)) 分裂的刀口上。</strong></p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>只看不动的观察者，会在哪三堵墙前停下？</h2>
+<p>现在把这位看过一千万小时录像的智能体装进真实的机器身体，规定正式作答前不许它先动一动暖身。用不了三分钟，它就会在三堵墙前停下脚步。</p>
+<p>第一堵墙，是陌生身体的电机零绑定。给它接上四路未贴标签的云台电机线 u₁、u₂、u₃、u₄，分别控制镜头左、右、上、下（或突然给它戴上一副左右颠倒的棱镜眼镜），要求它第一步就把准星移向左侧红球。四个方向配四根线，共有 4! = 24 种接线排列。公开录像库里哪怕有一亿小时视频，也只记着像素怎么流，从没写过你这具躯壳上三号端子通正电会让视野往哪边偏。不许先发两个微脉冲试探（motor babbling），二十四种接线在先验上完全等价，第一步对准率只能停在四分之一的 25%。</p>
+<p>第二堵墙，是人类演示里的观测混杂（observational confounding）。算一笔简单的厨房账：假设一万段端不透明陶罐的录像里，五千次罐中装满五公斤铁砂（至少需 50 牛顿向上的力），厨师因事先知其沉重，每次都伸双手合抱（出力 60 牛顿），98% 顺利提起；另五千次是空罐（0.3 公斤，3 牛顿即够），厨师随手单手一拎（出力 10 牛顿），同样 98% 轻松提起。现在指着装满铁砂的重罐问纯看录像的模型：“若只伸单手使 10 牛顿力去提，罐子会不会离地？”在被动观测账本里，凡出现“单手拎罐”，紧跟着的都是 98%“罐子升空”。模型没亲自吃过单手提重罐纹丝不动的亏，便看不穿朱迪亚·珀尔（Judea Pearl）强调的因果区分：是隐藏重量决定了厨师伸几只手，而非单手本身有提百斤之功；一旦算干预概率 P(升空｜重罐, do(单手 10 牛顿))，真值立刻从 98% 跌成 0%。</p>
+<p>第三堵墙，是静态像素全同、唯有施力方能消歧的隐藏力学可供性。桌上并排摆着两块刷了同款哑光黄漆的方块：一块是真软海绵，一块是拿海绵气孔翻模浇出的硬树脂；又或是两扇同款木门，一推一拉。没人替你去碰时，静止画面里两者的每个像素都分毫不差。被动观察者再叠深一百层网络也只能猜五五开；而具身系统明白，此刻最高效的感知算子不在显卡里而在指尖上——伸指花两牛顿力气轻戳一下，零点二秒便见分晓。</p>
+<figure class="lab" id="cinemaLab">
+<div class="controls">
+<button type="button" data-exam="0">任务一 · 辨认他人镜头里的立体茶杯</button>
+<button type="button" data-exam="1" class="on">任务二 · 四路未知电机首次对准</button>
+<button type="button" data-exam="2">任务三 · 分辨同外观软海绵与硬树脂</button>
+</div>
+<div class="opts">
+<label>被动观看录像时长（10<sup>k</sup> 小时，k =）<strong>6</strong><input aria-label="被动录像规模指数" type="range" min="1" max="7" step="1" value="6"></label>
+<label>允许亲自试探动作次数<strong>0</strong><input aria-label="允许亲自试探次数" type="range" min="0" max="4" step="1" value="0"></label>
+</div>
+<div class="vis"></div><output aria-live="polite"></output>
+<button type="button" class="reset">还原</button>
+<figcaption>图 10　纯被动录像观察者与允许主动试探的具身智能体在三类任务上的表现对比。橙色虚线标出了随机猜测基线。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('cinemaLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output'),btns=[...box.querySelectorAll('[data-exam]')],rst=box.querySelector('.reset');let exam=1;
+function run(){
+  let [kExp,probes]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  let hours=Math.pow(10,kExp);
+  let hLabel = kExp>=4 ? (Math.pow(10,kExp-4))+' 万小时' : hours+' 小时';
+  let passScore, actScore, chance, title, note;
+  if(exam===0){
+    chance=50;
+    passScore=Math.min(99, 52 + 7.2*kExp);
+    actScore=Math.min(99.5, passScore + probes*2);
+    title='任务一：从他人移动的镜头里分辨立体茶杯与平面照片';
+    note='摄影师移动镜头的过程已经把多视角视差拍进了画面序列。被动录像积累到 '+hLabel+' 时，仅靠纯观测统计也能达到 '+passScore.toFixed(0)+'% 的识别准确率。';
+  }else if(exam===1){
+    chance=25;
+    passScore=25;
+    actScore=probes===0 ? 25 : Math.min(99, 25 + probes*36);
+    title='任务二：接上四路未贴标签的电机线，首次把准星移向目标';
+    note=probes===0?'不允许发脉冲试探时，哪怕看过 '+hLabel+' 的外部录像，智能体也无从知晓自身哪一路电机负责左转，首次对准率停留在 25% 的随机水平。':'允许发出 '+probes+' 次微小试探脉冲并读回画面偏移方向后，电机通道与视野平移的偶联关系迅速标定，首次对准率升至 '+actScore.toFixed(0)+'%。';
+  }else{
+    chance=50;
+    passScore=50;
+    actScore=probes===0 ? 50 : (probes===1 ? 92 : 99);
+    title='任务三：面对两块像素一致的黄方块（软海绵与硬树脂），判断哪块可压扁';
+    note=probes===0?'真海绵与翻模硬树脂在静止画面下像素一致，不施加外力时无论观看 '+hLabel+' 还是更多录像，判断准确率都停在 50%。':'亲自伸手轻按 '+probes+' 次之后，通过边缘是否退让即可区分力学顺应性，判断准确率升至 '+actScore.toFixed(0)+'%。';
+  }
+  let bar=(y,label,val,col)=>'<text x="24" y="'+(y+17)+'" font-size="13.5" font-weight="bold" fill="#22303a">'+label+'</text><rect x="222" y="'+y+'" width="290" height="24" rx="6" fill="#e4ece6"/><rect x="222" y="'+y+'" width="'+(2.9*val)+'" height="24" rx="6" fill="'+col+'"/><text x="520" y="'+(y+17)+'" font-size="13.5" font-weight="bold" fill="'+col+'">'+val.toFixed(0)+'%</text>';
+  let chX=222+2.9*chance;
+  let svg='<svg viewBox="0 0 576 196" role="img" aria-label="纯看录像智能体与具身探索者在三类任务上的准确率对比"><rect width="576" height="196" rx="10" fill="#f2f6f3"/><rect x="12" y="12" width="552" height="172" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="288" y="36" font-size="14" font-weight="bold" text-anchor="middle" fill="#35573f">'+title+'（录像库 '+hLabel+'）</text><line x1="'+chX+'" y1="52" x2="'+chX+'" y2="152" stroke="#b45521" stroke-width="2" stroke-dasharray="5 4"/>'+bar(66,'纯看录像（0 次主动动作）',passScore,'#6e7f73')+bar(114,'具身探索（'+probes+' 次试探动作）',actScore,'#2c6e58')+'<text x="'+chX+'" y="169" font-size="12" text-anchor="middle" fill="#b45521">随机猜测基线 '+chance+'%</text></svg>';
+  vis.innerHTML=svg;
+  out.textContent=note;
+}
+btns.forEach(b=>b.onclick=()=>{
+  exam=+b.dataset.exam;
+  btns.forEach(x=>x.classList.toggle('on',+x.dataset.exam===exam));
+  run();
+});
+rst.onclick=()=>{exam=1;rs.forEach(r=>r.value=r.defaultValue);btns.forEach(x=>x.classList.toggle('on',+x.dataset.exam===1));run();};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>这三堵墙也解释了为何近年的视觉世界模型（如 V-JEPA 2 一类两阶段架构）纷纷走上“先看后动”的路线：第一阶段先吞吐百万小时无标签公开视频，把三维几何与物理常识装进表征空间；但真要驱动机械臂推门抓物，第二阶段非得补上一批哪怕只有几十小时、却带着机器人自身动作记录 (o<sub>t</sub>, a<sub>t</sub>, o<sub>t+1</sub>) 的闭环轨迹不可——那几十小时干的活儿，就是替身体接通电机符号、拆开观测混杂。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>关掉画面只留九根振动针，怎么摸出眼前的东西？</h2>
+<p>谈了这么多回巴赫-伊-里塔的感官替代阵列，不妨把二维图画关掉一回。设想你戴上了一条简化的触觉腰带，皮肤上只横排着九根振动针，没有轮廓线，也没有彩色像素。</p>
+<p>正前方藏着甲、乙、丙三个未知目标之一：一个是贴在远墙上的平面条纹海报，一个是立在近处的三维柱子（后方同样是带参考纹的远墙），还有一个是在远墙前自行走动的活物。站在初始位置（居中、正视前方、第零拍）不动时，三者在九根针上振出的图案分毫不差：二号与八号针中振，五号针强振，其余六根静默。单看这第一拍的九个读数，谁也分不出面前是海报、立柱还是活物。</p>
+<figure class="lab" id="probeLab">
+<div class="controls">
+<button type="button" data-box="0" class="on">未知目标甲</button>
+<button type="button" data-box="1">未知目标乙</button>
+<button type="button" data-box="2">未知目标丙</button>
+</div>
+<div class="controls">
+<button type="button" data-move="stay">原地静候一拍</button>
+<button type="button" data-move="left">向左横跨一步</button>
+<button type="button" data-move="right">向右横跨一步</button>
+<button type="button" data-move="pan">原地右转镜头</button>
+<button type="button" data-move="ans">揭晓三物身份</button>
+</div>
+<div class="vis"></div><output aria-live="polite"></output>
+<button type="button" class="reset">还原</button>
+<figcaption>图 11　九通道触觉感官替代阵列。三个未知目标在初始位置给出的九针振动分布完全相同，绿色柱代表背景参考纹，橙色高柱代表前景目标。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('probeLab'),vis=box.querySelector('.vis'),out=box.querySelector('output'),bBtns=[...box.querySelectorAll('[data-box]')],rst=box.querySelector('.reset');
+let cur=0, posX=0, pan=0, tick=0, revealed=false, lastAct='初始就位';
+function stateCells(id,x,p,t){
+  let bgShift = -x - p;
+  let fgShift = id===0 ? (-x - p) : (id===1 ? (-2*x - p) : (-x - p + ((t%3===1)?1:(t%3===2?-1:0))));
+  let cells=Array(9).fill('none');
+  [-3,3].forEach(b=>{let idx=4+b+bgShift; if(idx>=0&&idx<9) cells[idx]='bg';});
+  let fIdx=4+fgShift;
+  if(fIdx>=0&&fIdx<9) cells[fIdx]='fg';
+  return cells;
+}
+function draw(){
+  let cells=stateCells(cur,posX,pan,tick);
+  let fgPins=[], bgPins=[];
+  let bars=cells.map((c,i)=>{
+    if(c==='fg') fgPins.push((i+1)+'号');
+    if(c==='bg') bgPins.push((i+1)+'号');
+    let x=42+i*56, h=c==='fg'?102:(c==='bg'?58:16), col=c==='fg'?'#b45521':(c==='bg'?'#35573f':'#dfe7e1');
+    let tag=c==='fg'?'强振':(c==='bg'?'中振':'静');
+    return '<rect x="'+x+'" y="'+(166-h)+'" width="40" height="'+h+'" rx="6" fill="'+col+'"/><text x="'+(x+20)+'" y="188" font-size="12.5" text-anchor="middle" fill="#35573f">针'+(i+1)+'</text><text x="'+(x+20)+'" y="'+(158-h)+'" font-size="11.5" text-anchor="middle" fill="'+col+'">'+tag+'</text>';
+  }).join('');
+  let names=['贴在远墙上的平面海报','立在近处的三维立柱','远墙前自行走动的活物'];
+  let tiles='<div class="tiles"><div>身体横移<br><b>'+(posX>0?'右 '+posX+' 步':(posX<0?'左 '+(-posX)+' 步':'居中 0'))+'</b></div><div>镜头朝向<br><b>'+(pan>0?'右偏 '+pan+' 格':(pan<0?'左偏 '+(-pan)+' 格':'正前 0'))+'</b></div><div>经过拍数<br><b>第 '+tick+' 拍</b></div></div>';
+  let svg='<svg viewBox="0 0 576 214" role="img" aria-label="九通道触觉感官替代振动强度分布"><rect width="576" height="214" rx="10" fill="#f2f6f3"/><rect x="14" y="12" width="548" height="190" rx="9" fill="#fff" stroke="#d5dfd8"/><text x="288" y="34" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#35573f">未知目标'+['甲','乙','丙'][cur]+' · 九路振动针读数（最近动作：'+lastAct+'）</text>'+bars+'</svg>';
+  vis.innerHTML=tiles+svg;
+  let fgTxt=fgPins.length?fgPins.join('、')+'针':'视野外';
+  let bgTxt=bgPins.length?bgPins.join('、')+'针':'被遮挡或移出视野';
+  out.textContent=revealed?('三物身份已揭开：目标甲是'+names[0]+'，目标乙是'+names[1]+'，目标丙是'+names[2]+'。当前查看的是目标'+['甲','乙','丙'][cur]+'。'):('目标'+['甲','乙','丙'][cur]+'在“'+lastAct+'”后，前景强振位于'+fgTxt+'，背景中振位于'+bgTxt+'。比较静候、原地转镜头与横跨一步时的相对格距变化，即可分辨三者。');
+}
+bBtns.forEach(b=>b.onclick=()=>{cur=+b.dataset.box; posX=0; pan=0; tick=0; lastAct='切换至目标'+['甲','乙','丙'][cur]; bBtns.forEach(x=>x.classList.toggle('on',x===b)); draw();});
+box.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
+  let m=b.dataset.move;
+  if(m==='stay'){tick++; lastAct='原地静候一拍';}
+  else if(m==='left'){posX=Math.max(-2,posX-1); lastAct='向左横跨一步';}
+  else if(m==='right'){posX=Math.min(2,posX+1); lastAct='向右横跨一步';}
+  else if(m==='pan'){pan=(pan>=1?-1:pan+1); lastAct='原地转动镜头';}
+  else if(m==='ans'){revealed=!revealed;}
+  draw();
+});
+rst.onclick=()=>{cur=0; posX=0; pan=0; tick=0; revealed=false; lastAct='初始就位'; bBtns.forEach((x,i)=>x.classList.toggle('on',i===0)); draw();};
+draw();})();</script>
+<p>拆解三者的次序就是一堂浓缩的主动感知课，连针号都能直接在心里算出来。初始时刻三者都停在 2、5、8 号针（左右间距各为三格）。第一步先原地静候一拍：你没发运动指令，强振针却自己从 5 号跳去 6 号或 4 号的，必是外部自行走动的活物（丙）。接着区分静止的海报与立柱：若只站在原地把镜头往右转一格，无论是甲还是乙，整排读数都会齐步往左退到 1、4、7 号针，前景与背景间距依然锁死在三格——正如吉布森所言，绕光心做纯旋转时，远近物体扫过相同的视角，不产生半点深度视差。</p>
+<p>真正的破局一招是迈开腿往左横跨一步。面对贴在远墙上的甲时，前景与远墙距你同样遥远，读数只是整排右移一格来到 3、6、9 号针，间距纹丝不动；可面对立在近处的乙时，远墙背景只右退一格去往 3 号与 9 号针，离你更近的立柱却因运动视差一口气右蹿两格跳到了 7 号针，把右侧间距从三格挤成了两格，再往左跨一步更是直接盖在背景针身上将其遮挡。<strong>没有半张三维渲染图，单凭“横跨一步时前景比背景蹿得快一倍并遮挡背景”这条偶联算式，“近处立着一根三维柱子”的空间判断便从脚步与针阵里长了出来。</strong></p></section>
+
+<section id="s11"><div class="index">第十二节</div><h2>砍掉脑内高清底片之后，给具身智能留下了什么？</h2>
+<p>科学史上常有这样一类论文：作者故意把话说得像一柄过分锋利的斧头，逼着整门学科停下来重查那些习以为常的公理。二〇〇一年的《视觉与视觉意识的感觉运动理论》便是这样一柄斧头。</p>
+<p>若按最极端的字面口径去较真——断言脑内连一丝内部表征都不必保留，连十毫秒闪光、肌麻痹和梦境都无需内部状态参与——第八节的临床与心理物理证据已表明那一斧砍过了头。但筛掉过激的修辞，把“外部存储器”与沃尔珀特的“条件前向模型”拼回同一张图纸，沉淀下来的三条准则在今天的具身智能浪潮里反而愈发清晰。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 232" role="img" aria-label="融合感觉运动理论与条件前向模型的具身主动感知架构：紧凑内部状态通过微小试探动作向真实世界按需调取细节并消除歧义"><rect width="620" height="232" rx="10" fill="#f2f6f3"/><rect x="18" y="32" width="242" height="168" rx="9" fill="#fff" stroke="#35573f" stroke-width="2"/><text x="139" y="58" font-size="15" font-weight="bold" text-anchor="middle" fill="#35573f">智能体内部（紧凑而不存全图）</text><rect x="36" y="74" width="206" height="44" rx="6" fill="#e8efe9"/><text x="139" y="94" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#35573f">稀疏任务状态 z<tspan dy="3" font-size="9.5">t</tspan><tspan dy="-3"> ＋ 条件前向模型</tspan></text><text x="139" y="111" font-size="11.5" text-anchor="middle" fill="#4e5d53">预测“若执行动作 a，感官将如何变”</text><rect x="36" y="132" width="206" height="48" rx="6" fill="#fbf3e6" stroke="#b45521"/><text x="139" y="153" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#8f4822">主动消歧与注视策略</text><text x="139" y="171" font-size="11.5" text-anchor="middle" fill="#4e5d53">哪里存疑，就发微动作去现查哪里</text><rect x="366" y="32" width="236" height="168" rx="9" fill="#fff" stroke="#35573f" stroke-width="2"/><text x="484" y="58" font-size="15" font-weight="bold" text-anchor="middle" fill="#35573f">真实物理世界（外部高维存储）</text><rect x="386" y="76" width="196" height="104" rx="6" fill="#eef4f0"/><text x="484" y="102" font-size="12.5" text-anchor="middle" fill="#35573f">几何深度 · 表面高光与光谱</text><text x="484" y="126" font-size="12.5" text-anchor="middle" fill="#35573f">接触刚度 · 抽屉滑轨阻尼</text><text x="484" y="154" font-size="11.5" text-anchor="middle" fill="#68756c">无需全幅抄进内存，随叫随到</text><path d="M266 78 H358 l-9 -6 m9 6 l-9 6" fill="none" stroke="#b45521" stroke-width="2.4"/><text x="313" y="65" font-size="11.5" text-anchor="middle" fill="#8f4822">眼跳 / 横移 2cm / 轻按 2N</text><path d="M360 156 H268 l9 -6 m-9 6 l9 6" fill="none" stroke="#2c6e58" stroke-width="2.4"/><text x="313" y="178" font-size="11.5" text-anchor="middle" fill="#2c6e58">返回感官变化量 Δo<tspan dy="3" font-size="9.5">t</tspan></text></svg></div><figcaption>图 12　剥离过度反表征修辞后的具身主动感知闭环。脑内只维护紧凑的条件预测模型，精细几何与力学真值留在外部世界里靠微动作按需调取。</figcaption></figure>
+<p>第一，别逼控制系统死背全幅像素。与其每次行动前都在内存里重建精细的全景三维网格，不如借鉴“两度中央凹加三十毫秒眼跳”的节俭分工：内部只记手头任务离不开的稀疏状态，其余细节留在真实环境里按需现查。第二，把感知锚定在干预分布 P(o'｜o, do(a)) 上，用带自身动作的闭环数据替身体校准因果规律。第三，把微小的物理动作当成感知算子本身。</p>
+<p>回望“身体如何参与计算”这条思想脉络，一条接力链清晰可辨：莱特文（Jerome Lettvin）等人笔下的青蛙视网膜表明，眼睛在最前端就按捕虫与逃生筛掉了冗余背景；吉布森发现，身体一迈步，流动的光阵列里便自带方向与碰撞时间；沃尔珀特等人证实，运动指令发出的同时，前向模型已在测算预期的感觉回音；到了奥雷根与诺伊这里，话终于挑明——所谓看懂眼前的世界，归根结底是握稳了那本“我若如此动、世界必如此应”的活账本。</p>
+<p>下回当机器人在实验桌前对着一团反光的透明保鲜膜、或一只不知该推还是该拉的陌生抽屉迟疑不决时，先别怪相机像素不够高，也别急着给静态网络再堆一亿参数。不妨想想那块洗碗海绵：<strong>此刻最划算的一步计算，也许不是站在原地盯着单帧像素硬猜，而是把头往旁边偏两厘米，或者伸出指尖轻轻碰它一下，听听真实世界怎么回话。</strong></p></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1017/S0140525X01000115" target="_blank" rel="noopener">A Sensorimotor Account of Vision and Visual Consciousness</a>　J. Kevin O’Regan · Alva Noë · <em>Behavioral and Brain Sciences</em>, Vol. 24, No. 5, pp. 939–973（含公开同行评议与作者答复通卷至 p. 1031）· 2001</p>
+<p>对照原刊阅读时，可重点细看第 1–2 节（pp. 939–945）对“激活内部图像即产生视觉”的批驳，以及第 941 页关于球面视网膜上直线投影随注视角弯曲的几何分析；第 3 节（pp. 945–955）串联了生理盲点、眼跳抑制、“外部存储器”及变化盲视与不注意盲视的证据；第 4–6 节（pp. 955–971）依次展开倒像棱镜适应、巴赫-伊-里塔的触觉—视觉感官替代系统（TVSS）、软海绵感受质类比与意识的高层规划接入；第 973–1031 页收录了安迪·克拉克等六十余位学者的公开质询与作者答复。</p>
+<p>文中涉及的几项关键实验可进一步查阅奥雷根、伦辛克与克拉克发表在《自然》上的“泥点”变化盲视短文（O’Regan, Rensink &amp; Clark, 1999, <em>Nature</em> 398: 34），史蒂文斯等人的箭毒眼肌麻痹报告（Stevens et al., 1976），以及米尔纳与古代尔关于腹侧与背侧双视觉通路分离的专著（Milner &amp; Goodale, 1995, <em>The Visual Brain in Action</em>）。</p>
+<p class="note">文中的算例都为心算方便而设，原文的实验数据另在正文中注明。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

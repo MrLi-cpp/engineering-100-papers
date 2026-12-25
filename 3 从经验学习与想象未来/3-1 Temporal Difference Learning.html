@@ -1,0 +1,588 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-1 · 还没开到家门口，哪条线索已经够你改口重猜？ · Temporal Difference Learning</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="34" y1="148" x2="286" y2="148" opacity=".45"/>
+    <rect x="24" y="134" width="24" height="28" rx="4" fill="rgba(243,239,228,.16)"/>
+    <circle cx="84" cy="148" r="13" fill="#4a3d63" stroke="#f3efe4"/>
+    <circle cx="132" cy="148" r="13" fill="#4a3d63" stroke="#f3efe4"/>
+    <circle cx="180" cy="148" r="13" fill="#4a3d63" stroke="#ffe4af" stroke-width="2.4"/>
+    <circle cx="228" cy="148" r="13" fill="#4a3d63" stroke="#ffe4af" stroke-width="2.4"/>
+    <rect x="272" y="134" width="24" height="28" rx="4" fill="rgba(255,228,175,.28)" stroke="#ffe4af"/>
+    <path d="M226 130 C212 96, 194 96, 182 130" stroke="#ffe4af" stroke-width="2.4"/>
+    <polygon points="181,132 180,122 189,125" fill="#ffe4af" stroke="none"/>
+    <path d="M178 130 C164 102, 146 102, 134 130" stroke="#ffe4af" stroke-width="1.8" stroke-dasharray="4 3" opacity=".8"/>
+    <path d="M130 130 C116 108, 98 108, 86 130" stroke="#ffe4af" stroke-width="1.4" stroke-dasharray="3 3" opacity=".55"/>
+    <text x="204" y="88" text-anchor="middle" font-size="13" fill="#ffe4af" stroke="none" font-family="Georgia,serif">P(t+1) − P(t)</text>
+    <g stroke="#ffe4af" opacity=".7">
+      <line x1="84" y1="196" x2="84" y2="186"/><line x1="132" y1="196" x2="132" y2="178"/>
+      <line x1="180" y1="196" x2="180" y2="168"/><line x1="228" y1="196" x2="228" y2="196"/>
+    </g>
+  </g>
+</svg>
+<span class="kicker">3-1　从经验学习与想象未来</span>
+<h1>还没开到家门口，<br>哪条线索已经够你改口重猜？</h1>
+<p>星期一早晨你猜星期六有五成把握下雨，星期二乌云压城把你的估计推高到八成。传统监督学习非要你把账本锁进抽屉，苦等星期六下午雨点真砸下来才准回头批改星期一的预测；理查德·萨顿却在一九八八年指出，星期二与星期一这两次猜测之间的落差本身就是现成的老师。整座现代强化学习的自举大厦，就是从这一步“拿新猜测修正旧猜测”跨出去的。</p>
+<small><a href="https://doi.org/10.1007/BF00115009" target="_blank" rel="noopener">Learning to Predict by the Methods of Temporal Differences ↗</a><br>Richard S. Sutton · Machine Learning 3 (1), 9–44 · August 1988</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>星期六的雨与下班的高架桥</a>
+<a href="#s1"><span>二</span>把总误差拆成一架伸缩望远镜</a>
+<a href="#s2"><span>三</span>给过去打个折：资格迹与 TD(0)</a>
+<a href="#s3"><span>四</span>七格随机游走：猜中再猜为何更准</a>
+<a href="#s4"><span>五</span>只走过一回 A，凭什么不猜零</a>
+<a href="#s5"><span>六</span>线性收敛定理与非马尔可夫陷阱</a>
+<a href="#s6"><span>七</span>偏差方差跷跷板与半梯度的代价</a>
+<a href="#s7"><span>八</span>从跳棋程序到中脑多巴胺脉冲</a>
+<a href="#s8"><span>九</span>三种序贯预测法则的全面对账</a>
+<a href="#s9"><span>十</span>从预测走向控制：TD 误差的三次变身</a>
+<a href="#s10"><span>十一</span>第三卷开篇路标：经验怎样长成想象</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>星期六的雨与下班的高架桥</h2>
+<p>傍晚六点你拎着书包走出办公楼，准备开车回城西的家。看着晴朗的天色，你按平时的路况在心里默估了一句：“今天三十分钟准能到家。”不料刚走到露天停车场，豆大的雨点砸了下来——你知道雨天高速路必定压车，立刻在心里把总耗时改口调成了四十五分钟（此时已经过去五分钟，意味着你预计前头还要开四十分钟）。没想到上了高速一路畅通，十五分钟就顺利滑出了高速匝道；你松了一口气，把总耗时往回调低到三十五分钟。谁知拐进最后一条辅路，前头偏偏横着一辆慢吞吞的重型卡车超不过去，一路跟到家门口熄火看表，整趟一共花了四十三分钟。</p>
+<p>现在问你一个再朴素不过的问题：在这趟曲折的晚高峰路上，你是什么时候意识到“走出办公楼时猜的三十分钟太乐观了”？你真的一直憋到四十三分钟后把车停进自家车库、亲眼看见墙上的挂钟时，才恍然大悟刚才停车场那场大雨会拖慢车速吗？当然不是。<strong>终点结果还远远没有露面，仅仅因为走进停车场时撞见了一个改变你后续预期的新状态，前后两次预测之间的差值就已经足够让你当场改主意了。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 650 220" role="img" aria-label="原刊图1重绘：传统监督学习等待终点真值回溯与时序差分逐拍相邻对齐的结构对比">
+  <rect x="20" y="18" width="292" height="184" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5a5666">传统监督学习（苦等大结局真值 z）</text>
+  <g font-size="11.5" text-anchor="middle" fill="#22303a">
+    <circle cx="58" cy="146" r="16" fill="#fff" stroke="#7c7589"/><text x="58" y="150">P₁</text>
+    <circle cx="114" cy="146" r="16" fill="#fff" stroke="#7c7589"/><text x="114" y="150">P₂</text>
+    <circle cx="170" cy="146" r="16" fill="#fff" stroke="#7c7589"/><text x="170" y="150">P₃</text>
+    <circle cx="226" cy="146" r="16" fill="#fff" stroke="#7c7589"/><text x="226" y="150">P₄</text>
+    <rect x="262" y="128" width="34" height="36" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/><text x="279" y="151" font-weight="700" fill="#b45521">z</text>
+  </g>
+  <g fill="none" stroke="#b45521" stroke-width="1.6" stroke-dasharray="4 3">
+    <path d="M279 128 C279 66, 58 66, 58 130"/>
+    <path d="M279 128 C279 80, 114 80, 114 130"/>
+    <path d="M279 128 C279 94, 170 94, 170 130"/>
+    <path d="M279 128 C279 108, 226 108, 226 130"/>
+  </g>
+  <text x="166" y="186" text-anchor="middle" font-size="11" fill="#6b6875">必须把整条轨迹全攒在内存里，等 z 揭晓后一并算账</text>
+
+  <rect x="338" y="18" width="292" height="184" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3d63">时序差分学习（相邻两次预测当场对表）</text>
+  <g font-size="11.5" text-anchor="middle" fill="#22303a">
+    <circle cx="376" cy="146" r="16" fill="#fff" stroke="#4a3d63" stroke-width="1.6"/><text x="376" y="150">P₁</text>
+    <circle cx="432" cy="146" r="16" fill="#fff" stroke="#4a3d63" stroke-width="1.6"/><text x="432" y="150">P₂</text>
+    <circle cx="488" cy="146" r="16" fill="#fff" stroke="#4a3d63" stroke-width="1.6"/><text x="488" y="150">P₃</text>
+    <circle cx="544" cy="146" r="16" fill="#fff" stroke="#4a3d63" stroke-width="1.6"/><text x="544" y="150">P₄</text>
+    <rect x="580" y="128" width="34" height="36" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/><text x="597" y="151" font-weight="700" fill="#b45521">z</text>
+  </g>
+  <g fill="none" stroke="#4a3d63" stroke-width="2.2">
+    <path d="M430 128 C416 96, 390 96, 378 128"/>
+    <path d="M486 128 C472 96, 446 96, 434 128"/>
+    <path d="M542 128 C528 96, 502 96, 490 128"/>
+    <path d="M596 128 C582 96, 558 96, 546 128" stroke="#b45521"/>
+  </g>
+  <text x="484" y="88" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4a3d63">每走一步，立刻拿 P(t+1) − P(t) 增量修正</text>
+  <text x="484" y="186" text-anchor="middle" font-size="11" fill="#4a3d63">无需苦等终局，且滤除了后半程无关随机意外的干扰</text>
+</svg></div><figcaption>图 1　按原刊第 11 页图 1 思想重绘。把“每一时刻直接与终点真值 z 比高低”拆解为“每一时刻只向下一拍的最新估计看齐”，序贯预测的计算结构随之焕然一新。</figcaption></figure>
+<p>可在一九八八年之前，机器学习教科书却几乎众口一词地把所有预测问题都塞进了图 1 左边那套“单步监督学习”模子里。假设星期一到星期五每天看一眼气压计去猜星期六下不下雨（真值记为 z，下雨记 1、天晴记 0；第 t 天的预测记为 Pₜ）。按照经典的威德罗—霍夫法则（Widrow–Hoff Rule，也就是最小均方误差梯度下降），星期二哪怕乌云已经黑压压盖到了头顶、你明知星期一猜的 0.5 肯定猜低了，算法也不准你动一个权重；你必须把星期一的气压特征 x₁、星期二的 x₂、一直到星期五的 x₅ 全都存进账本里，老老实实等到星期六下午淋成了落汤鸡（拿到 z ＝ 1），才能翻出五天前的旧账逐天批改。如果是下一盘要走两百步的围棋，或者控制一台连续巡航三个钟头的移动机器人，这种“不把整局走完绝不更新半个参数”的规矩不仅占内存，更在统计效率上埋下了一口大坑。</p>
+<p>当时刚博士毕业不久的理查德·萨顿（Richard Sutton）在《机器学习》期刊第三卷发表了这篇三十六页的开山之作，正式替图 1 右边那套做法起好了今天响彻人工智能界的名字——<strong>时序差分学习（Temporal-Difference Learning，简称 TD）</strong>。这篇论文最漂亮的地方在于，它不靠拍脑袋编启发式规则，而是从一行中学生都能一眼看穿的望远镜恒等式出发，有条不紊地证明了：为什么“拿还不一定准的下一拍猜测去教上一拍猜测”，非但不会以讹传讹越猜越歪，反倒比苦等大结局真值的监督学习收敛得更快、更准。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>把总误差拆成一架伸缩望远镜</h2>
+<p>先别急着扔掉传统监督学习，我们顺着原刊第 14 页的推导，看看那道连接终点真值 z 与第一天预测 P₁ 的总误差（z － P₁），究竟能不能拆成每天一小步的零钱。假设一局过程历经 t ＝ 1, 2, …, m 共 m 个中间时刻，最后在第 m＋1 刻揭晓终局结果 z。只要在（z － Pₜ）中间把后续每一拍的预测值一加一减，立刻就能写出下面这架严整的伸缩望远镜：</p>
+<div class="eq">z － Pₜ ＝ (Pₜ₊₁ － Pₜ) ＋ (Pₜ₊₂ － Pₜ₊₁) ＋ … ＋ (z － Pₘ) ＝ ∑ (Pₖ₊₁ － Pₖ)　（令 Pₘ₊₁ ≡ z）</div>
+<p>你看，中间的 Pₜ₊₁、Pₜ₊₂ 一正一负全消掉了，左边和右边恒等。现在把这个恒等式代回传统监督学习在终局结束时算出的总权重更新量 Δw 里：原本监督学习是要对每一拍 t 把“终点总误差 (z － Pₜ)”乘上那一拍预测对权重的梯度 ∇Pₜ 再加起来；把 (z － Pₜ) 拆成后面所有单步跳变 (Pₖ₊₁ － Pₖ) 之和，再把双重求和号的先后顺序轻轻掉个头——先按“哪一步发生了跳变 k”分组，再往回看“这一步跳变应该分给前面哪几拍的梯度”——奇迹就跳出来了：</p>
+<div class="eq">总更新 ∑ Δwₜ ＝ ∑ α · (Pₜ₊₁ － Pₜ) · [ ∇P₁ ＋ ∇P₂ ＋ … ＋ ∇Pₜ ]</div>
+<p>盯住方括号里那串从第 1 拍一直累加到第 t 拍的梯度和。要算出它，你根本不需要把过去几千步经历过的状态画面 x₁, x₂, …, xₜ 一张张全存在硬盘里。你只需要在每个突触权重旁边备一个跟权重同维度的累加寄存器 eₜ，每走一步就把当步梯度叠加上去（eₜ ＝ eₜ₋₁ ＋ ∇Pₜ）；一旦下一拍的预测跳出了差值（Pₜ₊₁ － Pₜ），当场拿这个差值乘上手头的寄存器 eₜ 去拨一下账面即可。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 206" role="img" aria-label="TD(1)资格迹累加寄存器如何在线精确复现终局监督学习总梯度">
+  <rect x="20" y="22" width="610" height="162" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="46" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3d63">伸缩求和换序：把“等终局算总账”变成“每一步带资格迹日结”</text>
+
+  <g font-size="12" fill="#22303a">
+    <rect x="44" y="66" width="158" height="44" rx="6" fill="#fff" stroke="#4a3d63"/>
+    <text x="123" y="86" text-anchor="middle" font-weight="700" fill="#4a3d63">资格迹寄存器 eₜ</text>
+    <text x="123" y="103" text-anchor="middle" font-size="11" fill="#5e596b">eₜ ＝ eₜ₋₁ ＋ ∇w Pₜ</text>
+
+    <rect x="246" y="66" width="158" height="44" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="325" y="86" text-anchor="middle" font-weight="700" fill="#b45521">当步时序差分 δₜ</text>
+    <text x="325" y="103" text-anchor="middle" font-size="11" fill="#7a4c2a">δₜ ＝ Pₜ₊₁ － Pₜ</text>
+
+    <rect x="448" y="66" width="158" height="44" rx="6" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.6"/>
+    <text x="527" y="86" text-anchor="middle" font-weight="700" fill="#4a3d63">即时增量记账 Δwₜ</text>
+    <text x="527" y="103" text-anchor="middle" font-size="11" fill="#4a3d63">Δwₜ ＝ α · δₜ · eₜ</text>
+  </g>
+  <line x1="202" y1="88" x2="246" y2="88" stroke="#4a3d63" stroke-width="2"/>
+  <line x1="404" y1="88" x2="448" y2="88" stroke="#4a3d63" stroke-width="2"/>
+  <text x="325" y="144" text-anchor="middle" font-size="12" fill="#3e394a">萨顿第一等价定理：若在一局结束时汇总各步 Δwₜ 统一改权重，</text>
+  <text x="325" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">这套仅需常数内存的 TD(1) 法则与苦等终局的 Widrow–Hoff 监督法则一字不差。</text>
+</svg></div><figcaption>图 2　资格迹（Eligibility Trace）的代数来历。它替过去走过的每一步留下一枚“谁曾对预测出过力”的记账凭证，使长程误差能逐拍拆零结算。</figcaption></figure>
+<p>萨顿把那个负责记住“刚才哪几步状态该对今天的变化负责”的累加向量 eₜ 叫作<strong>资格迹（Eligibility Trace）</strong>，把上面这套不打折扣、从第一拍一路累加到底的在线算法命名为 TD(1)。这第一步推导首先打消了人们心头的内存顾虑：哪怕一趟任务长得像马拉松一样有十万步，TD(1) 在每一步也只用维护一个固定长度的资格迹向量，一局走完攒出的总权重修正量竟与存下十万张历史画面的监督学习分毫不差。</p>
+<p>这里有一处萨顿在原刊第 15 页专门点明、极容易被粗心读者跳过的细微差别：“局末汇总改权重”与“局内每走一步当场改权重”并不是一回事。刚才那道分毫不差的代数恒等式，前提是在整趟旅程结束之前先把同一份旧权重 w 锁住不动，把每一步算出的 Δwₜ 先记在草稿纸上，等走到终点再一把加进权重里；倘若你性子急，在星期二刚算出差值时就当场改掉了权重 w，那么星期三拿新权重算出来的预测 P₃(w₂) 就跟星期二旧权重下的 P₃(w₁) 差了一丝丝微小的移位，望远镜中间那几节也就没法完全对消了。不过在步长 α 比较温和的时候，这点二阶微差几乎察觉不到；更妙的是二十六年后（二〇一四年），哈姆·范塞延（Harm van Seijen）与萨顿重访这道老算式，只往资格迹更新里添了一项极简的“荷兰迹”（Dutch Trace）内积修正，就造出了“真在线 TD(λ)”，哪怕每迈一步都当场改写权重，也照样与离线前向多步目标一分不差。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>给过去打个折：资格迹与 TD(0)</h2>
+<p>既然 TD(1) 已经分毫不差地重现了传统监督学习，萨顿为什么不就此收笔，还要往里头塞一个衰减参数 λ（读作 lambda，取值在 0 到 1 之间）呢？不妨回到第一节那趟倒霉的下班开车路，你一眼就能看出 TD(1) 身上还留着监督学习的一桩大毛病。</p>
+<p>回想一下：你刚滑出高速匝道时一路顺畅，满心欢喜以为三十五分钟准能到家；结果拐进家门口最后一条小辅路时，前头冷不丁钻出一辆慢吞吞的大卡车，硬把你堵到了四十三分钟。假如按 TD(1)（也就是终局监督学习）的规矩算总账，最后一截路多耗的八分钟意外，不仅会拿来调高你对“小辅路”的耗时估计，还会不打半点折扣地一路往回追责——连你二十分钟前刚出高速匝道时的乐观画面、甚至四十分钟前刚走出办公楼时的晴朗天空，都要跟着挨一板子。可仔细想想，家门口小路上偶遇一辆大卡车，跟二十分钟前高速路顺不顺畅有什么因果相干？把后半程纯属偶然的随机噪声一股脑儿算到前半程老实状态的头上，只会让学习器在漫长的噪声里来回摇摆。</p>
+<p>破解之道简单得像一句生活常识：<strong>离意外发生越近的状态越该背锅，隔了好几道弯的久远旧状态就别跟着全额连坐了。</strong>萨顿只需在资格迹递推式里轻轻添上一个折扣率 λ：</p>
+<div class="eq">eₜ ＝ ∇Pₜ ＋ λ · eₜ₋₁　（0 ≤ λ ≤ 1）</div>
+<p>每往前多迈一步，旧状态留在资格迹里的发言权就乘上一次 λ。当 λ 取 0.7 时，一步之前的状态拿七成责任，两步之前拿 0.49，十步之前就只剩不到百分之三的余温；而当把折扣率推到最干脆的左端点 λ ＝ 0，也就是大名鼎鼎的 TD(0) 时，资格迹里所有历史旧账当场清零（eₜ ＝ ∇Pₜ）——第 t 拍的状态预测 Pₜ 只向紧挨着的下一拍预测 Pₜ₊₁ 对齐，至于两步之后你在小辅路上会不会撞见大卡车，一概交给小辅路自己去操心。</p>
+
+<figure class="lab" id="lab-drive">
+<div class="opts">
+  <label>资格迹衰减系数 λ<strong id="dr-lam-val">0.00</strong><input id="dr-lam" aria-label="资格迹衰减系数" type="range" min="0" max="1" step="0.1" value="0"></label>
+  <label>单步学习步长 α<strong id="dr-lr-val">0.50</strong><input id="dr-lr" aria-label="单步学习步长" type="range" min="0.2" max="0.8" step="0.1" value="0.5"></label>
+</div>
+<div class="vis" id="dr-vis"></div>
+<output id="dr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="dr-reset">还原</button>
+<figcaption>图 3　下班回家五段路程的预测修正对比（灰圆为出发前初始剩余耗时估计，紫线为本趟经历大雨与辅路卡车后的更新后估计）。把 λ 从 0 推向 1，观察辅路偶遇卡车的 +8 分钟意外如何向早先路段蔓延。</figcaption>
+</figure>
+<script>(()=>{
+  const lamEl=document.getElementById("dr-lam"),lrEl=document.getElementById("dr-lr");
+  const lamV=document.getElementById("dr-lam-val"),lrV=document.getElementById("dr-lr-val");
+  const vis=document.getElementById("dr-vis"),out=document.getElementById("dr-out");
+
+  const stages=["1 出办公楼","2 停车场遇雨","3 上高速畅行","4 出匝道进辅路","5 辅路遇慢卡车","6 抵达家门"];
+  const elapsed=[0, 5, 20, 23, 40, 43];
+  const initRem=[30, 40, 15, 12, 3, 0];
+
+  function render(){
+    const lam=+lamEl.value,lr=+lrEl.value;
+    lamV.textContent=lam.toFixed(2);lrV.textContent=lr.toFixed(2);
+
+    const initTot=elapsed.map((e,i)=>e+initRem[i]);
+    const dW=[0,0,0,0,0];
+    const e=[0,0,0,0,0];
+    for(let t=0;t<5;t++){
+      for(let j=0;j<5;j++) e[j]*=lam;
+      e[t]+=1;
+      const dt=(elapsed[t+1]-elapsed[t]) + initRem[t+1] - initRem[t];
+      for(let j=0;j<5;j++) dW[j]+=lr*dt*e[j];
+    }
+    const newTot=initTot.map((v,i)=>i<5?(v+dW[i]):43);
+
+    const x0=64,x1=604,y0=28,y1=176;
+    const sx=i=>x0+(i/5)*(x1-x0);
+    const sy=v=>y1-((v-24)/26)*(y1-y0);
+
+    let grid="",arrows="";
+    [25,30,35,40,45].forEach(v=>{
+      const y=sy(v).toFixed(1);
+      grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${v===43?"#e3b16a":"#ebe8df"}" stroke-dasharray="${v===43?"5 3":""}"/>`;
+      grid+=`<text x="${x0-8}" y="${+y+4}" text-anchor="end" font-size="10.5" fill="#6b7378">${v}分</text>`;
+    });
+
+    const pInit=initTot.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const pNew=newTot.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    for(let i=0;i<6;i++){
+      const x=sx(i).toFixed(1);
+      grid+=`<text x="${x}" y="${y1+17}" text-anchor="middle" font-size="10" fill="#4b4754">${stages[i]}</text>`;
+      if(i<5){
+        const yA=sy(initTot[i]),yB=sy(newTot[i]);
+        if(Math.abs(yB-yA)>2){
+          arrows+=`<line x1="${x}" y1="${yA.toFixed(1)}" x2="${x}" y2="${yB.toFixed(1)}" stroke="#b45521" stroke-width="2.2"/>`;
+        }
+      }
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 212" role="img" aria-label="下班通勤各节点总耗时预测更新图">
+      ${grid}
+      <polyline points="${pInit}" fill="none" stroke="#9d99a6" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pNew}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      ${arrows}
+      ${initTot.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="4" fill="#fff" stroke="#8e8999" stroke-width="2"/>`).join("")}
+      ${newTot.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="4.5" fill="${i===3?"#b45521":"#4a3d63"}"/>`).join("")}
+      <line x1="336" y1="15" x2="360" y2="15" stroke="#9d99a6" stroke-width="2" stroke-dasharray="5 3"/><text x="366" y="19" font-size="11" fill="#6b6875">出发前旧总耗时预测</text>
+      <line x1="494" y1="15" x2="518" y2="15" stroke="#4a3d63" stroke-width="2.8"/><text x="524" y="19" font-size="11" fill="#4a3d63">本趟更新后预测</text>
+    </svg>`;
+
+    out.textContent=`当 λ ＝ ${lam.toFixed(2)} 时：“4 出匝道进辅路”原估总耗时 35 分钟，本趟被改成了 ${newTot[3].toFixed(1)} 分钟（修正量 ${dW[3]>=0?"+":""}${dW[3].toFixed(1)} 分钟），“1 出办公楼”修正量为 ${dW[0]>=0?"+":""}${dW[0].toFixed(1)} 分钟。${lam===0?"TD(0) 把出办公楼的预测直接向停车场遇雨看齐，而让高速畅行段免受末尾辅路卡车的连累。":(lam===1?"TD(1) 无视中间段落边界，强制所有途经节点一律朝终局 43 分钟搬移，把末尾卡车噪声倒灌回高速路段。":"折中 λ 让邻近几步分摊预测跳变，同时替早先路段衰减掉远端偶发噪声。")}`;
+  }
+
+  [lamEl,lrEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("dr-reset").addEventListener("click",()=>{lamEl.value=0;lrEl.value=0.5;render();});
+  render();
+})();</script>
+
+<p>请细看图 3 在 λ ＝ 0 时的妙处：“3 上高速畅行”那一站在大雨之后反而走得飞快，TD(0) 敏锐地在停车场站上调了耗时，而在上高速站下调了耗时，各算各的因果账；反观 λ ＝ 1 时，所有圆点不分青红皂白统统被终局的 43 分钟往上拽。把贝尔曼在第一卷动态规划里针对已知转移矩阵写下的递推方程搬过来一对照，TD(0) 其实就是不要环境地图、只在一条条真实采样轨迹上边走边做的随机动态规划自举（Bootstrapping）。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>七格随机游走：猜中再猜为何更准</h2>
+<p>听起来 TD(0) 好像挺机灵，可怀疑论者马上会提出一个扎心的问题：“你拿停车场那站自己都还没学准的瞎猜值 P₂ 去教办公楼那站的 P₁，瞎子领瞎子，万一 P₂ 本身偏得离谱，岂不是越带越沟里去？总归还是星期六真下下来的雨点 z 最诚实可靠吧？”</p>
+<p>为了用铁打的数据回答这个疑问，萨顿在原刊第四节（第 19–25 页，图 2–5）摆出了一座后来被写进每一本强化学习教材的标准擂台——<strong>有界随机游走（Bounded Random Walk）</strong>。一条直线上排着七个格子，左尽头 A 是失败终点（记 0 分），右尽头 G 是成功终点（记 1 分），中间五个活格子依次叫 B、C、D、E、F（页眉右上角那串圆点便是这条七格链）。每一局从正中央的 D 格出发，每一步抛一枚公平硬币，正面往右挪一格，反面往左挪一格，直到撞进 A 或 G 为止。</p>
+<p>用中学概率论一算便知，从 B、C、D、E、F 五个格子出发最终撞进右端 G 的真实概率，恰好是一串等差阶梯：1/6、2/6、3/6、4/6、5/6（约合 0.17、0.33、0.50、0.67、0.83）。萨顿随机生成了一百组训练集，每组里面只给寥寥十条游走轨迹，让不同 λ 值的 TD(λ) 算法在完全相同的十条有限经验上反复学习，然后拿学出来的五格估值跟真实阶梯算均方根误差。</p>
+
+<figure class="lab" id="lab-walk">
+<div class="controls">
+  <button type="button" id="wk-resample">换一批随机游走样本</button>
+</div>
+<div class="opts">
+  <label>训练集轨迹条数 N<strong id="wk-n-val">10</strong><input id="wk-n" aria-label="训练集轨迹条数" type="range" min="4" max="36" step="2" value="10"></label>
+  <label>对比观察的 λ 值<strong id="wk-lam-val">0.00</strong><input id="wk-lam" aria-label="对比观察的λ值" type="range" min="0" max="1" step="0.2" value="0"></label>
+</div>
+<div class="vis" id="wk-vis"></div>
+<output id="wk-out" aria-live="polite"></output>
+<button type="button" class="reset" id="wk-reset">还原</button>
+<figcaption>图 4　按原刊第 21–24 页随机游走实验重现的有限样本恢复精度对比。左侧为五状态估值与真实阶梯（虚线 1/6～5/6）的贴合度，右侧为同一批样本反复训练收敛后均方根误差随 λ 的上升趋势。</figcaption>
+</figure>
+<script>(()=>{
+  let seed=108;
+  const nEl=document.getElementById("wk-n"),lamEl=document.getElementById("wk-lam");
+  const nV=document.getElementById("wk-n-val"),lamV=document.getElementById("wk-lam-val");
+  const vis=document.getElementById("wk-vis"),out=document.getElementById("wk-out");
+
+  function rng(s){
+    let x=s|0;
+    return ()=>{x=(x*1664525+1013904223)|0;return ((x>>>0)/4294967296);};
+  }
+
+  function genEpisodes(n,r){
+    const eps=[];
+    for(let k=0;k<n;k++){
+      let pos=3;
+      const seq=[pos];
+      let guard=0;
+      while(pos>0&&pos<6&&guard<80){
+        pos+=(r()<0.5)?-1:1;
+        seq.push(pos);
+        guard++;
+      }
+      if(pos>0&&pos<6) seq.push(pos>=3?6:0);
+      eps.push(seq);
+    }
+    return eps;
+  }
+
+  function trainTD(eps,lam){
+    const V=[0,0.5,0.5,0.5,0.5,0.5,1];
+    for(let iter=0;iter<140;iter++){
+      const lr=0.06/(1+iter*0.015);
+      const dV=[0,0,0,0,0,0,0];
+      for(const seq of eps){
+        const e=[0,0,0,0,0,0,0];
+        for(let t=0;t<seq.length-1;t++){
+          const s=seq[t],sn=seq[t+1];
+          for(let i=1;i<=5;i++) e[i]*=lam;
+          e[s]+=1;
+          const delta=V[sn]-V[s];
+          for(let i=1;i<=5;i++) dV[i]+=lr*delta*e[i];
+        }
+      }
+      for(let i=1;i<=5;i++) V[i]=Math.max(0,Math.min(1,V[i]+dV[i]));
+    }
+    return V;
+  }
+
+  function rms(V){
+    let s=0;
+    for(let i=1;i<=5;i++) s+=(V[i]-i/6)**2;
+    return Math.sqrt(s/5);
+  }
+
+  function render(){
+    const n=+nEl.value,lam=+lamEl.value;
+    nV.textContent=n;lamV.textContent=lam.toFixed(2);
+    const eps=genEpisodes(n,rng(seed));
+
+    const lams=[0,0.2,0.4,0.6,0.8,1.0];
+    const models={};
+    lams.forEach(l=>models[l.toFixed(1)]=trainTD(eps,l));
+    const vCur=models[lam.toFixed(1)],vMC=models["1.0"],vTD0=models["0.0"];
+    const errCur=rms(vCur),errMC=rms(vMC),errTD0=rms(vTD0);
+
+    const lx0=48,lx1=296,ly0=28,ly1=174;
+    const sxL=i=>lx0+((i-1)/4)*(lx1-lx0);
+    const syL=v=>ly1-v*(ly1-ly0);
+    const pTrue=[1,2,3,4,5].map(i=>`${sxL(i).toFixed(1)},${syL(i/6).toFixed(1)}`).join(" ");
+    const pMC=[1,2,3,4,5].map(i=>`${sxL(i).toFixed(1)},${syL(vMC[i]).toFixed(1)}`).join(" ");
+    const pCur=[1,2,3,4,5].map(i=>`${sxL(i).toFixed(1)},${syL(vCur[i]).toFixed(1)}`).join(" ");
+
+    const rx0=362,rx1=618,ry0=28,ry1=174;
+    const sxR=l=>rx0+l*(rx1-rx0);
+    const errs=lams.map(l=>rms(models[l.toFixed(1)]));
+    const maxE=Math.max(0.16,...errs)*1.12;
+    const syR=e=>ry1-(e/maxE)*(ry1-ry0);
+    const pErr=lams.map((l,idx)=>`${sxR(l).toFixed(1)},${syR(errs[idx]).toFixed(1)}`).join(" ");
+
+    const names=["","B","C","D","E","F"];
+
+    vis.innerHTML=`<svg viewBox="0 0 650 212" role="img" aria-label="随机游走五状态估计值与不同λ下均方根误差对比曲线">
+      <text x="172" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">五状态估值恢复（共 ${n} 条样本轨迹）</text>
+      <line x1="${lx0}" y1="${ly1}" x2="${lx1}" y2="${ly1}" stroke="#ccc7d6"/>
+      <line x1="${lx0}" y1="${syL(0.5).toFixed(1)}" x2="${lx1}" y2="${syL(0.5).toFixed(1)}" stroke="#ece9f0"/>
+      <polyline points="${pTrue}" fill="none" stroke="#8f8a99" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <polyline points="${pMC}" fill="none" stroke="#b45521" stroke-width="2" stroke-dasharray="6 3"/>
+      <polyline points="${pCur}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      ${[1,2,3,4,5].map(i=>`<circle cx="${sxL(i).toFixed(1)}" cy="${syL(vCur[i]).toFixed(1)}" r="4" fill="#4a3d63"/><text x="${sxL(i).toFixed(1)}" y="${ly1+16}" text-anchor="middle" font-size="11" font-weight="600" fill="#22303a">${names[i]}</text>`).join("")}
+      <line x1="48" y1="201" x2="68" y2="201" stroke="#4a3d63" stroke-width="2.8"/><text x="73" y="205" font-size="10.5" fill="#4a3d63">TD(${lam.toFixed(1)})</text>
+      <line x1="132" y1="201" x2="152" y2="201" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/><text x="157" y="205" font-size="10.5" fill="#b45521">监督TD(1)</text>
+      <line x1="226" y1="201" x2="246" y2="201" stroke="#8f8a99" stroke-width="1.8" stroke-dasharray="3 3"/><text x="251" y="205" font-size="10.5" fill="#6b6875">真值</text>
+
+      <text x="490" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">收敛后均方根误差 RMS — 衰减系数 λ</text>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#ccc7d6"/>
+      <text x="${rx0-6}" y="${ry1+4}" text-anchor="end" font-size="10.5" fill="#6b7378">0</text>
+      <text x="${rx0-6}" y="${ry0+6}" text-anchor="end" font-size="10.5" fill="#6b7378">${maxE.toFixed(2)}</text>
+      <polyline points="${pErr}" fill="none" stroke="#4a3d63" stroke-width="2.6"/>
+      ${lams.map((l,idx)=>`<circle cx="${sxR(l).toFixed(1)}" cy="${syR(errs[idx]).toFixed(1)}" r="${Math.abs(l-lam)<0.05?5.5:3.5}" fill="${Math.abs(l-lam)<0.05?"#b45521":"#4a3d63"}"/><text x="${sxR(l).toFixed(1)}" y="${ry1+16}" text-anchor="middle" font-size="10.5" fill="#5e596b">${l.toFixed(1)}</text>`).join("")}
+    </svg>`;
+
+    out.textContent=`在当前 ${n} 条随机轨迹上反复训练至收敛：纯自举 TD(0) 的均方根误差为 ${errTD0.toFixed(3)}，而只信终局真值的监督法则 TD(1) 误差升至 ${errMC.toFixed(3)}（当前所选 TD(${lam.toFixed(1)}) 误差为 ${errCur.toFixed(3)}）。样本越稀缺，相邻状态借力自举相对于终局直算的精度优势越醒目。`;
+  }
+
+  document.getElementById("wk-resample").addEventListener("click",()=>{seed=(seed*29+17)%9973;render();});
+  [nEl,lamEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("wk-reset").addEventListener("click",()=>{seed=108;nEl.value=10;lamEl.value=0;render();});
+  render();
+})();</script>
+
+<p>原刊图 3 与图 5 刊出的实验曲线当时让不少奉监督学习为圭臬的学者吃了一惊：不管只过一遍数据还是反复批处理训练到完全收敛，<strong>所有 λ ＜ 1 的时序差分方法在真实测试集上的误差全都比 λ ＝ 1 的威德罗—霍夫监督学习更低；而在反复批处理收敛的极限下，最极端的纯自举 TD(0) 竟然每一次都拿下了全场最低误差冠军。</strong>为什么“拿猜测教猜测”在同一批有限数据上反而赢过了“只看铁打终局真值”？答案藏在一道两行就能算清的小谜题里。</p>
+<p>除了收敛终点更准，原刊第 22 页图 3 那组“误差随学习步长 α 变化的 U 形曲线”还亮出了工程调参时同样诱人的另一份红利：对步长选择的宽容度。在单遍在线学习实验里，当实验员把步长 α 从 0.05 慢慢调大到 0.3 以上时，苦等终局的 λ ＝ 1（威德罗—霍夫法则）误差曲线像脱缰野马一样陡峭上扬——因为一趟随机游走动辄左右摇摆十几步，终局那一个 0 或 1 裹挟着沿途所有步伐累积的随机涨落，步长稍大一点就会把中间几个格子的权重震得东倒西歪；反观 λ ＝ 0 和 λ ＝ 0.3 的时序差分曲线，底部宽阔平坦，不仅谷底误差比监督学习低了一大截，而且能稳稳承受两倍以上的激进步长而不发散。在既没工夫精调超参数、又必须在几十次尝试内快速适应环境的机器人在线控制里，这份宽阔的稳定窗口往往比渐近极限还要救命。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>只走过一回 A，凭什么不猜零</h2>
+<p>为了把第四节那个反直觉的现象完全剥开，我们顺着原刊第 27 页“确定性等价”的思想（后来萨顿与巴托在教材第六章把它凝练成了著名的 A—B 双状态算例），摆八条极简的历史记录到桌面上请你裁决：</p>
+<p>假设世界上只有甲、乙两个房间，门外连着 0 分或 1 分的出口。你手里总共只有八局真实录像：第 1 局从甲房间走进乙房间，接着从乙房间走出了 0 分出口（记作：甲 → 乙 → 0）；随后的第 2 局到第 7 局全都直接从乙房间出发，连续六回走出了 1 分出口（六次：乙 → 1）；最后一局第 8 局也从乙房间出发，走出了 0 分出口（一次：乙 → 0）。</p>
+<p>现在大家对“乙房间值多少分”毫无争议：乙房间前后一共经历了八次出发，六次得 1、两次得 0，胜率清清楚楚是 6/8 ＝ 0.75。争执不下的焦点在于：<strong>只出现过唯一一次的“甲房间”，你猜它的期望得分 V(甲) 应该是多少？</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 650 208" role="img" aria-label="八条有限样本轨迹下监督学习TD(1)与时序差分TD(0)对状态甲的不同估值逻辑">
+  <rect x="20" y="18" width="212" height="172" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="126" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">全部 8 条观测样本</text>
+  <text x="40" y="74" font-size="12" fill="#b45521" font-weight="700">第 1 局：甲 → 乙 → 0</text>
+  <text x="40" y="104" font-size="12" fill="#22303a">第 2–7 局：乙 → 1（共 6 次）</text>
+  <text x="40" y="132" font-size="12" fill="#22303a">第 8 局：乙 → 0（共 1 次）</text>
+  <text x="126" y="168" text-anchor="middle" font-size="11" fill="#6b6875">双方共识：V(乙) ＝ 6/8 ＝ 0.75</text>
+
+  <rect x="248" y="18" width="182" height="172" rx="9" fill="#fdf6ec" stroke="#b45521"/>
+  <text x="339" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">监督学习 / TD(1) 的账</text>
+  <text x="339" y="76" text-anchor="middle" font-size="12" fill="#5a4535">只认亲眼见过的终局回报：</text>
+  <text x="339" y="100" text-anchor="middle" font-size="12" fill="#5a4535">路过甲的那唯一一局得 0</text>
+  <rect x="276" y="122" width="126" height="44" rx="7" fill="#fff" stroke="#b45521" stroke-width="1.6"/>
+  <text x="339" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#b45521">V(甲) ＝ 0.00</text>
+
+  <rect x="446" y="18" width="184" height="172" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.6"/>
+  <text x="538" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">时序差分 TD(0) 的账</text>
+  <text x="538" y="76" text-anchor="middle" font-size="12" fill="#3e394a">先拼出经验马尔可夫链：</text>
+  <text x="538" y="100" text-anchor="middle" font-size="12" fill="#3e394a">甲 100% 进乙，乙有 75% 得 1</text>
+  <rect x="475" y="122" width="126" height="44" rx="7" fill="#4a3d63"/>
+  <text x="538" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">V(甲) ＝ 0.75</text>
+</svg></div><figcaption>图 5　有限样本下两种“最优”标准的分道扬镳。TD(1) 最小化训练集历史终局的回放平方差，TD(0) 则精确给出经验极大似然马尔可夫链的解析解。</figcaption></figure>
+<p>如果你按监督学习 TD(1) 的逻辑办事：历史上一共只有第 1 局路过甲房间，那一局最后的真实结局是 0 分；要让历史样本上的平方误差最小，V(甲) 只能老老实实填 0.00。可任何一个神志清醒的人看着这八条记录都会摇头：甲房间明明百分之百通向乙房间，第 1 局之所以最后拿了 0 分，纯粹是因为进了乙房间之后手气背、撞上了乙房间那四分之一的坏运气；既然其他七局已经反复证明乙房间本身有四分之三的好胜率，甲房间借着乙房间的光，真实胜率理应也是 0.75 才对。</p>
+<p>这一下就把窗户纸完全捅亮了。TD(0) 之所以在第四节的十条随机游走里赢过监督学习，并不是因为它会什么未卜先知的玄学，而是因为它把八条零散轨迹在中间状态“乙”处焊接成了一张连通的因果交通网。路过甲的那一条孤零零的样本，不必独自承受乙房间后面抛硬币的随机霉运，而是免费共享了另外七条轨迹替乙房间攒下的统计精度。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>线性收敛定理与非马尔可夫陷阱</h2>
+<p>萨顿在原刊第五节（第 25–34 页）用两道漂亮的数学定理，替刚才这份直觉立下了严格的理论地基。他考虑更一般的线性函数逼近情形——每个状态 i 用一组特征向量 xᵢ 表示，预测值写成线性内积 P(xᵢ) ＝ wᵀxᵢ：</p>
+<p>第一道定理针对在线源源不断涌入的真实马尔可夫链数据：只要各状态特征向量线性无关、步长 α 按标准随机逼近速度缓慢减小，线性 TD(0) 的权重期望值必定渐近收敛到真实马尔可夫过程的精确理论预测值（四年后彼得·达扬进一步补齐了以概率 1 几乎必然收敛的严格证明）。证明的关键一招，是证明决定步间传递的矩阵 (I － Q)（其中 Q 是吸收态之前的子转移矩阵）全部特征值的实部都严格为正，因此每一次拿下一拍估计往回拉一把，在期望意义上都是一记稳定的收缩牵引。</p>
+<p>第二道定理则专门解释有限训练集的奇迹：当同一批有限历史轨迹被反复喂给学习器直至权重不再变动时，<strong>线性 TD(0) 收敛到的不动点，恰好等于“先拿这批数据算出极大似然马尔可夫状态转移矩阵、再拿贝尔曼方程精确求解出的预测值”（即控制论里的确定性等价解）</strong>。你压根没有花内存去存一张 N×N 的状态转移概率表，也没有调过一次矩阵求逆子程序，仅仅靠着每一步简单的 (Pₜ₊₁ － Pₜ) 标量加减法，算法自己就隐式走到了极大似然模型的最优解上。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="真实马尔可夫状态与隐藏历史的非马尔可夫混叠状态下TD(0)与TD(1)的胜负反转">
+  <rect x="20" y="18" width="292" height="166" rx="9" fill="#f2eff7" stroke="#4a3d63"/>
+  <text x="166" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">满足马尔可夫性（当前观测即完整状态）</text>
+  <circle cx="72" cy="108" r="18" fill="#fff" stroke="#4a3d63"/><text x="72" y="113" text-anchor="middle" font-size="12">甲</text>
+  <circle cx="158" cy="108" r="20" fill="#4a3d63"/><text x="158" y="113" text-anchor="middle" font-size="12" fill="#fff">乙</text>
+  <rect x="236" y="70" width="38" height="28" rx="5" fill="#fff" stroke="#4a3d63"/><text x="255" y="89" text-anchor="middle" font-size="11.5">1 (75%)</text>
+  <rect x="236" y="118" width="38" height="28" rx="5" fill="#fff" stroke="#8a8496"/><text x="255" y="137" text-anchor="middle" font-size="11.5">0 (25%)</text>
+  <line x1="90" y1="108" x2="138" y2="108" stroke="#4a3d63" stroke-width="2"/>
+  <line x1="178" y1="102" x2="236" y2="84" stroke="#4a3d63" stroke-width="2"/>
+  <line x1="178" y1="114" x2="236" y2="132" stroke="#8a8496" stroke-width="1.6"/>
+  <text x="166" y="168" text-anchor="middle" font-size="11" fill="#4a3d63">无论从哪进乙，未来分布相同 → TD(0) 完胜</text>
+
+  <rect x="338" y="18" width="292" height="166" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">违背马尔可夫性（传感器漏看历史来向）</text>
+  <circle cx="384" cy="84" r="16" fill="#fff" stroke="#b45521"/><text x="384" y="89" text-anchor="middle" font-size="11.5">甲</text>
+  <circle cx="384" cy="134" r="16" fill="#fff" stroke="#5a6268"/><text x="384" y="139" text-anchor="middle" font-size="11.5">丙</text>
+  <ellipse cx="476" cy="109" rx="28" ry="38" fill="#fbe7d0" stroke="#b45521" stroke-dasharray="4 3"/>
+  <text x="476" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">混叠“乙”</text>
+  <text x="476" y="122" text-anchor="middle" font-size="9.5" fill="#7a4c2a">外观相同</text>
+  <rect x="558" y="70" width="44" height="28" rx="5" fill="#fff" stroke="#5a6268"/><text x="580" y="89" text-anchor="middle" font-size="11">必去 0</text>
+  <rect x="558" y="118" width="44" height="28" rx="5" fill="#fff" stroke="#4a3d63"/><text x="580" y="137" text-anchor="middle" font-size="11">必去 1</text>
+  <path d="M400 84 L558 84" stroke="#b45521" stroke-width="2" stroke-dasharray="3 2"/>
+  <path d="M400 134 L558 134" stroke="#5a6268" stroke-width="2"/>
+  <text x="484" y="168" text-anchor="middle" font-size="11" fill="#b45521">由甲穿乙必得 0，TD(0) 误信混合均值 0.75 而翻车</text>
+</svg></div><figcaption>图 6　自举法赖以成立的马尔可夫分界线。一旦观测特征丢失了影响未来的关键历史（右侧状态混叠），苦等真实终局的 TD(1) 反而比盲目自举的 TD(0) 更诚实。</figcaption></figure>
+<p>不过，一位清醒的读者看到这里一定会反过来追问：世上哪有包赚不赔的买卖？TD(0) 在图 5 里赢得那么漂亮，它押上的赌注到底是什么？答案立刻把我们带回了第一卷贝尔曼动态规划留下的那道思考题——<strong>它押的是你定义的“状态乙”真正满足马尔可夫性质（无后效性）</strong>。请看图 6 右边这个精心设计的反例：假如“乙”其实是一座十字路口立交桥，但你的机器人只装了一只朝天看的窄视角相机，分不清自己是从北边“甲路”开上桥的（桥上护栏规定北来车只能直行开往 0 分死胡同），还是从西边“丙路”开上桥的（西来车只能右转开往 1 分出口）。在这副残缺的瞎眼状态表征底下，凡是从甲开进乙的轨迹百分之百注定拿 0 分。此时只信终局真值的监督学习 TD(1) 给出 V(甲) ＝ 0 反而是对的，而自作聪明去借用“乙路口平均胜率 0.75”的 TD(0) 却一脚踩进了状态混叠（State Aliasing）的陷阱。记牢这条边界：状态表征越接近完整的马尔可夫状态，λ 越该往 0 靠；状态表征漏掉的隐历史越多，λ 越该往 1 退让。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>偏差方差跷跷板与半梯度的代价</h2>
+<p>就算环境严格满足马尔可夫性质，在实际在线训练的前几百局里，经验丰富的工程师也往往不会把 λ 死死钉在 0.0，而是更偏爱 0.6 到 0.8 之间的某个中间档位。这背后藏着机器学习里最经典的一架<strong>偏差—方差跷跷板（Bias–Variance Trade-off）</strong>，外加两笔关乎收敛生死的理论细账。</p>
+<p>先看跷跷板的两头：在一局漫长的三十步随机过程刚开始训练时，终点前头那二十九个格子的初始估值 P₂, P₃, … 全是胡乱填的初值（比如一律填 0.5）。TD(0) 每一步只往前看一格，如果终点 G 在第 30 格，第 1 局走完它只能把终点隔壁的第 29 格改对一点点，第 2 局才能传到第 28 格——信息像蜗牛爬楼梯一样一格一格往回挪，早期带着明显的初始化偏差（Bias），好处是单步随机抛硬币的方差（Variance）极小；另一头的 TD(1) 一步登天直接拿终局真值 z 更新沿途所有格子，偏差严格为零，可代价是把三十次独立抛硬币攒下的巨大随机噪声全砸在了第 1 格头上。取一个适中的 λ（比如 0.7），恰好既让远方的终局信号一口气往前传上七八格，又把十步开外的纯随机涨落温和地滤掉了。</p>
+
+<figure class="lab" id="lab-bv">
+<div class="opts">
+  <label>单局平均步数长度 T<strong id="bv-t-val">16</strong><input id="bv-t" aria-label="单局平均步数" type="range" min="4" max="32" step="2" value="16"></label>
+  <label>状态非马尔可夫混叠度 η<strong id="bv-al-val">0.10</strong><input id="bv-al" aria-label="非马尔可夫混叠度" type="range" min="0.00" max="0.80" step="0.05" value="0.10"></label>
+</div>
+<div class="vis" id="bv-vis"></div>
+<output id="bv-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bv-reset">还原</button>
+<figcaption>图 7　有限训练轮次下预测总误差（实线）分解为自举偏差项（橙虚线）与长程累积方差项（灰点线）。拉长局深 T 或调高状态混叠度 η，观察最优谷底 λ* 的左右迁徙。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("bv-t"),alEl=document.getElementById("bv-al");
+  const tV=document.getElementById("bv-t-val"),alV=document.getElementById("bv-al-val");
+  const vis=document.getElementById("bv-vis"),out=document.getElementById("bv-out");
+
+  function components(lam,T,al){
+    const aliasBias = al*0.36*(1-lam)*(1-lam);
+    const initBias  = (T/34)*0.11*Math.pow(1-lam,2.2);
+    const bias = aliasBias + initBias;
+    const variance = 0.03 + (T/28)*0.24*Math.pow(lam,1.75);
+    const tot = Math.sqrt(bias*bias + variance*variance);
+    return {bias,variance,tot};
+  }
+
+  function render(){
+    const T=+tEl.value,al=+alEl.value;
+    tV.textContent=T;alV.textContent=al.toFixed(2);
+
+    const x0=56,x1=616,y0=28,y1=176;
+    const sx=l=>x0+l*(x1-x0);
+    const ptsB=[],ptsV=[],ptsT=[];
+    let bestL=0,bestE=99;
+    const samples=[];
+    for(let i=0;i<=20;i++){
+      const l=i/20;
+      const c=components(l,T,al);
+      samples.push({l,...c});
+      if(c.tot<bestE){bestE=c.tot;bestL=l;}
+    }
+    const ymax=Math.max(0.28,...samples.map(s=>s.tot))*1.12;
+    const sy=v=>y1-(v/ymax)*(y1-y0);
+
+    samples.forEach(s=>{
+      ptsB.push(`${sx(s.l).toFixed(1)},${sy(s.bias).toFixed(1)}`);
+      ptsV.push(`${sx(s.l).toFixed(1)},${sy(s.variance).toFixed(1)}`);
+      ptsT.push(`${sx(s.l).toFixed(1)},${sy(s.tot).toFixed(1)}`);
+    });
+
+    let grid="";
+    [0,0.2,0.4,0.6,0.8,1.0].forEach(l=>{
+      grid+=`<text x="${sx(l).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">λ=${l.toFixed(1)}</text>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 208" role="img" aria-label="预测偏差、方差与总误差随λ变化的U形权衡曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(ymax*0.5).toFixed(1)}" x2="${x1}" y2="${sy(ymax*0.5).toFixed(1)}" stroke="#eeeaf2"/>
+      ${grid}
+      <polyline points="${ptsB.join(" ")}" fill="none" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${ptsV.join(" ")}" fill="none" stroke="#8e8999" stroke-width="2" stroke-dasharray="2 3"/>
+      <polyline points="${ptsT.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="3"/>
+      <circle cx="${sx(bestL).toFixed(1)}" cy="${sy(bestE).toFixed(1)}" r="5.5" fill="#b45521"/>
+      <text x="${sx(bestL).toFixed(1)}" y="${sy(bestE)-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">最优 λ* ≈ ${bestL.toFixed(2)}</text>
+      <line x1="252" y1="15" x2="276" y2="15" stroke="#4a3d63" stroke-width="3"/><text x="281" y="19" font-size="11" fill="#4a3d63">综合预测误差</text>
+      <line x1="382" y1="15" x2="406" y2="15" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/><text x="411" y="19" font-size="11" fill="#b45521">自举＋混叠偏差</text>
+      <line x1="518" y1="15" x2="542" y2="15" stroke="#8e8999" stroke-width="2" stroke-dasharray="2 3"/><text x="547" y="19" font-size="11" fill="#6b6875">轨迹累积方差</text>
+    </svg>`;
+
+    out.textContent=`局深 T ＝ ${T} 步、状态混叠度 η ＝ ${al.toFixed(2)} 时：综合误差谷底落在 λ* ≈ ${bestL.toFixed(2)}。${al>0.45?"由于当前传感器严重漏看历史状态，盲目自举会引入顽固混叠偏差，迫使最优 λ* 大幅右移靠近蒙特卡洛端；":"当状态接近马尔可夫完备且轨迹较长时，压制多步随机方差成为首要矛盾，偏小的 λ* 明显占优。"}`;
+  }
+
+  [tEl,alEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("bv-reset").addEventListener("click",()=>{tEl.value=16;alEl.value=0.10;render();});
+  render();
+})();</script>
+
+<p>读萨顿这篇论文，还得在心里记下一道日后掀起滔天巨浪的微积分细节：请再看一眼 TD(0) 的更新项 α · (P(xₜ₊₁, w) － P(xₜ, w)) · ∇w P(xₜ, w)。假如它真是针对平方误差 ½(Pₜ₊₁ － Pₜ)² 做的严格梯度下降，按链式法则求导，括号外头本来应该乘上（∇w Pₜ － ∇w Pₜ₊₁）两项之差才对；要是真把两项都留着，那就相当于既逼着“今天向明天看齐”，又允许“把明天的正确目标往回拽去迁就今天的错猜”，两个状态一唱一和随便挑个常数就躺平了。萨顿刻意<strong>冻结了目标项 Pₜ₊₁ 对权重的导数，只顺着当前预测 ∇w Pₜ 的方向单向追赶</strong>——后世把这种非对称求导称作“半梯度”（Semi-gradient）。在线性同策略采样底下，萨顿和齐齐克利斯（John Tsitsiklis）证明半梯度照样稳稳收敛；可一旦日后同时遇上自举（本篇）、离策略采样（下一篇 Q-learning）与非线性深度网络（第六篇 DQN）这三件事凑在一起——也就是萨顿后来警告的“死亡三角”（Deadly Triad）——半梯度缺乏真实势函数保底的软肋就会暴露出来，逼着后人发明目标网络冻结与经验回放去重新按住它。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从跳棋程序到中脑多巴胺脉冲</h2>
+<p>任何伟大的科学思想都不是从石头缝里凭空蹦出来的。萨顿在原刊第三节非常厚道地追溯了时序差分的两条源流：一条在早期人工智能，一九五九年亚瑟·塞缪尔（Arthur Samuel）在 IBM 704 电子管计算机上写出了击败人类州冠军的西洋跳棋程序，核心窍门就是每走一步都拿“往后多搜几步算出的盘面分”回头修正“当前盘面评估分”；另一条在动物心理学，巴甫洛夫早年发现狗在学会“亮灯 → 给肉”之后，要是再在亮灯前添一道“摇铃 → 亮灯”，哪怕摇铃后面从来没给过半块真肉，光靠“亮灯”这个已经被赋予了预期价值的次级信号，就足以把“摇铃”也训出流口水的条件反射（二级条件反射）。</p>
+<p>其实在萨顿写下这篇论文前不久，他与导师安德鲁·巴托（Andrew Barto）正是为了修补动物学习心理学里统治地位的雷斯科拉—瓦格纳模型（Rescorla–Wagner Model, 1972），才一步步摸到了时序差分的门道。雷斯科拉和瓦格纳曾漂亮地解释了动物实验里的“阻断效应”：假如老鼠先学会了“亮灯必有食物”，你再把“摇铃＋亮灯”同时打开喂食，老鼠对铃声居然半点反应也学不出来——因为亮灯已经把食物预期填满了，误差为零，铃声分不到半点功劳。可旧模型把每一次试验当成不分先后的一整包静态刺激，解释不了为什么“摇铃比亮灯早响两秒”就能打破阻断、反而让铃声抢走亮灯的预测权。萨顿把静态的“每次试验一算账”切成实时流淌的毫秒级时间片，让早响两秒的铃声去预测“两秒后亮灯带来的价值跃升”，一下子把时间先后次序和二级条件反射全盘打通了。</p>
+<p>但谁也没想到，这篇计算机论文发表仅仅九年之后，竟在哺乳动物大脑最深处找到了活生生的细胞级对应物。一九九七年，剑桥神经科学家沃尔夫拉姆·舒尔茨（Wolfram Schultz）与彼得·达扬、里德·蒙塔古（Read Montague）在《科学》杂志联名发表了一篇传世研究。他们用微电极记录清醒猕猴中脑腹侧被盖区（VTA）多巴胺神经元的放电脉冲——过去大众科普总爱把多巴胺俗称为“快乐分子”，好像吃到甜果汁它就会一直响；可舒尔茨记录到的三条脉冲带（图 8），却跟“快乐本身”对不上号，反而跟萨顿的时序差分误差 δₜ ＝ rₜ₊₁ ＋ γV(sₜ₊₁) － V(sₜ) 分毫不差地严密咬合：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 220" role="img" aria-label="舒尔茨1997年多巴胺神经元三阶段放电记录与时序差分预测误差δt的精确对应">
+  <g font-size="11.5" fill="#22303a">
+    <rect x="20" y="16" width="610" height="56" rx="7" fill="#f7f5ee" stroke="#dedbd2"/>
+    <text x="36" y="40" font-weight="700" fill="#4a3d63">初学前：无预警直接滴入果汁</text>
+    <text x="36" y="59" font-size="10.5" fill="#6b6875">δ ＝ r(1) ＋ 0 － V(0) ＝ ＋1（意外之喜）</text>
+    <line x1="270" y1="54" x2="606" y2="54" stroke="#b9b4c4"/>
+    <path d="M290 42v12 M324 42v12 M360 42v12 M412 42v12 M468 24v30 M474 24v30 M480 24v30 M486 24v30 M492 24v30 M498 26v28 M506 34v20 M544 42v12 M584 42v12" stroke="#b45521" stroke-width="2"/>
+    <text x="484" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">滴果汁时刻爆发</text>
+
+    <rect x="20" y="82" width="610" height="56" rx="7" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="36" y="106" font-weight="700" fill="#4a3d63">学会后：先闪提示灯，两秒后准时滴果汁</text>
+    <text x="36" y="125" font-size="10.5" fill="#5e596b">亮灯刻 V 跳升（δ＞0）；果汁刻 r(1) － V(1) ＝ 0</text>
+    <line x1="270" y1="120" x2="606" y2="120" stroke="#b9b4c4"/>
+    <path d="M290 108v12 M334 90v30 M340 90v30 M346 90v30 M352 90v30 M358 92v28 M392 108v12 M432 108v12 M474 108v12 M496 108v12 M538 108v12 M582 108v12" stroke="#4a3d63" stroke-width="2"/>
+    <text x="346" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#4a3d63">脉冲前移至亮灯刻</text>
+    <text x="486" y="101" text-anchor="middle" font-size="10" fill="#6b6875">真喝到果汁却静默</text>
+
+    <rect x="20" y="148" width="610" height="56" rx="7" fill="#fdf6ec" stroke="#b45521"/>
+    <text x="36" y="172" font-weight="700" fill="#b45521">爽约试探：闪了提示灯，到点却扣下果汁不给</text>
+    <text x="36" y="191" font-size="10.5" fill="#7a4c2a">原定滴果汁刻 δ ＝ r(0) ＋ 0 － V(1) ＝ －1（预期落空）</text>
+    <line x1="270" y1="186" x2="606" y2="186" stroke="#c8b7a6"/>
+    <path d="M290 174v12 M334 156v30 M340 156v30 M346 156v30 M352 158v28 M392 174v12 M430 174v12 M554 174v12 M588 174v12" stroke="#b45521" stroke-width="2"/>
+    <rect x="462" y="168" width="62" height="22" fill="rgba(180,85,33,.12)"/>
+    <text x="493" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">基线放电突然凹陷停摆</text>
+  </g>
+</svg></div><figcaption>图 8　中脑多巴胺神经元编码时序差分误差 δₜ 的三联证据（按 Schultz 等 1997 重绘）。神经元广播的并非奖赏本身，而是“新估值加即时奖赏”减去“上一刻旧预期”的惊喜差。</figcaption>
+</figure>
+<p>你看图 8 中间那一行有多神奇：当猴子已经学会“灯一亮两秒后必有果汁”之后，果汁真流进嘴里的那一刻，多巴胺神经元竟然波澜不惊地保持基线静默。因为那一刻的真实奖赏 r ＝ 1 早在两秒前就已经被预期 V ＝ 1 提前计入账面了，δ ＝ 1 － 1 ＝ 0，毫无新信息可言；而爆发脉冲的时刻，整整齐齐地前移到了两秒前“提示灯突然亮起”的那一瞬间（因为灯亮前一刻猴子毫无防备 V ＝ 0，灯亮瞬间新状态估值跃升为 1，δ ＝ ＋1）。更绝的是第三行：灯亮了，可实验员坏心眼地把果汁管掐断了——在原本该滴果汁的那一秒钟，多巴胺神经元连平时每秒钟慢悠悠的自发背景脉冲都突然掐断，砸出一道深深的负向凹坑（δ ＝ 0 － 1 ＝ －1）。计算机科学家在纸上为了省内存、降方差推出来的差分算式，原来早在几亿年的脊椎动物演化里被大自然刻进了纹状体突触可塑性的总开关。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>三种序贯预测法则的全面对账</h2>
+<p>走到这里，我们可以把整篇论文横跨的整条 TD(λ) 光谱收拢进一张干净的对账表里，方便你在面对不同机器人感知与控制任务时按图索骥：</p>
+<figure><div class="wrap"><table>
+  <tr><td>序贯预测法则</td><td>更新触发时机与内存开销</td><td>有限样本反复训练的不动点</td><td>偏差与方差脾气</td><td>最怕遇到的逆风局</td></tr>
+  <tr><td>终局监督／蒙特卡洛 TD(1)</td><td>无需存历史画面，靠不衰减资格迹 eₜ 在线记账（离线等价 Widrow–Hoff）</td><td>最小化训练集历史轨迹对终局真值 z 的经验均方误差</td><td>零自举偏差，但累加全轨迹随机噪声，高方差</td><td>局深极长或永不终止的连续巡航任务（方差爆炸）</td></tr>
+  <tr><td>单步纯自举 TD(0)</td><td>每迈一步当场拿 Pₜ₊₁ － Pₜ 结清，无需资格迹</td><td>等价于经验极大似然马尔可夫模型上的精确贝尔曼解</td><td>极低方差，早期带初值自举偏差，数据利用率高</td><td>严重部分可观／状态混叠（违背马尔可夫假设）</td></tr>
+  <tr><td>多步折中迹 TD(λ)（0＜λ＜1）</td><td>每步以 λ 指数衰减资格迹，单向量常数内存</td><td>内插于极大似然模型解与经验终局拟合之间</td><td>兼顾奖励快速前传与远端噪声截断，在线收敛常最快</td><td>离策略大幅偏离时需额外做重要性采样截断修正</td></tr>
+</table></div><figcaption>图 9　从 TD(0) 到 TD(1) 的统一方法论光谱。参数 λ 实质上是一枚调节“相信马尔可夫中间状态结构”与“只信完整样本终局”之间的连续旋钮。</figcaption></figure>
+<p>看着图 9，你会明白萨顿一九八八年这篇论文真正的历史功绩，并不只是发明了某一个孤立的算法，而是把原本水火不容的两大阵营——一边是只认终局监督标签的统计学习派，另一边是依赖转移模型的贝尔曼动态规划派——用同一个连续参数 λ 自然地统一在了同一行资格迹递推式底下。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从预测走向控制：TD 误差的三次变身</h2>
+<p>细心的读者大概已经留意到了：萨顿一九八八年这篇论文从头到尾都在讲“被动预测”（比如看着天气变化猜下不下雨、看着醉汉随机游走猜往哪头撞墙），里头连一个主动选动作的控制变量 a 都没有。可为什么所有讲机器人动作控制与强化学习的书，都要把它尊为第一块奠基石？因为只要手头有了 δₜ ＝ rₜ₊₁ ＋ γV(sₜ₊₁) － V(sₜ) 这把能当场打分的尺子，“控制未来”无非是让这把尺子做三次顺理成章的变身：</p>
+<p>第一次变身发生在仅仅一年之后（下一篇要读的沃特金斯 Q-learning）：既然能给“处于某状态有多好”估一个 V(s)，为什么不直接给“在某状态使出某个具体动作有多好”估一个 Q(s, a)，然后把下一拍的自举目标换成下一状态所有可选动作里的最高分 max Q(s', a')？这一换，被动看客当场变成了能主动挑最优出路的控制家。</p>
+<p>其实还没等复杂的动作价值变体普及，单靠原汁原味的 TD(λ) 状态预测，就已经在四年后的一九九二年酿出了人工智能史上第一次令人类棋坛震动的奇迹。IBM 研究院的杰拉尔德·特索罗（Gerald Tesauro）写出了著名的西洋双陆棋程序 TD-Gammon：他只搭了一个再普通不过的多层感知机去预测当前棋盘局面的获胜概率，没喂一局人类大师棋谱，也没写一行专家开局规则，纯粹让程序自己跟自己掷骰子下几十万盘，每走一步就按萨顿这篇论文里的 TD(0.7) 资格迹公式更新网络权重。因为双陆棋每次掷骰子有二十一种随机点数组合，传统深层博弈树搜索根本搜不动；可 TD(λ) 硬是在充满骰子噪声的漫长棋局里把盘面直觉磨了出来，不仅一举追平并击败了当时的世界人类顶尖高手，甚至独立发明出了好几种被传统棋书斥为“臭棋”、事后却被大师们心悦诚服收入新教科书的反常规开局下法。有趣的是，后人复盘为什么非线性神经网络在双陆棋上没被半梯度搞崩，发现恰恰是那两颗随机筛子救了场：每一次掷筛子都逼着棋局跳进五花八门的非对称盘面，天然替学习器完成了充分的状态探索与平滑正则，避免网络在某一条死胡同轨迹上钻牛角尖。</p>
+<p>第二次变身发生在策略梯度与现代双足／人形机器人控制里（第三篇 REINFORCE 的直系后代 PPO 算法）。今天所有在碎石坡上稳健奔跑的足式机器人，在显卡里做强化学习训练时，核心都在跑约翰·舒尔曼（John Schulman）提出的“广义优势估计”（GAE）：一个动作到底比平时平均水平好多少，算的就是一串带 γλ 指数衰减权重的时序差分误差之和 ∑ (γλ)ᵏ δₜ₊ₖ——连符号 λ 都原封不动继承自萨顿一九八八年的资格迹。</p>
+<p>第三次变身则一路延伸到了本卷压轴的世界模型 DreamerV3：当机器人在潜在表征空间里一口气往前“脑补想象”十五步未来轨迹时，十五步之外还没想到的漫长远景怎么办？依然是用一个靠 TD(λ) 训出来的价值网络在第十五步末端稳稳接住自举，既免去了无穷步想象的算力无底洞，又保住了长远眼界。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>第三卷开篇路标：经验怎样长成想象</h2>
+<p>前两卷里，我们已经看清了反馈控制器怎样稳定已知方程（第一卷），也看清了柔顺身体与外周感官怎样替大脑省掉冤枉算力（第二卷）。从这一篇开始，我们正式迈进第三卷《从经验学习与想象未来》——当物理环境既没有现成的微分方程，单靠被动身体也兜不住长程任务时，智能体该怎样从一口一口吃进来的交互经验里自己长出预测力与决策力？</p>
+<p>整卷十篇论文恰好排成了一条步步升级的攀登阶梯：萨顿本篇的时序差分先立下了“不等终局、相邻自举”的预测底座；沃特金斯与达扬的 Q-learning 把探索时的胡乱试探与想学的最优贪心策略解了绑；威廉姆斯的 REINFORCE 绕开不可微的环境物理，直接顺着动作对数概率爬坡；接着萨顿的 Dyna 架构第一次把“从真实经验里学世界模型”和“在脑海模拟经验里做规划”接进了同一个闭环；罗斯等人的 DAgger 点破了模仿专家时状态分布漂移的平方陷阱；DQN 与 AlphaGo Zero 用深度网络、经验回放与蒙特卡洛树搜索把这套经典武器推上了超越人类棋手的巅峰；而卷末的 World Models、V-JEPA 2 与 DreamerV3 则把全部线索收拢向具身智能的终极梦想——先从海量感官与动作经验里炼出一座紧凑的潜在世界模型，再在自己的想象空间里排演千万次未来，然后睁开眼睛，在真实世界里一击即中。</p>
+
+<details><summary>终点奖励还没出现时，究竟是什么新信息让时序差分学习器有资格提前修改早先的判断？</summary><p>是智能体迈入的下一个中间状态所携带的新特征。只要新状态使当前模型算出的后续预期价值 P(t+1)（加上刚收到的即时奖赏）偏离了上一刻给出的旧预测 P(t)，这个非零的相邻预测跳变 δt 本身就注入了关于环境演化走向的新证据，无须苦等终局揭晓即可立即向上一状态回传修正信号。</p></details>
+<details><summary>在同一批有限的随机游走样本上反复训练，为什么“拿猜测教猜测”的 TD(0) 反而比“只信真实终局结果”的监督学习 TD(1) 预测误差更小？</summary><p>TD(1) 只将每条轨迹的起点与该趟碰巧出现的终局直接配对，早段状态不得不独自承受后半程随机游走带来的偶然涨落；而 TD(0) 利用中间状态的马尔可夫性质，将不同轨迹在公共中间节点处拼接起来，隐式求解出整批数据对应的极大似然马尔可夫转移模型解析值，使所有途经同一中间节点的前序状态共享下游积累的全部样本统计量。</p></details>
+<details><summary>在什么情况下盲目使用 λ ＝ 0 的纯单步自举反而会输给 λ ＝ 1 的蒙特卡洛终局更新？</summary><p>当智能体的状态表征存在严重的“非马尔可夫混叠”（部分可观测）时。如果两条历史来向截然不同、注定通往相反终局的轨迹在中间某步呈现出完全相同的传感器外观，TD(0) 会错误地用该混叠外观的平均下游价值去误导前序状态，而直接核对真实终局回报的 TD(1) 则不受中间状态混叠的欺骗。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1007/BF00115009" target="_blank" rel="noopener">Learning to Predict by the Methods of Temporal Differences</a>　Richard S. Sutton · Machine Learning, Vol. 3, No. 1, pp. 9–44 · August 1988</p>
+<p>原文行文清澈平实，是强化学习领域最值得逐页细读的奠基文献：第 1–2 节（第 9–16 页）通过星期六天气预测案例对比传统监督法则与时序差分思想，并推导出 TD(1) 资格迹在线更新与 Widrow–Hoff 法则的严格代数等价性；第 3 节（第 16–19 页）引入指数衰减资格迹构成完整的 TD(λ) 算法族，梳理塞缪尔跳棋与动物二级条件反射源流；第 4 节（第 19–25 页，图 2–5）在有界随机游走基准上展示了 λ＜1 全面优于监督学习的实证曲线；第 5 节与附录（第 25–42 页）则给出了线性 TD(0) 的渐近收敛证明及有限样本批处理收敛至极大似然马尔可夫估计的定理。</p>
+<p>读完本篇后，建议紧接着阅读本卷下一篇沃特金斯与达扬（1992）将时序差分推广至离策略最优控制的 <em>Q-learning</em>，以及舒尔茨、达扬与蒙塔古（1997）在 <em>Science</em> 发表的中脑多巴胺神经元编码时序差分误差的神经科学经典。</p>
+<p class="note">文中的晚高峰五段通勤耗时、随机游走重采样曲线及偏差方差分解函数均为便于直观推演与心算而设，原刊天气预测例子、七状态随机游走真值与两大收敛定理均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

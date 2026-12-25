@@ -1,0 +1,686 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-1 · 照亮整面屏幕却一声不吭，猫的视觉皮层到底在等什么？ · Visual Cortex Receptive Fields</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr)}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round">
+    <ellipse cx="145" cy="136" rx="74" ry="52" stroke-dasharray="5 4" opacity=".6"/>
+    <g transform="rotate(-32 145 136)">
+      <rect x="128" y="66" width="34" height="140" rx="10" fill="rgba(255,228,175,.2)" stroke="#ffe4af" stroke-width="2.2"/>
+      <text x="145" y="106" text-anchor="middle" font-size="16" fill="#ffe4af" stroke="none">+</text>
+      <text x="145" y="142" text-anchor="middle" font-size="16" fill="#ffe4af" stroke="none">+</text>
+      <text x="145" y="178" text-anchor="middle" font-size="16" fill="#ffe4af" stroke="none">+</text>
+      <text x="108" y="124" text-anchor="middle" font-size="16" fill="#f3efe4" stroke="none" opacity=".75">−</text>
+      <text x="108" y="160" text-anchor="middle" font-size="16" fill="#f3efe4" stroke="none" opacity=".75">−</text>
+      <text x="182" y="124" text-anchor="middle" font-size="16" fill="#f3efe4" stroke="none" opacity=".75">−</text>
+      <text x="182" y="160" text-anchor="middle" font-size="16" fill="#f3efe4" stroke="none" opacity=".75">−</text>
+      <line x1="145" y1="48" x2="145" y2="224" stroke="#fff" stroke-width="4" opacity=".92"/>
+    </g>
+    <g stroke="#ffe4af" stroke-width="1.8" opacity=".9">
+      <line x1="232" y1="206" x2="306" y2="206" stroke="#f3efe4" opacity=".45"/>
+      <line x1="242" y1="186" x2="242" y2="206"/><line x1="250" y1="182" x2="250" y2="206"/>
+      <line x1="258" y1="184" x2="258" y2="206"/><line x1="266" y1="180" x2="266" y2="206"/>
+      <line x1="274" y1="185" x2="274" y2="206"/><line x1="282" y1="183" x2="282" y2="206"/>
+      <line x1="292" y1="198" x2="292" y2="206"/>
+    </g>
+  </g>
+</svg>
+<span class="kicker">5-1　视觉表征与生成</span>
+<h1>照亮整面屏幕却一声不吭，<br>猫的视觉皮层到底在等什么？</h1>
+<p>把强光打满整幅幕布，初级视觉皮层里的细胞居然懒得多发一串脉冲；可当实验员往幻灯机槽里推入一片玻璃载玻片，那道斜掠过视网膜的浅淡玻璃黑影，却让监听扬声器爆出密集如急雨的脆响。从圆点到定向边缘，再到容忍位移的复杂细胞，现代卷积视觉的整座基石就是从这道窄缝里长出来的。</p>
+<small><a href="https://doi.org/10.1113/jphysiol.1962.sp006837" target="_blank" rel="noopener">Receptive Fields, Binocular Interaction and Functional Architecture in the Cat’s Visual Cortex ↗</a><br>David H. Hubel · Torsten N. Wiesel · The Journal of Physiology 160 (1), 106–154 · 1962</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>全屏强光叫不醒一颗皮层细胞</a>
+<a href="#s1"><span>二</span>简单细胞的加减法地图</a>
+<a href="#s2"><span>三</span>转偏十五度就哑火的方向调谐</a>
+<a href="#s3"><span>四</span>把圆点串成直线的前馈接线图</a>
+<a href="#s4"><span>五</span>挪位也不丢目标：复杂细胞的汇聚</a>
+<a href="#s5"><span>六</span>双眼第一次在单颗细胞里碰面</a>
+<a href="#s6"><span>七</span>竖插与斜插微电极的建筑破案记</a>
+<a href="#s7"><span>八</span>只看十张图，怎样验出真懂边缘</a>
+<a href="#s8"><span>九</span>从生理图纸到卷积网络的两块砖</a>
+<a href="#s9"><span>十</span>幻灯机暗室实验漏掉了什么</a>
+<a href="#s10"><span>十一</span>第五卷开篇路标：视觉表征的起点</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>全屏强光叫不醒一颗皮层细胞</h2>
+<p>一九五八年秋天的约翰斯·霍普金斯医学院地下暗室里，大卫·休伯尔（David Hubel）和托斯滕·威泽尔（Torsten Wiesel）正对着一只监听扬声器发愁。他们把一根尖端只有几微米粗、涂着绝缘清漆的钨丝微电极，轻轻送进麻醉猫大脑后枕部的纹状皮层（即十七区，今天通称初级视觉皮层 V1），放大器把单颗神经元的跨膜动作电位实时转成噼啪声。按照常理，既然这里是全脑专门负责接收视觉信号的门户重镇，只要往猫眼前的白色幕布上打一束亮光，扬声器理应立刻热闹起来。</p>
+<p>怪事偏偏就出在这里。不管他们把整块幕布瞬间照得雪亮，还是猛地关灯陷入全黑，微电极盯住的那颗皮层细胞都只慢吞吞地吐出零星几声自发杂音，跟没看见一样。两人退而求其次，搬出导师斯蒂芬·库夫勒（Stephen Kuffler）五年前测绘猫视网膜神经节细胞时的看家法宝——在暗幕上投射一个个直径一两度的小圆光斑。在视网膜和丘脑外侧膝状体（LGN）里，小圆光斑百试百灵：打在感受野圆心就高频放电，打在外圈圆环就静默抑制。可到了大脑皮层，连小圆光斑都失灵了，绝大多数时间只能勉强撩起一两声微弱的回应。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 228" role="img" aria-label="漫射全场光、圆形光斑与倾斜窄缝在膝状体细胞和初级视觉皮层细胞上的脉冲响应对比">
+  <rect x="20" y="18" width="194" height="192" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="117" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22303a">刺激一：整屏漫射强光</text>
+  <rect x="67" y="54" width="100" height="62" rx="5" fill="#fff7d6" stroke="#d8c37a" stroke-width="1.5"/>
+  <text x="44" y="146" font-size="11.5" fill="#5a6268">LGN</text>
+  <path d="M78 150 L188 150 M96 136 L96 150 M134 136 L134 150 M170 136 L170 150" stroke="#7a848a" stroke-width="1.8"/>
+  <text x="44" y="184" font-size="11.5" font-weight="600" fill="#2c5566">皮层</text>
+  <path d="M78 188 L188 188 M118 174 L118 188 M164 174 L164 188" stroke="#2c5566" stroke-width="1.8"/>
+
+  <rect x="228" y="18" width="194" height="192" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22303a">刺激二：中心小圆光斑</text>
+  <rect x="275" y="54" width="100" height="62" rx="5" fill="#263138"/>
+  <circle cx="325" cy="85" r="11" fill="#fff7d6"/>
+  <text x="252" y="146" font-size="11.5" fill="#5a6268">LGN</text>
+  <path d="M286 150 L396 150 M294 132 L294 150 M302 132 L302 150 M310 132 L310 150 M318 132 L318 150 M326 132 L326 150 M334 132 L334 150 M342 132 L342 150 M352 132 L352 150 M366 132 L366 150" stroke="#b45521" stroke-width="2"/>
+  <text x="252" y="184" font-size="11.5" font-weight="600" fill="#2c5566">皮层</text>
+  <path d="M286 188 L396 188 M312 174 L312 188 M332 174 L332 188 M358 174 L358 188" stroke="#2c5566" stroke-width="1.8"/>
+
+  <rect x="436" y="18" width="194" height="192" rx="9" fill="#edf3f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="533" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5566">刺激三：特定倾角亮条</text>
+  <rect x="483" y="54" width="100" height="62" rx="5" fill="#263138"/>
+  <line x1="513" y1="108" x2="553" y2="62" stroke="#fff7d6" stroke-width="6" stroke-linecap="round"/>
+  <text x="460" y="146" font-size="11.5" fill="#5a6268">LGN</text>
+  <path d="M494 150 L604 150 M506 134 L506 150 M524 134 L524 150 M542 134 L542 150 M562 134 L562 150" stroke="#7a848a" stroke-width="1.8"/>
+  <text x="460" y="184" font-size="11.5" font-weight="600" fill="#2c5566">皮层</text>
+  <path d="M494 188 L604 188 M498 168 L498 188 M504 168 L504 188 M510 168 L510 188 M516 168 L516 188 M522 168 L522 188 M528 168 L528 188 M534 168 L534 188 M540 168 L540 188 M546 168 L546 188 M552 168 L552 188 M558 168 L558 188 M566 168 L566 188" stroke="#b45521" stroke-width="2.1"/>
+</svg></div><figcaption>图 1　三种光学刺激在丘脑外侧膝状体（LGN）与初级视觉皮层单细胞上的典型放电反应。皮层神经元对全场照明无动于衷，只对特定朝向的狭长亮条或边界爆发高频脉冲。</figcaption></figure>
+<p>转机来自一次著名的意外：他们在同一颗顽固细胞前耗了几个钟头，抽换遮光铜片与玻璃载玻片时，玻璃片本身边缘一条几乎看不清的淡淡直影，恰好沿着某个斜角掠过了视网膜。就在那零点几秒里，扬声器像炒豆子一样炸响了。两人赶紧把玻璃片退回来再推过去，把倾角拧歪二十度，声音没了；拧回刚才那道斜角，爆豆声又准时响起。</p>
+<p>把这一幕和我们第二卷开篇读过的莱特文《青蛙的眼睛告诉青蛙的大脑什么》摆在一起，能看到一条极有意思的演化分叉。青蛙为了用最省的脑容量抓虫子，干脆在视网膜上就直接焊死了“凸边飞虫检测器”；而猫、猴和人类走的是另一条通用视觉路线——视网膜与外侧膝状体只保留各向同性的圆点加减法，不急着下判断，等信号送进拥有海量神经元的初级视觉皮层，第一件事才是把散碎的圆点拼成<strong>带有明确方向与位置的局部几何边缘</strong>。一九六二年发表在《生理学杂志》上的这篇四十九页长文，正是人类第一次把这套皮层视觉字母表一笔一画测绘出来的奠基之作。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>简单细胞的加减法地图</h2>
+<p>为了弄明白那条斜影为什么能打开皮层细胞的开关，休伯尔和威泽尔并没有一上来就空谈“边缘提取”，而是老老实实用最笨的微光斑探针，一平方度一平方度地替三百零三颗皮层细胞画感受野地图。画完之后，他们发现其中有二百三十三颗细胞的脾气非常规矩，只要把地图画准了，它对任何形状光影的反应都能拿加减法提前算出来——作者给这类细胞起名叫“简单细胞”（Simple Cells）。</p>
+<p>一颗皮层细胞要归入简单细胞，必须同时满足原刊第 110 页立下的四条规矩：第一，它的感受野可以清楚地划成界限分明、静止不动的兴奋区（照亮时放电，记作“＋”）和抑制区（照亮时压制放电、熄灭时反弹放电，记作“－”）；第二，同一个区域内部服从空间累加，照亮的面积越大，劲头越足；第三，兴奋区与抑制区之间彼此拮抗，两边一起照亮就会正负抵消；第四，只要拿小光点把这张“＋／－”分布图测出来，不用真拿长条去试，就能准确预言它喜欢多宽的亮缝、多粗的暗条、朝哪个角度倾斜。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 218" role="img" aria-label="按原刊图2重绘：外侧膝状体同心圆感受野与皮层简单细胞三种典型长条感受野">
+  <g text-anchor="middle" font-size="12.5" fill="#22303a">
+    <rect x="18" y="18" width="144" height="182" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+    <text x="90" y="40" font-weight="700" fill="#5a6268">LGN 同心圆对照</text>
+    <circle cx="90" cy="112" r="44" fill="#eef3f5" stroke="#2c5566" stroke-dasharray="4 3"/>
+    <circle cx="90" cy="112" r="20" fill="#fdf1e3" stroke="#b45521" stroke-width="1.8"/>
+    <text x="90" y="117" font-weight="700" fill="#b45521">＋</text>
+    <text x="90" y="80" fill="#2c5566">－</text><text x="90" y="149" fill="#2c5566">－</text>
+    <text x="58" y="117" fill="#2c5566">－</text><text x="122" y="117" fill="#2c5566">－</text>
+    <text x="90" y="182" font-size="11.5" fill="#6b7378">各向同性，无方向偏好</text>
+
+    <rect x="175" y="18" width="144" height="182" rx="8" fill="#edf3f6" stroke="#2c5566"/>
+    <text x="247" y="40" font-weight="700" fill="#2c5566">窄亮缝型（－｜＋｜－）</text>
+    <g transform="rotate(-25 247 112)">
+      <rect x="205" y="68" width="84" height="88" rx="10" fill="#f5f8fa" stroke="#2c5566" stroke-dasharray="4 3"/>
+      <rect x="234" y="68" width="26" height="88" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+      <text x="247" y="92" font-weight="700" fill="#b45521">＋</text><text x="247" y="117" font-weight="700" fill="#b45521">＋</text><text x="247" y="142" font-weight="700" fill="#b45521">＋</text>
+      <text x="219" y="104" fill="#2c5566">－</text><text x="219" y="130" fill="#2c5566">－</text>
+      <text x="275" y="104" fill="#2c5566">－</text><text x="275" y="130" fill="#2c5566">－</text>
+    </g>
+    <text x="247" y="182" font-size="11.5" fill="#4e5d66">偏爱对准中轴的细亮条</text>
+
+    <rect x="332" y="18" width="144" height="182" rx="8" fill="#edf3f6" stroke="#2c5566"/>
+    <text x="404" y="40" font-weight="700" fill="#2c5566">暗黑条型（＋｜－｜＋）</text>
+    <g transform="rotate(20 404 112)">
+      <rect x="362" y="68" width="84" height="88" rx="10" fill="#fdf1e3" stroke="#b45521" stroke-dasharray="4 3"/>
+      <rect x="391" y="68" width="26" height="88" fill="#eef3f5" stroke="#2c5566" stroke-width="1.6"/>
+      <text x="404" y="92" font-weight="700" fill="#2c5566">－</text><text x="404" y="117" font-weight="700" fill="#2c5566">－</text><text x="404" y="142" font-weight="700" fill="#2c5566">－</text>
+      <text x="376" y="104" fill="#b45521">＋</text><text x="376" y="130" fill="#b45521">＋</text>
+      <text x="432" y="104" fill="#b45521">＋</text><text x="432" y="130" fill="#b45521">＋</text>
+    </g>
+    <text x="404" y="182" font-size="11.5" fill="#4e5d66">偏爱亮背景上的细黑杆</text>
+
+    <rect x="489" y="18" width="144" height="182" rx="8" fill="#edf3f6" stroke="#2c5566"/>
+    <text x="561" y="40" font-weight="700" fill="#2c5566">明暗阶跃边（＋｜－）</text>
+    <g transform="rotate(-55 561 112)">
+      <rect x="519" y="68" width="42" height="88" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+      <rect x="561" y="68" width="42" height="88" fill="#eef3f5" stroke="#2c5566" stroke-width="1.6"/>
+      <text x="540" y="98" font-weight="700" fill="#b45521">＋</text><text x="540" y="132" font-weight="700" fill="#b45521">＋</text>
+      <text x="582" y="98" font-weight="700" fill="#2c5566">－</text><text x="582" y="132" font-weight="700" fill="#2c5566">－</text>
+    </g>
+    <text x="561" y="182" font-size="11.5" fill="#4e5d66">偏爱半亮半暗的分界线</text>
+  </g>
+</svg></div><figcaption>图 2　按原刊第 111 页图 2 核心构型重绘。从膝状体到初级视觉皮层，兴奋区（＋）与抑制区（－）之间的分界线由同心圆变成了平行的直线条带。</figcaption></figure>
+<p>别小看图 2 里“分界线从圆圈拉直成平行线”这轻轻一改，第一节里所有的怪现象一下子全都有了着落。为什么全屏强光叫不醒它？因为整面屏幕发亮时，中间狭长“＋”区攒下的兴奋总和，恰好被左右两侧宽阔“－”翼攒下的抑制总和抵消得一干二净。为什么小圆光斑也提不起精神？因为直径一度的小圆斑顶多盖住狭长“＋”带的一小截，吃不满整条带的累加红利；一旦圆斑放大到四度想盖满整条长轴，圆肚子又不可避免地溢出了左右边界，把两侧的抑制区一并踩响了。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>转偏十五度就哑火的方向调谐</h2>
+<p>顺着这张加减法地图，我们不妨拿纸笔心算一笔账，看看极其尖锐的“方向选择性”是怎么从平平无奇的线性加权里长出来的。设想一颗典型的窄亮缝型简单细胞：中间是一条宽一度、长四度的竖直兴奋带（面积四平方度，每照亮一平方度贡献 ＋15 次/秒的驱动）；左右两侧各贴着一条宽一度、长四度的竖直抑制翼（面积共八平方度，每照亮一平方度扣掉 －7.5 次/秒的驱动）。注意正负总账：＋15 × 4 ＋ (－7.5) × 8 ＝ 0，漫射强光下净驱动正好归零。</p>
+<p>现在投射一条同样宽一度、长四度的明亮光条。当光条竖直对准中轴（倾角 θ ＝ 0°、横向偏移 Δx ＝ 0°）时，四平方度亮光百分之百落在兴奋带内，两侧抑制翼滴光不沾，净驱动冲上满格的每秒 60 次脉冲。倘若光条位置不动，只顺时针拧歪 25°，原本竖直的长条斜跨出界：大约一半面积滑出了中间兴奋带，同时两端斜角一头扎进了左侧上方的抑制翼、另一头扎进了右侧下方的抑制翼；正项腰斩、负项倒扣，净驱动瞬间跌掉大半。等拧到横过来的 90° 时，宽一度的横条均匀切过左抑制翼一度、中兴奋带一度、右抑制翼一度：＋15 × 1 － 7.5 × 2 ＝ 0，细胞当场闭嘴，连一声多余脉冲都不肯发。</p>
+
+<figure class="lab" id="lab-simple">
+<div class="controls" id="sc-types">
+  <button type="button" data-t="slit" class="on">窄亮缝型（－｜＋｜－）</button>
+  <button type="button" data-t="edge">明暗边缘型（＋｜－）</button>
+  <button type="button" data-t="dark">暗条型（＋｜－｜＋）</button>
+</div>
+<div class="opts">
+  <label>刺激条倾角 θ（度）<strong id="sc-ang-val">0</strong><input id="sc-ang" aria-label="刺激条倾角" type="range" min="-90" max="90" step="3" value="0"></label>
+  <label>横向平移 Δx（视角度）<strong id="sc-dx-val">0.0</strong><input id="sc-dx" aria-label="横向平移" type="range" min="-1.8" max="1.8" step="0.1" value="0.0"></label>
+</div>
+<div class="vis" id="sc-vis"></div>
+<output id="sc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="sc-reset">还原</button>
+<figcaption>图 3　简单细胞的线性积分测绘与方向调谐曲线。调节光条倾角或横向偏移，观察左侧感受野重叠比例如何决定右侧脉冲发放率。</figcaption>
+</figure>
+<script>(()=>{
+  let kind="slit";
+  const angEl=document.getElementById("sc-ang"),dxEl=document.getElementById("sc-dx");
+  const angV=document.getElementById("sc-ang-val"),dxV=document.getElementById("sc-dx-val");
+  const vis=document.getElementById("sc-vis"),out=document.getElementById("sc-out");
+  const btns=[...document.querySelectorAll("#sc-types button")];
+
+  function weightAt(x,y,t){
+    if(Math.abs(y)>2.0||Math.abs(x)>1.65) return 0;
+    if(t==="slit") return Math.abs(x)<=0.55 ? 1.0 : -0.52;
+    if(t==="dark") return Math.abs(x)<=0.55 ? -1.0 : 0.52;
+    return x<=0 ? 0.85 : -0.85;
+  }
+
+  function stimAt(x,y,deg,dx,t){
+    const rad=deg*Math.PI/180;
+    const c=Math.cos(rad),s=Math.sin(rad);
+    const u=(x-dx)*c+y*s;
+    const v=-(x-dx)*s+y*c;
+    if(t==="edge") return (Math.abs(v)<=2.1 && Math.abs(x)<=1.65 && u<=0) ? 1 : 0;
+    if(t==="dark") return (Math.abs(x)<=1.65 && Math.abs(y)<=2.0) ? ((Math.abs(u)<=0.52 && Math.abs(v)<=2.05)?0:1) : 0;
+    return (Math.abs(u)<=0.52 && Math.abs(v)<=2.05) ? 1 : 0;
+  }
+
+  function evalRate(deg,dx,t){
+    let pos=0,neg=0;
+    const step=0.15;
+    for(let x=-1.65;x<=1.65;x+=step){
+      for(let y=-1.95;y<=1.95;y+=step){
+        const st=stimAt(x,y,deg,dx,t);
+        if(!st) continue;
+        const w=weightAt(x,y,t)*step*step;
+        if(w>0) pos+=w; else neg+=w;
+      }
+    }
+    const scale=(t==="edge")?11.5:15.2;
+    const raw=(pos+neg)*scale;
+    return {pos:pos*scale,neg:neg*scale,rate:Math.max(0,Math.min(68,raw))};
+  }
+
+  function render(){
+    const deg=+angEl.value,dx=+dxEl.value;
+    angV.textContent=deg;dxV.textContent=dx.toFixed(1);
+    const curR=evalRate(deg,dx,kind);
+
+    const cx=126,cy=114,pxPerDeg=34;
+    let zones="";
+    if(kind==="slit"){
+      zones+=`<rect x="${cx-1.65*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${3.3*pxPerDeg}" height="${4*pxPerDeg}" rx="8" fill="#e9eff2" stroke="#2c5566" stroke-dasharray="4 3"/>`;
+      zones+=`<rect x="${cx-0.55*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${1.1*pxPerDeg}" height="${4*pxPerDeg}" fill="#fdf0e0" stroke="#b45521"/>`;
+    }else if(kind==="dark"){
+      zones+=`<rect x="${cx-1.65*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${3.3*pxPerDeg}" height="${4*pxPerDeg}" rx="8" fill="#fdf0e0" stroke="#b45521" stroke-dasharray="4 3"/>`;
+      zones+=`<rect x="${cx-0.55*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${1.1*pxPerDeg}" height="${4*pxPerDeg}" fill="#e9eff2" stroke="#2c5566"/>`;
+    }else{
+      zones+=`<rect x="${cx-1.65*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${1.65*pxPerDeg}" height="${4*pxPerDeg}" fill="#fdf0e0" stroke="#b45521"/>`;
+      zones+=`<rect x="${cx}" y="${cy-2*pxPerDeg}" width="${1.65*pxPerDeg}" height="${4*pxPerDeg}" fill="#e9eff2" stroke="#2c5566"/>`;
+    }
+
+    const sx=cx+dx*pxPerDeg;
+    let stimSvg="";
+    if(kind==="slit"){
+      stimSvg=`<g transform="translate(${sx.toFixed(1)},${cy}) rotate(${deg})"><rect x="${-0.52*pxPerDeg}" y="${-2.05*pxPerDeg}" width="${1.04*pxPerDeg}" height="${4.1*pxPerDeg}" rx="3" fill="rgba(255,215,90,.62)" stroke="#c88719" stroke-width="2"/></g>`;
+    }else if(kind==="dark"){
+      stimSvg=`<rect x="${cx-1.65*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${3.3*pxPerDeg}" height="${4*pxPerDeg}" fill="rgba(255,225,120,.32)"/><g transform="translate(${sx.toFixed(1)},${cy}) rotate(${deg})"><rect x="${-0.52*pxPerDeg}" y="${-2.05*pxPerDeg}" width="${1.04*pxPerDeg}" height="${4.1*pxPerDeg}" rx="3" fill="rgba(34,48,58,.72)" stroke="#22303a" stroke-width="1.5"/></g>`;
+    }else{
+      stimSvg=`<clipPath id="ecp"><rect x="${cx-1.65*pxPerDeg}" y="${cy-2*pxPerDeg}" width="${3.3*pxPerDeg}" height="${4*pxPerDeg}"/></clipPath><g clip-path="url(#ecp)"><g transform="translate(${sx.toFixed(1)},${cy}) rotate(${deg})"><rect x="-140" y="-120" width="140" height="240" fill="rgba(255,215,90,.55)"/><line x1="0" y1="-120" x2="0" y2="120" stroke="#c88719" stroke-width="2.2"/></g></g>`;
+    }
+
+    const x0=276,x1=622,y0=28,y1=150;
+    const tx=a=>x0+((a+90)/180)*(x1-x0);
+    const ty=r=>y1-(r/68)*(y1-y0);
+    const curve=[];
+    for(let a=-90;a<=90;a+=6){
+      curve.push(`${tx(a).toFixed(1)},${ty(evalRate(a,dx,kind).rate).toFixed(1)}`);
+    }
+
+    const nSpikes=Math.round(curR.rate/3.2);
+    let spikes=`<line x1="${x0}" y1="196" x2="${x1}" y2="196" stroke="#b6bec3"/>`;
+    for(let i=0;i<nSpikes;i++){
+      const px=x0+62+i*((x1-x0-74)/Math.max(1,nSpikes));
+      spikes+=`<line x1="${px.toFixed(1)}" y1="172" x2="${px.toFixed(1)}" y2="196" stroke="#b45521" stroke-width="2"/>`;
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 225" role="img" aria-label="简单细胞感受野刺激重叠与方向调谐曲线">
+      <rect x="16" y="14" width="220" height="198" rx="9" fill="#f8f7f2" stroke="#dedbd2"/>
+      ${zones}
+      ${stimSvg}
+      <text x="${cx}" y="203" text-anchor="middle" font-size="11.5" fill="#5a6268">暖区为兴奋（＋），冷区为抑制（－）</text>
+
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#cfd4d7"/>
+      <line x1="${x0}" y1="${ty(30).toFixed(1)}" x2="${x1}" y2="${ty(30).toFixed(1)}" stroke="#ece9e0"/>
+      <line x1="${x0}" y1="${ty(60).toFixed(1)}" x2="${x1}" y2="${ty(60).toFixed(1)}" stroke="#ece9e0"/>
+      <text x="${x0-6}" y="${y1+4}" text-anchor="end" font-size="11" fill="#6b7378">0</text>
+      <text x="${x0-6}" y="${ty(30)+4}" text-anchor="end" font-size="11" fill="#6b7378">30</text>
+      <text x="${x0-6}" y="${ty(60)+4}" text-anchor="end" font-size="11" fill="#6b7378">60</text>
+      <text x="${tx(-90)}" y="${y1+15}" text-anchor="middle" font-size="10.5" fill="#6b7378">-90°</text>
+      <text x="${tx(-45)}" y="${y1+15}" text-anchor="middle" font-size="10.5" fill="#6b7378">-45°</text>
+      <text x="${tx(0)}" y="${y1+15}" text-anchor="middle" font-size="10.5" fill="#6b7378">0°</text>
+      <text x="${tx(45)}" y="${y1+15}" text-anchor="middle" font-size="10.5" fill="#6b7378">+45°</text>
+      <text x="${tx(90)}" y="${y1+15}" text-anchor="middle" font-size="10.5" fill="#6b7378">+90°</text>
+      <text x="${(x0+x1)/2}" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2c5566">方向调谐曲线（脉冲数 / 秒）</text>
+      <polyline points="${curve.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.6"/>
+      <circle cx="${tx(deg).toFixed(1)}" cy="${ty(curR.rate).toFixed(1)}" r="5" fill="#b45521"/>
+      <text x="${x0}" y="188" font-size="11" fill="#6b7378">示波脉冲：</text>
+      ${spikes}
+    </svg>`;
+
+    out.textContent=`倾角 ${deg}°、横向偏移 ${dx.toFixed(1)}° 时：兴奋区积分贡献 +${curR.pos.toFixed(1)}，抑制区抵消 ${curR.neg.toFixed(1)}，净发放率约为 ${curR.rate.toFixed(1)} 次/秒。简单细胞既挑剔方向，也挑剔光条落下的精确坐标。`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");kind=b.dataset.t;render();}));
+  [angEl,dxEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("sc-reset").addEventListener("click",()=>{kind="slit";btns.forEach(x=>x.classList.toggle("on",x.dataset.t==="slit"));angEl.value=0;dxEl.value=0;render();});
+  render();
+})();</script>
+
+<p>原刊实测记录里，许多最敏锐的简单细胞只要光条从最佳倾角转偏十到二十度，脉冲频率就从巅峰一直掉回零点；同时你把横向位置 Δx 往旁边挪开不到一度，亮条滑进了抑制侧翼，脉冲同样瞬间归零。这种对“什么方向”与“落在哪一毫米”同时严苛挑剔的特性，恰好构成了一组带方向的局部空间线性滤波器（后世数学家常用二维伽柏函数 Gabor Filter 来近似它）。</p>
+<p>更妙的是，休伯尔和威泽尔在原刊第 115–119 页（图 7）顺手解开了另一个谜题：为什么同一根亮条横着扫过屏幕时，往往比原地一闪一灭能激起更猛烈的脉冲，甚至不少细胞只认“从左往右扫”、不认“从右往左扫”？只要把简单细胞两侧的抑制翼画成不对称的一胖一瘦，账一下就算通了。注意抑制区有一个普遍的时间反跳脾气——亮光照在抑制区时压制放电，可亮光刚从抑制区撤走的那一瞬间，细胞膜电位会像压紧后松开的弹簧一样向上反跳（OFF-discharge）。倘若左侧是一道宽而缓的弱抑制区、右侧是一道窄而烈的强抑制墙：当亮条从左往右扫时，它先温柔地掠过左翼，刚跨进中央兴奋带的那一拍，恰好迎头赶上左翼刚刚撤光留下的反跳助推波，两股兴奋叠在一起冲上巅峰；反过来从右往左扫时，亮条还没摸到中央兴奋带，先一头撞上右侧那道猛烈的抑制高墙，膜电位被死死按进深谷，等再滑进中央带时早已被抵消得奄奄一息。不用额外发明什么神秘的速度传感器，仅仅靠空间正负分布的不对称加上毫秒级的撤光反跳，单颗神经元就顺带把运动方向也辨认出来了。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>把圆点串成直线的前馈接线图</h2>
+<p>既然外侧膝状体送进皮层的每一根轴突都只带着圆形的同心圆感受野，皮层第四层里的简单细胞究竟靠什么魔术把圆圈变成了细长直线？休伯尔和威泽尔在原刊讨论部分（第 142 页图 19）画出了神经科学史上最著名的一张电路草图。</p>
+<p>他们的猜想朴素得就像搭积木：假设皮层里有一颗简单细胞，同时接收来自外侧膝状体五颗“中心开、周边关”（ON-center）神经元的兴奋性突触输入，而这五颗膝状体细胞的圆形感受野中心，恰好在视网膜上排成了一条笔直的斜线。我们再设置一个稍微高一点的放电门槛——比如至少要同时收到相当于三点五个圆心被充分照亮的兴奋总电流，这颗简单细胞才肯跨过阈值发脉冲。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 220" role="img" aria-label="按原刊第142页图19重绘：多颗共线排列的膝状体同心圆细胞汇聚成一颗皮层简单细胞">
+  <rect x="24" y="20" width="236" height="180" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="142" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22303a">视网膜 / LGN 共线圆斑阵</text>
+  <g transform="rotate(-24 142 118)">
+    <rect x="98" y="56" width="88" height="124" rx="14" fill="#eef3f5" stroke="#2c5566" stroke-dasharray="4 3"/>
+    <circle cx="142" cy="74" r="13" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+    <circle cx="142" cy="96" r="13" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+    <circle cx="142" cy="118" r="13" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+    <circle cx="142" cy="140" r="13" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+    <circle cx="142" cy="162" r="13" fill="#fdf1e3" stroke="#b45521" stroke-width="1.6"/>
+    <line x1="142" y1="54" x2="142" y2="182" stroke="#b45521" stroke-width="2" stroke-dasharray="3 3"/>
+  </g>
+
+  <g stroke="#2c5566" stroke-width="1.8" fill="none">
+    <path d="M260 66 C324 66, 344 102, 404 108"/>
+    <path d="M260 92 C320 92, 344 105, 404 110"/>
+    <path d="M260 118 L404 112"/>
+    <path d="M260 144 C320 144, 344 119, 404 114"/>
+    <path d="M260 170 C324 170, 344 122, 404 116"/>
+  </g>
+  <text x="332" y="54" text-anchor="middle" font-size="12" fill="#2c5566">兴奋性突触汇聚（∑ wᵢ xᵢ）</text>
+
+  <rect x="404" y="52" width="222" height="126" rx="10" fill="#edf3f6" stroke="#2c5566" stroke-width="1.8"/>
+  <circle cx="446" cy="114" r="22" fill="#2c5566"/>
+  <text x="446" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">简单</text>
+  <text x="546" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5566">皮层第 IV 层神经元</text>
+  <text x="546" y="116" text-anchor="middle" font-size="12" fill="#3d4f59">共线亮条 → 5 路齐响 ＞ 阈值</text>
+  <text x="546" y="138" text-anchor="middle" font-size="12" fill="#5e6b73">正交亮条 → 1 圆心＋两侧外环抵消</text>
+  <text x="546" y="158" text-anchor="middle" font-size="12" fill="#5e6b73">单点光斑 → 仅 1 路输入 ＜ 阈值</text>
+</svg></div><figcaption>图 4　按原刊第 142 页图 19 重绘的前馈汇聚模型。五颗圆形感受野沿同一直线排列的外侧膝状体神经元共同驱动一颗皮层简单细胞，自然拼出细长兴奋带与两侧抑制翼。</figcaption></figure>
+<p>你瞧，五个同心圆往一条直线上这么一串，中间五个“＋”圆心首尾相接叠成了一条狭长兴奋脊，而它们各自外围的“－”抑制环则在长脊左右两侧自然合并成了两条平行抑制沟。打一个小圆光斑上去，最多只能点亮其中一颗膝状体圆心，总输入只有一分，跨不过三点五分的高门槛；打一条垂直横穿过去的亮条，虽然擦过了中间那颗圆心，却同时踩中了旁边两圈外围抑制环，一正两负也没戏；唯独一条顺着五颗圆心连线方向不偏不倚铺上去的亮条，才能让五路上游轴突在同一毫秒齐声呐喊，稳稳推开皮层简单细胞的大门。</p>
+<p>一九六二年这幅图发表时纯粹是凭功能响应反推出来的“黑箱接线猜想”，当时谁也没法同时刺准一颗丘脑细胞和它下游的皮层靶细胞。直到三十三年后的一九九五年，克莱·里德（Clay Reid）与何塞-曼努埃尔·阿隆索（José-Manuel Alonso）用双电极交叉相关记录法真正在活体猫脑里逮住了相连的膝状体—皮层细胞对，才证实凡是跟简单细胞建立强突触连接的丘脑神经元，其圆形圆心果真老老实实排在简单细胞那条细长兴奋带的中轴线上。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>挪位也不丢目标：复杂细胞的汇聚</h2>
+<p>在测绘完二百三十三颗规规矩矩的简单细胞之后，剩下的七十颗皮层细胞却给休伯尔和威泽尔出了一道新难题。无论拿小圆点怎么试探，这七十颗细胞的感受野都没法划出固定的“＋”区和“－”区；它们的地盘通常比简单细胞宽两三倍（往往跨过三到六度视角），对方向依旧挑剔得要命——竖直亮条能叫响的细胞，拧歪二十度照样一声不吭；<strong>可只要光条保持竖直，不管你把它摆在感受野左半边、正中央还是右半边，甚至让它横着一路扫过去，细胞全程都在欢快地持续放电。</strong></p>
+<p>作者把这七十颗“认死方向、却不计较确切位置”的神经元命名为“复杂细胞”（Complex Cells），并在原刊第 143 页图 20 画出了第二级层叠草图。假如简单细胞负责在视网膜每一寸微小坐标上死盯“某处有一道竖直亮边”，那么一颗复杂细胞只需要把同一局部邻域内、偏好方向全为竖直、但中心位置依次错开半度的五六颗简单细胞汇聚起来——只要底下任何一颗简单细胞被点亮（类似于逻辑“或”、取最大值或平方能量求和），上层的复杂细胞就跟着持续响应。</p>
+
+<figure class="lab" id="lab-complex">
+<div class="opts">
+  <label>竖直亮条横向位置 x（度）<strong id="cx-pos-val">0.0</strong><input id="cx-pos" aria-label="亮条横向位置" type="range" min="-2.4" max="2.4" step="0.1" value="0.0"></label>
+  <label>亮条偏转角 θ（度）<strong id="cx-ang-val">0</strong><input id="cx-ang" aria-label="亮条偏转角" type="range" min="-60" max="60" step="5" value="0"></label>
+</div>
+<div class="vis" id="cx-vis"></div>
+<output id="cx-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cx-reset">还原</button>
+<figcaption>图 5　按原刊第 143 页图 20 机制构建的两级对比。下方五颗同方向简单细胞（S₁–S₅）位置依次错开，汇聚成上方复杂细胞（C）。平移亮条 x 或拧歪倾角 θ，对照单颗简单细胞与复杂细胞的空间响应曲线。</figcaption>
+</figure>
+<script>(()=>{
+  const posEl=document.getElementById("cx-pos"),angEl=document.getElementById("cx-ang");
+  const posV=document.getElementById("cx-pos-val"),angV=document.getElementById("cx-ang-val");
+  const vis=document.getElementById("cx-vis"),out=document.getElementById("cx-out");
+  const centers=[-1.6,-0.8,0,0.8,1.6];
+
+  function sResp(x,c,ang){
+    const ori=Math.exp(-(ang*ang)/(2*18*18));
+    const dx=x-c;
+    const g=(Math.exp(-(dx*dx)/(2*0.36*0.36))-0.45*Math.exp(-(dx*dx)/(2*0.85*0.85)))/0.55;
+    return Math.max(0,60*ori*g);
+  }
+
+  function cResp(x,ang){
+    const arr=centers.map(c=>sResp(x,c,ang));
+    const mx=Math.max(...arr);
+    const sum=arr.reduce((a,b)=>a+b,0);
+    return Math.min(62,0.72*mx+0.24*sum);
+  }
+
+  function render(){
+    const x=+posEl.value,ang=+angEl.value;
+    posV.textContent=x.toFixed(1);angV.textContent=ang;
+
+    const sVals=centers.map(c=>sResp(x,c,ang));
+    const curS3=sVals[2];
+    const curC=cResp(x,ang);
+
+    const x0=304,x1=624,y0=28,y1=180;
+    const tx=p=>x0+((p+2.4)/4.8)*(x1-x0);
+    const ty=r=>y1-(r/65)*(y1-y0);
+    const ptsS=[],ptsC=[];
+    for(let p=-2.4;p<=2.401;p+=0.12){
+      ptsS.push(`${tx(p).toFixed(1)},${ty(sResp(p,0,ang)).toFixed(1)}`);
+      ptsC.push(`${tx(p).toFixed(1)},${ty(cResp(p,ang)).toFixed(1)}`);
+    }
+
+    let bank="";
+    centers.forEach((c,i)=>{
+      const bx=54+i*44,by=148;
+      const act=Math.min(1,sVals[i]/55);
+      bank+=`<rect x="${bx-16}" y="${by-22}" width="32" height="44" rx="6" fill="${act>0.18?"#fdf0e0":"#f3f4f2"}" stroke="${act>0.18?"#b45521":"#c5ccd0"}" stroke-width="${act>0.18?2:1.2}"/>`;
+      bank+=`<text x="${bx}" y="${by-2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">S${i+1}</text>`;
+      bank+=`<text x="${bx}" y="${by+14}" text-anchor="middle" font-size="10.5" fill="#5a6268">${Math.round(sVals[i])}</text>`;
+      bank+=`<line x1="${bx}" y1="${by-22}" x2="142" y2="74" stroke="${act>0.18?"#b45521":"#cfd5d8"}" stroke-width="${act>0.18?2.2:1.2}"/>`;
+    });
+
+    const stimX=142+(x/2.4)*92;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 222" role="img" aria-label="简单细胞阵列汇聚为复杂细胞及空间位移不变性曲线">
+      <rect x="16" y="14" width="252" height="196" rx="9" fill="#f7f6f1" stroke="#dedbd2"/>
+      <rect x="88" y="32" width="108" height="42" rx="8" fill="#edf3f6" stroke="#2c5566" stroke-width="2"/>
+      <text x="142" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5566">复杂细胞 C</text>
+      <text x="142" y="67" text-anchor="middle" font-size="11" fill="#3e535e">输出 ${curC.toFixed(0)} 次/秒</text>
+      ${bank}
+      <line x1="42" y1="192" x2="242" y2="192" stroke="#c8cfd3" stroke-width="2"/>
+      <g transform="translate(${stimX.toFixed(1)},192) rotate(${ang})">
+        <rect x="-4" y="-14" width="8" height="20" rx="2" fill="#e09a2b" stroke="#9e6310"/>
+      </g>
+
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#cfd4d7"/>
+      <line x1="${x0}" y1="${ty(30)}" x2="${x1}" y2="${ty(30)}" stroke="#ece9e0"/>
+      <line x1="${x0}" y1="${ty(60)}" x2="${x1}" y2="${ty(60)}" stroke="#ece9e0"/>
+      <text x="${x0-6}" y="${y1+4}" text-anchor="end" font-size="11" fill="#6b7378">0</text>
+      <text x="${x0-6}" y="${ty(30)+4}" text-anchor="end" font-size="11" fill="#6b7378">30</text>
+      <text x="${x0-6}" y="${ty(60)+4}" text-anchor="end" font-size="11" fill="#6b7378">60</text>
+      <text x="${tx(-2)}" y="${y1+16}" text-anchor="middle" font-size="10.5" fill="#6b7378">-2°</text>
+      <text x="${tx(0)}" y="${y1+16}" text-anchor="middle" font-size="10.5" fill="#6b7378">0°</text>
+      <text x="${tx(2)}" y="${y1+16}" text-anchor="middle" font-size="10.5" fill="#6b7378">+2°</text>
+      <polyline points="${ptsS.join(" ")}" fill="none" stroke="#8a969c" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${ptsC.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.8"/>
+      <circle cx="${tx(x).toFixed(1)}" cy="${ty(curS3).toFixed(1)}" r="4" fill="#8a969c"/>
+      <circle cx="${tx(x).toFixed(1)}" cy="${ty(curC).toFixed(1)}" r="5" fill="#b45521"/>
+      <line x1="322" y1="18" x2="346" y2="18" stroke="#2c5566" stroke-width="2.8"/><text x="352" y="22" font-size="11.5" fill="#2c5566">复杂细胞 C（宽平台）</text>
+      <line x1="478" y1="18" x2="502" y2="18" stroke="#8a969c" stroke-width="2" stroke-dasharray="5 3"/><text x="508" y="22" font-size="11.5" fill="#6b7378">单颗简单细胞 S₃</text>
+    </svg>`;
+
+    out.textContent=`亮条位于 x ＝ ${x.toFixed(1)}°、偏转 ${ang}° 时：死盯原点的简单细胞 S₃ 输出 ${curS3.toFixed(1)} 次/秒，稍微挪位即跌落；而汇聚五路同向输入的复杂细胞 C 输出 ${curC.toFixed(1)} 次/秒，在近四度宽的窗口内稳稳托住方向特征。`;
+  }
+
+  [posEl,angEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("cx-reset").addEventListener("click",()=>{posEl.value=0;angEl.value=0;render();});
+  render();
+})();</script>
+
+<p>这一步从“简单”到“复杂”的接力，点破了整个视觉识别最核心的一对矛盾：既要对几何特征保持高度挑剔（竖边绝不能认成横边），又要对特征出现的具体位置保持适度宽容（眼球微微一颤、物体挪开半厘米，不能立刻把刚才认出的杯子边缘弄丢）。先用线性加减法造出特征选择性，再用局部非线性汇聚造出平移不变性——日后统治计算机视觉半个世纪的“卷积层＋池化层”交替范式，在一九六二年的猫脑里就已经原原本本地跑通了。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>双眼第一次在单颗细胞里碰面</h2>
+<p>翻看原刊标题，紧跟在“感受野”后面的第二个关键词叫“双眼交互”（Binocular Interaction）。很多人读综述时容易把这一节轻轻滑过去，其实在解剖学上它是一件大事：从左眼和右眼出发的视神经在视交叉汇合后，虽然一同进了同侧的外侧膝状体，却像住在同一栋楼里互不串门的两户人家，严格分居在膝状体不同的细胞层里——在那里你几乎找不到一颗同时听两只眼睛说话的神经元。直到轴突跨进初级视觉皮层，左右两眼的信号才真正推开同一扇门，在单颗皮层细胞上会师。</p>
+<p>休伯尔和威泽尔分别遮住猫的左眼和右眼，替同一颗双眼皮层细胞单独测绘左右两张感受野地图，测出了三条极其工整的对应律：第一，假如这颗细胞在左眼里是一颗偏好 35° 斜亮条的简单细胞，那它在右眼里也必定是偏好 35° 斜亮条的简单细胞，绝不会左眼认横条、右眼认竖条；第二，两只眼睛的感受野都坐落在视野里相互对应的位置上；第三，当两只眼睛同时看到各自感受野里的最佳亮条时，同相叠加会让细胞爆发出比单眼强得多的脉冲串，而如果左眼亮条落在兴奋带、右眼亮条故意挪到抑制翼，左右两股信号就会在细胞内部相互拆台抵消。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 220" role="img" aria-label="双眼感受野匹配汇聚与原刊七档眼优势分布柱状示意">
+  <rect x="20" y="18" width="276" height="184" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="158" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22303a">同一皮层细胞的左右眼配准</text>
+  <circle cx="88" cy="86" r="26" fill="#fff" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="78" y1="98" x2="98" y2="74" stroke="#b45521" stroke-width="4"/>
+  <text x="88" y="126" text-anchor="middle" font-size="11.5" fill="#5a6268">左眼 40° 窄缝</text>
+  <circle cx="228" cy="86" r="26" fill="#fff" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="218" y1="98" x2="238" y2="74" stroke="#b45521" stroke-width="4"/>
+  <text x="228" y="126" text-anchor="middle" font-size="11.5" fill="#5a6268">右眼 40° 窄缝</text>
+  <path d="M98 112 L150 158 M218 112 L166 158" stroke="#2c5566" stroke-width="2"/>
+  <rect x="114" y="156" width="88" height="32" rx="7" fill="#2c5566"/>
+  <text x="158" y="177" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">双眼皮层细胞</text>
+
+  <rect x="316" y="18" width="314" height="184" rx="9" fill="#edf3f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="473" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5566">原刊七档眼优势分布（约八成受双眼共同驱动）</text>
+  <line x1="348" y1="162" x2="602" y2="162" stroke="#99a8b0" stroke-width="1.5"/>
+  <rect x="358" y="132" width="24" height="30" rx="3" fill="#6b8796"/><text x="370" y="177" text-anchor="middle" font-size="11" fill="#4e5d66">1</text>
+  <rect x="394" y="102" width="24" height="60" rx="3" fill="#476e80"/><text x="406" y="177" text-anchor="middle" font-size="11" fill="#4e5d66">2</text>
+  <rect x="430" y="76" width="24" height="86" rx="3" fill="#2c5566"/><text x="442" y="177" text-anchor="middle" font-size="11" fill="#4e5d66">3</text>
+  <rect x="466" y="68" width="24" height="94" rx="3" fill="#b45521"/><text x="478" y="177" text-anchor="middle" font-size="11" fill="#b45521" font-weight="700">4</text>
+  <rect x="502" y="88" width="24" height="74" rx="3" fill="#2c5566"/><text x="514" y="177" text-anchor="middle" font-size="11" fill="#4e5d66">5</text>
+  <rect x="538" y="112" width="24" height="50" rx="3" fill="#476e80"/><text x="550" y="177" text-anchor="middle" font-size="11" fill="#4e5d66">6</text>
+  <rect x="574" y="140" width="24" height="22" rx="3" fill="#6b8796"/><text x="586" y="177" text-anchor="middle" font-size="11" fill="#4e5d66">7</text>
+  <text x="370" y="194" text-anchor="middle" font-size="10.5" fill="#6b7378">纯对侧眼</text>
+  <text x="478" y="194" text-anchor="middle" font-size="10.5" fill="#b45521">双眼均等</text>
+  <text x="586" y="194" text-anchor="middle" font-size="10.5" fill="#6b7378">纯同侧眼</text>
+</svg></div><figcaption>图 6　双眼同向感受野在单颗皮层神经元上的会师，以及原刊提出的 1–7 档眼优势分级示意（第 1 档仅对侧眼响应，第 4 档双眼权重相等，第 7 档仅同侧眼响应）。</figcaption></figure>
+<p>不过“双眼会师”并不等于五五平分秋色。为了定量刻画每颗细胞偏心哪只眼睛，他们定下了沿用至今的七档眼优势标尺（图 6 右）：第 1 档只听对侧眼，第 7 档只听同侧眼，第 4 档左右平起平坐，第 2、3 与 5、6 档则是两眼都能驱动、但其中一侧嗓门更大。统计下来，猫初级视觉皮层里超过五分之四的细胞都落在第 2 至第 6 档的双眼共享区间里。正是因为每颗细胞都在对比左右两眼同一倾角边缘的微小位置配准差，立体视觉所需的双目视差计算才第一次有了落脚的硬件（下一篇读马尔与波吉奥的双目立体匹配时，我们还会回到这道伏笔）。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>竖插与斜插微电极的建筑破案记</h2>
+<p>测完单颗细胞的脾气，论文第三部分抛出了一道更宏大的建筑学问题：大脑皮层表面铺着几千万颗简单细胞和复杂细胞，偏爱 0°、30°、60°、120° 的神经元究竟是像撒芝麻一样随机混杂在一起，还是按某种严整的图纸分栋聚居？在既没有双光子钙成像也没有电压敏感染料的一九六二年，手里只有一根盲扎微电极，怎么给整座皮层大楼测绘户型图？</p>
+<p>受弗农·芒特卡斯尔（Vernon Mountcastle）在躯体感觉皮层发现垂直功能柱的启发，休伯尔和威泽尔想出了一个极妙的几何破案法：比较“垂直脑表面竖直往下扎”和“贴着脑表面斜着往里推”这两条电极轨迹上记录到的方向序列，再在实验结束后的组织切片上用微小的电解损伤点复原针尖走过的真实路线。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 226" role="img" aria-label="微电极垂直刺入与斜向刺入皮层时记录到的偏好方向序列对比">
+  <rect x="20" y="18" width="292" height="190" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5566">垂直表面刺入（沿同一功能柱下行）</text>
+  <g stroke="#d5d0c4" stroke-width="1">
+    <line x1="44" y1="68" x2="288" y2="68"/><line x1="44" y1="98" x2="288" y2="98"/>
+    <line x1="44" y1="132" x2="288" y2="132"/><line x1="44" y1="166" x2="288" y2="166"/>
+  </g>
+  <text x="54" y="86" font-size="11" fill="#7a8288">II/III层</text>
+  <text x="54" y="118" font-size="11" font-weight="600" fill="#b45521">IV层(LGN入)</text>
+  <text x="54" y="152" font-size="11" fill="#7a8288">V/VI层</text>
+  <line x1="176" y1="54" x2="176" y2="184" stroke="#2c5566" stroke-width="2.4"/>
+  <g stroke="#b45521" stroke-width="2.4" stroke-linecap="round">
+    <line x1="198" y1="84" x2="212" y2="70"/><line x1="198" y1="106" x2="212" y2="92"/>
+    <line x1="198" y1="128" x2="212" y2="114"/><line x1="198" y1="150" x2="212" y2="136"/>
+    <line x1="198" y1="172" x2="212" y2="158"/>
+  </g>
+  <text x="166" y="196" text-anchor="middle" font-size="11.5" fill="#4e5d66">从浅层到深层，所有细胞一致偏好约 45°</text>
+
+  <rect x="338" y="18" width="292" height="190" rx="9" fill="#edf3f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5566">斜向浅角刺入（横穿相邻方向柱）</text>
+  <g stroke="#cbd7dd" stroke-width="1.2" stroke-dasharray="4 3">
+    <line x1="396" y1="58" x2="396" y2="176"/><line x1="440" y1="58" x2="440" y2="176"/>
+    <line x1="484" y1="58" x2="484" y2="176"/><line x1="528" y1="58" x2="528" y2="176"/>
+    <line x1="572" y1="58" x2="572" y2="176"/>
+  </g>
+  <line x1="364" y1="68" x2="598" y2="168" stroke="#2c5566" stroke-width="2.4"/>
+  <g stroke="#b45521" stroke-width="2.4" stroke-linecap="round">
+    <line x1="366" y1="90" x2="384" y2="90"/>
+    <line x1="410" y1="112" x2="426" y2="103"/>
+    <line x1="456" y1="132" x2="468" y2="118"/>
+    <line x1="504" y1="150" x2="508" y2="132"/>
+    <line x1="552" y1="166" x2="546" y2="148"/>
+    <line x1="588" y1="172" x2="575" y2="160"/>
+  </g>
+  <text x="484" y="196" text-anchor="middle" font-size="11.5" fill="#2c5566">每前推几十微米，最佳倾角如钟表指针连续旋转</text>
+</svg></div><figcaption>图 7　按原刊第三部分微电极穿刺记录重绘。垂直刺入时整列细胞共享同一方向偏好；斜向横穿时偏好角逐格顺次递变，揭示出皮层垂直功能柱的模块化构筑。</figcaption></figure>
+<p>实验结果工整得像晶体衍射图样：每当电极垂直于皮层表面笔直往下走一整毫米多，沿途撞见的十几颗细胞——不管是嵌在第四层（外侧膝状体轴突集中落脚处）里的简单细胞，还是分布在上下浅深层里的复杂细胞——全都齐刷刷地认准同一个倾角、归属同一侧眼优势；可一旦把电极歪成三十度斜角横着刺过去，每往前推进大约五十微米，新遇到的细胞最佳倾角就顺时针或逆时针拧过十来度，走出一串平顺旋转的角度阶梯。</p>
+<p>把这两份证据拼回三维空间，整座初级视觉皮层的建筑蓝图就浮出了水面：皮层并不是一锅乱炖的神经元汤，而是被切分成无数根从脑表直通白质的细长垂直“方向柱”（Orientation Columns）与交替排列的“眼优势柱”。在视网膜的每一块微小视野地盘上，大脑都就地配齐了一整套覆盖 0° 到 180° 所有倾角、兼顾左右两眼与简单复杂两级加工的标准计算单元，然后把这套局部标准单元像铺瓷砖一样均匀平铺到整张视野地图上。读到这里，学过深度学习的读者大概已经会心一笑：同一套方向滤波器组在整幅图像各个空间坐标上重复铺开，这不就是卷积层“局部连接＋空间结构平铺”的生物原型吗？</p>
+<p>不过猫脑铺瓷砖的手法，比今天标准的均匀网格卷积还要精明一筹。休伯尔和威泽尔在原刊图 8 里特意把每颗细胞的感受野尺寸和它离注视中心（猫视网膜中央区，相当于人类的中央凹）的偏心角画在同一张散点图上：靠近注视正中心的简单细胞，中间那条兴奋窄缝细到只有四分之一度（十五角分），足以看清草尖上一根胡须的朝向；而到了偏离中心二三十度的周边视野，同一种简单细胞的感受野一下子放宽到了两三度乃至四五度。奇妙的是，不管外头管的是四分之一度精细小窗还是四度粗犷大窗，折算回大脑皮层表面，每一套覆盖全方向的功能柱占用的皮层毫米数却几乎一般大——凝视中心那一小块视野分到了成倍密集的皮层柱房产（即皮层放大率）。这也解释了为什么上一卷我们读到的主动眼球注视如此要紧：周边大感受野负责低成本警戒动静，一旦瞥见可疑轮廓，眼球轻轻一转把目标请进中央区，高分辨率的细窄方向柱阵列立刻接手精雕细琢。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>只看十张图，怎样验出真懂边缘</h2>
+<p>读懂了休伯尔和威泽尔当年在暗室里拿光条破案的手艺，我们正好来答一道今天做视觉大模型与机器人感知时经常碰到的真问题：假设有人交给你一个训练好的视觉神经网络隐藏层单元（或者一台号称学会了物体边界特征的机器人视觉编码器），但测试预算极其苛刻——<strong>只准你给它喂十张刺激图、读十次激活值，你该怎样设计这十张图，才能确证它真学到了类似皮层细胞的“边缘表征”，而不是在偷偷数像素总亮度，或者死背了训练图里的固定像素坐标？</strong></p>
+<p>很多初学者拿到题目，会随手找十张带有竖直桌腿、门框的自然照片喂进去，看见激活值都挺高就宣布过关。其实按休伯尔的严苛标准，这种测法漏洞百出：自然照片里竖直门框往往伴随着特定的平均亮度或背景纹理，一个只会算区域总亮度的“光度计”，或者一个死记硬背“第 64 列像素必须发亮”的呆板模板，照样能在好几张照片上骗取高分。真正滴水不漏的十张图，必须像原刊第一部分那样，用成对的正反对照把每一种冒牌假说挨个逼到墙角：</p>
+<p>先拿第 1、2 张图封死“亮度积分器”：第 1 张给全黑底，第 2 张给全屏均匀强光；真懂边缘的单元因为兴奋带与抑制翼正负抵消，在全亮和全暗下都必须保持低响应，而光度计在第 2 张图上就会当场爆表。接着拿第 3、4、5 张图测“方向调谐锐度”：在视野中心放一条 0° 竖直亮条（第 3 张）、拧歪 25° 的斜亮条（第 4 张）和 90° 横亮条（第 5 张），验明它是不是只对特定轴向敏感、正交方向归零。</p>
+<p>再往下是最关键的第 6、7、8 张图，专门用来拆穿“死背坐标模板”并区分简单与复杂两类边缘算子：第 6 张把刚才那条 0° 竖直亮条往右平移半个条宽，第 7 张往左平移一个条宽；死记中心像素坐标的呆板模板（或窄相位简单滤波器）一挪位就掉进谷底，而具备局部池化不变性的复杂边缘单元在邻域窗口内依然稳稳输出高值，直到第 8 张把亮条完全移出感受野边界才归零。最后两张图做极性与拼盘终审：第 9 张在同一条中轴线上把“左亮右暗”翻成“左暗右亮”的阶跃边（检验它认的是几何边界本身还是特定明暗极性），第 10 张叠加上正交横条构成十字网格（检验侧抑制与抗杂波干扰能力）。</p>
+
+<figure class="lab" id="lab-ten">
+<div class="controls" id="ten-pick">
+  <button type="button" data-i="0" class="on">1 全暗</button>
+  <button type="button" data-i="1">2 全亮</button>
+  <button type="button" data-i="2">3 竖条0°</button>
+  <button type="button" data-i="3">4 斜条25°</button>
+  <button type="button" data-i="4">5 横条90°</button>
+  <button type="button" data-i="5">6 右移0.6°</button>
+  <button type="button" data-i="6">7 左移1.0°</button>
+  <button type="button" data-i="7">8 移出窗外</button>
+  <button type="button" data-i="8">9 极性反转边</button>
+  <button type="button" data-i="9">10 正交十字</button>
+</div>
+<div class="vis" id="ten-vis"></div>
+<output id="ten-out" aria-live="polite"></output>
+<figcaption>图 8　十张极简受控刺激对三种内部机制的判别谱。切换上方十张测试卡，对照光度积分器、死记坐标模板与局部方向汇聚边缘算子各自露出的破绽。</figcaption>
+</figure>
+<script>(()=>{
+  const tests=[
+    {name:"1 全暗画布",lum:0.02,tmpl:0.02,edge:0.03,why:"基准零点检验：无任何对比度输入时三者均保持静默。"},
+    {name:"2 全屏强光",lum:0.98,tmpl:0.42,edge:0.04,why:"第 2 张当场筛除光度计：全屏照明下光度积分器满格爆表，而具正负拮抗的边缘算子因兴奋与抑制相消，依然贴近零线。"},
+    {name:"3 中心竖条 0°",lum:0.24,tmpl:0.95,edge:0.94,why:"正面基准：死记中心像素的模板与真正的方向边缘算子在此给出同样的高响应，单靠这张图无法区分真假。"},
+    {name:"4 拧歪 25° 斜条",lum:0.24,tmpl:0.36,edge:0.32,why:"方向调谐初筛：光条总亮度丝毫未变，光度计纹丝不动，而方向敏感机制随角度偏离显著回落。"},
+    {name:"5 正交横条 90°",lum:0.24,tmpl:0.18,edge:0.03,why:"正交零点验证：横条同时横跨兴奋带与两侧抑制翼，真正的方向边缘算子跌回基线。"},
+    {name:"6 竖条右移 0.6°",lum:0.24,tmpl:0.08,edge:0.89,why:"第 6 张拆穿死记坐标模板：竖直边缘仅在局部感受野内微移半度，像素模板当场哑火，而类复杂细胞的局部汇聚算子稳稳维持高响应。"},
+    {name:"7 竖条左移 1.0°",lum:0.24,tmpl:0.05,edge:0.82,why:"窗口对称性复核：向另一侧平移一度，局部汇聚算子依旧保持宽平台响应。"},
+    {name:"8 竖条移出窗外",lum:0.24,tmpl:0.02,edge:0.04,why:"感受野空间局部性检验：移出局部邻域后边缘算子归零，证明其并非全图无界统计量。"},
+    {name:"9 极性反转阶跃边",lum:0.50,tmpl:0.12,edge:0.86,why:"对比度极性检验：无论左亮右暗还是左暗右亮，只要竖直分界线仍在窗内，平方能量汇聚型边缘算子均能稳定检出边界。"},
+    {name:"10 正交十字叠加",lum:0.44,tmpl:0.88,edge:0.74,why:"交叉干扰检验：叠加一条正交横杠后，侧抑制略微压低峰值，但主方向响应依然清晰可辨。"}
+  ];
+  let idx=1;
+  const vis=document.getElementById("ten-vis"),out=document.getElementById("ten-out");
+  const btns=[...document.querySelectorAll("#ten-pick button")];
+
+  function drawStim(i){
+    const bx=22,by=32,w=112,h=112,cx=bx+w/2,cy=by+h/2;
+    let inner="";
+    if(i===1) inner=`<rect x="${bx}" y="${by}" width="${w}" height="${h}" fill="#fff6cf"/>`;
+    if(i===2) inner=`<rect x="${cx-7}" y="${by+12}" width="14" height="${h-24}" fill="#fff6cf"/>`;
+    if(i===3) inner=`<g transform="translate(${cx},${cy}) rotate(25)"><rect x="-7" y="-44" width="14" height="88" fill="#fff6cf"/></g>`;
+    if(i===4) inner=`<rect x="${bx+12}" y="${cy-7}" width="${w-24}" height="14" fill="#fff6cf"/>`;
+    if(i===5) inner=`<rect x="${cx+12}" y="${by+12}" width="14" height="${h-24}" fill="#fff6cf"/>`;
+    if(i===6) inner=`<rect x="${cx-32}" y="${by+12}" width="14" height="${h-24}" fill="#fff6cf"/>`;
+    if(i===7) inner=`<rect x="${bx+w-14}" y="${by+12}" width="10" height="${h-24}" fill="#fff6cf"/>`;
+    if(i===8) inner=`<rect x="${cx}" y="${by}" width="${w/2}" height="${h}" fill="#fff6cf"/>`;
+    if(i===9) inner=`<rect x="${cx-7}" y="${by+12}" width="14" height="${h-24}" fill="#fff6cf"/><rect x="${bx+12}" y="${cy-7}" width="${w-24}" height="14" fill="#fff6cf"/>`;
+    return `<rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="6" fill="#232e35" stroke="#2c5566" stroke-width="1.6"/>${inner}<rect x="${cx-34}" y="${cy-38}" width="68" height="76" fill="none" stroke="#e3b16a" stroke-dasharray="4 3"/>`;
+  }
+
+  function render(){
+    btns.forEach((b,k)=>b.classList.toggle("on",k===idx));
+    const t=tests[idx];
+    const x0=176,x1=624,y0=28,y1=168;
+    const sx=k=>x0+18+k*((x1-x0-36)/9);
+    const sy=v=>y1-v*(y1-y0);
+
+    const pLum=tests.map((d,k)=>`${sx(k).toFixed(1)},${sy(d.lum).toFixed(1)}`).join(" ");
+    const pTmp=tests.map((d,k)=>`${sx(k).toFixed(1)},${sy(d.tmpl).toFixed(1)}`).join(" ");
+    const pEdg=tests.map((d,k)=>`${sx(k).toFixed(1)},${sy(d.edge).toFixed(1)}`).join(" ");
+
+    let ticks="";
+    tests.forEach((d,k)=>{
+      const x=sx(k).toFixed(1);
+      ticks+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${k===idx?"#e3b16a":"#efece4"}" stroke-width="${k===idx?2.2:1}"/>`;
+      ticks+=`<text x="${x}" y="${y1+16}" text-anchor="middle" font-size="10.5" font-weight="${k===idx?700:400}" fill="${k===idx?"#b45521":"#6b7378"}">#${k+1}</text>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 205" role="img" aria-label="十张判别刺激图与三类模型响应指纹对比">
+      <text x="78" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#2c5566">${t.name}</text>
+      ${drawStim(idx)}
+      <text x="78" y="164" text-anchor="middle" font-size="11" fill="#6b7378">虚线框为感受野窗口</text>
+
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#cfd4d7"/>
+      ${ticks}
+      <polyline points="${pLum}" fill="none" stroke="#9aa3a8" stroke-width="1.8" stroke-dasharray="3 3"/>
+      <polyline points="${pTmp}" fill="none" stroke="#b45521" stroke-width="2" stroke-dasharray="6 3"/>
+      <polyline points="${pEdg}" fill="none" stroke="#2c5566" stroke-width="2.8"/>
+      <circle cx="${sx(idx).toFixed(1)}" cy="${sy(t.lum).toFixed(1)}" r="3.5" fill="#9aa3a8"/>
+      <circle cx="${sx(idx).toFixed(1)}" cy="${sy(t.tmpl).toFixed(1)}" r="4" fill="#b45521"/>
+      <circle cx="${sx(idx).toFixed(1)}" cy="${sy(t.edge).toFixed(1)}" r="5" fill="#2c5566"/>
+
+      <line x1="184" y1="16" x2="206" y2="16" stroke="#2c5566" stroke-width="2.8"/><text x="211" y="20" font-size="11" fill="#2c5566">方向汇聚边缘算子</text>
+      <line x1="336" y1="16" x2="358" y2="16" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/><text x="363" y="20" font-size="11" fill="#b45521">死记坐标模板</text>
+      <line x1="468" y1="16" x2="490" y2="16" stroke="#9aa3a8" stroke-width="1.8" stroke-dasharray="3 3"/><text x="495" y="20" font-size="11" fill="#6b7378">区域光度计</text>
+    </svg>`;
+    out.textContent=t.why;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{idx=+b.dataset.i;render();}));
+  render();
+})();</script>
+
+<p>这套十图检验法的精髓，与我们在第七卷读到的梅塞尔森—斯塔尔 DNA 密度梯度实验一脉相承：不靠堆砌几千张模糊的自然图片去赌平均准确率，而是针对每一个竞争假说专门设计“让真机制与冒牌货给出截然相反预言”的最小受控扰动。今天在解释深度视觉网络内部神经元究竟学到了什么特征时，这套源自一九六二年猫脑暗室的受控探针依然是最管用的听诊器。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>从生理图纸到卷积网络的两块砖</h2>
+<p>在计算机科学史上，很少有一篇纯神经生理学论文像休伯尔和威泽尔这篇一九六二年长文一样，几乎一比一地变成了整个工程学科的架构蓝图。今天所有视觉模型里习以为常的卷积神经网络（CNN），最早甚至连细胞名字都是照着这篇论文直接起出来的。</p>
+<p>一九八〇年，日本学者福岛邦彦（Kunihiko Fukushima）发表了现代深度卷积网络的直系祖先“新认知机”（Neocognitron）。他在论文引言里开宗明义地写道，整座网络由两种基本层交替堆叠而成：第一层叫“S 细胞层”（S 代表 Simple，对应简单细胞），负责用局部感受野提取特定朝向的边缘与拐角特征；紧跟着的第二层叫“C 细胞层”（C 代表 Complex，对应复杂细胞），专门把同一特征平面内相邻几个 S 细胞的输出做局部汇聚，从而容忍图像特征发生微小的平移或形变。把“S 层 → C 层”一级接一级往上摞，底层局部窄缝就在高层一步步拼成了数字与字母的全局轮廓。</p>
+<figure><div class="wrap"><table>
+  <tr><td>视觉架构要素</td><td>猫初级视觉皮层（Hubel &amp; Wiesel, 1962）</td><td>新认知机（Fukushima, 1980）</td><td>现代深度卷积网络（LeNet / AlexNet 等）</td></tr>
+  <tr><td>局部特征提取器</td><td>简单细胞（细长兴奋／抑制拮抗区，线性空间求和）</td><td>S 细胞平面（固定或无监督自组织局部核）</td><td>卷积层 Conv（可微局部卷积核 w·x ＋ b 配合 ReLU）</td></tr>
+  <tr><td>空间位移容忍机制</td><td>复杂细胞（汇聚邻域同朝向简单细胞，宽感受野平台）</td><td>C 细胞平面（固定邻域空间加权平均下采样）</td><td>最大池化 MaxPool 或步长卷积汇聚</td></tr>
+  <tr><td>全视野特征平铺</td><td>垂直方向柱在视网膜拓扑图上周期性重复排布</td><td>同一特征平面内所有 S 细胞强制共享同一组突触权重</td><td>空间权重共享（Weight Sharing），大幅削减参数量</td></tr>
+  <tr><td>参数获取途径</td><td>演化预设架构 ＋ 出生后早期视觉经验竞争塑形</td><td>无标签自组织竞争强化学习</td><td>海量标注或自监督目标下的端到端误差反向传播</td></tr>
+</table></div><figcaption>图 9　从猫纹状皮层生理测绘到现代卷积视觉网络的结构映射。前三大空间归纳偏置均直接脱胎于一九六二年的两级细胞与功能柱模型。</figcaption></figure>
+<p>八十年代末，杨立昆（Yann LeCun）把误差反向传播算法引进这套“局部卷积＋空间权重共享＋局部池化”的骨架，造出了识别手写支票的 LeNet；等到二〇一二年克里热夫斯基、苏茨克维与辛顿在两块显卡上训出横扫 ImageNet 竞赛的 AlexNet 时，人们把第一层那九十六个 11×11 的卷积核画出来一看，全都怔住了：没有任何人往损失函数里写过一句关于“长条感受野”或“正负拮抗翼”的先验规则，纯粹为了把一百二十万张自然照片分对类别，随机初始化的第一层权重自己在梯度下降里长成了一排排倾斜角度各异的明暗窄条与边缘滤波器——与五十年前休伯尔和威泽尔拿钨丝微电极在猫脑十七区一笔一画描出来的图谱宛如孪生。</p>
+<p>顺着这条线索再往前追半步，还能看清计算视觉学者是怎样把复杂细胞的“位置与极性不变性”写成漂亮代数式的。一九八五年爱德华·阿德尔森（Edward Adelson）与詹姆斯·伯根（James Bergen）提出著名的正交相位能量模型：在视野同一处摆两颗偏好方向完全相同的简单细胞，一颗做成偶对称的窄亮缝型（相当于余弦波 cos φ），另一颗做成奇对称的明暗阶跃边型（相当于正弦波 sin φ）；复杂细胞只需把这两颗简单细胞的输出先各自平方、再加到一起。学过中学三角恒等式就能一口报出结果：cos²φ ＋ sin²φ 恒等于 1。不管边缘在窗口里怎么微移相位 φ，也不管它是白底黑边（正号）还是黑底白边（负号一平方照样变正），相位项和正负号都在平方求和的那一刻烟消云散，只留下纯粹的局部定向边缘能量。哪怕到了近几年抛弃显式卷积核的视觉 Transformer（ViT），当我们把第一层图像块线性投影矩阵的主成分展开时，跳出来的依然是一排排正交相位的定向边缘基函数——只要面对的是同一个物理光学世界，人工网络与哺乳动物皮层终究会在第一道关口殊途同归。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>幻灯机暗室实验漏掉了什么</h2>
+<p>把一篇经典捧上神坛很容易，但真正把书读厚，还得看清当年那套实验装置本身的盲区。一九八一年休伯尔与威泽尔凭这项工作捧起诺贝尔生理学或医学奖之后，随着清醒动物多通道记录、自然场景统计与光遗传学技术的成熟，后辈神经科学家发现一九六二年那幅清爽的“膝状体 → 简单细胞 → 复杂细胞”单向流水线图景，至少漏掉了三块极其要紧的拼图。</p>
+<p>第一块漏掉的拼图是自然图像的稀疏编码与外周抑制。休伯尔当年用的是深度麻醉的猫，眼前是一片漆黑幕布上孤零零游走的一根白亮条。等后来研究者给清醒动物播放真实的森林、草丛与街道录像时，发现初级视觉皮层细胞比暗室里克制得多：当一根长长的直线越过感受野两端继续向外延伸时，许多皮层细胞（两人后来在猴脑与高级皮层里补充命名的“超复杂细胞”或端抑制细胞）反而会因为外围抑制区被一并唤醒而停止放电——它们真正兴奋的不是无限延伸的长墙边，而是树枝折断的端点、拐角与曲率突变处。一九九六年布鲁诺·奥尔斯豪森（Bruno Olshausen）与大卫·菲尔德（David Field）证明，只要逼着一套编码基函数用“尽可能少的活跃神经元”（稀疏性约束）去重构真实自然风景切片，数学上最优的基函数就会自动收敛成简单细胞那样的定向局部边缘。原来皮层之所以长成这样，归根结底是被地球自然景观本身的统计结构塑造出来的。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 206" role="img" aria-label="1962年纯前馈级联模型与现代包含横向抑制及高层自顶向下反馈的皮层回路对比">
+  <rect x="20" y="18" width="270" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="155" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5a6268">1962 经典单向前馈草图</text>
+  <rect x="44" y="88" width="58" height="38" rx="6" fill="#fff" stroke="#7a848a"/><text x="73" y="111" text-anchor="middle" font-size="12" fill="#22303a">LGN</text>
+  <rect x="126" y="88" width="58" height="38" rx="6" fill="#edf3f6" stroke="#2c5566"/><text x="155" y="111" text-anchor="middle" font-size="12" fill="#2c5566">简单</text>
+  <rect x="208" y="88" width="58" height="38" rx="6" fill="#edf3f6" stroke="#2c5566"/><text x="237" y="111" text-anchor="middle" font-size="12" fill="#2c5566">复杂</text>
+  <line x1="102" y1="107" x2="124" y2="107" stroke="#2c5566" stroke-width="2"/>
+  <line x1="184" y1="107" x2="206" y2="107" stroke="#2c5566" stroke-width="2"/>
+  <text x="155" y="162" text-anchor="middle" font-size="11.5" fill="#6b7378">自下而上单向逐级拼装特征</text>
+
+  <rect x="312" y="18" width="318" height="170" rx="9" fill="#edf3f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="471" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5566">现代清醒皮层闭环图景</text>
+  <rect x="334" y="92" width="54" height="36" rx="6" fill="#fff" stroke="#7a848a"/><text x="361" y="114" text-anchor="middle" font-size="11.5" fill="#22303a">LGN</text>
+  <rect x="414" y="84" width="102" height="52" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.8"/>
+  <text x="465" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#2c5566">V1 简单/复杂网</text>
+  <text x="465" y="124" text-anchor="middle" font-size="10.5" fill="#5a6268">横向竞争＋端抑制</text>
+  <rect x="546" y="92" width="64" height="36" rx="6" fill="#fdf1e3" stroke="#b45521"/><text x="578" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">V2/V4高层</text>
+  <line x1="388" y1="110" x2="412" y2="110" stroke="#2c5566" stroke-width="2"/>
+  <line x1="516" y1="102" x2="544" y2="102" stroke="#2c5566" stroke-width="2"/>
+  <path d="M578 92 C578 58, 465 58, 465 82" fill="none" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="524" y="62" text-anchor="middle" font-size="11" fill="#b45521">大规模自顶向下语境反馈</text>
+  <text x="471" y="164" text-anchor="middle" font-size="11.5" fill="#3e535e">外周前馈突触仅占少数，高层预期与侧连接实时重塑响应</text>
+</svg></div><figcaption>图 10　从单向特征流水线到双向循环皮层网络。真实 V1 既接收丘脑上行输入，也承受同层横向竞争与高级视觉区海量下行反馈的调制。</figcaption></figure>
+<p>第二块拼图是惊人的自顶向下反馈比例。后来电镜突触计数给出了一个让纯前馈主义者大吃一惊的数字：哪怕在直接接收外侧膝状体投射的皮层第四层里，来自膝状体的兴奋性突触也只占总数的不到十分之一；剩下九成以上的突触，全来自皮层内部相邻方向柱之间的横向连接，以及从 V2、V4 等高级视觉区倒灌回来的下行反馈纤维。当猫清醒地盯着猎物时，同一根局部线条究竟属于前景猎物的轮廓还是背景草叶的杂纹，高级皮层会在几十毫秒后发回反馈信号，有选择地放大前景边缘细胞的增益。</p>
+<p>第三块拼图则是休伯尔和威泽尔紧接着在六十年代亲手揭开的发育关键期可塑性。如果小猫刚睁眼的头几个月里有一只眼睛被白内障或眼罩挡住，哪怕视网膜本身毫发无损，几个月后再打开眼罩去测图 6 那张七档眼优势直方图，原本属于被遮挡眼的皮层领地几乎全被健康的那只眼睛抢光了，整张分布齐刷刷挤到了第 1 档或第 7 档。大脑皮层并不是出厂焊死的印刷电路板，而是先搭好功能柱的毛坯脚手架，再靠生命早期源源不断的真实视觉输入竞争修剪出来的活系统。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>第五卷开篇路标：视觉表征的起点</h2>
+<p>把一九六二年这篇视觉皮层经典摆在第五卷《视觉表征与生成》的第一章，整卷十篇论文的来龙去脉就有了一根清晰的准绳。一切机器视觉与生物视觉面对的原始输入，都不过是一张几百万个光度数值拼成的像素大表；这张表太庞大、太脆弱，稍微换个角度打一束侧光、或者把杯子往右挪两厘米，每个像素的数值都会面目全非。所谓“视觉表征”，追问的就是该把原始像素一步步提炼成什么样的中间语言，才能既留住抓握、导航与理解所需的几何语义，又甩掉无关紧要的光照与位移干扰。</p>
+<p>顺着休伯尔和威泽尔挖出的第一口井往下走，本卷接下来的九篇论文每一步都在接力回答他们留下的悬念：既然单颗皮层细胞已经能比对左右两眼的局部边缘（第六节），马尔与波吉奥会接着追问，满屏同方向的局部边缘怎么靠邻域协作消掉假匹配、算出真实三维深度；邓嘉与李飞飞的 ImageNet 把“该拿什么刺激喂给多层视觉系统”从暗室白条推向了按词义树组织的千万张互联网图像；AlexNet 与 ResNet 把简单—复杂细胞的层叠深度从两三层一路推到了上百层；而到了卷末的扩散模型、CLIP、掩码自编码器 MAE 与通用分割 SAM，视觉网络干脆反客为主——不再满足于只当一台被动的边缘分类器，而是学会了从语言提示与残缺碎片里反向生成整幅逼真的光学世界。</p>
+
+<details><summary>为什么漫射全场强光能强烈刺激照相机测光表，却几乎叫不醒猫初级视觉皮层里的简单细胞？</summary><p>简单细胞的感受野由狭长兴奋带与两侧平行抑制翼组成，正负区域总权重在空间积分上大致平衡。全场均匀强光同时照亮兴奋区与抑制区，突触兴奋与抑制相互抵消，净驱动接近零，只有顺着兴奋带方向铺开且避开两侧抑制翼的局部对比度边界才能打破平衡。</p></details>
+<details><summary>简单细胞与复杂细胞同样对线条方向高度挑剔，它们最核心的分工差异是什么？</summary><p>简单细胞对刺激的确切空间位置（相位）极其敏感，亮条稍微平移滑入相邻抑制翼即停止响应，负责精确锚定局部边缘坐标；复杂细胞通过汇聚局部邻域内多颗同朝向简单细胞的输出，在保持严格方向选择性的同时获得了局部平移不变性，使视觉特征不因微小眼动或物体微移而中断。</p></details>
+<details><summary>微电极垂直刺入与斜向刺入纹状皮层时记录到的方向偏好变化有何不同？这一现象揭示了什么组织原则？</summary><p>垂直于皮层表面纵向刺入时，从浅层到深层沿途记录到的所有细胞几乎偏好同一个刺激方向并共享相近的眼优势；以浅角度斜向横穿皮层时，细胞的最佳方向则随推进距离平稳连续旋转。这揭示了初级视觉皮层按垂直“功能柱”（方向柱与眼优势柱）进行模块化空间平铺的建筑原则。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1113/jphysiol.1962.sp006837" target="_blank" rel="noopener">Receptive Fields, Binocular Interaction and Functional Architecture in the Cat’s Visual Cortex</a>　David H. Hubel · Torsten N. Wiesel · The Journal of Physiology, Vol. 160, No. 1, pp. 106–154 · January 1962</p>
+<p>原文篇幅虽近五十页，但结构异常清朗，分三大板块递进：第一部分（第 109–125 页，图 1–8）详述了 233 颗简单细胞与 70 颗复杂细胞的感受野测绘标准、方向调谐与运动响应；第二部分（第 125–133 页，图 9–12）系统考察了左右两眼输入在单颗皮层细胞上的配准协同及 1–7 档眼优势分布直方图；第三部分与讨论（第 133–152 页，图 13–20）则呈现了垂直与斜向微电极穿刺的组织学复原证据，以及图 19、图 20 两张影响深远的简单／复杂细胞层级汇聚接线草图。</p>
+<p>若想顺着这条脉络贯通神经科学与机器视觉，可对照阅读库夫勒（1953）关于猫视网膜同心圆感受野的前驱工作、福岛邦彦（1980）直接以 S/C 细胞命名的新认知机论文，以及奥尔斯豪森与菲尔德（1996）在 <em>Nature</em> 发表的自然图像稀疏编码推导。</p>
+<p class="note">文中的面积积分发放率算例与十图响应曲线为便于直观核验而设，原刊记录细胞总数、分类比例、七档眼优势分布及微电极穿刺结论均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

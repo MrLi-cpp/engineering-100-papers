@@ -1,0 +1,531 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-6 · 只看电视屏幕上的原始像素，怎样不发散地学会打砖块？ · Playing Atari with Deep RL</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="48" width="156" height="126" rx="8" stroke="#ffe4af" stroke-width="2.2"/>
+    <g fill="rgba(255,228,175,.28)" stroke="#ffe4af" stroke-width="1.4">
+      <rect x="46" y="64" width="24" height="10"/><rect x="74" y="64" width="24" height="10"/><rect x="102" y="64" width="24" height="10"/><rect x="130" y="64" width="24" height="10"/>
+      <rect x="46" y="78" width="24" height="10"/><rect x="74" y="78" width="24" height="10"/><rect x="102" y="78" width="24" height="10"/><rect x="130" y="78" width="24" height="10"/>
+    </g>
+    <path d="M98 156 L168 92 L168 56 L112 56 L142 62" stroke="#ffe4af" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="136" cy="58" r="4" fill="#ffe4af" stroke="none"/>
+    <rect x="82" y="158" width="38" height="6" rx="3" fill="#ffe4af" stroke="none"/>
+
+    <circle cx="252" cy="176" r="46" stroke="rgba(243,239,228,.55)" stroke-dasharray="6 4"/>
+    <circle cx="252" cy="130" r="5" fill="#ffe4af" stroke="none"/>
+    <circle cx="294" cy="158" r="5" fill="#f3efe4" stroke="none"/>
+    <circle cx="282" cy="210" r="5" fill="#ffe4af" stroke="none"/>
+    <circle cx="220" cy="208" r="5" fill="#f3efe4" stroke="none"/>
+    <circle cx="208" cy="158" r="5" fill="#ffe4af" stroke="none"/>
+    <text x="252" y="180" text-anchor="middle" font-size="11" fill="#ffe4af" stroke="none">经验回放池</text>
+  </g>
+</svg>
+<span class="kicker">3-6　从经验学习与想象未来</span>
+<h1>只看电视屏幕上的原始像素，<br>怎样不发散地学会打砖块？</h1>
+<p>二十世纪九十年代以来，除了西洋双陆棋那桩借着骰子噪声幸免的孤例，凡是把非线性深度神经网络直接塞进离策略 Q-learning 的尝试，几乎都以权重失控爆炸收场。二〇一三年冬天，DeepMind 团队把同一套不改一行超参数的三层卷积网络接上了七款雅达利老式电视游戏的原始像素画面——不喂半条游戏规则，只靠一只装满百万帧旧记忆的经验回放池打碎时间自相关链条，深度强化学习的大门就此被正面撞开。</p>
+<small><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener">Playing Atari with Deep Reinforcement Learning ↗</a><br>Volodymyr Mnih · Koray Kavukcuoglu · David Silver · Alex Graves 等 · NIPS Deep Learning Workshop · December 2013</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>被判了二十年死缓的危险组合</a>
+<a href="#s1"><span>二</span>四帧叠放补速度，一次前向算全招</a>
+<a href="#s2"><span>三</span>顺着走廊连看一千帧为什么会失忆</a>
+<a href="#s3"><span>四</span>回放池打碎了什么，又留下了什么偏差</a>
+<a href="#s4"><span>五</span>奖励裁剪与冻结靶网的两颗钢钉</a>
+<a href="#s5"><span>六</span>打砖块里的挖地道顿悟与价值心跳</a>
+<a href="#s6"><span>七</span>七款游戏的成绩单与蒙特祖玛的盲区</a>
+<a href="#s7"><span>八</span>从原型走向彩虹：后人打上的六块补丁</a>
+<a href="#s8"><span>九</span>雅达利机制与物理真机迁移对账表</a>
+<a href="#s9"><span>十</span>把像素策略搬上机械臂会撞哪三堵墙</a>
+<a href="#s10"><span>十一</span>下一站路标：当直觉遇上五十步深算</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>被判了二十年死缓的危险组合</h2>
+<p>如果你在二〇一二年的机器学习顶会上跟一位资深强化学习学者说：“我打算把刚刚赢下 ImageNet 竞赛的深度卷积神经网络，直接塞进沃特金斯的离策略 Q-learning 公式里，从红白机电视屏幕的原始像素学打游戏。”对方十有八九会拍拍你的肩膀，劝你赶紧去重读一遍一九九五年贝尔德和一九九七年齐齐克利斯的经典反例论文。</p>
+<p>那并不是前辈保守，而是此前整整二十年里人们真的被炸怕了。在第三卷第二篇读 Q-learning 时我们已经逐条核对过：离散查表之所以稳如磐石，全靠每个格子物理隔离；一旦换上共享权重的非线性多层网络，改一帧画面就会牵动整片状态空间，离策略采样、函数逼近与半梯度自举三者凑齐了萨顿所说的“死亡三角”，Q 值常常在几千步之内就像脱缰野马一样冲向正无穷。整整二十年间，唯一拿得出手的例外是一九九二年杰里·特萨罗的西洋双陆棋程序 TD-Gammon——可后来学界反复复盘才查明，西洋双陆棋之所以没炸，全仗着每回合掷出的两颗骰子替环境注入了天然的外源随机噪声，强行抹平了价值曲面的尖锐折角，也让策略没法钻进死循环。一旦离开骰子的庇护，换到确定性极强的迷宫或街机画面里，同样的神经网络立刻原形毕露。两千年代中期，马丁·里德米勒（也是本篇最后一位署名作者）曾提出“神经拟合 Q 迭代”（NFQ），好不容易在四维倒立摆上稳住了多层感知机，靠的却是每采一批新数据就把硬盘里所有旧样本全数掏出、把网络权重清零重头批量训练几百轮——这套推倒重来的离线全量手续在四维状态向量上尚可勉强维持，碰上每秒六十帧的高维电视视频流当场就走不动了。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 212" role="img" aria-label="原刊图1架构重绘：从84x84x4四帧灰度像素输入直通全动作Q值向量的深度卷积网络">
+  <rect x="20" y="20" width="610" height="172" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3d63">原刊 Deep Q-Network（DQN）端到端像素控制流水线</text>
+
+  <g font-size="11" text-anchor="middle" fill="#22303a">
+    <rect x="38" y="68" width="72" height="72" rx="4" fill="#d9d4e4" stroke="#4a3d63"/>
+    <rect x="44" y="74" width="72" height="72" rx="4" fill="#ebe7f2" stroke="#4a3d63"/>
+    <rect x="50" y="80" width="72" height="72" rx="4" fill="#fff" stroke="#4a3d63" stroke-width="1.6"/>
+    <text x="86" y="114" font-weight="700" fill="#4a3d63">84×84×4</text>
+    <text x="86" y="131" font-size="10" fill="#5e596b">近 4 帧灰度栈</text>
+
+    <rect x="158" y="78" width="96" height="66" rx="6" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="206" y="106" font-weight="700" fill="#4a3d63">卷积层 1</text>
+    <text x="206" y="124" font-size="10" fill="#5e596b">16核 8×8 步长4</text>
+    <text x="206" y="138" font-size="9.5" fill="#6b6875">20×20×16 ReLU</text>
+
+    <rect x="284" y="82" width="96" height="58" rx="6" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="332" y="107" font-weight="700" fill="#4a3d63">卷积层 2</text>
+    <text x="332" y="125" font-size="10" fill="#5e596b">32核 4×4 步长2</text>
+
+    <rect x="410" y="86" width="84" height="50" rx="6" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="452" y="109" font-weight="700" fill="#4a3d63">全连接层</text>
+    <text x="452" y="125" font-size="10" fill="#5e596b">256 ReLU</text>
+
+    <rect x="524" y="68" width="88" height="86" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/>
+    <text x="568" y="92" font-weight="700" fill="#b45521">全动作 Q 头</text>
+    <text x="568" y="111" font-size="10" fill="#7a4c2a">Q(s, 左移)</text>
+    <text x="568" y="127" font-size="10" fill="#7a4c2a">Q(s, 开火)</text>
+    <text x="568" y="143" font-size="10" fill="#7a4c2a">… (4～18维)</text>
+  </g>
+  <g stroke="#4a3d63" stroke-width="1.8">
+    <line x1="124" y1="111" x2="158" y2="111"/><line x1="254" y1="111" x2="284" y2="111"/>
+    <line x1="380" y1="111" x2="410" y2="111"/><line x1="494" y1="111" x2="524" y2="111"/>
+  </g>
+  <text x="325" y="178" text-anchor="middle" font-size="11" fill="#4a3d63">同一套网络结构与同一组超参数原封不动迎战全部七款异构游戏，不设任何人工视觉特征</text>
+</svg></div><figcaption>图 1　原刊第 4–5 页给出的三层卷积加两层全连接架构。比起今天动辄百层的巨型模型，这套不足两百万参数的紧凑网络第一次跑通了从原始视频流到离散控制指令的端到端闭环。</figcaption></figure>
+<p>二〇一三年十二月，伦敦初创公司 DeepMind 的弗拉基米尔·姆尼赫、大卫·席尔瓦与里德米勒等七位作者在神经信息处理系统大会（NIPS）深度学习研讨会上贴出了这篇仅有九页的论文《用深度强化学习玩雅达利游戏》（两年后扩充至四十九款游戏登上《自然》杂志封面）。他们选定的试金石是雅达利 2600 街机仿真器（ALE）：这台一九七七年问世的家用主机内部其实只有区区 128 字节的内存，倘若允许算法直接去读内存里的球坐标与挡板地址，问题早就被简化成了低维几何题；可作者偏偏把内存通道封死，逼着算法像坐在电视机前的人类小孩一样，只准看屏幕每秒吐出的六十张 210×160 分辨率、128 色调色板的原始像素画面（每帧逾三万三千个像素点），手里只握一只拥有十八种拨杆开火组合的摇杆。除了右上角记分牌跳动的分数增量之外，不准注入半条游戏规则，更不准针对“打砖块”或“太空侵略者”单独编写任何找球、找飞船的手工视觉算子——<strong>七款题材与节奏截然不同的游戏，必须一字不改地共用图 1 里同一套网络结构和同一组超参数。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>四帧叠放补速度，一次前向算全招</h2>
+<p>在钻进核心训练算法之前，原刊第 4 页有三处看似朴素的数据与结构设计，恰恰把我们在第五卷休伯尔视觉皮层和本卷第一篇萨顿马尔可夫性里学到的基本功用到了刀刃上。</p>
+<p>第一处设计是<strong>跳帧与四帧历史叠放</strong>。作者先把 210×160 的彩色电视画面提取亮度通道转成灰度，缩放到 110×84 后裁取中央 84×84 的核心赛场区域；接着并没有把单张静态截图直接喂给网络，而是把最近连续四次决策时刻的画面叠成一个四通道张量 φ(sₜ)（维度 84×84×4）送进第一层卷积核。为什么要叠四张？请你闭上眼睛想一张《乒乓》或《打砖块》的定格截图：白色小球悬在屏幕正中央，单凭这一张静止照片，谁也看不出小球此刻是正往上飞向砖墙，还是正往下砸向你的挡板。丢失了速度矢量，单帧画面就严重违背了我们在第一篇图 6 警告过的马尔可夫无后效性，外观一模一样的两帧对应着截然相反的最优动作，时序差分自举必然陷入状态混叠（况且老式雅达利主机受硬件精灵寄存器数量限制，经常让导弹在奇数帧显示、偶数帧隐身闪烁，所以后来正式版还专门对相邻两帧取像素逐点最大值来消除闪烁）。把最近四帧叠成一组，第一层 8×8 的时空卷积核一眼就能从四道球影的位移差里算出球速、球向甚至加减速；再配合“跳帧法”（每选一次动作连按 4 帧原生画面，唯有《太空侵略者》因激光闪烁周期特殊改为连按 3 帧，把每秒 60 次判断降到足以覆盖人类手眼反应极限的每秒 15 次），既拉长了四帧覆盖的时间跨度，又顺手把仿真器与显卡的交互开销省下了四分之三。</p>
+<p>顺着图 1 仔细核对那两层卷积层，还会发现一个跟第五卷图像分类网络截然相反的细节：<strong>整座 DQN 里没有放哪怕一个最大池化层（Max-Pooling）。</strong>在识别猫狗照片的分类网络里，池化层是求之不得的法宝，因为猫往左平移六个像素还是一只猫，池化带来的平移不变性正好帮分类器抗干扰；可在《乒乓》和《打砖块》里，白色小球只有两三个像素宽，它往左偏六个像素，决定的就是挡板稳稳接住还是漏球丢分。姆尼赫团队用步长为 4 和步长为 2 的跨步卷积配合整流线性单元（ReLU）直接压缩空间尺寸，既把 84×84 的输入迅速收束成 9×9×32 的紧凑特征图，又让每一个激活神经元保留了对屏幕精确空间坐标的敏感度。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="单帧速度混叠与四帧叠放消歧，以及输入拼接动作的18次前向与多头全动作1次前向对比">
+  <rect x="20" y="18" width="290" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">四帧时空叠放：找回马尔可夫速度</text>
+  <rect x="52" y="60" width="96" height="86" rx="5" fill="#23202b"/>
+  <circle cx="100" cy="100" r="5" fill="#fff"/>
+  <text x="100" y="164" text-anchor="middle" font-size="11" fill="#7a4c2a">单帧：球往哪飞未知</text>
+
+  <rect x="178" y="60" width="96" height="86" rx="5" fill="#23202b"/>
+  <circle cx="202" cy="124" r="4" fill="#fff" opacity=".25"/>
+  <circle cx="214" cy="112" r="4.3" fill="#fff" opacity=".48"/>
+  <circle cx="226" cy="100" r="4.6" fill="#fff" opacity=".72"/>
+  <circle cx="238" cy="88" r="5" fill="#ffe4af"/>
+  <rect x="216" y="136" width="32" height="5" rx="2" fill="#ffe4af"/>
+  <text x="226" y="164" text-anchor="middle" font-size="11" fill="#4a3d63">四帧叠影：朝右上急飞</text>
+
+  <rect x="338" y="18" width="292" height="166" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.4"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">输出端翻转：把 18 次推理压成 1 次</text>
+  <rect x="358" y="64" width="114" height="44" rx="5" fill="#fff" stroke="#9e99a8"/>
+  <text x="415" y="84" text-anchor="middle" font-size="11" fill="#5a5666">旧法：(画面, 动作) → Q</text>
+  <text x="415" y="100" text-anchor="middle" font-size="10" fill="#7a4c2a">挑 max 需跑 18 遍卷积</text>
+
+  <rect x="494" y="64" width="116" height="44" rx="5" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+  <text x="552" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">DQN：画面 → [Q₁…Q₁₈]</text>
+  <text x="552" y="100" text-anchor="middle" font-size="10" fill="#7a4c2a">1 遍卷积全动作立等可取</text>
+
+  <text x="484" y="140" text-anchor="middle" font-size="11.5" fill="#3e394a">底层两级卷积特征被所有候选动作共同复用，</text>
+  <text x="484" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">在每拍都要算 max_b Q(y,b) 的训练循环里提速十余倍</text>
+</svg></div><figcaption>图 2　输入端与输出端的两项实用工程改造。左侧借四帧历史残影补齐一阶动力学状态，右侧借多头并行输出免去逐动作重复提取视觉特征的开销。</figcaption></figure>
+<p>第二处结构改造则是图 2 右边的单进多出动作头翻转。早年像 NFQ 那样的神经 Q 学习器，习惯把状态向量 s 和候选动作编码 a 并排拼在网络最底下的输入层，让网络顶上只吐出一个标量 Q(s, a)。在只有左右两个动作的小车上这么干还不显昂贵，可雅达利手柄最多有十八种有效拨法——每做一次贝尔曼更新要算 max_b Q(s', b)，你就得把同一张 84×84×4 的大图像塞进卷积层连跑十八遍。姆尼赫团队干脆把动作从输入层请了出去，只把图像喂进底层两级卷积与 256 维全连接主干，让最顶上的线性输出层按每款游戏的有效按键数（4 到 18 个不等）并排伸出对应数量的动作头，一次前向传播就把全部候选动作的 Q 值齐刷刷端上桌面。算力省了十余倍不说，所有动作还被迫共享同一套紧致的底层边缘、球影与敌机视觉表征，避免了冷门动作因样本稀少而连基本画面都认不出来的窘境。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>顺着走廊连看一千帧为什么会失忆</h2>
+<p>输入输出理顺了，现在直面那个困住学界二十年的大难题：为什么直接拿智能体边打游戏边流进来的连续帧 (sₜ, aₜ, rₜ, sₜ₊₁) 一步一更新卷积网络，网络不用半小时就会崩溃失忆？</p>
+<p>把深度学习赖以生存的随机梯度下降（SGD）基本假设拿出来一照，病因就在光天化日之下了。在第五卷读卷积网络训练百万张自然图像时，每一批三十二张图片都是从总库里充分洗牌后随机抽出来的：第一张是热带雨林里的鹦鹉，第二张是雪地里的雪橇犬，第三张是高速公路上的卡车——这叫<strong>独立同分布（i.i.d.）</strong>，每个小批量算出的平均梯度不偏不倚地指向全局损失曲面的谷底。</p>
+<p>可正在打游戏的智能体看到的根本不是洗过牌的相册，而是一条高度黏连的时间胶卷：在《耐力赛车》里驶入一段雪山弯道，接下来整整五百帧全是一模一样的白雪背景和左转画面；在《海底救生》里潜入深水区，连续几百帧全是幽蓝海水与向右游动的鱼群。如果你顺着这五百帧连续做五百次梯度下降，共享权重的神经网络立刻把所有隐藏层参数都拧去迎合眼下这一小片局部场景，顺手把五分钟前刚在草地直道或水面换气区学好的参数冲刷得一干二净（灾难性遗忘）。</p>
+<p>比被动遗忘更凶险的，是在线强化学习独有的“策略—数据恶性自激环”。在监督学习里，分类器就算猜错了某张猫脸，下一张发到眼前的图片也不会因此变成一万张猫脸；可在强化学习里，此刻的 Q 网络直接决定了下一秒智能体往哪儿走、看到什么画面。假设某一次局部梯度更新因为偶然噪声，把“往左拨杆”的输出偏置稍微推高了 0.03 分，argmax 贪心开关在整片相似画面上瞬间翻向左侧，接下来几千步挡板就会死死缩在屏幕最左下角不动弹。于是涌进训练器的百分之百全是左下角的重复画面，而“往右去接右侧来球”的样本流当场断绝；单调涌入的左侧样本进一步改写全局共享权重，或是引发左右两端的剧烈跷跷板震荡，直到整张价值曲面全面坍塌。</p>
+
+<figure class="lab" id="lab-replay">
+<div class="controls" id="rp-mode">
+  <button type="button" data-m="seq">在线顺序连续更新（随轨迹走哪忘哪）</button>
+  <button type="button" data-m="buf" class="on">经验回放池随机抽样（全局均衡锁死）</button>
+</div>
+<div class="opts">
+  <label>智能体当前漫游停留区位置 x<strong id="rp-pos-val">-0.65</strong><input id="rp-pos" aria-label="漫游停留区位置" type="range" min="-0.85" max="0.85" step="0.05" value="-0.65"></label>
+  <label>回放记忆池保留窗口容量（帧）<strong id="rp-cap-val">800</strong><input id="rp-cap" aria-label="回放池容量" type="range" min="40" max="1000" step="40" value="800"></label>
+</div>
+<div class="vis" id="rp-vis"></div>
+<output id="rp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rp-reset">还原</button>
+<figcaption>图 3　连续游走下的神经网络函数拟合对比（灰虚线为真实双峰价值地形，紫实线为当前网络拟合曲面，橙色阴影标出智能体近期停留采样的局部窗口）。切换上方训练方式或缩减回放池容量，观察局部停留如何冲毁远端已学记忆。</figcaption>
+</figure>
+<script>(()=>{
+  let mode="buf";
+  const posEl=document.getElementById("rp-pos"),capEl=document.getElementById("rp-cap");
+  const posV=document.getElementById("rp-pos-val"),capV=document.getElementById("rp-cap-val");
+  const vis=document.getElementById("rp-vis"),out=document.getElementById("rp-out");
+  const btns=[...document.querySelectorAll("#rp-mode button")];
+
+  const trueV=x=>0.55*Math.exp(-Math.pow((x+0.52)/0.32,2)) + 0.88*Math.exp(-Math.pow((x-0.48)/0.28,2)) + 0.12;
+
+  function approxAt(x,pos,cap,m){
+    const tv=trueV(x);
+    if(m==="seq"){
+      const dist=Math.abs(x-pos);
+      const localW=Math.exp(-Math.pow(dist/0.34,2));
+      const flat=trueV(pos)*0.82 + 0.08;
+      return localW*tv + (1-localW)*flat;
+    }
+    const cover=Math.min(1, cap/650);
+    const dist=Math.abs(x-pos);
+    const w=cover + (1-cover)*Math.exp(-Math.pow(dist/0.42,2));
+    const flat=trueV(pos)*0.75 + 0.12;
+    return w*tv + (1-w)*flat;
+  }
+
+  function render(){
+    const pos=+posEl.value,cap=+capEl.value;
+    posV.textContent=pos.toFixed(2);capV.textContent=cap;
+
+    const x0=52,x1=618,y0=26,y1=174;
+    const sx=x=>x0+((x+1)/2)*(x1-x0);
+    const sy=v=>y1-(v/1.15)*(y1-y0);
+
+    const pTrue=[],pEst=[];
+    let mse=0,cnt=0;
+    for(let x=-1.0;x<=1.001;x+=0.04){
+      const tv=trueV(x),ev=approxAt(x,pos,cap,mode);
+      pTrue.push(`${sx(x).toFixed(1)},${sy(tv).toFixed(1)}`);
+      pEst.push(`${sx(x).toFixed(1)},${sy(ev).toFixed(1)}`);
+      mse+=Math.pow(tv-ev,2);cnt++;
+    }
+    const rmse=Math.sqrt(mse/cnt);
+
+    const wx1=sx(Math.max(-1,pos-0.18)),wx2=sx(Math.min(1,pos+0.18));
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="在线局部过拟合遗忘与经验回放全局拟合对比曲线">
+      <rect x="${wx1.toFixed(1)}" y="${y0}" width="${(wx2-wx1).toFixed(1)}" height="${y1-y0}" fill="rgba(180,85,33,.13)"/>
+      <text x="${((wx1+wx2)/2).toFixed(1)}" y="${y0+15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521">当前驻留区</text>
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <polyline points="${pTrue.join(" ")}" fill="none" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pEst.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <text x="${sx(-0.52).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">左房间次峰</text>
+      <text x="${sx(0).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">中央走廊</text>
+      <text x="${sx(0.48).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">右房间主峰</text>
+      <line x1="330" y1="15" x2="354" y2="15" stroke="#4a3d63" stroke-width="2.8"/><text x="360" y="19" font-size="11" fill="#4a3d63">网络当前估值曲面</text>
+      <line x1="488" y1="15" x2="512" y2="15" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/><text x="518" y="19" font-size="11" fill="#6b6875">全局真实价值</text>
+    </svg>`;
+
+    out.textContent=`全局拟合均方根误差为 ${rmse.toFixed(3)}。${mode==="seq"?"纯在线顺序更新时，智能体在 x ＝ "+pos.toFixed(2)+" 附近连续驻留几百步，共享权重为迁就局部样本直接把另一侧房间的高峰抹平（灾难性遗忘）；":(cap<240?"回放池容量过小（仅 "+cap+" 帧）时，旧房间记忆很快被挤出队列，远端山峰依然发生退化；":"大容量经验回放池把近期的左房间帧与几百步前的右房间帧均匀混入同一个 32 样本小批量，稳稳托住整张双峰地图。")}`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.m;render();}));
+  [posEl,capEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("rp-reset").addEventListener("click",()=>{mode="buf";btns.forEach(x=>x.classList.toggle("on",x.dataset.m==="buf"));posEl.value=-0.65;capEl.value=800;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>回放池打碎了什么，又留下了什么偏差</h2>
+<p>为了治好第三节的时间黏连症，姆尼赫团队从林龙吉一九九二年的博士论文里借来了经验回放（Experience Replay），并把它放大到了前所未有的百万帧规模：准备一只容量为一百万帧的环形记忆库 D，智能体每在游戏里走一步，不直接拿刚出炉的这一帧去改网络，而是先把它作为四元组 eₜ ＝ (φₜ, aₜ, rₜ, φₜ₊₁) 存入记忆库；紧接着从这一百万条横跨过去几十局乃至上百局的陈年老账里均匀随机抽出 32 条，拼成一个既有开局发球、又有中盘激战、还有残局失误的混搭小批量做一次梯度下降。与此同时，为了让记忆库在起步阶段装进足够丰富的探索脚印，原刊让 ε-贪心探索率在前一百万帧内从 1.0（纯随机拨杆）平滑线性退火到 0.1，并在随后的千万帧训练里始终保留 10% 的随机试探底色。正是因为底层算法选的是第二篇讲过的离策略 Q-learning（哪怕抽出来的是五十局前 ε ＝ 0.8 乱按手柄留下的旧记录，用 max_b Q 照样能合法估计当下的最优贪心价值，而无需像策略梯度那样做脆弱的轨迹重要性连乘），这套跨时空混洗才在数学上站住了脚跟。</p>
+<p>不过，读经典最忌只听捷报不查暗账。我们要仔细回答本篇最关键的一道方法论追问：<strong>均匀经验回放究竟成功打碎了什么相关性，而在表面看似“独立随机抽样”的掩护底下，它其实又原封不动地保留了哪些结构性的采样偏差？</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 650 218" role="img" aria-label="经验回放池成功打破的两项时间相关性与依然残留在池内的四项结构性采样偏差对照">
+  <rect x="20" y="18" width="286" height="182" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="163" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">✓ 成功打破的两条时间锁链</text>
+  <rect x="38" y="58" width="250" height="54" rx="6" fill="#fff" stroke="#4a3d63"/>
+  <text x="163" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">1. 相邻帧强时间自相关</text>
+  <text x="163" y="98" text-anchor="middle" font-size="10.5" fill="#5e596b">同批 32 帧横跨数万步，近似满足 SGD 独立性</text>
+  <rect x="38" y="124" width="250" height="58" rx="6" fill="#fff" stroke="#4a3d63"/>
+  <text x="163" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">2. 策略突变引发的数据流瞬时偏航</text>
+  <text x="163" y="164" text-anchor="middle" font-size="10.5" fill="#5e596b">百万帧历史惯性缓冲了 argmax 跳变引起的震荡</text>
+
+  <rect x="328" y="18" width="302" height="182" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="479" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">⚠ 原封不动保留的四项采样偏差</text>
+  <g font-size="11" fill="#5a4535">
+    <text x="344" y="70">● <b>历史行为覆盖偏态</b>：新手期频繁死在起点房，池内</text>
+    <text x="356" y="87">九成是平庸开局帧，罕见关底关键帧被稀释淹没</text>
+    <text x="344" y="111">● <b>先进先出窗口遗忘</b>：满一百万帧后旧错题被挤出，</text>
+    <text x="356" y="128">成为高手久不犯错后反而忘掉救车技能导致晚节崩盘</text>
+    <text x="344" y="152">● <b>存活时长幸存者偏差</b>：安全空旷走廊拖延五百帧，</text>
+    <text x="356" y="169">致命悬崖碰撞仅一帧，关键负样本天然严重欠采样</text>
+    <text x="344" y="190">● <b>长程隐状态陈旧失配</b>：4帧外若有拿钥匙等远期状态则失真</text>
+  </g>
+</svg></div><figcaption>图 4　经验回放的方法论收支表。“从池子里均匀随机抽样”只等于对历史足迹均匀抽样，绝不等于对真实状态—动作空间均匀覆盖。</figcaption></figure>
+<p>盯着图 4 右边这四笔暗账逐一核对，许多训练深度 Q 网络时的反常曲线就都有了清晰答案。第一笔是历史行为策略的状态覆盖偏态：回放池里装的从来不是整个游戏世界的均匀地图，而是过去几小时那套半生不熟的行为策略踩出来的脚印。训练头二十万步天天死在第一关入口，池子里就堆满了九十万帧入口处的重复画面；好不容易偶然闯进一次第三关深处碰见稀有头目，那宝贵的五帧交手记录扔进百万帧大海里，按均匀抽签算，平均要等六千多次小批量更新才能被抽中露一回脸。更有甚者，在那些极少踏足的陌生状态 s' 上，某些动作 b 从未被真正试过，神经网络函数逼近器在空白处瞎猜出的虚高 Q(s', b) 被贝尔曼方程里的 max 算子一眼挑中，却因为池子里根本没有 (s', b) 的真实后续样本去戳穿泡沫，虚高的估值便会顺着回放抽样反向传染给上游状态。</p>
+<p>第二笔暗账是百万帧滑动窗口的晚年失忆偏倚：一百万帧折合每秒十五次决策，其实只够装下最近十八个小时的画面。等网络苦练成高手、连续二十小时稳稳把球接在挡板正中央之后，早年那些“球快擦边漏底时如何紧急救球”的失败错题就被先进先出（FIFO）环形队列全部挤出了内存——回想本卷第五篇 DAgger 为什么要把从第一轮起的所有历史错题集全部留存聚合，就能明白一旦删光了低级错误样本，主网络在悬崖边缘的边界护栏就会悄悄锈蚀，导致训练得分曲线常常在登顶之后突然断崖下跌。第三笔则是存活时长的幸存者偏差：平淡无奇的安全巡航一拖就是几百帧，而真正决定生死的中弹爆炸或撞墙扣分往往只占最后一帧，按帧均匀抽样天然把九成九的梯度算力花在了毫无悬念的平庸时刻上。正是为了校正这几笔沉重暗账，汤姆·绍尔等人才在三年后提出了第八节要细看的重要补丁——优先经验回放。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>奖励裁剪与冻结靶网的两颗钢钉</h2>
+<p>光靠一只经验回放池，还不足以让同一套超参数在七款乃至四十九款脾气迥异的街机游戏上通吃全场。你去看《乒乓》的记分牌，赢一球才加 1 分；再去看《太空侵略者》或《光束骑手》，击落一艘指挥母舰动辄蹦出几百乃至上千分。如果原封不动把原始得分 rₜ 喂进均方误差损失函数 L(θ) ＝ E[(yₜ − Q(φₜ, aₜ; θ))²]，在《乒乓》上刚刚温和收敛的学习率，一进高分游戏就会因为误差平方被放大几十万倍，一步反向传播就把所有 ReLU 神经元推入死区。</p>
+<p>姆尼赫团队使出了一招极干脆的工程铁腕——<strong>奖励符号裁剪（Reward Clipping）</strong>：不管游戏屏幕上跳出来的是加 5 分、加 200 分还是加五千分，只要是正得分一律削平记作 ＋1；凡是扣分一律记作 −1；不涨不跌记作 0。配合折扣因子 γ ＝ 0.99（相当于往后看一百帧、约合现实六点七秒的有效视野），哪怕每一帧都拿满分，无穷期折扣总回报的理论上限也被封死在 1 ／ (1 − 0.99) ＝ 100 以内，而实际游戏里每隔十几帧才得一次分，真实 Q 值稳稳落在 0 到 15 的狭窄区间里；再搭上按每个权重近期梯度均方根自动缩放步长的 RMSProp 优化器，同一组固定学习率从此无需逐游戏调参就能走遍全场。当然，这把快刀也切掉了珍贵的任务分辨力：在《吃豆人》或《保龄球》里，吃一颗随处可见的 10 分小豆子和冒死吃一只一千六百分的大幽灵，在裁剪后的智能体眼里居然一视同仁都只值 ＋1 分，导致它宁可躲在角落安全刷小分也不肯冒险争高分——直到十年后本卷收官的 DreamerV3 引入对称对数变换 symlog(x)，才在不炸梯度的前提下把跨数量级的奖赏轻重差异重新找了回来。</p>
+<p>更值得对照品读的是二〇一三年这篇 NIPS 初版与二〇一五年《自然》正式版之间补上的第二颗救命钢钉。在二〇一三年初版的算法 1 里，作者只启用了经验回放池，而计算贝尔曼回归靶标 yⱼ ＝ rⱼ ＋ γ max_b Q(φⱼ₊₁, b; θ) 时，用的仍然是刚刚在上一批刚改过的同一套实时网络权重 θ。这就好比一只猎犬去追绑在自己脖子前方的胡萝卜：你刚把 Q(φₜ, aₜ; θ) 往上提了一寸，由于 φₜ 和下一帧 φₜ₊₁ 有四分之三的画面完全重合，共享的卷积权重顺手也把靶标 Q(φₜ₊₁, b; θ) 往上顶了一寸，猎犬越追胡萝卜飞得越高，在工序复杂的长周期游戏里极易酿成全局估值自激震荡。于是在二〇一五年《自然》正式版里，团队补上了我们在本卷第二篇图 8 已经推演过的独立冻结目标网络 Q(φⱼ₊₁, b; θ⁻)——把专门负责出考题的那份靶网络权重 θ⁻ 单独拷贝一份冻住一万步不动，让主网络 θ 安安心心对着静止靶标做一万步标准的监督回归，每隔一万步再把新权重整体同步过去一次，同时将大误差处的二次平方损失截断为线性增长的胡伯损失（Huber Loss）。经验回放打碎输入端的时间自相关，冻结靶网斩断输出端的贝尔曼自追尾，两颗钢钉一前一后钉牢，深度 Q 学习才真正稳如磐石。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>打砖块里的挖地道顿悟与价值心跳</h2>
+<p>原刊第五节（第 6–7 页，图 2）记录了两幕让当年所有人工智能研究者津津乐道的视觉瞬间：一幕是神经网络自己学会了“看画面预判未来脉冲”，另一幕是在《打砖块》里无师自通悟出了人类老玩家压箱底的“挖地道”绝技。</p>
+<p>先看原刊图 2 对《海底救生》连续三十帧预测最大 Q 值的微观追踪（原刊专门截取了 A、B、C 三张关键屏幕画面互相对照）：当海底屏幕一片空旷时，网络算出的状态总价值 V(s) 平稳停在低位；就在屏幕最左侧边缘刚刚露出一艘敌方潜艇几个白色像素点的 A 时刻（此时我方鱼雷尚未发射、右上角记分牌连半分都没动），网络输出的 V(s) 曲线陡然向上蹿起一座山峰；紧接着在 B 时刻我方潜艇调整深度并发射白色鱼雷横穿屏幕，V(s) 随着命中把握越来越大继续攀向顶点；到了鱼雷准确撞碎敌艇、记分牌真正跳字加分且敌艇从画面上消失的 C 时刻，V(s) 曲线在同一帧准时回落到平静基线——就像我们在本卷第一篇图 8 读到的猕猴中脑多巴胺神经元放电曲线一样，这台从未学过半条游戏说明书的卷积网络，完全凭时序差分自举读懂了“敌艇露头等于未来一秒钟即将兑现的一分贴现收益”。而在图 5 复现的《打砖块》演化过程里，这种跨越几十帧的贴现账本更是催生出了令观者惊叹的“侧翼挖地道”奇招：起初网络连球都接不稳；练到一百多轮时已能稳健接球一块一块磨掉底层砖块；可再往后练到四百多轮，它突然发现与其每接一球冒一次漏球丢命的风险去换一分，不如集中火力先把屏幕最边缘的一列砖墙凿穿一条仅容一球通过的窄隧道——一旦小球顺着隧道挤上砖墙顶部的天花板夹层，就会在天花板与砖背之间疯狂弹射，挡板在底下根本不用动就能一口气横扫十几块高处砖块。</p>
+
+<figure class="lab" id="lab-brk">
+<div class="controls" id="bk-stage">
+  <button type="button" data-st="0">训练 10 轮：笨拙追球期</button>
+  <button type="button" data-st="1">训练 120 轮：稳健正面消砖</button>
+  <button type="button" data-st="2" class="on">训练 450 轮：打穿侧翼地道灌顶</button>
+</div>
+<div class="opts">
+  <label>回合内球路时刻推演 t（帧）<strong id="bk-t-val">18</strong><input id="bk-t" aria-label="回合内球路时刻" type="range" min="1" max="30" step="1" value="18"></label>
+</div>
+<div class="vis" id="bk-vis"></div>
+<output id="bk-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bk-reset">还原</button>
+<figcaption>图 5　《打砖块》三阶段策略演化与原刊图 2 风格的实时价值心跳示波器。切至 450 轮并推进时刻 t，观察小球钻入左侧窄地道冲上天花板瞬间，预期总价值 V(s) 如何提前跃升。</figcaption>
+</figure>
+<script>(()=>{
+  let st=2;
+  const tEl=document.getElementById("bk-t"),tV=document.getElementById("bk-t-val");
+  const vis=document.getElementById("bk-vis"),out=document.getElementById("bk-out");
+  const btns=[...document.querySelectorAll("#bk-stage button")];
+
+  const paths=[
+    {
+      pts:[[110,138],[88,92],[66,68],[95,112],[124,158],[138,174]],
+      v:[0.6,0.65,0.7,0.72,0.75,0.78,0.8,0.82,0.85,0.86,0.82,0.76,0.68,0.55,0.42,0.3,0.22,0.16,0.12,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1],
+      pad:t=>62+t*1.1,
+      desc:"第 10 轮初学期：挡板跟不上斜飞球速，t＝14 后挡板漏球坠底，预期价值 V(s) 随即跌落至近零。"
+    },
+    {
+      pts:[[96,154],[132,76],[156,154],[186,76],[208,154],[164,76]],
+      v:[1.8,1.9,2.05,2.2,2.35,2.5,2.1,2.2,2.35,2.5,2.6,2.15,2.25,2.4,2.55,2.7,2.2,2.3,2.45,2.6,2.7,2.3,2.4,2.5,2.6,2.3,2.4,2.5,2.55,2.6],
+      pad:t=>{const xs=[96,132,156,186,208,164];const seg=Math.min(4,Math.floor((t-1)/6));const f=((t-1)%6)/6;return xs[seg]*(1-f)+xs[seg+1]*f-18;},
+      desc:"第 120 轮稳健期：网络已学会紧盯球影提前横移挡板接球，每次球逼近底层砖面时 V(s) 温和爬升、撞碎单块砖得 +1 分后回落一格，但只能一拍一砖慢慢磨。"
+    },
+    {
+      pts:[[86,154],[46,96],[46,38],[108,32],[168,42],[128,32],[196,38],[154,44]],
+      v:[2.6,2.8,3.1,3.5,3.9,4.3,4.9,5.6,6.4,7.1,7.4,7.2,7.5,7.1,6.9,7.2,6.8,6.6,6.9,6.5,6.3,6.5,6.1,5.9,6.1,5.8,5.6,5.5,5.3,5.2],
+      pad:t=>70+Math.sin(t*0.2)*14,
+      desc:"第 450 轮顿悟期：网络专攻最左侧打穿一条一格宽的竖直地道；t＝8 小球挤过地道钻进砖墙顶上夹层后，无需挡板再冒漏球风险即可在上方连续横扫大片高分砖块，V(s) 在入洞前一刻即提前暴涨至峰值。"
+    }
+  ];
+
+  function interpPath(pts,t){
+    const u=((t-1)/29)*(pts.length-1);
+    const idx=Math.min(pts.length-2,Math.floor(u));
+    const f=u-idx;
+    return [pts[idx][0]*(1-f)+pts[idx+1][0]*f, pts[idx][1]*(1-f)+pts[idx+1][1]*f];
+  }
+
+  function render(){
+    const t=+tEl.value;
+    tV.textContent=t;
+    const cfg=paths[st];
+    const [bx,by]=interpPath(cfg.pts,t);
+
+    let bricks="";
+    const cols=["#b45521","#c97a32","#7c6896","#4a3d63"];
+    for(let r=0;r<4;r++){
+      for(let c=0;c<8;c++){
+        if(st===2 && c===0) continue;
+        if(st===2 && r===0 && c>=2 && c<=5 && t>16) continue;
+        if(st===1 && r===3 && (c===3||c===5) && t>14) continue;
+        bricks+=`<rect x="${38+c*24}" y="${46+r*10}" width="22" height="8" rx="1.5" fill="${cols[r]}"/>`;
+      }
+    }
+
+    const polyTrail=cfg.pts.map(p=>p.join(",")).join(" ");
+    const px=Math.max(36,Math.min(196,cfg.pad(t)));
+
+    const rx0=286,rx1=620,ry0=30,ry1=172;
+    const sx=i=>rx0+((i)/29)*(rx1-rx0);
+    const sy=v=>ry1-(v/8.0)*(ry1-ry0);
+    const vPoly=cfg.v.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="打砖块球路画面与预测最大Q值V(s)时间曲线联动图">
+      <rect x="24" y="18" width="224" height="168" rx="8" fill="#1f1c26" stroke="#4a3d63" stroke-width="2"/>
+      ${bricks}
+      <polyline points="${polyTrail}" fill="none" stroke="rgba(255,228,175,.38)" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.8" fill="#ffe4af"/>
+      <rect x="${px.toFixed(1)}" y="158" width="36" height="6" rx="3" fill="#e3b16a"/>
+      <text x="136" y="34" text-anchor="middle" font-size="10.5" fill="#d5cfe0">${st===2?"左翼地道已贯通":"正面击球区"}</text>
+
+      <text x="453" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">网络实时预测状态价值 V(sₜ) ＝ maxₐ Q(sₜ, a)</text>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#ccc7d6"/>
+      <line x1="${rx0}" y1="${sy(4).toFixed(1)}" x2="${rx1}" y2="${sy(4).toFixed(1)}" stroke="#eeeaf2"/>
+      <text x="${rx0-6}" y="${ry1+4}" text-anchor="end" font-size="10" fill="#6b7378">0</text>
+      <text x="${rx0-6}" y="${sy(4)+4}" text-anchor="end" font-size="10" fill="#6b7378">4</text>
+      <text x="${rx0-6}" y="${sy(8)+4}" text-anchor="end" font-size="10" fill="#6b7378">8</text>
+      <polyline points="${vPoly}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <line x1="${sx(t-1).toFixed(1)}" y1="${ry0}" x2="${sx(t-1).toFixed(1)}" y2="${ry1}" stroke="#b45521" stroke-dasharray="4 3"/>
+      <circle cx="${sx(t-1).toFixed(1)}" cy="${sy(cfg.v[t-1]).toFixed(1)}" r="5.2" fill="#b45521"/>
+      <text x="${rx0}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#5e596b">t=1</text>
+      <text x="${(rx0+rx1)/2}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#5e596b">t=15</text>
+      <text x="${rx1}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#5e596b">t=30帧</text>
+    </svg>`;
+
+    out.textContent=`第 t ＝ ${t} 帧（当前预测价值 V ＝ ${cfg.v[t-1].toFixed(2)}）：${cfg.desc}`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");st=+b.dataset.st;render();}));
+  tEl.addEventListener("input",render);
+  document.getElementById("bk-reset").addEventListener("click",()=>{st=2;btns.forEach(x=>x.classList.toggle("on",+x.dataset.st===2));tEl.value=18;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>七款游戏的成绩单与蒙特祖玛的盲区</h2>
+<p>翻开原刊最后一页的表 1，二〇一三年初版 DQN 在七款雅达利游戏上的战绩已经显出了势不可挡的锋芒：在全部七款游戏中的六款上，它把此前手工提取颜色块与局部特征的线性 Sarsa、应急特征学习以及神经进化方法（HNeat）远远甩在身后；而在《打砖块》（平均 168 分、单局最高 225 分，人类测试员仅 31 分）、《耐力赛车》（470 分对人类 368 分）和《乒乓》（几乎满分的 20 分对人类 −3 分）这三款考验高速反应与弹道几何预判的游戏上，它已经干净利落地击败了人类熟练测试员。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="原刊表1七款雅达利游戏上DQN相对于人类测试员与传统线性强化学习基线的得分对比">
+  <rect x="20" y="16" width="610" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">2013 原刊表 1 七款游戏相对人类测试员水平比值（100% 为人类基准线）</text>
+  <line x1="140" y1="54" x2="140" y2="168" stroke="#9e99a8"/>
+  <line x1="252" y1="54" x2="252" y2="168" stroke="#b45521" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="252" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521">人类熟练玩家 100%</text>
+
+  <g font-size="11" fill="#22303a">
+    <text x="132" y="68" text-anchor="end">Breakout 打砖块</text><rect x="140" y="57" width="430" height="13" rx="3" fill="#4a3d63"/><text x="576" y="68" font-weight="700" fill="#4a3d63">542% (168 vs 31)</text>
+    <text x="132" y="88" text-anchor="end">Pong 乒乓</text><rect x="140" y="77" width="186" height="13" rx="3" fill="#4a3d63"/><text x="334" y="88" font-weight="700" fill="#4a3d63">近满分碾压 (+20 vs −3)</text>
+    <text x="132" y="108" text-anchor="end">Enduro 耐力赛车</text><rect x="140" y="97" width="143" height="13" rx="3" fill="#4a3d63"/><text x="291" y="108" font-weight="700" fill="#4a3d63">128% (470 vs 368)</text>
+    <text x="132" y="128" text-anchor="end">Beam Rider 光束骑手</text><rect x="140" y="117" width="104" height="13" rx="3" fill="#6d5e8a"/><text x="258" y="128" fill="#5e596b">93% (4092 vs 4456)</text>
+    <text x="132" y="148" text-anchor="end">Seaquest 海底救生</text><rect x="140" y="137" width="22" height="13" rx="2" fill="#8b80a3"/><text x="170" y="148" fill="#5e596b">远超旧线性基线，长氧条规划尚浅 (1745)</text>
+    <text x="132" y="166" text-anchor="end">Space Invaders / Q*bert</text><rect x="140" y="155" width="40" height="13" rx="2" fill="#8b80a3"/><text x="188" y="166" fill="#5e596b">胜全部传统 RL，但逊于人类长程策略</text>
+  </g>
+</svg></div><figcaption>图 6　原刊表 1 核心战果速览。凡靠瞬时弹道直觉与反射制胜的游戏已大幅超越人类，而需跨数百帧做资源调度或记忆远期因果的游戏则显出四帧短视窗口的局限。</figcaption></figure>
+<p>既要看清它赢在哪儿，更要看透它输在哪儿。仔细比对表 1 里落后于人类玩家的《Q*伯特》《海底救生》与《太空侵略者》，再把视野拉宽到二〇一五年四十九款游戏大考里垫底的《蒙特祖玛的复仇》（DQN 从头到尾拿了 <strong>0 分</strong>），它的结构性短板便一目了然。在《海底救生》里，潜水艇不仅要发射鱼雷打敌艇，还得救满六名潜水员、盯着底部缓慢消耗的氧气条在憋死前浮出水面换气——浮出水面太早不加分，浮得太晚直接炸艇归零，这种横跨几百帧的资源统筹正好撞上了 γ ＝ 0.99 单步自举传播迟缓的软肋。到了《蒙特祖玛的复仇》，小人必须先顺梯子爬下平台、跳过巡逻骷髅头、绕去左上角捡起一把钥匙（这整整三百帧路途上记分牌纹丝不动，半点中间奖赏都不给），再原路折返去开右下角的石门。一方面，每步独立抛硬币乱抖的 ε-贪心探索连一千万分之一的概率都撞不出这套三百步严密衔接的体操动作，早就在半路摔进深渊上万次了；另一方面，就算走了大运捡到钥匙走回石门前，三百帧前“捡起钥匙”的瞬间早已滑出了最近 4 帧的极短视觉窗口（除了顶栏角落一个极易被下采样糊掉的微小钥匙图标外，门前那四张 84×84 灰度图跟没拿钥匙时长得几乎没有区别）。缺乏内部世界模型推演、缺乏长期工作记忆、也缺乏内在好奇心驱动的纯反应式卷积网络，在长程稀疏奖励迷宫门口停下了脚步。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从原型走向彩虹：后人打上的六块补丁</h2>
+<p>二〇一三年这篇论文最深远的贡献，在于它搭起了一座接口极其干净的模块化底座。在此后短短四年间，全世界的研究者针对我们在前七节逐一揪出来的理论破绽开方抓药，最后由马特奥·赫塞尔等人在二〇一八年合体拼成了横扫雅达利基准的<strong>彩虹网络（Rainbow DQN）</strong>，把本卷前三篇的经典算子全部请进了深度神经网络：</p>
+<p>第一块补丁是第五节讲过的冻结目标网络，专门压制自举追尾；第二块补丁直接来自本卷第二篇第六节哈塞尔特的双重估计思想——既然同一个 θ⁻ 既挑最大动作又给该动作打分会导致严重的系统性乐观高估（原版 DQN 在《星际枪手》等游戏里真把只有几十的真实回报虚估到了几千分），2016 年的 Double DQN 便改成用实时主网络 θ 先挑出贪心动作 a* ＝ argmax_b Q(s', b; θ)，再交给冻结目标网络 θ⁻ 去冷静核定它的分数 Q(s', a*; θ⁻)，一举削平了虚高泡沫；第三块补丁来自本卷第一篇的萨顿多步时序差分，把单步自举拉长为三步实际奖赏累加后再自举，让远期稀疏奖赏的回传速度凭空快了三倍；第四块补丁是王梓宇等人的决斗网络（Dueling DQN），把顶层全连接流一分为二——一路估算跟按键无关的局面底子价值 V(s)，另一路估算每个按键相对于平均水平的微弱优势 A(s, a)，使网络在绝大多数“按左按右并不影响三秒后大局”的巡航帧里也能迅速学准局面好坏；再加上把盲目 ε-贪心换成参数空间自适应探索的噪声网络（NoisyNets），以及不再只猜期望均值而是直接预测 51 个离散分位点完整回报分布的分布式强化学习（C51）。</p>
+<p>而在全部六块补丁里，直接回应第四节“均匀回放采样偏差”的那块基石，正是绍尔等人在二〇一六年提出的优先经验回放（Prioritized Experience Replay，简称 PER）——它把我们在第四篇 Dyna 优先扫描里见过的注意力分配原则搬进了百万帧记忆池：不再闭着眼睛均匀抽签，而是用一棵高效的二叉求和树（Sum-Tree）记录每条历史样本上次留下的时序差分惊奇度 |δᵢ|，让样本被抽中的概率 P(i) 与 |δᵢ|^α 成正比。越是出乎当前网络意料、越是还没学透的罕见碰撞帧或关底得分帧，就越频繁地被抽进小批量开小灶；同时为了防止高频抽查少数高误差帧把随机梯度的总体期望拉偏，再给每条被抽中样本的梯度乘上一项重要性采样纠偏权重 wᵢ ＝ (1 ／ (N · P(i)))^β（其中 β 从初值平滑退火至收官时的 1.0），既吃到了关键错题十倍浓缩的提速红利，又在收敛终点守住了无偏估计的数学底线。</p>
+
+<figure class="lab" id="lab-per">
+<div class="opts">
+  <label>优先级倾斜指数 α（0 为原刊均匀回放）<strong id="pr-alp-val">0.60</strong><input id="pr-alp" aria-label="优先级倾斜指数" type="range" min="0.00" max="1.00" step="0.10" value="0.60"></label>
+  <label>重要性采样纠偏指数 β（1 为完全消除采样偏倚）<strong id="pr-bet-val">0.80</strong><input id="pr-bet" aria-label="重要性采样纠偏指数" type="range" min="0.00" max="1.00" step="0.10" value="0.80"></label>
+</div>
+<div class="vis" id="pr-vis"></div>
+<output id="pr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pr-reset">还原</button>
+<figcaption>图 7　经验池中占 95% 的平庸过道帧与占 5% 的高误差关键帧在均匀回放（α＝0）与优先回放下的学习速度及渐近偏倚对比。把 α 调至 0 退回 2013 原版，或把 β 调至 0 观察不加纠偏权重引发的过拟合翘尾。</figcaption>
+</figure>
+<script>(()=>{
+  const aEl=document.getElementById("pr-alp"),bEl=document.getElementById("pr-bet");
+  const aV=document.getElementById("pr-alp-val"),bV=document.getElementById("pr-bet-val");
+  const vis=document.getElementById("pr-vis"),out=document.getElementById("pr-out");
+
+  function render(){
+    const alp=+aEl.value,bet=+bEl.value;
+    aV.textContent=alp.toFixed(2);bV.textContent=bet.toFixed(2);
+
+    const wKey=Math.pow(1.8,alp), wBore=Math.pow(0.05,alp);
+    const pKey=(0.05*wKey)/(0.05*wKey + 0.95*wBore);
+
+    const x0=56,x1=618,y0=26,y1=174;
+    const sx=t=>x0+(t/50)*(x1-x0);
+    const sy=e=>y1-(Math.min(1.05,e)/1.05)*(y1-y0);
+
+    const unif=[],per=[];
+    for(let t=0;t<=50;t++){
+      unif.push(`${sx(t).toFixed(1)},${sy(0.92*Math.exp(-t*0.032)+0.04).toFixed(1)}`);
+      const rate=0.032 + pKey*0.24;
+      const biasFloor = 0.03 + alp*(1-bet)*0.22*(1-Math.exp(-t/18));
+      const val=0.92*Math.exp(-t*rate) + biasFloor;
+      per.push(`${sx(t).toFixed(1)},${sy(val).toFixed(1)}`);
+    }
+
+    const endU=0.92*Math.exp(-50*0.032)+0.04;
+    const endP=0.92*Math.exp(-50*(0.032+pKey*0.24)) + 0.03 + alp*(1-bet)*0.22*(1-Math.exp(-50/18));
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="均匀回放与优先经验回放的关键状态价值误差下降曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(0.5).toFixed(1)}" x2="${x1}" y2="${sy(0.5).toFixed(1)}" stroke="#eeeaf2"/>
+      <polyline points="${unif.join(" ")}" fill="none" stroke="#8e8999" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <polyline points="${per.join(" ")}" fill="none" stroke="${endP>endU?"#b45521":"#4a3d63"}" stroke-width="2.8"/>
+      <text x="${x0-8}" y="${y1+4}" text-anchor="end" font-size="10" fill="#6b7378">0</text>
+      <text x="${x0-8}" y="${sy(0.5)+4}" text-anchor="end" font-size="10" fill="#6b7378">0.5</text>
+      <text x="${x0-8}" y="${sy(1.0)+4}" text-anchor="end" font-size="10" fill="#6b7378">1.0</text>
+      <text x="${x0}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">0批</text>
+      <text x="${(x0+x1)/2}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">2.5万批</text>
+      <text x="${x1}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">5万批</text>
+      <line x1="258" y1="15" x2="282" y2="15" stroke="#4a3d63" stroke-width="2.8"/><text x="288" y="19" font-size="11" fill="#4a3d63">优先回放 (稀有关键帧抽中率 ${(pKey*100).toFixed(1)}%)</text>
+      <line x1="518" y1="15" x2="542" y2="15" stroke="#8e8999" stroke-width="2.2" stroke-dasharray="5 3"/><text x="548" y="19" font-size="11" fill="#6b6875">均匀回放 (5.0%)</text>
+    </svg>`;
+
+    out.textContent=`在 α ＝ ${alp.toFixed(2)} 下，原本仅占池容量 5% 的关键高误差帧在小批量中的抽中占比提升至 ${(pKey*100).toFixed(1)}%，末期关键状态估值残差为 ${endP.toFixed(3)}（原版均匀回放为 ${endU.toFixed(3)}）。${alp>0.3&&bet<0.35?"注意：由于显著改变了样本分布却未开启足够的重要性采样权重纠偏（β 偏低），高频重采样少数含噪帧在后期引入了非零渐近偏倚。":"配合适当的重要性采样指数 β 压低高频帧单步步长，既打破了平庸走廊稀释，又保证了收敛终点的无偏性。"}`;
+  }
+
+  [aEl,bEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("pr-reset").addEventListener("click",()=>{aEl.value=0.60;bEl.value=0.80;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>雅达利机制与物理真机迁移对账表</h2>
+<p>当我们把 DQN 这套在电子游戏厅大放异彩的经典配方带进具身机器人实验室时，会发现屏幕像素跟真实三维世界像素之间隔着一层厚厚的物理玻璃。雅达利画面背景漆黑干净、没有光影变化，每个角色像素都同游戏真值严格绑定；而真实机械臂腕部相机拍到的桌面却充满了窗外阳光漂移、阴影遮挡与无关路人干扰，更别提手柄十八个离散微动开关与全身二十个连续力矩电机之间的维度鸿沟了。把 DQN 的五件核心法宝逐一放到物理约束的天平上过秤，每一件都长出了全新的现代形态：</p>
+<figure><div class="wrap"><table>
+  <tr><td>DQN 核心工程组件</td><td>在雅达利街机里解决的痛点</td><td>搬上物理真机时撞上的水土不服</td><td>现代具身控制的改良替代品</td></tr>
+  <tr><td>84×84×4 灰度四帧叠放</td><td>从单帧静止图中恢复小球像素速度</td><td>遮挡与接触力无法靠四帧外观猜出</td><td>多模态本体力矩历史＋循环／自注意力状态机</td></tr>
+  <tr><td>百万帧均匀经验回放</td><td>打碎相邻帧时间自相关，复用历史样本</td><td>每采 1 帧只更 1/4 次，千万帧耗损真机寿命</td><td>高重放比（每采 1 真步连续更新 20 次）＋优先采样</td></tr>
+  <tr><td>单进 18 出离散动作头</td><td>一次卷积前向同时求完所有手柄键 Q 值</td><td>全身 12～20 维连续关节力矩无法枚举建头</td><td>改用演员—评论家（SAC/PPO）或流匹配扩散动作头</td></tr>
+  <tr><td>奖励 ±1 符号一刀切裁剪</td><td>抹平不同游戏成百上千倍的计分尺度差</td><td>把平滑距离引导与能耗惩罚削成盲目台阶</td><td>采用对称对数变换 symlog 或自适应回报归一化</td></tr>
+  <tr><td>每步独立 ε-贪心抖动</td><td>低成本随机乱按手柄撞出新鲜画面</td><td>百赫兹白噪声力矩剧烈震颤，极易损坏减速器</td><td>时间相关平滑探索噪声、状态依赖探索或潜空间规划</td></tr>
+</table></div><figcaption>图 8　从电子游戏像素控制迈向物理机器人真机控制的五项组件迁徙账本。</figcaption></figure>
+<p>尤其值得留意表里第三行那个动作头瓶颈：DQN 能靠一次前向传播轻松挑出 max_b Q(s', b)，全仰仗雅达利手柄总共只有十八种离散按键组合；一旦换成一只拥有七个连续自由度的机械臂，哪怕每个关节只粗糙切分成十档力矩，组合动作数也会瞬间暴涨到一千万个输出头，单进多出枚举求最大值的路子当场断绝。因此，后来谢尔盖·莱文团队做 QT-Opt 视觉抓取时，不得不在连续动作空间上跑交叉熵随机采样来近似求 max Q；而更主流的现代机器人学习则把本篇的深度 Q 评论家与第三篇威廉姆斯的连续策略演员合二为一，演化出了 DDPG、TD3 与软演员—评论家（SAC）家族——让深度 Q 网络专心给连续状态—动作对 (s, a) 打分并提供可微梯度 ∂Q／∂a，再让独立的演员网络顺着价值上坡方向直接输出平滑连续的关节指令。</p>
+</section>
+
+<section id="s9"><div class="index">第十节</div><h2>把像素策略搬上机械臂会撞哪三堵墙</h2>
+<p>顺着图 8 这张对账表再深想一层，便能看清为什么二〇一三年 DQN 点燃了整个人工智能界的热情，而真正的通用机器人操作却又在随后多熬了整整十年才逐步落地。电子游戏仿真器给强化学习悄悄提供了三项<strong>廉价得近乎温室特权的隐形馈赠</strong>，而这三项特权在物理机械臂通上电的那一秒钟同时消失了：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="雅达利街机温室特权与物理机器人真机约束的三重断层对比">
+  <rect x="20" y="18" width="290" height="158" rx="9" fill="#f2eff7" stroke="#4a3d63"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">街机仿真器里的三项隐形特权</text>
+  <text x="42" y="74" font-size="11.5" fill="#3e394a">1. <b>零磨损超光速时间</b>：一千万帧（合现实 46 小时</text>
+  <text x="54" y="92" font-size="11" fill="#6b6875">不眠游戏）在单卡上几小时无损跑完</text>
+  <text x="42" y="118" font-size="11.5" fill="#3e394a">2. <b>免费一键瞬移重置</b>：Game Over 后一微秒回到</text>
+  <text x="54" y="136" font-size="11" fill="#6b6875">分毫不差的满血开局，无需人工捡碎杯子</text>
+  <text x="42" y="160" font-size="11.5" fill="#3e394a">3. <b>自带精准右上角记分牌</b>：每碎一砖毫秒级给分</text>
+
+  <rect x="338" y="18" width="292" height="158" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">真实具身机械臂的三堵硬墙</text>
+  <text x="358" y="74" font-size="11.5" fill="#5a4535">1. <b>真实物理时钟卡死</b>：10 赫兹采一千万步需连续</text>
+  <text x="370" y="92" font-size="11" fill="#7a4c2a">开机十一天半，夹爪与谐波齿轮早已磨报废</text>
+  <text x="358" y="118" font-size="11.5" fill="#5a4535">2. <b>不可逆现场破坏</b>：牛奶泼洒或零件卡死无法按</text>
+  <text x="370" y="136" font-size="11" fill="#7a4c2a">回车复原，重置本身就是另一道机器人难题</text>
+  <text x="358" y="160" font-size="11.5" fill="#5a4535">3. <b>现实没有记分牌</b>：“衣服叠平了没有”需视觉自判</text>
+</svg></div><figcaption>图 9　为什么在雅达利上跑一千万帧不算贵，在真实机器人上却寸步难行。时间不可压缩、物理重置昂贵与天然缺乏密集奖励信号构成了真机落地的三道鸿沟。</figcaption></figure>
+<p>理解了图 9 这三堵硬墙，你再回头看原刊那句“每走四帧真实画面、只抽一批 32 条历史样本更新一次梯度”（更新与采样比 UTD 仅为 0.25）就会恍然大悟：在街机仿真器里采新帧比跑卷积反传还便宜，所以姆尼赫根本不在乎浪费几百万帧真实体验；而在真机上，每一帧物理接触都是拿电机寿命换来的真金白银，现代机器人离策略算法（如 DroQ、REDQ 以及结合世界模型的 Dreamer）全都反其道而行之——每小心翼翼采回一步真数据，就抱着经验回放池和内部世界模型在显卡里连续猛刷二十次梯度，把二〇一三年这口回放池里的每一滴油都榨出二十倍的营养来。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：当直觉遇上五十步深算</h2>
+<p>合上二〇一三年这篇点燃深度强化学习星火的九页论文，我们在本卷第四篇 Dyna 图 8 里埋下的“两种时间姿态”分野，此刻变得格外耐人寻味。你看 DQN 在《打砖块》和《乒乓》上赢得那么干净利落，可它在落子出手的那一瞬间到底往后推演了几步未来画面？零步。它只做了一次从 84×84×4 灰度栈直通 18 个动作分数的单向卷积前传，耗时不到一毫秒，完全靠几千万帧经验回放磨出来的视觉肌肉直觉（恰似认知心理学家卡尼曼笔下的“系统一”快思考）条件反射式地拨动手柄。</p>
+<p>靠纯粹的快直觉打乒乓球或躲太空飞船固然得心应手，因为球路物理是平滑连续的——偏左一像素与偏右一像素的价值差同样平滑连续，三层卷积核极擅长拟合这种光滑地形。可倘若把屏幕上的彩色砖块换成一张纵横十九道、拥有 10¹⁷⁰ 种合法局面的围棋棋盘呢？在围棋的征子、对杀与连环劫争里，价值地形到处是刀削斧劈的悬崖：右下角多紧一口气还是少紧一口气，棋盘外观只差了一颗黑子，可隔着横跨全盘的四十手精密算路之后，整条三十子大龙的死活就会瞬间颠倒——任何不做前向分支推演、只想靠一眼扫过棋盘像素就直接拍板落子的纯前馈直觉网络，遇到业余棋手布下的三步暗套都会一头栽进去。<strong>怎样把本篇练出来的深度卷积价值与策略直觉网络，同能够往未来深算几十步的蒙特卡洛树搜索拧成一股互为师徒的上升螺旋，甚至连一局人类历史棋谱都不必倚仗？</strong>翻开下一篇，本篇第三作者大卫·席尔瓦将在四年后的《自然》杂志上，交出那份从零自我对弈起步、100 比 0 横扫前代自我的 AlphaGo Zero 答卷。</p>
+
+<details><summary>为什么 DQN 不能直接把当前时刻的一张 84×84 游戏截图喂给网络，而必须把最近连续 4 帧叠在一起？</summary><p>单张静止截图丢失了小球、导弹与敌机的运动速度和方向（甚至会因老主机硬件隔帧闪烁而漏看目标），导致外观相同的一帧对应截然相反的未来演化，违背了时序差分自举依赖的马尔可夫性质。将最近 4 帧叠为四通道时空输入，可使首层卷积核直接提取一阶速度与加减速特征，恢复局部状态完备性。</p></details>
+<details><summary>经验回放池打破了在线强化学习的哪些有害相关性，同时又在池子里保留了哪些采样偏差？</summary><p>回放池通过跨数万步的均匀随机抽样，成功打破了连续相邻视频帧的强时间自相关性（防止局部驻留引发灾难性遗忘），并缓冲了贪心策略翻转引起的短期数据分布剧震；但它依然保留了历史行为策略的状态覆盖偏态（新手期频繁死亡的起点画面严重过采样、罕见关底关键帧被稀释）、百万帧先进先出滑动窗口挤出早年纠错样本导致的后期遗忘偏差，以及长寿平庸走廊相对于瞬时致命碰撞帧的幸存者过采样偏差。</p></details>
+<details><summary>将所有正奖赏裁剪为 +1、负奖赏裁剪为 −1 带来了什么工程好处，又牺牲了什么任务信息？</summary><p>好处是将计分尺度相差上千倍的不同游戏统一压缩进相同的 Q 值与梯度量级区间，使同一组固定学习率与超参数无需逐游戏微调即可稳定收敛；代价是一举抹平了同号奖赏之间的幅值轻重差异，导致智能体在《吃豆人》等存在多档分值目标的环境中无法区分低分常规豆与高分稀有奖励的优先级。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener">Playing Atari with Deep Reinforcement Learning</a>　Volodymyr Mnih · Koray Kavukcuoglu · David Silver · Alex Graves · Ioannis Antonoglou · Daan Wierstra · Martin Riedmiller · arXiv:1312.5602（NIPS Deep Learning Workshop 2013；扩充至 49 款游戏并正式引入冻结目标网络的完整版发表于 <em>Nature</em>, Vol. 518, pp. 529–533, February 2015）</p>
+<p>对照原刊细读时，第 1–2 节清晰梳理了高维感官强化学习自 TD-Gammon 与 NFQ 以来的稳定性困局；第 3–4 节（算法 1 与图 1）给出了带百万容量经验回放池的 Deep Q-learning 完整伪代码、四帧灰度预处理与三层卷积单进多出架构；第 5 节（图 2 与表 1）则展示了《海底救生》单局内预测价值随敌艇出现与击毁的动态起伏波形，以及七款雅达利游戏上超越传统方法与人类测试员的定量评测。</p>
+<p>顺着 DQN 往后读，最值得参看的三篇后续经典是：二〇一五年增设目标网络的 <em>Nature</em> 正式版论文，绍尔等（2016）按时序差分误差加权抽样并配重要性采样纠偏的 <em>Prioritized Experience Replay</em>，以及赫塞尔等（2018）系统消融六项改进贡献的集大成作 <em>Rainbow: Combining Improvements in Deep Reinforcement Learning</em>。</p>
+<p class="note">文中的双峰函数连续游走遗忘曲线、打砖块三阶段球路与价值联动示波及优先回放稀有帧收敛模拟均为便于直观推演而设，原刊网络层参数、七款游戏评测分值与核心预处理流程均按 2013 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

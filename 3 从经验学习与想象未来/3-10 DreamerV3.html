@@ -1,0 +1,561 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-10 · 不改一行超参数横扫百余世界，模型算不准的地方恰是胜负手吗？ · DreamerV3</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="30" y="64" width="76" height="76" rx="8" stroke="#ffe4af" stroke-width="2.1"/>
+    <g fill="rgba(255,228,175,.28)" stroke="#ffe4af" stroke-width="1.2">
+      <rect x="42" y="76" width="14" height="14"/><rect x="61" y="76" width="14" height="14" fill="#ffe4af"/><rect x="80" y="76" width="14" height="14"/>
+      <rect x="42" y="95" width="14" height="14" fill="#ffe4af"/><rect x="61" y="95" width="14" height="14"/><rect x="80" y="95" width="14" height="14"/>
+      <rect x="42" y="114" width="14" height="14"/><rect x="61" y="114" width="14" height="14"/><rect x="80" y="114" width="14" height="14" fill="#ffe4af"/>
+    </g>
+    <text x="68" y="158" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">32×32 离散潜格</text>
+
+    <path d="M112 102 C144 66, 186 64, 218 82" stroke="#ffe4af" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <circle cx="146" cy="79" r="4.5" fill="#ffe4af" stroke="none"/>
+    <circle cx="182" cy="73" r="4.5" fill="#ffe4af" stroke="none"/>
+    <circle cx="218" cy="82" r="4.5" fill="#ffe4af" stroke="none"/>
+
+    <polygon points="262,56 286,78 262,118 238,78" fill="rgba(255,228,175,.25)" stroke="#ffe4af" stroke-width="2.2"/>
+    <line x1="238" y1="78" x2="286" y2="78" stroke="#ffe4af"/>
+    <line x1="262" y1="56" x2="250" y2="78" stroke="rgba(243,239,228,.7)"/>
+    <line x1="262" y1="56" x2="274" y2="78" stroke="rgba(243,239,228,.7)"/>
+    <text x="262" y="138" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">从零挖出钻石</text>
+
+    <path d="M44 198 C98 198, 124 194, 160 174 C196 154, 222 150, 276 150" stroke="#ffe4af" stroke-width="2.1"/>
+    <line x1="44" y1="174" x2="276" y2="174" stroke="rgba(243,239,228,.35)" stroke-dasharray="3 3"/>
+    <text x="160" y="218" text-anchor="middle" font-size="10" fill="rgba(243,239,228,.82)" stroke="none">symlog 对称对数 · 跨百余任务零调参</text>
+  </g>
+</svg>
+<span class="kicker">3-10　从经验学习与想象未来</span>
+<h1>不改一行超参数横扫百余世界，<br>模型算不准的地方恰是胜负手吗？</h1>
+<p>强化学习曾长期困在一桩尴尬的手工作坊传统里：换一款游戏、换一条机械腿，就得派专家花上几周重新拧一遍学习率、奖励缩放与熵正则旋钮。二〇二三年初，丹尼尔·哈夫纳团队交出了第三卷的集大成答卷 DreamerV3——靠离散循环状态空间里的十五步潜空间想象，配齐对称对数变换与自由比特护栏，用同一套固定超参数横扫八大领域一百五十余项任务，更在没有半局人类录像示范的《我的世界》里，第一次从赤手空拳砍树起步挖出了地底深处的钻石。</p>
+<small><a href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener">Mastering Diverse Domains through World Models ↗</a><br>Danijar Hafner · Jurgis Pasukonis · Jimmy Ba · Timothy Lillicrap · arXiv:2301.04104 (Nature 2025) · January 2023</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>换张地图就得重拧百颗旋钮的旧时代</a>
+<a href="#s1"><span>二</span>离散潜格 RSSM：三十二排分类抽屉</a>
+<a href="#s2"><span>三</span>驯服十亿倍落差：对称对数与双热回归</a>
+<a href="#s3"><span>四</span>十五步脑内演练：前四篇经典的合流</a>
+<a href="#s4"><span>五</span>KL 平衡与自由比特：别为蓝天耗尽脑力</a>
+<a href="#s5"><span>六</span>赤手空拳在《我的世界》挖出第一颗钻石</a>
+<a href="#s6"><span>七</span>算不准的地方恰是决策胜负手吗</a>
+<a href="#s7"><span>八</span>从虚拟矿洞到真机翻身：一小时学步</a>
+<a href="#s8"><span>九</span>八大领域通吃与具身部署对账表</a>
+<a href="#s9"><span>十</span>第三卷全景合龙：十篇经典拼成的大脑</a>
+<a href="#s10"><span>十一</span>卷末余响：当想象成熟，交给身体作答</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>换张地图就得重拧百颗旋钮的旧时代</h2>
+<p>在深度学习的版图上，图像分类器与大语言模型早就跨过了“开箱即用”的门槛：把同一套视觉主干或自回归架构端去喂医学影像、卫星云图或法律卷宗，哪怕一行超参数都不改，损失曲线照样稳稳往下走。唯独强化学习直到二〇二二年还停留在精雕细琢的手工作坊时代——在雅达利像素街机上叱咤风云的 Rainbow，搬到连续关节力矩控制的人形奔跑上根本无法运行；在连续控制里最稳健的近端策略优化（PPO）或软演员—评论家（SAC），一旦扔进几万步才给一次稀疏奖励的三维开放生存沙盒，如果不请熟知内情的专家重新调校奖励缩放倍率、价值损失权重与策略熵退火速率，训练十有八九会在一片全零平地上枯坐到天亮。</p>
+<p>这种脆弱性正是阻挡强化学习走向真实物理世界的最大拦路虎。在实验室仿真器里，博士生大不了开一百组网格搜索调出最顺眼的那条曲线；可在造价高昂的真实机械臂、无人科考船或新药合成流水线上，根本没有让你炸毁九十九台样机去试探超参数脾气的本钱——<strong>通用决策算法要想真正立住脚，必须做到对输入观测模态、奖赏稠密程度与回报数量级天然脱敏，拿到陌生新世界就能靠同一套默认配置直接起飞。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 650 208" role="img" aria-label="DreamerV3三大并发异步环节：世界模型从经验池自监督学习、演员评论家在潜空间做15步想象推演、策略在真实环境交互采集，并以单一超参数通吃八大基准">
+  <rect x="20" y="16" width="610" height="176" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">DreamerV3 三大并发学习闭环（单一固定超参数横跨 8 大异构领域 150+ 任务）</text>
+
+  <g font-size="10.8" text-anchor="middle">
+    <rect x="38" y="62" width="174" height="84" rx="7" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.6"/>
+    <text x="125" y="85" font-weight="700" fill="#4a3d63">1. 世界模型学习 (RSSM)</text>
+    <text x="125" y="104" fill="#5e596b">从回放池抽序列压入 32×32 潜态</text>
+    <text x="125" y="121" font-size="10" fill="#6b6875">预测未来潜态、symlog 奖赏与存续</text>
+    <text x="125" y="137" font-size="9.6" fill="#4a3d63">KL 平衡 (0.8/0.2) + 1 nat 自由比特</text>
+
+    <rect x="242" y="62" width="178" height="84" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.7"/>
+    <text x="331" y="85" font-weight="700" fill="#b45521">2. 潜空间 15 步想象演练</text>
+    <text x="331" y="104" fill="#7a4c2a">脱离像素纯在紧凑向量空间造梦</text>
+    <text x="331" y="121" font-size="10" fill="#5a4535">算 λ-回报训双热评论家与演员</text>
+    <text x="331" y="137" font-size="9.6" fill="#b45521">分位数回报归一化稳住探索熵</text>
+
+    <rect x="450" y="62" width="160" height="84" rx="7" fill="#fff" stroke="#4a3d63" stroke-width="1.5"/>
+    <text x="530" y="85" font-weight="700" fill="#4a3d63">3. 真实环境交互拓荒</text>
+    <text x="530" y="104" fill="#5e596b">仅靠编码器与演员单步快反应</text>
+    <text x="530" y="121" font-size="10" fill="#6b6875">无需昂贵在线蒙特卡洛树搜索</text>
+    <text x="530" y="137" font-size="9.6" fill="#5e596b">新经验持续写回环形记忆池</text>
+  </g>
+  <line x1="212" y1="104" x2="242" y2="104" stroke="#4a3d63" stroke-width="1.8"/>
+  <line x1="420" y1="104" x2="450" y2="104" stroke="#b45521" stroke-width="1.8"/>
+  <path d="M530 146 C530 172, 125 172, 125 146" stroke="#4a3d63" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+  <text x="325" y="182" text-anchor="middle" font-size="10.2" fill="#4a3d63">通吃雅达利 · ProcGen · DMLab · 连续人形控制 · Crafter · BSuite · 零人类数据《我的世界》挖钻石</text>
+</svg></div><figcaption>图 1　DreamerV3 总体架构。世界模型训练、十五步潜空间想象学习与真实环境动作采集三者并发运转，将此前需逐领域手工特调的潜空间造梦路线推向跨百余任务零调参时代。</figcaption></figure>
+<p>二〇二三年一月，多伦多大学与谷歌大脑的丹尼尔·哈夫纳（自二〇一九年 PlaNet、DreamerV1、DreamerV2 一路深耕潜空间世界模型的青年领军人）与蒂莫西·利利克拉普等四位作者发表了《通过世界模型精通多样化领域》（DreamerV3，后刊于《自然》杂志）。他们把第 3-8 篇大卫·哈三段分训的粗糙原型打磨成了一台精密的通用引擎：锁定同一份超参数配置表不许改动分毫（连网络底层的均方根层归一化 RMSNorm、平滑激活函数 SiLU，以及把奖赏头与评论家顶层初始权重统一清零以消除开局盲目乐观偏置等工程细节都一并固化），横扫了雅达利街机、程序化随机关卡 ProcGen、三维第一人称空间记忆迷宫 DMLab、高维连续人形力矩控制、二维生存基准 Crafter、诊断测试集 BSuite 等八大基准里的一百五十多项异构任务，并一举摘下了困扰强化学习界多年的皇冠难题——不看一条人类玩家视频、不设一道人工阶段引导，在随机生成的三维开放世界《我的世界》（Minecraft）里从零赤手空拳挖出了钻石。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>离散潜格 RSSM：三十二排分类抽屉</h2>
+<p>打开 DreamerV3 的引擎盖，第一眼就会看到它对第 3-8 篇《世界模型》动的一台大手术：大卫·哈当年是先单独训练一座 32 维连续高斯 VAE，再去单独训练一座五分量高斯混合记忆网 MDN-RNN；而哈夫纳把视觉压缩与时间记忆合二为一，铸成了端到端联合训练的<strong>循环状态空间模型（Recurrent State-Space Model，简称 RSSM）</strong>，而且果断扔掉了连续高斯潜变量，改用三十二组、每组含三十二个互斥类别的离散独热抽屉来承载每一拍的随机潜状态 z<sub>t</sub>。同时保留一条带分块门控循环单元（Block GRU）的确定性记忆主干 h<sub>t</sub>，让“平滑可预测的长期速度惯性”走确定性高速路 h<sub>t</sub>，让“充满意外的随机分叉与新观测信息”走离散抽屉 z<sub>t</sub>，两者拼合成完整隐状态 s<sub>t</sub> ＝ (h<sub>t</sub>, z<sub>t</sub>)，既避免了纯确定性循环网的多步发散，又避免了纯随机马尔可夫链丢失远期记忆。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="RSSM循环状态空间模型单步结构：确定性循环主干h_t串联时间，编码器融合画面x_t给出真实后验q(z_t|h_t,x_t)，动力学头仅凭h_t猜想先验p(z_hat_t|h_t)，中间采用32x32离散独热矩阵与1%均匀混底">
+  <rect x="20" y="16" width="610" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.8" font-weight="700" fill="#4a3d63">循环状态空间模型 RSSM：确定性记忆主干 hₜ ＋ 32×32 离散分类潜格 zₜ</text>
+
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="40" y="72" width="118" height="46" rx="6" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+    <text x="99" y="92" font-weight="700" fill="#4a3d63">确定性循环核 hₜ</text>
+    <text x="99" y="109" font-size="9.8" fill="#5e596b">GRU(hₜ₋₁, zₜ₋₁, aₜ₋₁)</text>
+
+    <rect x="194" y="54" width="144" height="38" rx="5" fill="#fff" stroke="#4a3d63"/>
+    <text x="266" y="71" font-weight="700" fill="#4a3d63">编码后验 q(zₜ | hₜ, xₜ)</text>
+    <text x="266" y="85" font-size="9.5" fill="#5e596b">睁眼看真画面 xₜ 时启用</text>
+
+    <rect x="194" y="106" width="144" height="38" rx="5" fill="#fdf1e0" stroke="#b45521"/>
+    <text x="266" y="123" font-weight="700" fill="#b45521">动力学先验 p(ẑₜ | hₜ)</text>
+    <text x="266" y="137" font-size="9.5" fill="#7a4c2a">闭眼做 15 步白日梦时启用</text>
+
+    <rect x="374" y="54" width="112" height="90" rx="6" fill="#252130" stroke="#4a3d63"/>
+    <text x="430" y="74" font-size="10" font-weight="700" fill="#ffe4af">32×32 独热矩阵</text>
+    <g fill="rgba(255,228,175,.22)">
+      <rect x="388" y="82" width="10" height="10"/><rect x="402" y="82" width="10" height="10" fill="#ffe4af"/><rect x="416" y="82" width="10" height="10"/><rect x="430" y="82" width="10" height="10"/><rect x="444" y="82" width="10" height="10"/><rect x="458" y="82" width="10" height="10"/>
+      <rect x="388" y="96" width="10" height="10"/><rect x="402" y="96" width="10" height="10"/><rect x="416" y="96" width="10" height="10"/><rect x="430" y="96" width="10" height="10" fill="#ffe4af"/><rect x="444" y="96" width="10" height="10"/><rect x="458" y="96" width="10" height="10"/>
+      <rect x="388" y="110" width="10" height="10" fill="#ffe4af"/><rect x="402" y="110" width="10" height="10"/><rect x="416" y="110" width="10" height="10"/><rect x="430" y="110" width="10" height="10"/><rect x="444" y="110" width="10" height="10"/><rect x="458" y="110" width="10" height="10"/>
+    </g>
+    <text x="430" y="135" font-size="9.2" fill="#d5cfe0">+1% 均匀混底防零概率</text>
+
+    <rect x="518" y="54" width="94" height="90" rx="6" fill="#fff" stroke="#4a3d63"/>
+    <text x="565" y="76" font-weight="700" fill="#4a3d63">三路预测头</text>
+    <text x="565" y="96" font-size="9.8" fill="#5e596b">奖赏 r̂ₜ (双热)</text>
+    <text x="565" y="114" font-size="9.8" fill="#5e596b">存续 ĉₜ (伯努利)</text>
+    <text x="565" y="132" font-size="9.8" fill="#6b6875">重构画面 x̂ₜ</text>
+  </g>
+  <line x1="158" y1="86" x2="194" y2="73" stroke="#4a3d63" stroke-width="1.6"/>
+  <line x1="158" y1="104" x2="194" y2="125" stroke="#b45521" stroke-width="1.6"/>
+  <line x1="338" y1="73" x2="374" y2="88" stroke="#4a3d63" stroke-width="1.6"/>
+  <line x1="338" y1="125" x2="374" y2="112" stroke="#b45521" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <line x1="486" y1="99" x2="518" y2="99" stroke="#4a3d63" stroke-width="1.6"/>
+  <text x="325" y="168" text-anchor="middle" font-size="10.2" fill="#3e394a">完整模型状态 sₜ ＝ (hₜ, zₜ)：32³² ≈ 10⁴⁸ 种组合容量，直通估计器（Straight-Through）反传离散采样梯度</text>
+</svg></div><figcaption>图 2　RSSM 内部构造。确定性记忆主干 hₜ 负责传递平滑历史惯性，32×32 离散分类矩阵 zₜ 负责捕捉开门、碎石与刷怪等突发多峰跳变。</figcaption></figure>
+<p>为什么要放弃看似自然平滑的连续高斯潜空间，换成三十二排“三十二选一”的离散分类开关？在连续世界里待久了的人很容易忽略离散分类在世界建模上的三大天生绝活：第一，真实游戏与物理操作里到处都是非连续的硬跳变——一镐头敲碎一块圆石、推门瞬间切入下一间屋子、怪兽在左右两个拐角随机刷出；用单峰连续高斯去拟合非此即彼的突变，两个峰中间永远拖着一条不伦不类的模糊尾巴，而 32 排离散分类开关只需轻轻拨动几个抽屉就能干净利落地表达多模态分叉（总组合容量高达 32<sup>32</sup> ≈ 10<sup>48</sup> 种状态，丝毫不缺表达精度）。第二，动力学先验预测器 p(ẑ<sub>t</sub> | h<sub>t</sub>) 只是一座轻巧的多层感知机，让它输出 32×32 个归一化分类概率就能天然拼出任意形状的联合分布，省去了 MDN-RNN 调校高斯协方差正定性的数值隐患。第三，通过直通梯度估计器（前向挑独热抽屉、反向借连续概率传梯度），再配上一招百分之一均匀分布混底（1% Unimix）——即强制把每个分类概率同 1/32 的均匀分布做 99% 与 1% 的加权混合，从根源上杜绝了任何类别概率跌到零导致对数 KL 散度炸成无穷大的险情。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>驯服十亿倍落差：对称对数与双热回归</h2>
+<p>解决了潜状态的形状，紧接着就要拆除阻碍“一套超参数走天下”的头号障碍：不同世界之间相差十亿倍的信号尺度。在连续控制里，机械臂每步拿到的距离微调奖赏可能只有千分之一，而关节角速度或无界笛卡尔坐标输入又可能突然蹿上几千；在《疯狂攀爬者》等雅达利老游戏里，一局总分动辄冲上几十万。本卷第六篇 DQN 当年为了不炸梯度，采取了“凡正分一律削成 ＋1”的一刀切裁剪，结果让智能体分不清十分小豆和一千六百分大怪兽的轻重。如果不许裁剪，又不许针对每款游戏偷看最高分去手工归一化，神经网络该怎么用同一个学习率同时拟合千分之一和一百万？</p>
+<p>哈夫纳给出的数学工具简洁得像初等微积分习题——对称对数变换（symlog）及其逆变换对称指数（symexp）：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.1em 0;color:#2c2538">symlog(x) ＝ sign(x) · ln(|x| ＋ 1)　，　symexp(y) ＝ sign(y) · (e<sup>|y|</sup> − 1)</p>
+<p>仔细端详这行初等函数：普通对数 ln(x) 一遇到零和负数就当场报错，而且在 0 到 1 之间的微小数值上斜率陡得吓人；而 symlog(x) 巧妙地在绝对值里加了一个 1，再把正负号请到门外。于是当信号 |x| 很小时（例如 0.01 的精细控制奖赏），ln(1 ＋ 0.01) ≈ 0.01，它几乎就是一条斜率为 1 的恒等直线，半点微弱梯度都不损耗；一旦信号冲上十万乃至一千万的大场面，对数曲线立刻温柔地把它压平到 ±11 至 ±16 的舒适区间里，而且严格单调可逆——一千六百分（symlog ≈ 7.38）稳稳高于十分（symlog ≈ 2.40），DQN 丢失了十年的奖赏大小分辨力一朝归位。</p>
+<p>更进一步，作者不仅把 symlog 用在本体向量编码器的输入端与向量解码器的重构损失上（让任意量级的传感器读数自动压缩进温和区间），而且在奖赏头和价值评论家上放弃了直接用均方误差回归，把第六篇提过的分布式强化学习（C51）推进到了新高度：在 [−20, ＋20] 的 symlog 坐标轴上均匀摆开 K ＝ 255 个离散桶（经 symexp 还原后覆盖了从负四亿八千万到正四亿八千万的宽广实数跨度），把任何一个连续实数靶标拆成紧挨它的左右两个桶的双热编码（Twohot Encoding）权重，改用分类交叉熵损失来训练网络输出这 255 个桶的概率分布。分类交叉熵有一个让所有优化工程师求之不得的脾气：<strong>无论真实回报是零点零一还是一千万，反向传播给网络最后一层的概率残差永远有界地落在 −1 到 ＋1 之间</strong>，而且把评论家输出层权重初始化为全零，就能保证开局时的预测分布恰好集中在零点附近，消除了早期随机虚高价值诱发的盲目自举震荡。</p>
+
+<figure class="lab" id="lab-symlog">
+<div class="opts">
+  <label>环境单次高价值目标原始得分 R_big（跨四个数量级扫描）<strong id="sy-big-val">1200</strong><input id="sy-big" aria-label="高价值目标原始得分" type="range" min="10" max="5000" step="10" value="1200"></label>
+  <label>环境中常规小目标原始得分 R_small<strong id="sy-sml-val">5</strong><input id="sy-sml" aria-label="常规小目标原始得分" type="range" min="1" max="50" step="1" value="5"></label>
+</div>
+<div class="vis" id="sy-vis"></div>
+<output id="sy-out" aria-live="polite"></output>
+<button type="button" class="reset" id="sy-reset">还原</button>
+<figcaption>图 3　三种奖赏处理机制在跨尺度环境下的“单步梯度稳定性”与“大小目标分辨比”双指标实测。增大高分目标 R_big，对比原始均方误差的梯度爆炸、DQN ±1 裁剪的目标失明，以及 symlog 双热回归的双全表现。</figcaption>
+</figure>
+<script>(()=>{
+  const bEl=document.getElementById("sy-big"),sEl=document.getElementById("sy-sml");
+  const bV=document.getElementById("sy-big-val"),sV=document.getElementById("sy-sml-val");
+  const vis=document.getElementById("sy-vis"),out=document.getElementById("sy-out");
+
+  const symlog=x=>Math.sign(x)*Math.log(Math.abs(x)+1);
+
+  function render(){
+    const rb=+bEl.value,rs=+sEl.value;
+    bV.textContent=rb;sV.textContent=rs;
+
+    const lx0=50,lx1=312,ly0=34,ly1=170;
+    const sx=x=>lx0+(x/5000)*(lx1-lx0);
+    const sy=y=>ly1-(y/9.2)*(ly1-ly0);
+
+    const pSym=[],pClip=[],pLin=[];
+    for(let x=0;x<=5000;x+=100){
+      pSym.push(`${sx(x).toFixed(1)},${sy(symlog(x)).toFixed(1)}`);
+      pClip.push(`${sx(x).toFixed(1)},${sy(x>0?1:0).toFixed(1)}`);
+      pLin.push(`${sx(x).toFixed(1)},${sy(Math.min(9.0,x/120)).toFixed(1)}`);
+    }
+
+    const gradRaw=Math.min(9999, Math.round(rb*1.8));
+    const gradClip=1.0;
+    const gradSym=0.95;
+
+    const ratioRaw=(rb/Math.max(1,rs)).toFixed(1);
+    const ratioClip="1.0 (完全失明)";
+    const sb=symlog(rb),ss=symlog(rs);
+    const ratioSym=(sb/Math.max(0.1,ss)).toFixed(2);
+
+    const barW=v=>Math.min(146, Math.log10(v+1)*42);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="symlog压缩变换曲线及三种损失机制的梯度幅值与奖赏分辨力对比图">
+      <text x="181" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#4a3d63">信号映射曲线：保留排序且压缩极值</text>
+      <line x1="${lx0}" y1="${ly1}" x2="${lx1}" y2="${ly1}" stroke="#ccc7d6"/>
+      <polyline points="${pLin.join(" ")}" fill="none" stroke="#b45521" stroke-width="1.8" stroke-dasharray="3 3"/>
+      <polyline points="${pClip.join(" ")}" fill="none" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pSym.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <circle cx="${sx(rb).toFixed(1)}" cy="${sy(sb).toFixed(1)}" r="4.8" fill="#4a3d63"/>
+      <circle cx="${sx(rs).toFixed(1)}" cy="${sy(ss).toFixed(1)}" r="4.2" fill="#7c6896"/>
+      <text x="${lx0-6}" y="${ly1+4}" text-anchor="end" font-size="9.5" fill="#6b7378">0</text>
+      <text x="${lx0-6}" y="${sy(8.5)+4}" text-anchor="end" font-size="9.5" fill="#6b7378">8.5</text>
+      <text x="${lx0}" y="${ly1+16}" text-anchor="middle" font-size="9.8" fill="#5e596b">0分</text>
+      <text x="${lx1}" y="${ly1+16}" text-anchor="middle" font-size="9.8" fill="#5e596b">5000分</text>
+      <line x1="54" y1="197" x2="72" y2="197" stroke="#4a3d63" stroke-width="2.8"/><text x="77" y="200" font-size="9.8" fill="#4a3d63">symlog(x)</text>
+      <line x1="146" y1="197" x2="164" y2="197" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/><text x="169" y="200" font-size="9.8" fill="#6b6875">±1 裁剪</text>
+      <line x1="226" y1="197" x2="244" y2="197" stroke="#b45521" stroke-width="1.8" stroke-dasharray="3 3"/><text x="249" y="200" font-size="9.8" fill="#b45521">原始线性(溢顶)</text>
+
+      <text x="488" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#4a3d63">单步反传梯度幅值（越稳越免调学习率）</text>
+      <text x="342" y="52" font-size="10.5" fill="#b45521" font-weight="700">1. 原始均方误差 MSE（高分目标分辨比 ${ratioRaw}×）</text>
+      <rect x="342" y="58" width="${barW(gradRaw).toFixed(1)}" height="12" rx="2" fill="#b45521"/>
+      <text x="${(348+barW(gradRaw)).toFixed(1)}" y="68" font-size="9.8" fill="#b45521">梯度量级 ~${gradRaw} (易炸权重)</text>
+
+      <text x="342" y="100" font-size="10.5" fill="#5e596b" font-weight="700">2. DQN 符号裁剪（大小目标分辨比 ${ratioClip}）</text>
+      <rect x="342" y="106" width="${barW(gradClip+2).toFixed(1)}" height="12" rx="2" fill="#8e8999"/>
+      <text x="${(348+barW(gradClip+2)).toFixed(1)}" y="116" font-size="9.8" fill="#5e596b">梯度恒定 ≤1，但错失大奖赏</text>
+
+      <text x="342" y="148" font-size="10.5" fill="#4a3d63" font-weight="700">3. DreamerV3 双热 symlog（对数分辨比 ${ratioSym}×）</text>
+      <rect x="342" y="154" width="${barW(gradSym+2).toFixed(1)}" height="12" rx="2" fill="#4a3d63"/>
+      <text x="${(348+barW(gradSym+2)).toFixed(1)}" y="164" font-size="9.8" font-weight="700" fill="#4a3d63">交叉熵梯度有界 ≤1，排序完好保留</text>
+    </svg>`;
+
+    out.textContent=`面对大目标 ${rb} 分与小目标 ${rs} 分：symlog 将两者平滑映射为 ${sb.toFixed(2)} 与 ${ss.toFixed(2)}，既不像 DQN ±1 裁剪那样把大小目标混为一谈，又借助 255 桶双热交叉熵将反传梯度严格约束在单位区间内，使同一组固定学习率无需改写即可兼容从千分之一分到上百万分的任意任务。`;
+  }
+
+  [bEl,sEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("sy-reset").addEventListener("click",()=>{bEl.value=1200;sEl.value=5;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>十五步脑内演练：前四篇经典的合流</h2>
+<p>世界模型学会了压潜态、算双热奖赏，接下来演员和评论家怎样在脑海里练功？读到这一节，你会惊喜地发现本卷前四篇读过的全部奠基算子，在 DreamerV3 的潜空间想象车间里像四枚历经三十五年打磨的齿轮一样咬合在了一起：</p>
+<p>系统从经验回放池里抓出一批真实历史时刻的潜状态 s<sub>0</sub> ＝ (h<sub>0</sub>, z<sub>0</sub>) 当做梦境起点，从此把高维像素解码器搁在一旁，只让演员网络 π<sub>θ</sub>(a<sub>t</sub> | s<sub>t</sub>) 和 RSSM 动力学先验头 p(ẑ<sub>t+1</sub> | h<sub>t+1</sub>) 一唱一和地往未来<strong>凭空想象 H ＝ 15 步</strong>。因为每一步都只是几百维向量和 32×32 离散格的矩阵乘法，一张显卡一秒钟就能并行在脑海里演练成千上万条十五步长的平行未来（恰是本卷第四篇萨顿 Dyna 架构的心智排练升级版，而且以 15 步短视野及时截断，避开了第 3-7 篇图 7 警告的长链复合模型误差）。</p>
+<p>在这十五步梦境轨迹上，模型预测出每一步的即时奖赏 r̂<sub>t</sub>、存续概率 ĉ<sub>t</sub> 以及评论家给出的状态价值 v<sub>ψ</sub>(s<sub>t</sub>)。拿什么算回归靶标呢？用的正是本卷第一篇萨顿一九八八年的多步时序差分 λ-回报（取 λ ＝ 0.95）：把近处十五步想象奖赏与第十五步末端的评论家自举估值指数加权揉成平滑靶标 R<sup>λ</sup><sub>t</sub>，用来训练双热价值评论家 v<sub>ψ</sub>（外加一份指数移动平均慢速靶评论家防自追尾，继承自第二篇与第六篇的目标网传统）。而在更新演员网络 π<sub>θ</sub> 时，若是连续关节控制就直接顺着十五步可微动力学链条把 R<sup>λ</sup><sub>t</sub> 的解析导数反传回动作；若是离散按键则直接调用本卷第三篇威廉姆斯一九九二年的 REINFORCE 策略梯度加评论家基线 (R<sup>λ</sup><sub>t</sub> − v<sub>ψ</sub>(s<sub>t</sub>))∇log π<sub>θ</sub>。</p>
+<p>为了让固定不变的策略熵探索系数（η ＝ 3×10<sup>−4</sup>）在任何分值尺度的游戏里都不失衡，哈夫纳还补上了一道精巧的分位数回报缩放锁：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.1em 0;color:#2c2538">S ＝ max( 1 , Per<sub>95</sub>(R<sup>λ</sup>) − Per<sub>5</sub>(R<sup>λ</sup>) )　，　归一化优势 Â ＝ (R<sup>λ</sup> − v<sub>ψ</sub>) ／ S</p>
+<p>请看 max(1, …) 里那个不起眼的下限 1：在《蒙特祖玛》或《我的世界》刚开局的荒野期，整批想象轨迹全是零分，倘若不设下限 1 而直接除以接近零的标准差，环境里一丁点预测噪声都会被放大一万倍压垮熵探索；设了 1 作保底分母，无奖赏期优势项安安静静归零，熵正则项便自动接管方向盘催着智能体满世界好奇探索；而一旦挖到第一块木头或拿下第一千分、回报跨度超过 1 之后，第 95 与第 5 百分位差 S 立刻把优势重新缩回单位量级，让探索与贪心利用在所有游戏里始终保持均衡比例。与此同时，整套架构只留了一个与硬件算力预算挂钩的物理自由度——训练重放比（Replay Ratio）：在仿真极快的连续游戏里可以每采几十步更新一次模型，而在只有十万帧极低样本预算的 Atari 100k 或昂贵物理机器人上，只需调高重放比让后台多做几轮潜空间想象，其他所有学习超参数依然原封不动。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>KL 平衡与自由比特：别为蓝天耗尽脑力</h2>
+<p>既然感知编码器 q(z<sub>t</sub> | h<sub>t</sub>, x<sub>t</sub>) 和动力学先验预测器 p(ẑ<sub>t</sub> | h<sub>t</sub>) 是绑在同一条 KL 散度橡皮筋 D<sub>KL</sub>[q ‖ p] 两头联合训练的，这里就埋着一个曾经绊倒无数端到端世界模型的陷阱：橡皮筋往中间缩的时候，既可以是右头动力学 p 努力变聪明去猜准左头编码器提炼的真实画面特征，也可以是左头编码器故意装瞎偷懒，把画面上所有难猜的小球、怪兽统统丢掉，只输出一串死气沉沉的常数零，好让右头动力学闭着眼睛都能百分之百猜中（表征坍缩，即强化学习界常说的“黑屋子陷阱”）。</p>
+<p>DreamerV3 用两道信息论阀门根治了这个顽疾。第一道叫非对称 KL 平衡（KL Balancing）：借停止梯度算子 sg(·) 把原本对称的一条 KL 散度拆成一重一轻两股拉力——拿 α ＝ 0.8 的重权重拉着动力学先验 p 去追赶锁死不动的真实编码后验 sg(q)，只拿 1 − α ＝ 0.2 的轻权重温和地规劝编码器 q 向先验 sg(p) 靠拢。四比一的拉力差立下了铁规矩：<strong>只准内部模拟器努力学真实物理，绝不准眼睛为了迎合粗糙模拟器而对世界视而不见。</strong></p>
+<p>第二道阀门叫一奈特自由比特（Free Bits ＝ 1 nat）：只要某一步的 KL 散度已经降到了 1 奈特以下，就直接把这两项 KL 损失截断为零不再继续挤压（L<sub>KL</sub> ＝ max(1, D<sub>KL</sub>)）。为什么留出这 1 奈特的“免税额度”生死攸关？想象一款背景极其单调干净的《打砖块》或机械臂桌面：整张图九成九是静止黑底或固定白桌，原本极容易预测；如果不设免税下限，KL 正则项会没完没了地压榨编码器交出最后零点一奈特的信息量，逼得编码器把画面上那颗只占三个像素的小白球也当成“耗费比特的累赘”一并抹掉；相反，在风吹树叶哗哗乱晃的嘈杂环境里，像素重构损失又容易反过来逼模型把全部注意力拿去背诵树叶抖动。两道阀门一卡，编码器既保住了至少 1 奈特的自由带宽去盯紧关键小球，又不会陷入无休止的过度正则化。</p>
+
+<figure class="lab" id="lab-kl">
+<div class="opts">
+  <label>动力学先验追赶权重 α（原刊设为 0.80，过低易诱发编码器装瞎坍缩）<strong id="kl-alp-val">0.80</strong><input id="kl-alp" aria-label="动力学追赶权重" type="range" min="0.10" max="0.95" step="0.05" value="0.80"></label>
+  <label>自由比特免税阈值 Free Bits（原刊设为 1.0 nat，0 为无保护硬挤压）<strong id="kl-fb-val">1.0</strong><input id="kl-fb" aria-label="自由比特阈值" type="range" min="0.0" max="2.2" step="0.1" value="1.0"></label>
+</div>
+<div class="vis" id="kl-vis"></div>
+<output id="kl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="kl-reset">还原</button>
+<figcaption>图 4　非对称 KL 平衡系数 α 与自由比特阈值对“微小关键目标保留率”及“15 步动力学预测准确度”的联合作用。将 α 压至 0.2 且自由比特归零，观察编码器为讨好先验直接抹去关键小球的表征坍缩。</figcaption>
+</figure>
+<script>(()=>{
+  const aEl=document.getElementById("kl-alp"),fEl=document.getElementById("kl-fb");
+  const aV=document.getElementById("kl-alp-val"),fV=document.getElementById("kl-fb-val");
+  const vis=document.getElementById("kl-vis"),out=document.getElementById("kl-out");
+
+  function metrics(alp,fb){
+    const objKeep=Math.min(0.98, (0.22 + 0.72*alp)*(1 - 0.55*Math.exp(-fb/0.42)));
+    const overNoise=Math.max(0, (fb-1.25)*0.38);
+    const dynFit=Math.max(0.12, objKeep*(0.45+0.55*Math.sin(alp*1.45)) - overNoise);
+    const bgWaste=Math.min(0.85, 0.14 + Math.max(0,fb-0.9)*0.36 + (1-alp)*0.12);
+    return {objKeep,dynFit,bgWaste};
+  }
+
+  function render(){
+    const alp=+aEl.value,fb=+fEl.value;
+    aV.textContent=alp.toFixed(2);fV.textContent=fb.toFixed(1);
+    const {objKeep,dynFit,bgWaste}=metrics(alp,fb);
+
+    const ballOp=Math.max(0.08,objKeep);
+    const blurR=(1-dynFit)*7;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="KL平衡与自由比特调节下潜表征对微小关键目标与背景容量的分配对比">
+      <rect x="28" y="26" width="222" height="152" rx="8" fill="#1f1c28" stroke="#4a3d63" stroke-width="1.8"/>
+      <text x="139" y="46" text-anchor="middle" font-size="11.2" font-weight="700" fill="#e8e3f0">潜空间重构视野检视</text>
+      <rect x="44" y="60" width="190" height="24" rx="3" fill="rgba(140,130,165,${(0.22+bgWaste*0.45).toFixed(2)})"/>
+      <text x="139" y="76" text-anchor="middle" font-size="9.5" fill="#dcd6e8">大面积静止背景墙砖</text>
+      <circle cx="176" cy="116" r="${(5.5+blurR).toFixed(1)}" fill="rgba(255,228,175,${(ballOp*0.28).toFixed(2)})"/>
+      <circle cx="176" cy="116" r="5" fill="rgba(255,228,175,${ballOp.toFixed(2)})"/>
+      <text x="176" y="136" text-anchor="middle" font-size="9.5" fill="rgba(255,228,175,${Math.max(0.35,ballOp).toFixed(2)})">3像素关键飞球 (${(objKeep*100).toFixed(0)}%)</text>
+      <rect x="92" y="156" width="40" height="6" rx="3" fill="#e3b16a" opacity="${Math.max(0.3,objKeep).toFixed(2)}"/>
+
+      <g font-size="10.8">
+        <text x="284" y="46" font-weight="700" fill="#4a3d63">1. 微小关键目标信息保留率：${(objKeep*100).toFixed(1)}%</text>
+        <rect x="284" y="54" width="320" height="14" rx="3" fill="#ebe7f2"/>
+        <rect x="284" y="54" width="${(objKeep*320).toFixed(1)}" height="14" rx="3" fill="#4a3d63"/>
+
+        <text x="284" y="98" font-weight="700" fill="#b45521">2. 十五步想象任务动态准确度：${(dynFit*100).toFixed(1)}%</text>
+        <rect x="284" y="106" width="320" height="14" rx="3" fill="#f5eadc"/>
+        <rect x="284" y="106" width="${(dynFit*320).toFixed(1)}" height="14" rx="3" fill="#b45521"/>
+
+        <text x="284" y="150" font-weight="700" fill="#6b6875">3. 无关背景高频杂波占用率：${(bgWaste*100).toFixed(1)}%</text>
+        <rect x="284" y="158" width="320" height="14" rx="3" fill="#ebe9ee"/>
+        <rect x="284" y="158" width="${(bgWaste*320).toFixed(1)}" height="14" rx="3" fill="#8e8999"/>
+      </g>
+    </svg>`;
+
+    out.textContent=`在 α ＝ ${alp.toFixed(2)}、自由比特 ＝ ${fb.toFixed(1)} nat 下：关键小目标保留率为 ${(objKeep*100).toFixed(1)}%，15 步想象有效动态准确度为 ${(dynFit*100).toFixed(1)}%。${fb<0.3||alp<0.45?"由于缺乏自由比特免税额度或编码器被过重地拉向粗糙先验，网络为贪图低 KL 惩罚直接丢弃了画面中占比极小的飞球（后验坍缩）；":(fb>1.65?"自由比特免税额放得过宽时，潜空间开始收纳大量不可预测的背景随机噪点，反而拖累了 15 步前瞻动力学精度。":"0.8 比 0.2 的非对称拉力配 1 奈特自由比特，既保住了微小决策物体的清晰表征，又迫使动力学预测器主动迎头赶上。")}`;
+  }
+
+  [aEl,fEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("kl-reset").addEventListener("click",()=>{aEl.value=0.80;fEl.value=1.0;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>赤手空拳在《我的世界》挖出第一颗钻石</h2>
+<p>把上面所有部件拧紧之后，哈夫纳团队把这台不改一行超参数的机器直接空投进了强化学习著名的险峰——三维开放沙盒《我的世界》挖钻石挑战（Minecraft Diamond Challenge）。为什么此前几年全世界顶尖实验室面对这颗像素钻石束手无策？因为每一局地图都是随机全新生成的山川森林、沙漠雪原，每局长达三万六千步（以每秒二十帧计足足半小时），第一人称视角里每一块泥土敲碎了就会永久改变三维地形，背包物品栏的每一次合成又会全面改写后续可执行动作的因果边界；更棘手的是，要想挖到埋在地下深层岩脉里的钻石，玩家必须无师自通地走完一条环环相扣的十二级工业科技树：先徒手找到大树连续按住攻击键砍下原木 → 打开合成界面拼出木板 → 造出工作台并摆放到地面上 → 削出木棍 → 拼出木镐 → 往下掘开泥土采出圆石 → 升级石镐 → 深入昏暗矿洞寻获铁矿石 → 用八块圆石砌出熔炉 → 添燃料烧炼出铁锭 → 锻造出铁镐（若是拿着木镐或石镐贸然去敲钻石矿石，矿石碎裂后钻石会直接损毁消失，半点奖励都拿不到）→ 最后潜入地底深层岩洞凿下钻石。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="原刊图1与图5重绘：我的世界12级合成科技树突破进程，以及DreamerV3从1200万到4亿参数的模型规模法则攀升曲线">
+  <rect x="20" y="16" width="346" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="193" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#4a3d63">零人类数据打通《我的世界》12 级科技树</text>
+  <g font-size="10" text-anchor="middle">
+    <rect x="34" y="54" width="68" height="26" rx="4" fill="#ebe7f2" stroke="#4a3d63"/><text x="68" y="71" fill="#4a3d63">1.砍原木</text>
+    <rect x="114" y="54" width="68" height="26" rx="4" fill="#ebe7f2" stroke="#4a3d63"/><text x="148" y="71" fill="#4a3d63">2.合木板</text>
+    <rect x="194" y="54" width="72" height="26" rx="4" fill="#ebe7f2" stroke="#4a3d63"/><text x="230" y="71" fill="#4a3d63">3.造工作台</text>
+    <rect x="278" y="54" width="72" height="26" rx="4" fill="#ebe7f2" stroke="#4a3d63"/><text x="314" y="71" fill="#4a3d63">4.削木棍</text>
+
+    <rect x="278" y="94" width="72" height="26" rx="4" fill="#ded7ec" stroke="#4a3d63"/><text x="314" y="111" fill="#4a3d63">5.拼木镐</text>
+    <rect x="194" y="94" width="72" height="26" rx="4" fill="#ded7ec" stroke="#4a3d63"/><text x="230" y="111" fill="#4a3d63">6.采圆石</text>
+    <rect x="114" y="94" width="68" height="26" rx="4" fill="#ded7ec" stroke="#4a3d63"/><text x="148" y="111" fill="#4a3d63">7.升石镐</text>
+    <rect x="34" y="94" width="68" height="26" rx="4" fill="#ded7ec" stroke="#4a3d63"/><text x="68" y="111" fill="#4a3d63">8.掘铁矿</text>
+
+    <rect x="34" y="134" width="68" height="28" rx="4" fill="#cfc5e3" stroke="#4a3d63"/><text x="68" y="152" fill="#4a3d63">9.砌熔炉</text>
+    <rect x="114" y="134" width="68" height="28" rx="4" fill="#cfc5e3" stroke="#4a3d63"/><text x="148" y="152" fill="#4a3d63">10.炼铁锭</text>
+    <rect x="194" y="134" width="72" height="28" rx="4" fill="#cfc5e3" stroke="#4a3d63"/><text x="230" y="152" fill="#4a3d63">11.锻铁镐</text>
+    <rect x="278" y="134" width="72" height="28" rx="4" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/><text x="314" y="152" font-weight="700" fill="#b45521">12.获钻石</text>
+  </g>
+
+  <rect x="382" y="16" width="248" height="166" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.4"/>
+  <text x="506" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#4a3d63">强化学习的模型规模扩展律</text>
+  <line x1="416" y1="154" x2="606" y2="154" stroke="#ccc7d6"/>
+  <path d="M416 148 Q480 138, 602 124" fill="none" stroke="#9e99a8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M416 146 Q476 122, 602 98" fill="none" stroke="#7c6896" stroke-width="2.1"/>
+  <path d="M416 143 Q470 96, 602 68" fill="none" stroke="#4a3d63" stroke-width="2.6"/>
+  <path d="M416 140 Q462 72, 602 49" fill="none" stroke="#b45521" stroke-width="2.8"/>
+  <text x="604" y="46" text-anchor="end" font-size="9.5" font-weight="700" fill="#b45521">400M (XL)</text>
+  <text x="604" y="65" text-anchor="end" font-size="9.5" fill="#4a3d63">200M (L)</text>
+  <text x="604" y="95" text-anchor="end" font-size="9.5" fill="#5e596b">50M (M)</text>
+  <text x="604" y="121" text-anchor="end" font-size="9.5" fill="#6b6875">12M (S)</text>
+  <text x="416" y="170" font-size="9.5" fill="#5e596b">0步</text>
+  <text x="604" y="170" text-anchor="end" font-size="9.5" fill="#5e596b">1亿环境步</text>
+</svg></div><figcaption>图 5　《我的世界》十二级稀疏科技树与参数规模扩展律。无模型基线在熔炉前纷纷停滞，DreamerV3 独立走通全链，且参数从 1200 万扩至 4 亿时样本效率与得分单调齐升。</figcaption></figure>
+<p>在此之前，OpenAI 的 VPT 被迫先去互联网上抓取了七万小时的人类主播打游戏视频做行为克隆预训练，其他竞赛方案则不得不手写“把视角锁定在方块正中央”等定制宏动作。而 DreamerV3 什么外援都没要，只拿“每局内每头一回造出十二样物品之一给 ＋1 分（经 symlog 映射）”的极稀疏信号，在一亿步环境交互内凭着世界模型把早期偶然捡到木头、造出木镐的零星记忆碎片在潜空间里反复重播拼接，自己贯通了整棵十二级科技树。更令学界振奋的是图 5 东侧展示的<strong>规模扩展律（Scaling Law）</strong>：过去无模型强化学习网络一旦做大到几千万参数往往更容易发散崩溃，因为微弱稀疏的策略梯度根本喂不饱庞大的参数矩阵；而在 DreamerV3 里，庞大的主干由高带宽的多步状态与观测预测自监督梯度喂养，当你把模型尺寸从一千两百万参数一路放大到五千万、两亿乃至四亿参数时，不仅最终得分步步攀升，连学会挖铁矿、炼铁镐所需的真实环境交互步数也跟着成倍缩短——大语言模型最迷人的可预测扩展红利，终于在潜空间世界模型的托举下照进了强化学习。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>算不准的地方恰是决策胜负手吗</h2>
+<p>在即将收束第三卷全部十篇论文之际，不妨停下脚步，正面迎战整章世界模型脉络里最深刻、也最值得反复咀嚼的一道哲学与数学问题：世界模型预测最不准的那些地方，究竟是不是恰好决定策略成败的关键地方？</p>
+<p>倘若只做表面一瞥，你可能会觉得不是；可只要把账掰开揉碎算到底，你会发现这里藏着两层方向相反、却同时成立的深刻真相：</p>
+<p>第一层真相，叫“像素面积与决策价值的严重倒挂”（假性难测区）。如果一座世界模型只以逐像素重构误差为唯一指挥棒，那么画面上最难预测准的，往往是满山随风乱晃的树叶、水面破碎的反光波纹、或者电视背景里随机飘过的雪花噪点。这些高频杂波占据了画面九成五以上的像素面积，模型在它们身上犯下的预测误差最大，可它们对“下一秒该不该挥剑、该不该抓杯子”的影响却是零。反过来，远处刚刚露头的一把三像素钥匙，或是夹爪边缘零点五毫米的缝隙，哪怕模型把它们整个漏画了，全图平均像素误差也才波动千分之一，对生死决策却是百分之百的胜负关键。这就是为什么第 3-8 篇的纯像素 VAE 会吃亏，为什么第 3-9 篇 V-JEPA 2 宁可把像素解码器直接砍掉，而本篇 DreamerV3 必须靠第五节的“1 奈特自由比特”加上奖赏头 r̂<sub>t</sub> 与存续头 ĉ<sub>t</sub> 的联合梯度回传，逼着潜状态 z<sub>t</sub> 优先保住跟未来奖赏生死挂钩的那几个比特，拒绝为一片嘈杂树叶掏空脑容量。</p>
+<p>然而，把无关背景杂波滤干净之后，第二层更冷峻的物理真相就浮出了水面——在真正的物理动力学骨架上，模型最难算准的奇点，恰恰就是左右胜负的分水岭（真性分岔区）。请想一想机械臂伸手去抓一只玻璃杯的全过程：在手指离杯子还有二十厘米的半空匀速挥臂阶段，牛顿惯性运动平滑得像一条直线，任何普通神经网络提前预测十五步都准得毫厘不差——可偏偏在这段最好预测的空挥路上，你这一毫秒稍微偏左一点还是偏右一点根本无关大局，下一拍随时都能轻松修正；真正决定这只杯子是被稳稳提起还是滑脱摔碎的，是指尖橡胶刚刚贴上玻璃外壁、静摩擦与动摩擦在微米级接触面上发生非线性相变与分岔的那短短两帧。在混沌与接触力学里，正是这种刚体碰撞、摩擦滑移临界点、对手突然变向或悬崖边缘的分岔鞍点，拥有全轨迹最高的李雅普诺夫发散指数——<strong>物理定律在这里最陡峭、最不连续，导致世界模型在这里预测误差最高；而也正因为未来轨迹在这里一分为二，策略动作的微小抉择（‖∂Q／∂a‖）恰恰在这里拥有主宰成败的最高杠杆。</strong></p>
+
+<figure class="lab" id="lab-focus">
+<div class="opts">
+  <label>环境背景无关随机杂波强度 B（如风吹树叶与光影噪点）<strong id="fc-bg-val">0.65</strong><input id="fc-bg" aria-label="背景杂波强度" type="range" min="0.00" max="1.00" step="0.05" value="0.65"></label>
+  <label>自由比特与价值耦合表征权重 w_val（0 为纯像素重构，1 为决策导向潜空间）<strong id="fc-wv-val">0.85</strong><input id="fc-wv" aria-label="价值耦合权重" type="range" min="0.00" max="1.00" step="0.05" value="0.85"></label>
+</div>
+<div class="vis" id="fc-vis"></div>
+<output id="fc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fc-reset">还原</button>
+<figcaption>图 6　含接触分岔点（t＝18）轨迹上，像素原始误差（灰虚线）、真实决策敏感度 ‖∂Q/∂a‖（橙线）与潜表征注意力（紫线）对齐对比。将 w_val 拨至 0 可观察背景杂波如何淹没接触胜负手。</figcaption>
+</figure>
+<script>(()=>{
+  const bEl=document.getElementById("fc-bg"),wEl=document.getElementById("fc-wv");
+  const bV=document.getElementById("fc-bg-val"),wV=document.getElementById("fc-wv-val");
+  const vis=document.getElementById("fc-vis"),out=document.getElementById("fc-out");
+
+  function render(){
+    const B=+bEl.value,W=+wEl.value;
+    bV.textContent=B.toFixed(2);wV.textContent=W.toFixed(2);
+
+    const x0=54,x1=616,y0=30,y1=172;
+    const sx=t=>x0+((t-1)/29)*(x1-x0);
+    const sy=v=>y1-Math.min(1.02,Math.max(0,v))*(y1-y0);
+
+    const pPix=[],pCrit=[],pLat=[];
+    let alignSum=0,latPeak=0;
+    for(let t=1;t<=30;t++){
+      const contactSpike=0.78*Math.exp(-Math.pow((t-18)/2.4, 2));
+      const bgWave=B*(0.46 + 0.22*Math.sin(t*1.35) + 0.13*Math.cos(t*2.7));
+      const pixErr=Math.min(0.86, bgWave*0.86 + contactSpike*0.26 + 0.05);
+      const qSens=0.06 + contactSpike;
+      const latFocus=Math.min(0.86, (1-W)*pixErr + W*(0.07 + contactSpike*0.95 + bgWave*0.09));
+      if(t>=16&&t<=20) latPeak=Math.max(latPeak,latFocus);
+      alignSum+=Math.abs(qSens-latFocus);
+
+      pPix.push(`${sx(t).toFixed(1)},${sy(pixErr).toFixed(1)}`);
+      pCrit.push(`${sx(t).toFixed(1)},${sy(qSens).toFixed(1)}`);
+      pLat.push(`${sx(t).toFixed(1)},${sy(latFocus).toFixed(1)}`);
+    }
+    const corr=Math.max(0, 1 - alignSum/16).toFixed(2);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="接触分岔时刻t=18的决策敏感度尖峰与逐像素误差噪声及价值耦合潜表征关注度对比曲线">
+      <rect x="${sx(15.5).toFixed(1)}" y="${y0}" width="${(sx(20.5)-sx(15.5)).toFixed(1)}" height="${y1-y0}" fill="rgba(180,85,33,.10)"/>
+      <text x="${sx(18).toFixed(1)}" y="${y0+14}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45521">接触相变分岔点</text>
+
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <polyline points="${pPix.join(" ")}" fill="none" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pCrit.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.2"/>
+      <polyline points="${pLat.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="2.9"/>
+
+      <text x="${x0}" y="${y1+16}" text-anchor="middle" font-size="10" fill="#5e596b">t=1 空挥接近</text>
+      <text x="${sx(18).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">t=18 指尖触杯</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="middle" font-size="10" fill="#5e596b">t=30 稳态端持</text>
+
+      <line x1="68" y1="15" x2="90" y2="15" stroke="#4a3d63" stroke-width="2.9"/><text x="95" y="19" font-size="10.2" fill="#4a3d63">潜表征建模容量分配</text>
+      <line x1="238" y1="15" x2="260" y2="15" stroke="#b45521" stroke-width="2.2"/><text x="265" y="19" font-size="10.2" fill="#b45521">真实决策敏感度 ‖∂Q/∂a‖</text>
+      <line x1="434" y1="15" x2="456" y2="15" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/><text x="461" y="19" font-size="10.2" fill="#6b6875">原始像素预测误差</text>
+    </svg>`;
+
+    out.textContent=`当前潜表征与真实决策敏感度的聚焦吻合度为 ${corr}（t＝18 接触分岔处潜注意力峰值为 ${(latPeak*100).toFixed(0)}%）。${W<0.35&&B>0.4?"当缺乏自由比特与奖赏梯度引导（w_val 偏低）且背景嘈杂时，逐像素预测误差全被无意义的背景风吹树叶（灰虚线）占满，真正决定抓取成败的 t＝18 接触临界点被严重稀释；":"剥除背景纹理干扰后可以看到：平庸巡航段既好预测又无关紧要，而物理接触与状态分岔时刻恰恰既是动力学最难算准的陡峭奇点，又是动作价值杠杆最大的胜负手——用短视野截断想象配合真实高频反馈重锚定，正是应对分岔误差的正道。"}`;
+  }
+
+  [bEl,wEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("fc-reset").addEventListener("click",()=>{bEl.value=0.65;wEl.value=0.85;render();});
+  render();
+})();</script>
+<p>看懂了这两层真相，便一举看穿了当代所有具身世界模型的设计灵魂：一方面必须用自由比特、价值联合训练或无解码表征（V-JEPA 2 / MuZero）把“背景噪音造成的假性难测”剥干净；另一方面，面对“接触与分岔奇点造成的真性难测”，绝不能像开环瞎做两百步长梦那样任由分岔误差滚雪球，而必须采用 DreamerV3 这种“每在真实世界踏实踩一步、立刻用真实传感器后验 q(z<sub>t</sub> | h<sub>t</sub>, x<sub>t</sub>) 重新校准锚定，只往未来做 H ＝ 15 步短平快想象”的滚动视野策略，再辅以对高不确定性接触边界的主动探索采样——这正是大脑既爱做白日梦、又每分每秒离不开眼睛和指尖触觉反馈的根本原因。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从虚拟矿洞到真机翻身：一小时学步</h2>
+<p>如果有人怀疑这套十五步潜空间想象只能在电子游戏屏幕里耍威风，哈夫纳与吴 Philipp、彼得·阿比尔等人在同期姊妹篇 <em>DayDreamer</em> 里做的一场真机直播测试给出了最硬核的回答：他们没有使用任何MuJoCo 或 Isaac 仿真器预训练，直接把一台四脚朝天仰面躺在地毯上的真实宇树 A1 四足机器狗通上电，将与本篇同构的 RSSM 世界模型装在机载电脑里，从随机初始化的零策略起步现场在线学走路。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="DayDreamer同构世界模型在真实四足机器狗上零仿真预训练一小时在线学步的四阶段时间轴">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.6" font-weight="700" fill="#4a3d63">零仿真器预训练：潜空间世界模型在真实四足机器狗上的 60 分钟蜕变时间轴</text>
+
+  <g font-size="10.4" text-anchor="middle">
+    <rect x="36" y="58" width="132" height="82" rx="6" fill="#fff" stroke="#9e99a8"/>
+    <text x="102" y="79" font-weight="700" fill="#5e596b">第 0 分钟：白板仰卧</text>
+    <text x="102" y="99" fill="#6b6875">四脚朝天随机抽动</text>
+    <text x="102" y="117" font-size="9.6" fill="#7a4c2a">边动边建关节动力学</text>
+
+    <rect x="184" y="58" width="132" height="82" rx="6" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="250" y="79" font-weight="700" fill="#4a3d63">第 15 分钟：学会翻身</text>
+    <text x="250" y="99" fill="#5e596b">在脑内梦出蹬腿借力</text>
+    <text x="250" y="117" font-size="9.6" fill="#4a3d63">自行翻转四足撑地站起</text>
+
+    <rect x="332" y="58" width="132" height="82" rx="6" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.4"/>
+    <text x="398" y="79" font-weight="700" fill="#4a3d63">第 30 分钟：蹒跚迈步</text>
+    <text x="398" y="99" fill="#5e596b">摔倒后即刻自主爬起</text>
+    <text x="398" y="117" font-size="9.6" fill="#4a3d63">探索前后腿交替相位</text>
+
+    <rect x="480" y="58" width="134" height="82" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.7"/>
+    <text x="547" y="79" font-weight="700" fill="#b45521">第 60 分钟：稳健小跑</text>
+    <text x="547" y="99" fill="#7a4c2a">协调步态高速前行</text>
+    <text x="547" y="117" font-size="9.6" font-weight="700" fill="#b45521">抗人类木棍猛推不倒</text>
+  </g>
+  <line x1="168" y1="99" x2="184" y2="99" stroke="#4a3d63" stroke-width="1.6"/>
+  <line x1="316" y1="99" x2="332" y2="99" stroke="#4a3d63" stroke-width="1.6"/>
+  <line x1="464" y1="99" x2="480" y2="99" stroke="#b45521" stroke-width="1.6"/>
+</svg></div><figcaption>图 7　把“经验回放＋潜空间十五步高重放比演练”直接搬上物理真机。若换作传统无模型 PPO 在真机硬采几千万步，谐波电机早已磨损报废；而世界模型仅凭一小时真实接触便在后台想象出上千万步虚拟步态。</figcaption></figure>
+<p>回想第 3-6 篇图 9 叹息过的那堵“真实物理时钟硬墙”：无模型强化学习动辄索要几千万步试错，折合真机得不眠不休摔上十几天；而装上这套异步 RSSM 世界模型后，机器狗在现实地毯上每小心翼翼动一秒钟，后台显卡已经在 32×32 的离散潜空间里替它免费排练了几千步“这样蹬腿会不会翻过来、那样迈步会不会劈叉”。开机第十五分钟，机器狗无师自通学会了收腿蓄力翻身站起；第三十分钟开始摇摇晃晃往前挪步；满<strong>一个小时</strong>的时候，它不仅能迈着稳健小跑步态穿过实验室，哪怕实验员拿长木棍冷不防从侧面猛捅它一记，或者把它重新掀翻个底朝天，它都能在两秒钟内鲤鱼打挺翻回来继续往前跑。除了四足行走，同一套潜空间造梦系统还在真实多机械臂流水线上零仿真学会了抓取滚动小球与杂物分拣——萨顿一九九一年在格子迷宫里画下的 Dyna 蓝图，三十二年后终于在有温度、有磨损的金属关节上化作了现实。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>八大领域通吃与具身部署对账表</h2>
+<p>将 DreamerV3 同我们一路读过来的几大主流强化学习与世界模型门派摆在同一张桌面上横向核账，便能看清它在样本效率、免调参通用性与实时推理开销之间卡到了多么难得的平衡位置。尤其值得细看的是它在执行那一刹那的极速响应：虽然它在后台训练时是一个不折不扣的模型规划学习器，但因为它把规划的结果提前“摊销固化”进了潜空间演员网络 π<sub>θ</sub>(a<sub>t</sub> | s<sub>t</sub>) 的权重里，等到真机上场执行的那一毫秒，根本不需要像第七篇 AlphaGo Zero 或第九篇 V-JEPA 2 那样现场暂停下来跑几百次树搜索或交叉熵采样，只需编码器更新一步潜态、演员网络前传一次即可直出动作，在五百赫兹的高频机器人伺服回路上毫无延迟压力：</p>
+<figure><div class="wrap"><table>
+  <tr><td>对比维度</td><td>在线无模型 (PPO)</td><td>离策略无模型 (Rainbow / SAC)</td><td>潜树搜索 (MuZero)</td><td>无解码预训练 (V-JEPA 2)</td><td>通用潜想象 (DreamerV3)</td></tr>
+  <tr><td>跨任务超参敏感度</td><td>高，需逐域调奖励与熵</td><td>中高，连续与离散割裂</td><td>中，需针对动作空间改树</td><td>低，自监督视频主干通用</td><td>极低，一套固定超参通吃 150+ 任务</td></tr>
+  <tr><td>真实环境样本效率</td><td>低（需数千万至数亿真步）</td><td>中（依赖高重放比回放）</td><td>高（靠内部动力学重分析）</td><td>极高（百万小时视频预热）</td><td>高（15 步潜空间高并发后台演练）</td></tr>
+  <tr><td>连续与离散动作兼容</td><td>均兼容，但样本昂贵</td><td>Rainbow 仅离散，SAC 主连续</td><td>原生偏离散，连续需采样改写</td><td>通过连续采样规划器（CEM）兼容</td><td>原生统一兼容（解析反传／策略梯度）</td></tr>
+  <tr><td>执行期单步推理延迟</td><td>极快（单次前馈 &lt;1 毫秒）</td><td>极快（单次前馈 &lt;1 毫秒）</td><td>慢（每步需跑数十上百次树搜索）</td><td>中慢（每步需在线迭代优化动作序列）</td><td>极快（执行期仅跑编码器＋演员）</td></tr>
+  <tr><td>复杂背景抗干扰力</td><td>中（纯策略梯度忽略无关像素）</td><td>较弱（高维视觉易过拟合）</td><td>强（仅预测价值等价量，不解码图像）</td><td>极强（抽象表征预测，无像素重构）</td><td>中强（靠 1 nat 自由比特抑制，极端杂景仍需改良）</td></tr>
+</table></div><figcaption>图 8　五大现代序列决策与世界模型范式的工程取舍全表。注意第四行：DreamerV3 把耗时的想象推演全部留在后台训练期摊销，真机执行那一刻与无模型策略一样只需亚毫秒级单次前传。</figcaption></figure>
+</section>
+
+<section id="s9"><div class="index">第十节</div><h2>第三卷全景合龙：十篇经典拼成的大脑</h2>
+<p>读到此处，请把视线从单一篇论文抬起来，俯瞰我们在这第三卷《从经验学习与想象未来》里走过的整整三十七年、十座丰碑。它们绝不是十篇孤立散落的文献摘要，而是人类一点点拼出一颗“既能从亲身挫折中吸取教训、又能在闭眼沉思中推演未来”的具身智能大脑的十块精密骨血：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 224" role="img" aria-label="第三卷全10篇经典论文从底层三大算子、中层闭环架构与深度突破到顶层现代潜空间世界模型的合龙知识地图">
+  <rect x="18" y="14" width="614" height="196" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">第三卷《从经验学习与想象未来》十篇经典演进合龙图（1988—2025）</text>
+
+  <g font-size="10.2" text-anchor="middle">
+    <rect x="34" y="52" width="182" height="42" rx="5" fill="#fff" stroke="#4a3d63"/>
+    <text x="125" y="70" font-weight="700" fill="#4a3d63">3-1 TD(λ) 萨顿 (1988)</text>
+    <text x="125" y="85" font-size="9.4" fill="#5e596b">不等终局 · 用下一拍猜想修正当下</text>
+
+    <rect x="234" y="52" width="182" height="42" rx="5" fill="#fff" stroke="#4a3d63"/>
+    <text x="325" y="70" font-weight="700" fill="#4a3d63">3-2 Q-learning 沃特金斯 (1992)</text>
+    <text x="325" y="85" font-size="9.4" fill="#5e596b">离策略反事实 · 旁观弯路学捷径</text>
+
+    <rect x="434" y="52" width="182" height="42" rx="5" fill="#fff" stroke="#4a3d63"/>
+    <text x="525" y="70" font-weight="700" fill="#4a3d63">3-3 REINFORCE 威廉姆斯 (1992)</text>
+    <text x="525" y="85" font-size="9.4" fill="#5e596b">对数似然技巧 · 穿过不可微世界求导</text>
+
+    <rect x="34" y="106" width="136" height="42" rx="5" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="102" y="124" font-weight="700" fill="#4a3d63">3-4 Dyna (1991)</text>
+    <text x="102" y="139" font-size="9.3" fill="#5e596b">1步真体验+k步心智排练</text>
+
+    <rect x="182" y="106" width="136" height="42" rx="5" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="250" y="124" font-weight="700" fill="#4a3d63">3-5 DAgger (2011)</text>
+    <text x="250" y="139" font-size="9.3" fill="#5e596b">在线纠偏消除复合漂移</text>
+
+    <rect x="330" y="106" width="138" height="42" rx="5" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="399" y="124" font-weight="700" fill="#4a3d63">3-6 DQN (2013)</text>
+    <text x="399" y="139" font-size="9.3" fill="#5e596b">经验回放池稳住像素深网</text>
+
+    <rect x="480" y="106" width="136" height="42" rx="5" fill="#f2eff7" stroke="#4a3d63"/>
+    <text x="548" y="124" font-weight="700" fill="#4a3d63">3-7 AlphaGo Zero (2017)</text>
+    <text x="548" y="139" font-size="9.3" fill="#5e596b">直觉与树搜索白板互哺</text>
+
+    <rect x="34" y="160" width="182" height="40" rx="6" fill="#ebe5f5" stroke="#4a3d63" stroke-width="1.5"/>
+    <text x="125" y="177" font-weight="700" fill="#4a3d63">3-8 World Models (2018)</text>
+    <text x="125" y="191" font-size="9.3" fill="#5e596b">感知—记忆—控制分离与梦境抗漏洞</text>
+
+    <rect x="234" y="160" width="182" height="40" rx="6" fill="#ebe5f5" stroke="#4a3d63" stroke-width="1.5"/>
+    <text x="325" y="177" font-weight="700" fill="#4a3d63">3-9 V-JEPA 2 (2025)</text>
+    <text x="325" y="191" font-size="9.3" fill="#5e596b">无像素解码百万小时视频零样本规划</text>
+
+    <rect x="434" y="160" width="182" height="40" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/>
+    <text x="525" y="177" font-weight="700" fill="#b45521">3-10 DreamerV3 (2023/2025)</text>
+    <text x="525" y="191" font-size="9.3" fill="#7a4c2a">离散潜格想象 · 跨百余世界零调参合龙</text>
+  </g>
+</svg></div><figcaption>图 9　第三卷全十篇知识谱系总览：上层奠定三大更新法则，中层打通数据分布、深度感知与前瞻搜索，下层在抽象潜空间世界模型中完成大合流。</figcaption></figure>
+<p>一九八八到一九九二年间，萨顿的 TD(λ)（3-1）教会我们不等终局、顺着时间之箭用下一拍自举当下；沃特金斯的 Q-learning（3-2）赋予我们从别人或旧自我的弯路记录里提炼最优捷径的离策略自由；威廉姆斯的 REINFORCE（3-3）则凿穿了不可微环境的黑箱，让随机探索本身化作可微梯度。随后，萨顿的 Dyna（3-4）第一次提出“在脑海假想模型里反复反刍经验”，把经验的价值从一锤子买卖放大成几十遍的心智排练；罗斯的 DAgger（3-5）则从反面敲响了序列决策的警钟——任何脱离在线状态分布的自回归推演或开环模仿，都会因微小误差的步步累加而坠入未曾见过的陌路。进入深度学习纪元后，姆尼赫的 DQN（3-6）用百万帧回放池与冻结靶网第一次让卷积神经网络从原始像素里稳稳站起，席尔瓦的 AlphaGo Zero（3-7）把快直觉与慢树搜索拧成零人类知识的自我超越螺旋。最后，当我们将目光投向没有现成规则书的开放物理世界时，大卫·哈的 World Models（3-8）拉开了潜空间闭眼造梦与提防梦境漏洞的序幕，勒昆团队的 V-JEPA 2（3-9）展示了抛弃像素重构、从百万小时人类视频直通真机规划的自监督大道，而<strong>哈夫纳的 DreamerV3（3-10）则把 TD(λ)、离策略回放、策略梯度与 Dyna 潜空间想象悉数熔于一炉，用一套不变的法则走通了百余座大千世界。</strong></p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>卷末余响：当想象成熟，交给身体作答</h2>
+<p>合上第三卷的最后一页，我们已经在智能体的“大脑皮层与海马体”里走完了一趟漫长而壮丽的旅程：它学会了从经验里提炼价值，学会了在睡眠般的潜空间里排练十五步之后的因果，甚至学会了在陌生的像素荒原里自己造出铁镐去掘取深埋的钻石。</p>
+<p>可当这颗会想象未来的大脑真正接上一具拥有二十多个柔性关节、站在杂乱厨房料理台前的人形机器人身体时，一道新的大门才刚刚推开。在脑海里想明白“先把杯柄转过来再提上去能拿 ＋1 分”是一回事；可<strong>怎样把这份抽象的高层意图、视觉语言常识与人类演示知识，平稳、柔顺、抗干扰地流淌成手指尖每一毫秒的连续空间几何轨迹与接触力矩？</strong>在第三卷里，动作大多还只是离散按键或十几赫兹的低维指令；而在真实的螺丝装配、叠衣折布与双臂协同现场，一毫米的法向挤压力偏差就会卡死金属螺纹，单峰高斯策略头面对绕过障碍物的左右两条等价路径又会像第 3-8 篇的均方误差预测那样算术平均出一条直撞障碍物的废动作。为什么早年的离散符号规划器一遇上推门拧瓶盖的连续几何就会寸步难行，而现代模仿学习里的扩散策略（Diffusion Policy）、行动块 Transformer（ACT）与视觉—语言—动作通用基础模型（VLA）又能让笨拙的钢铁机械臂突然长出多模态、高频柔顺的肌肉记忆？请带着第三卷这颗已经学会从经验学习、在梦中推演未来的大脑，翻开第四卷《机器人如何把知识变成动作》——从布鲁克斯没有显式表征的虫形反射层，一路走向具身基座大模型的动作洪流，身体与动作的篇章正缓缓展开。</p>
+
+<details><summary>DreamerV3 为什么用 symlog 双热分布回归取代了传统均方误差和 DQN 的 ±1 奖励裁剪？</summary><p>不同领域的奖励与价值尺度相差可达百万倍以上：直接用均方误差会在高分任务中引发梯度爆炸，而 DQN 的 ±1 裁剪虽稳住了梯度却抹平了同号奖励的大小差异。对称对数 symlog(x)＝sign(x)ln(|x|+1) 在零附近近似恒等映射以保留微弱信号，在极值区按对数平滑压缩且严格保留大小排序；再配合 255 桶双热编码与分类交叉熵损失，使反向传播梯度幅值与奖励绝对量级完全脱钩。</p></details>
+<details><summary>在联合训练编码器与动力学预测器的 RSSM 中，“KL 平衡（0.8 对 0.2）”与“1 奈特自由比特”分别防止了哪两种退化？</summary><p>对称 KL 散度既拉动动力学去拟合编码特征，又拉动编码器去迎合简陋的先验猜测，极易导致编码器主动丢弃难预测的关键小物体（后验表征坍缩）；0.8 对 0.2 的非对称 KL 平衡把四倍权重压在训练动力学预测器上，迫使内部模型追赶真实感知而非感知迁就模型。1 奈特自由比特则在 KL 低于 1 nat 时截断正则惩罚，防止在背景简单的环境中过度压缩潜空间把微小任务目标一并抹除。</p></details>
+<details><summary>世界模型预测最不准的部分，是否恰好是影响决策的部分？这一矛盾该如何化解？</summary><p>需分两层看待：在原始像素层面，最难预测的往往是面积占比极大的风吹树叶、水面波纹等无关高频背景噪点（假性难测区，对决策影响为零），需借助自由比特、价值联合梯度或无解码表征（如 V-JEPA 2、MuZero）加以剥离；而在剥除背景杂波后的真实物理动态中，刚体接触建立与脱离、摩擦滑移相变及对手变向等非线性分岔奇点（真性难测区），确实同时是动力学误差最大与动作价值杠杆 ‖∂Q/∂a‖ 最高的胜负手，工程上必须依靠每步真实感官后验重锚定与 15 步短视野截断想象来抑制分岔误差累积。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener">Mastering Diverse Domains through World Models</a>　Danijar Hafner · Jurgis Pasukonis · Jimmy Ba · Timothy Lillicrap · arXiv:2301.04104（2023 年 1 月公开预印本，正式同行评审版发表于 <em>Nature</em>, Vol. 640, pp. 647–653, April 2025）</p>
+<p>对照原刊研读时，第 1 节与图 1、图 5 综述了以单一超参数配置横跨八大基准 150 余项任务的评测总览、无需人类数据打通《我的世界》钻石科技树的突破，以及参数量从 1200 万扩至 4 亿的模型规模法则；第 2 节完整给出了含 32×32 离散潜变量与 1% 均匀混底的 RSSM 公式、symlog／symexp 双热分布回归、0.8／0.2 KL 平衡与 1 nat 自由比特；第 3 节详述了 15 步潜空间想象上的 λ-回报评论家与第 5–95 百分位回报归一化演员更新；附录中的消融图表则逐项验证了拿掉任一鲁棒化组件在异构基准上的性能退化。</p>
+<p>顺着本篇回顾与拓展，一方面可参看哈夫纳团队此前的演进三部曲 <em>PlaNet</em>（2019）、<em>Dreamer</em>（2020）与引入离散潜态的 <em>DreamerV2</em>（2021），以及将同构世界模型直接部署于真实四足机器狗一小时在线学步的姊妹作 <em>DayDreamer: World Models for Physical Robot Learning</em>（Wu et al., CoRL 2022）；另一方面可与本卷第 3-9 篇不做像素解码的自监督视频规划路线 <em>V-JEPA 2</em> 对照阅读，把握当代具身世界模型的两翼脉络。</p>
+<p class="note">文中的跨数量级奖赏映射与梯度有界性演示、KL 平衡与自由比特容量分配推演及接触分岔点决策敏感度对齐模拟均为便于直观理解而设的原理模型，原刊核心公式、超参数定值及《我的世界》十二级里程碑设定均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

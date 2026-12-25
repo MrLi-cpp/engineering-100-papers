@@ -1,0 +1,288 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>0-2 · 会画画的模型，真能替机械臂看懂远近与朝向吗？ · Vision Banana</title><style>
+:root{--c:#3d4b63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 300 226" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="116" y="14" width="68" height="28" rx="5" stroke="#fff" stroke-width="2.4"/><path d="M132 42 L56 174 M168 42 L244 174" stroke="#ffe4af88" stroke-width="2" stroke-dasharray="5 5"/><polygon points="34,162 112,124 266,174 188,212" stroke="#ffffff77" stroke-width="2.2"/><g transform="translate(154,142) rotate(-8)"><polygon points="-38,-10 4,-28 44,-8 2,10" fill="#ffe4af33" stroke="#ffe4af" stroke-width="2.5"/><polygon points="-38,-10 2,10 2,42 -38,22" stroke="#fff" stroke-width="2.2"/><polygon points="2,10 44,-8 44,24 2,42" stroke="#fff" stroke-width="2.2"/><line x1="2" y1="-8" x2="2" y2="-48" stroke="#ffe4af" stroke-width="3"/><polyline points="-6,-39 2,-48 10,-39" stroke="#ffe4af" stroke-width="2.8"/></g></g></svg>
+<span class="kicker">0-2　阅读起点</span>
+<h1>会画画的模型，真能替机械臂<br>看懂远近与朝向吗？</h1>
+<p>不拆开视觉网络，也不另焊检测头，只让一台图像生成器拿彩色画布当答题卡，同时交出轮廓、米数与表面倾角。</p>
+<small><a href="https://arxiv.org/abs/2604.20329" target="_blank" rel="noopener">Image Generators are Generalist Vision Learners ↗</a><br>Valentin Gabeur 等（Google DeepMind）· arXiv:2604.20329v3 · 2026</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b><a href="#s0"><span>一</span>吸盘落下之前，传送带向相机提出了四道题</a><a href="#s1"><span>二</span>为了不把纸箱画穿模，画师心里得先有尺子吗</a><a href="#s2"><span>三</span>拿画笔当答题卡：把四门感知课画成同一张彩色图</a><a href="#s3"><span>四</span>三个颜色通道怎样装下真实的米数与三维箭头</a><a href="#s4"><span>五</span>教画师看懂工程图例：不丢老本行的混合微调</a><a href="#s5"><span>六</span>不刷真题直接上场：抠图与表面朝向赢过专科选手了吗</a><a href="#s6"><span>七</span>单目照片猜远近：从室内书桌到金阁寺外的十三米</a><a href="#s7"><span>八</span>九成三的合格率背后，吸盘为什么还是撞上了纸箱</a><a href="#s8"><span>九</span>学会了测距，原来的画笔钝了吗：通才模型的遗忘账</a><a href="#s9"><span>十</span>从彩色像素走到电机力矩，中间还隔着哪几道关</a><a href="#s10"><span>十一</span>拿走现成高分，给这台视觉通才留三道拆解式实验</a></nav>
+<main>
+<p class="epigraph">...we seamlessly reframe perception as image generation.<small>原刊摘要。作者将各类视觉感知任务自然地改写成了图像生成问题。</small></p>
+<section id="s0"><div class="index">第一节</div><h2>吸盘落下之前，传送带向相机提出了四道题</h2>
+<p>设想你在实验室调试一条分拣产线。黑色皮带缓缓向前走，头顶支架上挂着一只普通彩色工业相机，皮带旁立着一台末端装有真空吸盘的六轴机械臂。导师指着皮带上的几件杂物随口交代了一句：“把那只贴了红色圆标的纸箱吸起来，挪到左边的料框里。”</p>
+<p>人站在旁边，眼睛一扫、伸手一提，连半秒钟都不用想。可轮到你坐回电脑前给机械臂写感知程序，这句轻描淡写的人话立刻裂成了四道脾气迥异的几何与语义算术题。</p>
+<p>第一道题叫“按描述找物”（指代表达分割）：皮带上摆着两只长得很像的瓦楞纸箱，中间还夹着一卷白胶带；你要吸的不是那枚指甲盖大小的红圆标本身，而是“贴着红圆标的那整只箱子”。第二道题叫“挨在一起也得分家”（实例分割）：万一两只纸箱在皮带上撞得紧贴在一起，程序要是只把所有纸板统一涂成一片“纸箱区”，吸盘瞄准整片区域的中心落下去，刚好卡在两只箱子的夹缝里漏气。第三道题叫“离镜头究竟有多远”（度量深度估计）：吸盘沿着竖直导轨往下落，早停五厘米吸不到，晚停五厘米直接把纸箱顶瘪，程序必须给出箱顶离镜头的真实米数。第四道题最容易被初学者漏掉，叫“箱面朝哪边歪”（表面法向量估计）：要是右边那只箱子底下压了一角泡沫垫，箱盖斜了十七度，竖直朝下的吸盘刚碰到高处棱角就会呲呲漏气，手腕必须顺着垂直于箱盖的方向同步偏转十七度，橡胶唇口才能严密贴实。</p>
+<figure><div class="pic"><svg viewBox="0 0 640 232" role="img" aria-label="水平放置与倾斜17度放置的纸箱表面法向量对比：真空吸盘必须沿法向量方向贴合箱盖才能密封吸起"><rect width="640" height="232" rx="10" fill="#f4f5f7"/><g transform="translate(18,16)"><rect width="292" height="200" rx="8" fill="#fff" stroke="#d8dde5"/><text x="146" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">箱面水平 · 法向竖直朝上</text><line x1="26" y1="166" x2="266" y2="166" stroke="#5d6978" stroke-width="3"/><rect x="78" y="108" width="136" height="58" rx="3" fill="#ebd0a7" stroke="#9e6d3b" stroke-width="2"/><rect x="132" y="109" width="28" height="24" fill="#d39b5e"/><line x1="146" y1="108" x2="146" y2="46" stroke="#3d4b63" stroke-width="3.4"/><polyline points="138,56 146,45 154,56" fill="none" stroke="#3d4b63" stroke-width="3"/><rect x="136" y="96" width="10" height="10" fill="none" stroke="#3d4b63" stroke-width="1.5"/><text x="146" y="188" font-size="13.5" text-anchor="middle" fill="#526070">竖直下压即可压实橡胶唇口</text></g><g transform="translate(330,16)"><rect width="292" height="200" rx="8" fill="#fff" stroke="#d8dde5"/><text x="146" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#b45521">箱面倾斜 17° · 法向同步偏转</text><line x1="26" y1="166" x2="266" y2="166" stroke="#5d6978" stroke-width="3"/><polygon points="72,166 112,166 94,151" fill="#9aa5b4"/><g transform="translate(148,128) rotate(17)"><rect x="-68" y="-26" width="136" height="56" rx="3" fill="#ebd0a7" stroke="#9e6d3b" stroke-width="2"/><rect x="-14" y="-25" width="28" height="24" fill="#d39b5e"/><line x1="0" y1="-26" x2="0" y2="-86" stroke="#b45521" stroke-width="3.4"/><polyline points="-8,-76 0,-87 8,-76" fill="none" stroke="#b45521" stroke-width="3"/><rect x="0" y="-38" width="10" height="10" fill="none" stroke="#b45521" stroke-width="1.5"/></g><line x1="148" y1="42" x2="148" y2="96" stroke="#98a3b3" stroke-width="2" stroke-dasharray="4 4"/><text x="146" y="188" font-size="13.5" text-anchor="middle" fill="#b45521">若仍竖直硬压，单边悬空漏气</text></g></svg></div><figcaption>图 1　把一支铅笔垂直粘在箱盖正中，箱盖往哪边歪，铅笔就往哪边指。这支空间箭头就是决定吸盘手腕倾角的表面法向量。</figcaption></figure>
+<p>过去十年里，工程上最稳妥的做法是搭一条“专科流水线”：请一个语言视觉框模型先圈出红标纸箱，请一个实例分割网络抠出精细边缘，再并排挂一个单目测距网络和一个法向量回归网络，四个模型各跑各的权重、各吐各的张量格式，最后由主控程序把四份尺寸不一的结果对齐缝合。这套拼装法当然能转起来，却总让人心里犯嘀咕：四个网络盯着的是同一帧画面，猜的又是同一只纸箱的几何与身份，<strong>世上有没有一种已经见过万千物体的视觉底子，不用大卸八块加装各种专用输出头，单靠自己原有的本事就能把这四份答卷一并交上来？</strong></p>
+<p>二〇二六年春天，谷歌 DeepMind 的瓦伦丁·加伯尔（Valentin Gabeur）和同事们把目光投向了一个出人意料的候选人——平时被人们拿来画插画、改海报的图像生成大模型。他们把调教出来的通才模型起名为 Vision Banana。作为阅读起点的第二章，这篇论文恰好替我们立起了整本书另一条主线的路标：机器究竟该怎样从海量图像里学会“看懂物理世界”，而一张漂亮的视觉成绩单离机械臂真正稳稳吸起纸箱又隔着哪几道深沟。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>为了不把纸箱画穿模，画师心里得先有尺子吗</h2>
+<p>第一次听说“拿画画模型去做工业测距和抠图”，很多学控制和机器视觉的同学本能地会摇头：画画求的是讨好人眼、光影好看，测距求的是冷冰冰的几何尺寸，两码事怎么能混为一谈？</p>
+<p>作者的灵感，其实借自前几年大语言模型走过的那条路。当人们训练一个语言模型去玩“根据前文猜下一个词”的填字游戏时，起初也以为它顶多学会把句子写通顺。可当它被迫补全“一只十欧姆的电阻流过两安培电流，两端电压为＿＿”这样的句子时，为了把那两个字符猜准，网络内部反而不得不把欧姆定律的算术关系悄悄学到手。换到图像世界里，请你试着给一台高级生图与改图模型下达两句日常修图指令：“把前排那只纸箱上的红标签改成蓝色，别碰后面压着的胶带卷”，或者“在两只斜放的纸箱后面再添一只半遮住的木箱，顶灯从左上方照下来”。</p>
+<figure><div class="flow"><div><b>大规模生图与改图</b><br>遮挡 · 透视 · 光影练习</div><b>→</b><div><b>隐式积累空间结构</b><br>物体边界 · 前后远近 · 表面朝向</div><b>→</b><div><b>统一按指令作画交卷</b><br>分割图 · 深度色图 · 法向色图</div></div><figcaption>图 2　从语言预训练迁移过来的核心猜想：为了把复杂场景画得自洽、改得精准，生成器内部或许早已长出了现成的几何与语义表征。</figcaption></figure>
+<p>你想想看，倘若那台画画模型肚子里真的空无一物、只懂往画布上胡乱抹颜色纹理，它怎么能在改标签颜色时精准停在标签边缘而不染蓝旁边的瓦楞纸？又怎么能在添木箱时算准哪一截棱线该被前排纸箱挡住、哪一面箱盖该迎着左上方的灯光泛亮、哪一面该背光变暗？物体边界、前后遮挡、近大远小、表面朝向与光线夹角，全都是把一幅画画得不穿帮的硬前提。</p>
+<blockquote>Models pretrained on large-scale image generation naturally acquire robust visual understanding capabilities.<small>原刊第 4 节讨论。经过大规模图像生成预训练的模型，会自然习得扎实的视觉理解本领。</small></blockquote>
+<p>当然，直觉归直觉，科学论证最忌讳看了一幅逼真的画就替模型签发毕业证。画得像，不代表我们能把那份藏在几十亿参数深处的判断准确掏出来，更不代表它心里的“远近感”能精确到几米几厘米。要验证上面那句大胆的猜想，作者必须连闯三关：第一，不准拆改模型原本的骨架去外挂一堆专用回归层，得找到一种它天生就会说的语言来交卷；第二，用这门语言考一考它从来没专项刷过题的陌生测试集，看能不能跟浸淫多年的专科模型掰一掰手腕；第三，考完几何课再回过头考画画，确认它没有为了应付新考试而把看家的绘画手艺忘光。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>拿画笔当答题卡：把四门感知课画成同一张彩色图</h2>
+<p>第一关的解法，妙在顺水推舟。传统计算机视觉做多任务时，总习惯保留前半截主干网，在尾巴上分叉焊出四五个截然不同的输出头：分割头输出类别概率张量，实例头输出候选框加掩码列表，深度头输出单通道浮点数矩阵，法向头输出三通道单位向量场。每添一门新课，就得新设计一套损失函数和后处理管线。</p>
+<p>加伯尔团队反其道而行之：既然手里的底座（Nano Banana Pro）最拿手的本事就是“看一张输入图、听一句文字指令、吐出一张同样长宽的彩色图片”，那干脆把所有视觉感知题的标准答案，统统翻译成一张普通的红绿蓝（RGB）三通道彩色画！</p>
+
+<figure class="lab" id="beltLab">
+<div class="controls">
+<button type="button" data-task="0" class="on">指代分割：找贴红标的箱子</button>
+<button type="button" data-task="1">语义分割：找全部纸箱</button>
+<button type="button" data-task="2">实例分割：分开每只纸箱</button>
+<button type="button" data-task="3">度量深度：逐像素估距离</button>
+</div>
+<div class="opts">
+<label>右侧纸箱相对横向位置（厘米）　<strong>28</strong><input aria-label="右箱横向位置" type="range" min="10" max="36" step="2" value="28"></label>
+<label>左侧红标纸箱高度（厘米）　<strong>40</strong><input aria-label="左箱高度" type="range" min="20" max="55" step="5" value="40"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div>
+<output aria-live="polite"></output>
+<figcaption>图 3　同一帧传送带俯视画面（左）与模型按不同文字指令画出的彩色答卷（右）。把右箱往左挪近，留意两箱紧贴时语义分割与实例分割的差异；切到深度模式时，留意胶带卷心圆孔透出的皮带底色。</figcaption>
+</figure>
+<script>(()=>{
+const box=document.getElementById('beltLab'),rs=[...box.querySelectorAll('input')],btns=[...box.querySelectorAll('[data-task]')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+let task=0;
+function depthColor(cm){
+  // 65cm (near, warm bright amber) -> 120cm (far belt, deep slate)
+  const t=Math.max(0,Math.min(1,(cm-60)/62));
+  const r=Math.round(235-180*t), g=Math.round(145-85*t), b=Math.round(52+66*t);
+  return 'rgb('+r+','+g+','+b+')';
+}
+function run(){
+  const [rxCm,lhCm]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  const rx=122+rxCm*4.1; // 163 to 270
+  const touch=rx<182;
+  const beltD=120, leftD=beltD-lhCm, rightD=95, tapeD=108;
+  let bgAns='#dfe4ec', leftAns='#3d4b63', rightAns='#dfe4ec', tapeAns='#dfe4ec';
+  if(task===0){ leftAns='#3d4b63'; rightAns='#dfe4ec'; tapeAns='#dfe4ec'; }
+  else if(task===1){ leftAns='#3d4b63'; rightAns='#3d4b63'; tapeAns='#dfe4ec'; }
+  else if(task===2){ leftAns='#3d4b63'; rightAns='#b45521'; tapeAns='#dfe4ec'; }
+  else { bgAns=depthColor(beltD); leftAns=depthColor(leftD); rightAns=depthColor(rightD); tapeAns=depthColor(tapeD); }
+
+  const cam='<g><rect x="12" y="12" width="286" height="188" rx="8" fill="#63707e" stroke="#47525e"/><line x1="12" y1="22" x2="298" y2="22" stroke="#39424c" stroke-width="6"/><line x1="12" y1="190" x2="298" y2="190" stroke="#39424c" stroke-width="6"/><text x="155" y="40" font-size="13" font-weight="bold" text-anchor="middle" fill="#f3f5f8">工业相机原始彩色画面（带面距镜头 120 cm）</text>'
+    +'<g transform="translate(102,114) rotate(-7)"><rect x="-46" y="-44" width="92" height="88" rx="3" fill="#e6be8a" stroke="#7d582d" stroke-width="1.8"/><rect x="-8" y="-44" width="16" height="88" fill="#d19a58" opacity="0.65"/><circle cx="24" cy="-24" r="10" fill="#c93b2b"/><rect x="-36" y="16" width="26" height="14" fill="#fff8ea"/></g>'
+    +'<g transform="translate('+rx.toFixed(1)+',112) rotate(8)"><rect x="-40" y="-36" width="80" height="72" rx="3" fill="#e0b57d" stroke="#7d582d" stroke-width="1.8"/><rect x="-40" y="-7" width="80" height="14" fill="#d19a58" opacity="0.65"/><rect x="6" y="12" width="24" height="13" fill="#fff8ea"/></g>'
+    +'<g transform="translate(162,158)"><circle cx="0" cy="0" r="17" fill="none" stroke="#f7f4ec" stroke-width="10"/><circle cx="0" cy="0" r="22" fill="none" stroke="#5b6570" stroke-width="1.2"/><circle cx="0" cy="0" r="12" fill="none" stroke="#5b6570" stroke-width="1.2"/></g></g>';
+
+  const ans='<g transform="translate(310,0)"><rect x="12" y="12" width="286" height="188" rx="8" fill="'+bgAns+'" stroke="#cfd6e0"/><text x="155" y="40" font-size="13" font-weight="bold" text-anchor="middle" fill="'+(task===3?'#fff':'#2b384a')+'">Vision Banana 生成的彩色答卷</text>'
+    +'<g transform="translate(102,114) rotate(-7)"><rect x="-46" y="-44" width="92" height="88" rx="3" fill="'+leftAns+'"/></g>'
+    +'<g transform="translate('+rx.toFixed(1)+',112) rotate(8)"><rect x="-40" y="-36" width="80" height="72" rx="3" fill="'+rightAns+'"/></g>'
+    +'<g transform="translate(162,158)"><circle cx="0" cy="0" r="17" fill="none" stroke="'+tapeAns+'" stroke-width="10"/></g></g>';
+
+  vis.innerHTML='<svg viewBox="0 0 620 212" role="img" aria-label="传送带相机画面与多任务彩色生成答卷对比">'+cam+ans+'</svg>';
+  const msgs=[
+    '指代分割：红圆标只是定位线索，模型需把贴有红标的整只左箱涂成前景深蓝，右箱与白胶带卷一并归入背景。',
+    '语义分割：凡属“纸箱”类别的像素均涂同色。'+(touch?'此刻两只箱子紧挨在一起，同色连通域连成一整片，吸盘若直接取质心会吸在两箱夹缝上。':'当前两箱尚有空隙，一旦靠拢就会连成一片。'),
+    '实例分割：左箱与右箱被赋予截然不同的两种颜色，哪怕边缘紧贴也能由下游程序按颜色轻松拆出各自轮廓。',
+    '度量深度：整幅图按统一色尺编码距离——左箱顶 '+leftD+' cm（亮暖色）、右箱顶 '+rightD+' cm、胶带面 '+tapeD+' cm、带面及胶带中心透孔 '+beltD+' cm（深冷色）。'
+  ];
+  out.textContent=msgs[task];
+}
+btns.forEach(b=>b.onclick=()=>{task=+b.dataset.task;btns.forEach(x=>x.classList.toggle('on',x===b));run()});
+box.querySelector('.reset').onclick=()=>{task=0;btns.forEach(x=>x.classList.toggle('on',x.dataset.task==='0'));rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run();
+})();</script>
+
+<p>对照图 3 里的四幅答卷，你会发现这套接口在工程上干净得令人舒心。模型还是原来那台图像生成器，输入是一张照片配一句自然语言要求，输出永远是一张等大的三通道彩色图像。想要抠出红标箱子，下游程序只需按约定颜色做一次最近邻阈值提取；想要分开两只紧挨的箱子，程序只需按画布上出现的几种离散代表色分别聚类；想要拿到三维空间信息，连白胶带卷心那个能望见底层皮带的小圆孔，都老老实实地按照皮带深度涂上了远处的冷色。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>三个颜色通道怎样装下真实的米数与三维箭头</h2>
+<p>把离散的类别涂成几种显眼的颜料很容易理解，可距离和表面法向是连续变化的物理量，红、绿、蓝三个只有 0 到 255 刻度的颜色通道，凭什么能把“一点三七米”和“偏东十七度”装进去再原样倒出来？</p>
+<p>先算一笔最朴素的单通道账。要是只用黑白灰度表示零到一百米的距离，总共只有 256 级台阶，平均每一级台阶跨度将近四十厘米——机械臂抓四十厘米高的纸箱，连箱子带桌子在灰度图上全都挤在最暗的三四个格子里，根本没法用。可一张彩色图片的每个像素有红、绿、蓝三个分量，三维颜色立方体里足足有一千六百多万种组合。只要在颜色立方体里挑一条不自交的平滑曲线，并且把刻度设计成“近处密、远处疏”（类似对数或逆深度标尺），那么在机械臂最关心的半米到两米范围内，哪怕距离只变了几毫米，对应的 RGB 组合也会沿着色带滑过好几个可分辨的色阶；而十几米外的背景远山，粗一点共用一段色阶也无伤大雅。</p>
+<figure><div class="pic"><svg viewBox="0 0 640 230" role="img" aria-label="连续物理量向RGB三通道编码与逆向查表解码：左侧为近密远疏的深度色尺映射，右侧为三维单位法向量分量与红绿蓝通道的一一线性折算"><rect width="640" height="230" rx="10" fill="#f4f5f7"/><g transform="translate(16,16)"><rect width="296" height="198" rx="8" fill="#fff" stroke="#d8dde5"/><text x="148" y="26" font-size="15" font-weight="bold" text-anchor="middle" fill="#3d4b63">度量深度 ↔ 连续近密色带</text><defs><linearGradient id="dgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#f09a36"/><stop offset="35%" stop-color="#c95b2b"/><stop offset="70%" stop-color="#5d6f94"/><stop offset="100%" stop-color="#253246"/></linearGradient></defs><rect x="24" y="46" width="248" height="24" rx="5" fill="url(#dgrad)"/><text x="24" y="88" font-size="12.5" fill="#b45521">0.4 m</text><text x="92" y="88" font-size="12.5" fill="#8b4e2f">1.0 m</text><text x="172" y="88" font-size="12.5" fill="#4c5c78">3.0 m</text><text x="244" y="88" font-size="12.5" fill="#253246">20 m+</text><path d="M40 156 Q96 108 264 102" fill="none" stroke="#3d4b63" stroke-width="2.6"/><line x1="36" y1="160" x2="268" y2="160" stroke="#9aa5b4"/><line x1="36" y1="98" x2="36" y2="160" stroke="#9aa5b4"/><text x="148" y="182" font-size="13" text-anchor="middle" fill="#526070">近处斜率陡：每厘米分配更多色阶</text></g><g transform="translate(328,16)"><rect width="296" height="198" rx="8" fill="#fff" stroke="#d8dde5"/><text x="148" y="26" font-size="15" font-weight="bold" text-anchor="middle" fill="#3d4b63">单位法向量 (nₓ, nᵧ, n₂) ↔ (R, G, B)</text><circle cx="92" cy="112" r="52" fill="#e7ecf4" stroke="#3d4b63" stroke-width="1.8"/><ellipse cx="92" cy="112" rx="52" ry="18" fill="none" stroke="#8a96a8" stroke-dasharray="4 3"/><line x1="92" y1="112" x2="124" y2="72" stroke="#b45521" stroke-width="3.2"/><circle cx="124" cy="72" r="4.5" fill="#b45521"/><text x="212" y="76" font-size="13.5" text-anchor="middle" fill="#b45521">R ＝ 127.5 × (nₓ ＋ 1)</text><text x="212" y="106" font-size="13.5" text-anchor="middle" fill="#2e6b56">G ＝ 127.5 × (nᵧ ＋ 1)</text><text x="212" y="136" font-size="13.5" text-anchor="middle" fill="#3d4b63">B ＝ 127.5 × (n₂ ＋ 1)</text><text x="148" y="182" font-size="13" text-anchor="middle" fill="#526070">解码后重新归一为单位长度即可</text></g></svg></div><figcaption>图 4　把连续几何量装进像素的两种刻度尺。左边靠非线性色带照顾近处分辨率，右边拿三个通道直接对应空间箭头的三个直角坐标分量。</figcaption></figure>
+<p>至于表面法向量，换算起来还要直白得多。三维空间里任意一根单位长度的朝向箭头，正好由左右分量 n<sub>x</sub>、上下分量 n<sub>y</sub> 和朝向镜头分量 n<sub>z</sub> 三个数唯一确定，每个分量都在 −1 到 ＋1 之间变动。只需做一个初中一次函数平移缩放，把 [−1, ＋1] 线性映射到 [0, 255] 的像素亮度上，红色通道存左右倾角、绿色通道存上下倾角、蓝色通道存正对镜头的程度，整幅法向量场就自然变成了一张淡紫与青绿交织的彩色画。下游机器人程序拿到生成图，把每个像素的 RGB 减半扣回 [−1, ＋1]，再除以向量模长做一次单位归一化，每个点上的三维法向箭头就毫发无损地还原出来了。</p>
+<p>不妨拿刚才那只向右歪了十七度的纸箱现场验算一个像素。假如生成图在箱盖中心涂出的颜色是（红 165，绿 128，蓝 250），逐项减去 127.5 再除以 127.5，立刻得到未归一分量（＋0.294，＋0.004，＋0.961）；平方相加开根号算出模长约为 1.005，除回去便是干净的单位向量（0.293，0.004，0.956）。取反余弦 arccos(0.956)，手腕需要偏转的倾角正好是 17.1 度，偏转方位指向正右方。真正动手写这段十行不到的解码程序时，倒有一处极易踩坑的图像工程细节：普通网页看图软件在存取 PNG 或 JPEG 图片时，常常会默认套上一道幂次约为 2.2 的伽马（sRGB）非线性亮度曲线，或者在有损压缩时把色度通道减半采样。一旦那条直线映射被伽马曲线偷偷掰弯，原本指向十七度的法向箭头解码出来就会平白偏掉五六度，深度色尺也会整体漂移。因此把画布当传感器读数使用时，存图与读图两端都必须锁死无损的线性色彩空间，绝不能让面向人眼的修图滤镜插手。</p>
+<p>读到这里一定要守住一条清醒的界限：<strong>精巧的颜色编码只负责把温度计上的刻度印清楚，它自己并不会替模型把体温量准。</strong>要是模型把明明离镜头八十厘米的箱盖看走眼画成了代表一米二的深蓝色，你的解码公式反算得再精确，交到机械臂手里的也是一个错出四十厘米的危险指令。模型究竟怎么学会按这套标准色卡老老实实交卷，还得看接下来的训练账。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>教画师看懂工程图例：不丢老本行的混合微调</h2>
+<p>如果你现在随便打开一个未经改造的商业生图网页，上传一张办公桌照片，输入“请画出这张图的深度图”，它多半也能给你画出一张近亮远暗或者近暖远冷的漂亮图片。可这种图没法直接喂给自动控制系统——因为它今天心情好拿深蓝表示两米，明天换张照片又拿深蓝表示五米，比例尺全凭临场发挥，活像一位画透视画得极准、却从来没学过国家机械制图图例的自由画师。</p>
+<p>为了让这位画师学会严格按工程色卡交图，作者选定谷歌已有的多模态生图与改图大模型 Nano Banana Pro 作底座，给它安排了一轮<strong>混合指令微调（Instruction Tuning）</strong>。所谓混合，是指在训练批次里绝不一股脑全塞进枯燥的分割与深度图，而是把大模型原本吃惯的文生图、图像编辑练习继续留作大头，只在里面掺入较低比例的标准视觉感知任务数据。</p>
+<figure><div class="flow"><div><b>预训练生图底座</b><br>Nano Banana Pro</div><b>→</b><div><b>混合训练批次</b><br>原生图改图＋伪标分割＋仿真三维真值</div><b>→</b><div><b>Vision Banana</b><br>一套权重按指令切换生成与感知</div></div><figcaption>图 5　不改网络结构、不拆输出头的混合微调路线。保留原生图数据，是为了防止学会工程图例后忘掉原本的绘画与修图本领。</figcaption></figure>
+<p>这里有两处极值得留心的数据来源细节（见原刊第 2 节）。第一处关乎三维真值从哪儿来：真实世界里用激光雷达拍出来的深度图往往满是黑洞——遇到透明玻璃杯、反光金属面或细铁丝网就会漏测，拿带黑洞的真值去教生图模型，模型也会跟着学会在玻璃杯上画黑洞。作者干脆让度量深度和表面法向量的微调真值全部取自<strong>计算机三维渲染的合成场景</strong>：既然虚拟房间里的桌椅箱子都是渲染引擎自己摆的，每个像素到虚拟相机光心的毫米级精确距离和表面倾角自然一清二楚，连一根发丝的边缘都不会糊。而二维分割任务的练习题，则取自其他模型在网络图片上生成的伪标签。</p>
+<p>第二处关乎考试公不公平：作者专门声明，在指令微调阶段，后面拿来打分的那些公开真实评测数据集（如室内深度集 NYU、自动驾驶道路集 KITTI、城市街景分割集 Cityscapes 等），其配套的官方训练集一张也没有放进微调锅里。换句话说，深度课完全在虚拟渲染房里练图例，考试却直接拉到纽约的真实卧室、卡尔斯鲁厄的柏油马路和京都的古寺门前拍实景照片——唯有跨过这道从虚拟到真实的零样本门槛，才能检验底座模型在早年画画时攒下的真实世界常识到底有没有派上用场。</p>
+<aside><b>碰到“少量微调数据”时多留一个心眼</b>原刊强调视觉感知数据在混合训练里只占较低比例，以此佐证空间理解主要源于先前的生成预训练，而非微调时死记硬背。不过作为严谨的读者也要记一笔：底座模型本身规模庞大，原刊并未公开微调阶段消耗的绝对样本总数与总浮点算力，因此“低比例”并不直接等同于小作坊一张显卡就能复现的低绝对成本。</aside></section>
+
+<section id="s5"><div class="index">第六节</div><h2>不刷真题直接上场：抠图与表面朝向赢过专科选手了吗</h2>
+<p>画师学完了工程色卡，现在正式拉上赛场，跟各门功课里摸爬滚打多年的专科名将同台比试。读原刊第 3 节那一连串对比表时，最要紧的是先把参赛资格对齐：主赛场比的是“零样本泛化”——大家都不准提前偷刷目标测试集自带的配套训练卷，看谁换到陌生场景里依然稳当。</p>
+<figure><div class="wrap"><table><tr><td>评测维度与代表任务</td><td>零样本专科对照方案</td><td>专科成绩</td><td>Vision Banana</td></tr><tr><td>城市街景语义分割 · Cityscapes (mIoU ↑)</td><td>SAM 3（通用分割专科）</td><td>65.2</td><td>69.9</td></tr><tr><td>按描述找物 · RefCOCOg (cIoU ↑)</td><td>SAM 3 ＋ Gemini 协同</td><td>73.4</td><td>73.8</td></tr><tr><td>隐含推理分割 · ReasonSeg (gIoU ↑)</td><td>SAM 3 ＋ Gemini 协同</td><td>77.0</td><td>79.3</td></tr><tr><td>四组单目度量深度平均 (δ₁ 达标率 ↑)</td><td>Depth Anything 3（单目测距专科）</td><td>91.8%</td><td>92.9%</td></tr><tr><td>三组室内表面法向量平均 (角度误差 ↓)</td><td>法向估计专科基线</td><td>16.56°</td><td>15.55°</td></tr></table></div><figcaption>图 6　汇总原刊表 2、4、5、6、7 的核心零样本对比（分割与深度越高越好，法向角度误差越低越好；ReasonSeg 任务中两边均借助了语言模型解析复杂提问）。</figcaption></figure>
+<p>顺着这张总表一行行细嚼，能读出不少诚实的门道。先看前两行抠图：在从来没见过 Cityscapes 训练街景的前提下，Vision Banana 靠涂色交出的区域重合度拿到 69.9 分，比大名鼎鼎的分割专科模型 SAM 3 高出 4.7 分；在按自然语言找物体的 RefCOCOg 和需要拐个弯推理（比如“找出桌上能用来剪开胶带的东西”）的 ReasonSeg 上，也与“Gemini 先想明白、再指挥 SAM 3 动手抠”的双模型组合打了个平手乃至略占上风。</p>
+<p>但千万别被这几行加粗的高分冲昏头脑，原刊表 2 里紧挨着还印着一个极清醒的参照数：要是不限制零样本，允许另一台传统分割专科模型直接拿 Cityscapes 自己的几千张德国街景训练图专项备考，人家能考到 84.2 分，比 69.9 分足足高出十四分有余。把 69.9 和 84.2 搁在一起，才是工程选型时最需要的实话：<strong>通才模型的强项在于今天扔去仓库、明天扔去果园都能立刻顶上七八成的功力；可倘若你的机械臂未来五年只守着同一条固定光线的汽车焊装线，拿产线实拍图喂出来的轻量专科模型依然在精度上限和推理速度上握有巨大优势。</strong>再看最后一行表面法向量：在室内桌面与房间三组测试上，Vision Banana 把法向箭头的平均偏角压到了 15.55 度，略胜专科基线一筹；但换到开阔的户外建筑场景时，专科模型又反过来赢了一小截。没有包打天下的神话，只有不同场景分布下的长短互补。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>单目照片猜远近：从室内书桌到金阁寺外的十三米</h2>
+<p>所有成绩里最令做机器人和自动驾驶的人惊讶的，其实是第四行那项“不给相机焦距参数、单凭一张普通照片报出真实米数”的度量深度测试。</p>
+<p>学过针孔相机投影几何的同学都知道，单目测距在纯数学上是一道少了一个方程的欠定题：把一辆十厘米长的精致玩具轿车摆在离镜头一米远的地方，再把一辆一米长的真车模型摆在十米远的地方，用同一只镜头拍下来，两辆车在感光芯片上占的像素宽窄可以分毫不差；要是换一只长焦镜头站在二十米外拍，画面大小照样能一模一样。把立体世界压扁成一张二维照片时，绝对尺度早就顺着视线方向丢干净了。</p>
+<p>人类之所以闭上一只眼走进陌生房间也不会一脚踩空，靠的是脑海里攒了二十年的常见物体尺寸账本——门框大约两米高，标准键盘大约四十厘米宽，阶梯踏步大约十五厘米高，再顺着地平线透视灭点和地面纹理梯度一路推过去，就能把整幅画面的绝对米数锚定下来。Vision Banana 在完全不输入相机内参矩阵的前提下，跨越室内（NYU、DIODE）、室外建筑（ETH3D）与车载道路（KITTI）四组公开测试集拿到 92.9% 的平均达标率（其中在材质反光复杂的 DIODE 集上以 91.7% 大幅领先专科名将 Depth Anything 3 的 83.8%，在 NYU 与 KITTI 上则比后者略低两到四个百分点），恰好印证了大规模生图底座肚子里确实装着一本相当厚实的日常物体尺寸词典。</p>
+<p>这里其实还藏着一层很有趣的光学默契：既然同样大小的物体换只长焦镜头就会在画面里显得更大，不喂相机焦距参数的模型究竟是怎么猜对镜头视野的？秘密在于人类社会拍摄的绝大多数照片本身就服从相当集中的镜头分布——无论是手机主摄、室内深度相机还是车载前视镜头，水平视场角大多落在五十度到七十五度之间；而一旦换上超广角或长焦，画面四周的竖直门框汇聚斜率、前景与背景的透视压缩比也会同步留下蛛丝马迹。一个为了画对千万张照片而反复琢磨透视构图的生成底座，相当于在看图那一刻顺手把“这大概是用什么焦段拍的”和“屋里的桌子大概多宽”两道方程联立起来一块儿猜了。尤其在 DIODE 这类包含大量复杂镜面高光、精细雕花与室内外混合光照的硬骨头测试集上，传统靠双目或激光伪标签蒸馏出来的判别网络很容易被局部反光骗过，而见过海量光影材质组合的生图底座反而稳稳托住了下限。</p>
+<p>原刊图 7 还记了一则颇有生活气息的随手小测验：作者去日本京都开会或游览时，掏出手机对着远处的金阁寺拍了一张风景照，直接喂进 Vision Banana 让它画一张深度色图。把画面里指定檐角那一小块像素的颜色按第四节的色尺反查成米数，读出来是 13.71 米；再打开谷歌地图的卫星测距尺量一下拍摄点到那处檐角的水平距离，大约是 12.87 米，两边只差了 0.84 米，相对偏差约百分之六点五。这个小插曲用来体会“手机随手一拍、颜色当场变米数”的直观流程再好不过；只是写进读书笔记时别忘了分清主次——单张照片单点碰巧差百分之六，不能拿来当整台仪器的误差上限保证书。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>九成三的合格率背后，吸盘为什么还是撞上了纸箱</h2>
+<p>现在请你重新戴回自动化工程师的安全帽，盯着上一节那个漂亮的“92.9% 深度达标率”，问一句最实在的车间问题：有了九成三的成绩，我敢不敢直接按它报出的米数，指挥六轴机械臂高速往下落吸盘？</p>
+<p>万万使不得。很多跨界读视觉论文的工科生在这里吃过大亏——误把“92.9% 的 δ<sub>1</sub> 成绩”听成了“测距精度高达 92.9%、平均只差 7.1%”。翻开深度估计领域的标准判卷公式看一眼，真相会让你瞬间出汗：所谓 δ<sub>1</sub> 达标率，是逐个像素检查预测深度 d̂ 与真实深度 d 的比值，只要 max(d̂ ÷ d, d ÷ d̂) ＜ 1.25，这个像素就算<strong>满分通过</strong>，最终统计整幅图里有多少百分比的像素拿到了这张及格证。</p>
+<div class="eq">单像素 δ₁ 判据：max( 预测深度 d̂ ÷ 真实深度 d ,  真实深度 d ÷ 预测深度 d̂ ) ＜ 1.25</div>
+<p>拿传送带上的纸箱现场心算一下这个 1.25 倍是什么概念。假设相机架在皮带正上方 120 厘米处，一只高 40 厘米的纸箱走过来，箱盖顶面离镜头的真实距离是 d ＝ 80 厘米。代入上面的不等式：往远了猜，只要不超过 80 × 1.25 ＝ 100 厘米（比如猜成 96 厘米）；往近了猜，只要不小于 80 ÷ 1.25 ＝ 64 厘米（比如猜成 66 厘米），在论文的成绩表上，这个像素都算百分之百合格。可在真实的钢铁机械臂上，猜成 96 厘米意味着刚性法兰盘在碰到 80 厘米处的箱盖后，还会发着狠继续往下硬怼 16 厘米，不把纸箱压塌就把机械臂过载急停撞出来；猜成 66 厘米则意味着吸盘停在箱盖上方 14 厘米的半空中对着空气猛抽真空，一件货也吸不起来。</p>
+
+<figure class="lab" id="depthLab">
+<div class="opts">
+<label>箱顶离相机真实距离 d（厘米）　<strong>80</strong><input aria-label="真实距离" type="range" min="50" max="110" step="5" value="80"></label>
+<label>模型预测距离 d̂（厘米）　<strong>94</strong><input aria-label="预测距离" type="range" min="45" max="125" step="1" value="94"></label>
+<label>吸盘弹簧缓冲行程 ±Δz（厘米）　<strong>2.5</strong><input aria-label="缓冲行程" type="range" min="0.5" max="6.0" step="0.5" value="2.5"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div>
+<output aria-live="polite"></output>
+<figcaption>图 7　视觉论文 δ₁ 合格区间（浅蓝宽带：0.8d 至 1.25d）与真空吸盘机械缓冲容许区间（窄橙带：d ± Δz）的尺度悬殊。调整预测距离 d̂，对照“论文判及格”与“真机吸得稳”之间的巨大落差。</figcaption>
+</figure>
+<script>(()=>{
+const box=document.getElementById('depthLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+function run(){
+  const [d,dhat,dz]=rs.map((r,i)=>{r.previousElementSibling.textContent=(+r.value).toFixed(i===2?1:0);return +r.value});
+  const ratio=Math.max(dhat/d, d/dhat), cvPass=ratio<1.25;
+  const err=dhat-d; // >0 over-push, <0 air gap
+  const mechState=Math.abs(err)<=dz?'ok':(err>dz?'crash':'air');
+  const loCV=d/1.25, hiCV=d*1.25;
+  const Y=cm=>26+(cm-35)*1.85; // 35cm -> 26, 130cm -> 202
+  const beltY=Y(120), topY=Y(d), estY=Y(dhat), cv1=Y(loCV), cv2=Y(hiCV), m1=Y(d-dz), m2=Y(d+dz);
+  const tiles='<div class="tiles"><div>预测绝对偏差<br><b>'+(err>=0?'+':'')+err.toFixed(1)+' cm</b></div><div>论文 δ₁ 比值<br><b>'+ratio.toFixed(3)+' ('+(cvPass?'算合格':'不合格')+')</b></div><div>吸盘物理结局<br><b>'+(mechState==='ok'?'柔顺吸稳':mechState==='crash'?'过压撞箱':'悬空漏吸')+'</b></div></div>';
+  const svg='<svg viewBox="0 0 620 226" role="img" aria-label="相机测距δ1宽合格带与机械吸盘窄容差带侧视对比"><rect width="620" height="226" rx="10" fill="#f4f5f7"/>'
+    +'<rect x="64" y="'+cv1.toFixed(1)+'" width="220" height="'+(cv2-cv1).toFixed(1)+'" fill="#dce3ee" opacity="0.75"/><text x="74" y="'+(cv1+16).toFixed(1)+'" font-size="12" fill="#3d4b63">论文 δ₁＜1.25 合格带 ('+loCV.toFixed(0)+'–'+hiCV.toFixed(0)+' cm)</text>'
+    +'<rect x="316" y="'+Math.max(20,m1).toFixed(1)+'" width="240" height="'+Math.max(4,m2-m1).toFixed(1)+'" fill="#f7dccb" stroke="#b45521" stroke-width="1.2"/><text x="326" y="'+(m1-6).toFixed(1)+'" font-size="12" fill="#b45521">吸盘弹簧容差带 (±'+dz.toFixed(1)+' cm)</text>'
+    +'<line x1="48" y1="'+beltY.toFixed(1)+'" x2="572" y2="'+beltY.toFixed(1)+'" stroke="#4e5968" stroke-width="5"/><text x="568" y="'+(beltY+16).toFixed(1)+'" font-size="12" text-anchor="end" fill="#526070">传送带面 120 cm</text>'
+    +'<rect x="218" y="'+topY.toFixed(1)+'" width="184" height="'+Math.max(6,beltY-topY).toFixed(1)+'" rx="3" fill="#e6be8a" stroke="#8a6030" stroke-width="2"/><text x="310" y="'+Math.min(beltY-6,topY+20).toFixed(1)+'" font-size="13" font-weight="bold" text-anchor="middle" fill="#5a3d1c">真实箱顶 '+d+' cm</text>'
+    +'<rect x="286" y="6" width="48" height="16" rx="3" fill="#3d4b63"/><text x="344" y="18" font-size="12" fill="#3d4b63">顶视相机 (0 cm)</text>'
+    +'<line x1="310" y1="22" x2="310" y2="'+(estY-8).toFixed(1)+'" stroke="'+(mechState==='ok'?'#2c6b56':'#b45521')+'" stroke-width="3.5"/><path d="M294 '+estY.toFixed(1)+' Q310 '+(estY-10).toFixed(1)+' 326 '+estY.toFixed(1)+'" fill="none" stroke="'+(mechState==='ok'?'#2c6b56':'#b45521')+'" stroke-width="4"/><line x1="180" y1="'+estY.toFixed(1)+'" x2="440" y2="'+estY.toFixed(1)+'" stroke="'+(mechState==='ok'?'#2c6b56':'#b45521')+'" stroke-dasharray="5 4" stroke-width="2"/><text x="448" y="'+(estY+4).toFixed(1)+'" font-size="12.5" font-weight="bold" fill="'+(mechState==='ok'?'#2c6b56':'#b45521')+'">吸盘落点 '+dhat+' cm</text></svg>';
+  vis.innerHTML=tiles+svg;
+  out.textContent=(cvPass&&mechState!=='ok')?'典型指标错位：预测值 '+dhat+' cm 在视觉论文里顺利拿到 δ₁ 满分（比值 '+ratio.toFixed(2)+' ＜ 1.25），但真机吸盘却'+(mechState==='crash'?'往箱盖里硬撞了 '+err.toFixed(1)+' cm。':'悬在箱盖上方 '+(-err).toFixed(1)+' cm 处吸空。')+'开环直落不可行，末端必须配弹簧缓冲与真空负压到位开关。':(mechState==='ok'?'预测误差落在吸盘弹簧缓冲行程（±'+dz.toFixed(1)+' cm）之内，橡胶吸嘴得以柔顺贴实箱面。':'偏差已超出论文 δ₁ 阈值（比值 '+ratio.toFixed(2)+' ≥ 1.25），视觉估计与机械抓取双双失效。');
+}
+box.querySelector('.reset').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run();
+})();</script>
+
+<p>图 7 把计算机视觉榜单与机器人现场之间的那层窗户纸捅得明明白白。单目视觉给出来的九成三达标率，提供的是一个极好的“粗接近引导区”——它能帮机械臂大臂迅速飞到箱顶上方十厘米附近；至于最后那几厘米的落定，真正的自动化工程师绝不会傻乎乎地按像素换算出的死坐标一头扎到底，而是要么在吸盘杆上套一段允许伸缩三四厘米的弹簧缓冲套筒、边慢速下探边盯紧气管里的真空负压表（一吸实立刻停机抬臂），要么在手腕上配一只近距激光测距或力矩环做末端闭环。看懂论文指标背后的容差宽度，才知道该把哪一半活儿交给大模型，把哪一半活儿留给机械柔顺与传感器反馈。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>学会了测距，原来的画笔钝了吗：通才模型的遗忘账</h2>
+<p>回到第二节立下的第三道考题：拉着一位擅长写意与修图的画师练了半天工程色卡，他回过头再画普通插画时，会不会满手都是尺规味、把原本灵动的画功给废了？神经网络里这叫灾难性遗忘——新任务抢占了共享权重，把老本事挤出了门外。</p>
+<p>原刊附录 D 为此做了一轮双盲人工偏好评审：把微调前的原版 Nano Banana Pro 和微调后的 Vision Banana 藏在幕后，出同一批文生图提示词与图像编辑指令，请人类评审员在并排匿名展示的两幅作品里挑更顺眼、更贴切的一幅。倘若新模型画功大退，胜率就会明显跌破五成。实测下来，在文生图任务上 Vision Banana 拿到 53.5% 的偏好票（原版 46.5%），在图像编辑任务上拿到 47.8%（原版 52.2%），两边在五五开的统计波动带里旗鼓相当。</p>
+<figure><div class="pic"><svg viewBox="0 0 640 232" role="img" aria-label="本书中三条视觉与世界学习路线的对比：像素级生成与重绘（Vision Banana）、潜在特征空间掩码预测（V-JEPA 2）、视频与动作联合生成（DreamZero）"><rect width="640" height="232" rx="10" fill="#f4f5f7"/><g transform="translate(14,16)"><rect width="196" height="200" rx="8" fill="#fff" stroke="#3d4b63" stroke-width="1.8"/><text x="98" y="28" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">路线一 · 像素画布交卷</text><text x="98" y="50" font-size="12.5" text-anchor="middle" fill="#6b7785">代表：MAE · Vision Banana</text><rect x="24" y="68" width="148" height="44" rx="6" fill="#e6ebf2"/><text x="98" y="95" font-size="13" text-anchor="middle" fill="#3d4b63">生成完整像素／彩色图例</text><text x="98" y="138" font-size="12.5" text-anchor="middle" fill="#4f5c6b">长处：接口统一，人眼直读</text><text x="98" y="160" font-size="12.5" text-anchor="middle" fill="#b45521">代价：逐像素渲染算力偏重</text></g><g transform="translate(222,16)"><rect width="196" height="200" rx="8" fill="#fff" stroke="#cfd6e0" stroke-width="1.6"/><text x="98" y="28" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#3d4b63">路线二 · 特征空间推演</text><text x="98" y="50" font-size="12.5" text-anchor="middle" fill="#6b7785">代表：V-JEPA 2</text><rect x="24" y="68" width="148" height="44" rx="6" fill="#e6ebf2"/><text x="98" y="95" font-size="13" text-anchor="middle" fill="#3d4b63">绕开像素，只猜抽象特征</text><text x="98" y="138" font-size="12.5" text-anchor="middle" fill="#4f5c6b">长处：省去背景细节，搜索快</text><text x="98" y="160" font-size="12.5" text-anchor="middle" fill="#b45521">代价：黑箱距离需额外校准</text></g><g transform="translate(430,16)"><rect width="196" height="200" rx="8" fill="#fbf3e6" stroke="#b45521" stroke-width="1.8"/><text x="98" y="28" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#b45521">路线三 · 视频动作同梦</text><text x="98" y="50" font-size="12.5" text-anchor="middle" fill="#7a5b47">代表：DreamZero</text><rect x="24" y="68" width="148" height="44" rx="6" fill="#f5e4d3"/><text x="98" y="95" font-size="13" text-anchor="middle" fill="#8f4218">未来画面与动作块联合去噪</text><text x="98" y="138" font-size="12.5" text-anchor="middle" fill="#5c483a">长处：物理后果与下发动作耦合</text><text x="98" y="160" font-size="12.5" text-anchor="middle" fill="#b45521">代价：实时推理极考蒸馏功力</text></g></svg></div><figcaption>图 8　把本篇放进全书的坐标里：机器究竟该不该把像素画出来？三条路线给出了三种各有得失的工程折中。</figcaption></figure>
+<p>这份“不丢画功”的证据，在整本书的脉络里恰恰架起了一座极有意思的三角桥。往后读到第三章的 V-JEPA 2 时，你会听见杨立昆（Yann LeCun）一派截然相反的忠告：为了规划机械臂动作去画清窗外每一片树叶的反光纯属浪费算力，应当尽早扔掉像素解码器，只在紧凑的特征网格上预测变化。而再往后读到第四章的 DreamZero 时，你又会看到第三种折中：把视频生成大模型的物理直觉留住，让未来几帧画面和机械臂连续动作块在同一场去噪迭代里携手长出来。读完 Vision Banana 先别急着替哪一派站队——<strong>用像素生成来“练出好眼力”，和部署上车时每一拍控制都要“真画一张图出来”，本来就是两件可以拆开权衡的事。</strong>即便某一天你在实时控制环里嫌画整张彩色图太慢，完全可以把这位通才画师留在离线车间里，让它替新产线上的陌生零件批量画出高质量的分割、深度与法向伪标签，再拿这些伪标签去蒸馏一个一毫秒就能跑完的轻量控制小网络。看懂这一层分工，生成模型与实时控制之间就不再是非此即彼的对立，而是慢思考与快反射的接力。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从彩色像素走到电机力矩，中间还隔着哪几道关</h2>
+<p>假设明天早上导师就把 Vision Banana 的接口交到你手上，让你把第一节那条吸红标纸箱的传送带真机跑通。除了第八节算过的深度相对容差，从屏幕上一张漂亮的彩色答卷到六个关节电机平稳出力，中间至少还横着三道老老实实的自动化基本功。</p>
+<p>第一道是手眼坐标转换。模型哪怕在不需要相机焦距的前提下猜准了某像素离镜头 Z ＝ 0.80 米，这依然只是相机光心视线方向上的一个距离标量。想算出这个点在相机三维直角坐标系里的横向与纵向偏移 (X, Y)，你照样得拿棋盘格标定出镜头的焦距 f<sub>x</sub>、f<sub>y</sub> 与主点 (c<sub>x</sub>, c<sub>y</sub>)，按针孔反投影 X ＝ (u − c<sub>x</sub>) Z ÷ f<sub>x</sub> 换算；随后还要乘上一张手眼标定刚体变换矩阵 <sup>B</sup>T<sub>C</sub>，才能把相机眼里的一点翻译成机械臂底座坐标系里的目标位姿。</p>
+<p>第二道是尺度先验的“微缩陷阱”。单目模型不靠双目视差也不靠激光飞行时间，它报出的米数很大程度上仰仗“普通瓦楞纸箱大概三四十厘米宽”的经验。万一产线上某天混进一只专门装戒指的五厘米迷你小纸盒，或者换了一只畸变剧烈的鱼眼广角镜头，依赖常见尺寸经验的模型极易把近在咫尺的迷你盒误判成远在一米五外的大纸箱。</p>
+<p>第三道也是产线上最要命的一道，叫<strong>生成延迟与运动皮带的时间赛跑</strong>。让十亿乃至百亿参数的图像生成大模型完整跑完一轮多步采样、画出一张高清彩色图，耗时往往在几百毫秒甚至秒级；而工厂传送带一秒钟就能往前滑出去大半米。倘若不把拍照时间戳与皮带编码器脉冲锁在一起做前馈运动补偿，吸盘按半秒前的照片落下去时，早只剩皮带空转了。</p>
+
+<figure class="lab" id="lineLab">
+<div class="opts">
+<label>传送带运行线速度 v（米／秒）　<strong>0.60</strong><input aria-label="传送带线速度" type="range" min="0.10" max="1.40" step="0.10" value="0.60"></label>
+<label>生成模型单帧推理耗时 τ（毫秒）　<strong>450</strong><input aria-label="推理耗时" type="range" min="50" max="1200" step="50" value="450"></label>
+<label>纸箱沿运动方向半宽 L/2（厘米）　<strong>18</strong><input aria-label="纸箱半宽" type="range" min="8" max="30" step="2" value="18"></label>
+</div>
+<div class="controls">
+<button type="button" data-comp="0" class="on">直接按拍照坐标下抓（无补偿）</button>
+<button type="button" data-comp="1">叠加以编码器测速前馈 v·τ（±5% 测速抖动）</button>
+<button type="button" class="reset">还原</button>
+</div>
+<div class="vis"></div>
+<output aria-live="polite"></output>
+<figcaption>图 9　静态感知模型接入动态传送带时的滞后账（另计机械臂末端下探动作固定耗时 150 毫秒）。观察慢速生图推理如何让箱子滑出吸盘覆盖区，以及加入皮带编码器前馈补偿后的残余误差。</figcaption>
+</figure>
+<script>(()=>{
+const box=document.getElementById('lineLab'),rs=[...box.querySelectorAll('input')],btns=[...box.querySelectorAll('[data-comp]')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+let comp=false;
+function run(){
+  const [v,tauMs,halfW]=rs.map((r,i)=>{r.previousElementSibling.textContent=(+r.value).toFixed(i===0?2:0);return +r.value});
+  const totT=(tauMs+150)/1000; // s including 150ms arm descent
+  const driftCm=v*totT*100;
+  const residCm=comp?(driftCm*0.05):driftCm; // 5% speed/timestamp jitter when compensated
+  const hit=residCm<=Math.max(2,halfW-3); // keep 3cm margin from box edge for suction seal
+  const x0=130, scale=2.4;
+  const realX=Math.min(520, x0+driftCm*scale);
+  const aimX=comp?Math.min(520, x0+driftCm*0.95*scale):x0;
+  const boxW=halfW*2*scale;
+  const svg='<svg viewBox="0 0 620 206" role="img" aria-label="传送带拍照位置、纸箱滑移后真实位置与吸盘落点对比"><rect width="620" height="206" rx="10" fill="#f4f5f7"/><rect x="24" y="148" width="572" height="22" rx="10" fill="#525f6e"/><text x="580" y="188" font-size="12.5" text-anchor="end" fill="#526070">皮带运动方向 → ('+v.toFixed(2)+' m/s)</text>'
+    +'<rect x="'+(x0-boxW/2).toFixed(1)+'" y="92" width="'+boxW.toFixed(1)+'" height="56" rx="3" fill="none" stroke="#8d99aa" stroke-width="2" stroke-dasharray="5 4"/><text x="'+x0+'" y="82" font-size="12" text-anchor="middle" fill="#687482">t＝0 拍照时刻箱位</text>'
+    +'<rect x="'+(realX-boxW/2).toFixed(1)+'" y="92" width="'+boxW.toFixed(1)+'" height="56" rx="3" fill="#e6be8a" stroke="#8a6030" stroke-width="2"/><circle cx="'+(realX+boxW*0.2).toFixed(1)+'" cy="112" r="7" fill="#c93b2b"/><text x="'+realX.toFixed(1)+'" y="126" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#5a3d1c">吸盘抵达时真箱位</text>'
+    +'<line x1="'+aimX.toFixed(1)+'" y1="18" x2="'+aimX.toFixed(1)+'" y2="84" stroke="'+(hit?'#2c6b56':'#b45521')+'" stroke-width="3.6"/><path d="M'+(aimX-14).toFixed(1)+' 90 Q'+aimX.toFixed(1)+' 80 '+(aimX+14).toFixed(1)+' 90" fill="none" stroke="'+(hit?'#2c6b56':'#b45521')+'" stroke-width="4"/><text x="'+aimX.toFixed(1)+'" y="15" font-size="12.5" font-weight="bold" text-anchor="middle" fill="'+(hit?'#2c6b56':'#b45521')+'">吸盘落点</text></svg>';
+  vis.innerHTML=svg;
+  out.textContent=comp?('已加编码器前馈补偿：主控按拍照时间戳与皮带速度提前向将来的下游位置瞄准，残余偏差压至 '+residCm.toFixed(1)+' cm，'+(hit?'稳稳落在纸箱有效吸附区内。':'但因延迟过长，5% 的测速抖动仍足以擦到小纸箱边缘。')):('未做时间同步补偿：等 '+tauMs+' ms 彩色答卷画完再落爪，纸箱已顺皮带溜走 '+driftCm.toFixed(1)+' cm，'+(hit?'仅靠纸箱够宽、皮带够慢才勉强擦边吸上。':'吸盘直接砸在箱子身后的空皮带上。'));
+}
+btns.forEach(b=>b.onclick=()=>{comp=b.dataset.comp==='1';btns.forEach(x=>x.classList.toggle('on',x===b));run()});
+box.querySelector('.reset').onclick=()=>{comp=false;btns.forEach(x=>x.classList.toggle('on',x.dataset.comp==='0'));rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run();
+})();</script>
+<p>你看，当推理耗时达到四五百毫秒时，哪怕视觉模型在静态照片上抠得一丝不苟，只要系统工程师忘掉时间轴上的同步与前馈，整条产线照样抓瞎。这也是作者在原刊讨论节里坦承大型生图模型推理开销显著高于轻量专科网络的原因：通才大模型既可以在离线环节充当“自动标注老师”，替产线批量生成训练小模型的伪真值，也可以在慢节奏的杂乱家务里充当高层眼睛，但每一毫秒的物理运动账依然得由控制系统自己算清。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>拿走现成高分，给这台视觉通才留三道拆解式实验</h2>
+<p>读完这篇把“画画”与“看世界”打通的论文，先别忙着记住哪张表赢了零点几分。站在整本书的起点上，真正值得带进实验室的，是学会像拆机械表一样拆开一份好看的综合成绩单——追问那份本领究竟是从哪一环长出来的，又会在哪种反常输入下露怯。</p>
+<figure><div class="flow"><div><b>① 彩色画布输出</b><br>分割 · 深度 · 法向色图</div><b>→</b><div><b>② 解码与手眼标定</b><br>色尺反查 · 相机转底座</div><b>→</b><div><b>③ 时钟同步与规划</b><br>皮带前馈 · 垂直法向对齐</div><b>→</b><div><b>④ 末端柔顺闭环</b><br>弹簧缓冲 · 负压到位停机</div></div><figcaption>图 10　把一台视觉生成通才真正接进工业分拣闭环的完整链条。原文漂亮地打通了第一格，后三格正是本书后续各章要逐一展开的舞台。</figcaption></figure>
+<p>倘若你准备拿这类生成式视觉模型做毕业设计或课题调研，不妨亲手给它安排三组不用买昂贵设备就能做的判别小实验：</p>
+<p>第一组，拆解“预训练画功”与“微调色卡”各自的功劳。现在的论文证明了“强生图底座＋低比例三维合成微调＝多门感知高分”，但里面其实混着两个变量：究竟是早年画画真的练出了三维几何，还是那批高质量合成三维数据本身就足够把任何大容量视觉网络喂成测距高手？想分清这两者，最干净的对照就是拿同一批合成深度色图、同样的计算预算，去微调一个从未学过画画的纯判别视觉底座（甚至随机初始化的同尺寸网络），看看零样本跨到真实室内外照片时，没有画画底子的那一组会跌掉多少分。</p>
+<p>第二组，用“微缩道具”试探单目尺度的底牌。找一只一比十二的玩具微缩纸箱和微型木桌，摆在离手机镜头二十五厘米的地方拍一张特写，裁掉周围能暴露尺寸的真手和墙壁，喂给模型测深度。如果它报出的距离直奔两米而去，你就亲眼抓到了它依赖常见物体语义尺寸来锚定米数的证据——这在普通家庭房间里是聪明才智，到了零件尺寸千差万别的柔性制造台上就成了必须设防的盲区。</p>
+<p>第三组，检查生成画布的“边缘幻觉”与重复波动。生成式模型采样时往往带有随机种子，同一张传送带照片连跑五遍，箱角边缘的深度色值会不会每次跳变两三厘米？在箱盖与深色皮带交界的那一圈像素上，模型会不会为了画面过渡柔和而涂出一圈介于 80 厘米与 120 厘米之间的“半空悬浮带”？把交界处反查出来的三维点云转个侧面看一眼，但凡有悬浮拖尾，下游选吸附点时就必须先做内缩腐蚀，绝不能贴着轮廓边沿下爪。</p>
+
+<details><summary>既然两只纸箱都属于纸箱，为什么只做语义分割不够机械臂用？</summary><p>语义分割只回答“这个像素是不是纸板”，两只纸箱紧挨或叠靠在一起时会连成同一块连通区域；下游抓取程序若直接对该区域求几何中心或拟合单一平面，吸盘就会落进两箱夹缝，或者把一高一低两只箱盖平均成一个错误的倾斜平面。</p></details>
+<details><summary>为什么不能直接让通用生图大模型随便画深度图，非要规定死一套统一色尺？</summary><p>未经指令微调校准色尺时，模型每遇到一张新图都可能自行挑选最顺眼的明暗对比范围（例如把最近处总是涂成最亮、最远处涂成最暗），这只能提供相对前后顺序，程序无法从某个固定 RGB 数值唯一反推出真实的物理米数。</p></details>
+<details><summary>真实距离 80 厘米、模型猜 95 厘米，为什么在论文表里拿满分，在产线上却会撞坏箱子？</summary><p>单目深度常用的 δ₁ 指标只考核相对比例 max(95/80, 80/95) ＝ 1.1875 ＜ 1.25，容许高达四分之一的相对浮动；而机械臂末端吸盘的物理缓冲行程通常只有一两厘米，十五厘米的绝对过冲远超机械结构的容忍极限。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2604.20329" target="_blank" rel="noopener">Image Generators are Generalist Vision Learners</a>　Valentin Gabeur 等（Google DeepMind 研究团队）· arXiv:2604.20329（2026 年 4 月首发，正文数据核对至 v3 版本）</p>
+<p>对照原刊细读时，建议先看第 1 节图 1 直观浏览同一模型按指令输出的各类彩色感知画布，再到第 2 节查清混合指令微调的数据配比原则、连续深度色带与法向三通道映射规则；第 3 节表 2 至表 7 集中列出了二维分割、度量深度与表面法向量的零样本评测，图 7 给出了京都金阁寺手机实拍测距示例，附录 D 则记录了微调前后人类双盲生图与改图偏好对比。</p>
+<p>若想把本篇放入整套视觉与具身智能的版图里前后印证，可接着往后读第三章的 V-JEPA 2（比较“画成彩色像素图”与“只在潜在特征空间预测动作后果”的取舍），以及第四章的 DreamZero 与 π<sub>0.7</sub>（观察生成式视觉底座如何进一步与高频连续动作块闭环接通）。</p>
+<p class="note">文中的传送带红标纸箱分拣情境、吸盘弹簧容差核算及延迟前馈算例均为便于心算而设，原刊并未直接开展真机吸盘抓取实验；各项公开评测集分数均据原刊如实引述。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

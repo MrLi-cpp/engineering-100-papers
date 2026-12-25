@@ -1,0 +1,726 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2-7 · 动作次次不同，结果为什么这么稳？ · Optimal Feedback Control</title><style>
+:root{--c:#35573f;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+.lab label b{color:var(--c);margin-left:6px}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 360 250" aria-hidden="true">
+  <rect x="8" y="14" width="344" height="222" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)"/>
+  <ellipse cx="278" cy="188" rx="58" ry="11" fill="rgba(0,0,0,0.22)"/>
+  <path d="M244 102 C194 82 197 162 245 153" stroke="#ffe4af" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <path d="M232 76 L238 171 C240 195 316 195 318 171 L324 76 Z" fill="#ecf2ec" stroke="#1e3525" stroke-width="2"/>
+  <ellipse cx="278" cy="76" rx="46" ry="15" fill="#faf8f3" stroke="#1e3525" stroke-width="2"/>
+  <ellipse cx="278" cy="78" rx="39" ry="10" fill="#89ad93"/>
+  <g fill="none" stroke="#ffe4af" stroke-width="2.1" stroke-linecap="round">
+    <path d="M28 182 C82 166 105 46 208 124" opacity=".95"/>
+    <path d="M28 182 C92 142 114 82 208 124" opacity=".6"/>
+    <path d="M28 182 C96 116 140 172 208 124" opacity=".75"/>
+    <path d="M28 182 C108 196 164 166 208 124" opacity=".88"/>
+    <path d="M28 182 C110 226 154 148 208 124" opacity=".48"/>
+  </g>
+  <circle cx="28" cy="182" r="5.5" fill="#ffe4af"/>
+  <circle cx="208" cy="124" r="9" fill="#35573f" stroke="#ffe4af" stroke-width="2.5"/>
+  <circle cx="208" cy="124" r="3.8" fill="#e3b16a"/>
+</svg>
+<span class="kicker">2-7　身体如何参与计算</span>
+<h1>动作次次不同，<br>结果为什么这么稳？</h1>
+<p>端着满杯水穿过走廊，你的手肘忽高忽低，手腕也在微调，水面却始终平静。面对时刻抖动的肌肉，大脑凭什么决定哪些偏差必须立刻扑灭，哪些干脆放任不管？</p>
+<small><a href="https://doi.org/10.1038/nn963" target="_blank" rel="noopener">Optimal Feedback Control as a Theory of Motor Coordination ↗</a><br>Emanuel Todorov · Michael I. Jordan · Nature Neuroscience 5 (11), 1226–1235 · 2002</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>手肘换了位置，指尖怎么还在原地？</a>
+<a href="#s1"><span>二</span>大脑在出发前先画好一条标准路线了吗？</a>
+<a href="#s2"><span>三</span>两根手指都偏了，为什么反倒得了满分？</a>
+<a href="#s3"><span>四</span>最小干预：不该管的不管，该管的狠管</a>
+<a href="#s4"><span>五</span>当噪声跟着力气长，经典分离原理为什么失效了？</a>
+<a href="#s5"><span>六</span>端着满杯水穿过走廊，哪些关节误差不必纠正？</a>
+<a href="#s6"><span>七</span>同一条平均路线，为什么松紧分布完全变了？</a>
+<a href="#s7"><span>八</span>乒乓球离拍之后，手停在哪里还重要吗？</a>
+<a href="#s8"><span>九</span>打乱左右手的配对记录，满分的动作怎么全垮了？</a>
+<a href="#s9"><span>十</span>这套理论解释不了什么，后来又走向了哪里？</a>
+<a href="#s10"><span>十一</span>从冗余机械臂到具身智能：别再死盯参考轨迹</a>
+</nav>
+<main>
+<p class="epigraph">“Behavioral goals are achieved reliably and repeatedly with movements rarely reproducible in their detail.”<small>原刊第 1226 页摘要。行为目标可以一次次可靠地实现，动作的细节却很少原样重现。</small></p>
+<section id="s0"><div class="index">第一节</div><h2>手肘换了位置，指尖怎么还在原地？</h2>
+<p>打开页面的时候，不妨把右手食指轻轻按在桌面的一个墨点上。保持指尖钉在原地，慢慢把手肘抬高十厘米，再放低十厘米。肩关节在往里旋，肘关节在微屈，手腕也顺势折了过来。整条手臂的姿态换了一遍，指尖却连一毫米都没有挪窝。</p>
+<p>算一算几何账就能明白身体有多富裕。在三维空间里确定指尖坐标只需三个自由度；就算把手掌朝向也锁死，统共也只要六个自由度。可从锁骨算起，肩关节能做三个方向的转动，肘关节能屈伸，前臂能旋前旋后，腕关节还能弯折与偏摆——光大关节就有七个自由度，更别提牵拉骨骼的几十块肌肉与手掌上的二十多个小关节了。</p>
+<p>在控制工程与生物力学里，可用自由度多于任务约束维度的现象叫作<strong>冗余</strong>。早在二十世纪三十年代，苏联生理学家尼古拉·伯恩斯坦就用高速摄影机拍过熟练铁匠打铁的动作：锤头每一次都分毫不差地砸在铁砧的同一处钉帽上，可要是去量铁匠肩、肘、腕三个关节在空中的轨迹，这一锤和上一锤却总也对不上。伯恩斯坦在 1967 年出版的英文著作《运动的协调与调节》里把这桩怪事提炼成了运动控制领域的头号公案，后人称之为“伯恩斯坦自由度问题”。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 245" role="img" aria-label="左侧展示指尖固定在同一桌面触点时手臂的三种不同肩肘腕姿态，右侧展示多次挥击中关节角度宽幅分散而末端落点高度收束">
+  <rect x="12" y="12" width="320" height="221" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="28" y="36" font-size="14" font-weight="600" fill="#35573f">同一指尖落点，三种手臂构型</text>
+  <line x1="200" y1="190" x2="314" y2="190" stroke="#8a9297" stroke-width="2"/>
+  <circle cx="66" cy="94" r="7" fill="#22303a"/>
+  <text x="46" y="82" font-size="12" fill="#4e5b64">肩关节</text>
+  <path d="M66 94 L142 178 L224 166 L264 188" fill="none" stroke="#89ad93" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="178" r="4.5" fill="#89ad93"/>
+  <path d="M66 94 L158 142 L232 152 L264 188" fill="none" stroke="#35573f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="158" cy="142" r="5" fill="#35573f"/><circle cx="232" cy="152" r="4.5" fill="#35573f"/>
+  <path d="M66 94 L172 96 L242 138 L264 188" fill="none" stroke="#5b7c65" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="172" cy="96" r="4.5" fill="#5b7c65"/>
+  <path d="M158 88 C166 118 162 152 146 184" fill="none" stroke="#b45521" stroke-width="1.6" marker-end="url(#arw1)"/>
+  <defs><marker id="arw1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#b45521"/></marker></defs>
+  <text x="176" y="122" font-size="12" fill="#b45521">肘部自运动</text>
+  <circle cx="264" cy="188" r="7" fill="#fff" stroke="#b45521" stroke-width="2.5"/>
+  <circle cx="264" cy="188" r="3" fill="#b45521"/>
+  <text x="264" y="212" font-size="12" text-anchor="middle" fill="#b45521" font-weight="600">指尖纹丝不动</text>
+
+  <rect x="346" y="12" width="302" height="221" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="362" y="36" font-size="14" font-weight="600" fill="#35573f">伯恩斯坦的铁匠之谜</text>
+  <text x="368" y="68" font-size="12.5" fill="#4e5b64">百次挥锤的肘关节轨迹</text>
+  <rect x="368" y="78" width="256" height="44" rx="6" fill="#fff" stroke="#dedbd2"/>
+  <path d="M376 108 C430 82 510 118 614 90 M376 96 C440 116 520 84 614 106 M376 102 C436 96 508 102 614 98 M376 88 C450 78 530 114 614 112" fill="none" stroke="#35573f" stroke-width="1.6" opacity=".72"/>
+  <text x="560" y="68" font-size="12" fill="#35573f">宽幅波动</text>
+
+  <text x="368" y="154" font-size="12.5" fill="#4e5b64">百次挥锤的锤尖落点</text>
+  <rect x="368" y="164" width="256" height="44" rx="6" fill="#fff" stroke="#dedbd2"/>
+  <line x1="382" y1="186" x2="610" y2="186" stroke="#dedbd2" stroke-dasharray="3 3"/>
+  <circle cx="493" cy="186" r="3" fill="#b45521" opacity=".6"/><circle cx="496" cy="185" r="3" fill="#b45521" opacity=".7"/><circle cx="498" cy="187" r="3" fill="#b45521" opacity=".8"/><circle cx="495" cy="186" r="4" fill="#b45521"/>
+  <circle cx="496" cy="186" r="11" fill="none" stroke="#b45521" stroke-width="1.4"/>
+  <text x="556" y="154" font-size="12" fill="#b45521" font-weight="600">毫米级收束</text>
+</svg></div><figcaption>图 1　多出来的关节自由度让手臂在指尖锁死时仍能自由摆动，也让熟练动作呈现出“过程次次不同、落点次次极准”的反差。</figcaption></figure>
+<p>如果你学过自动控制或者机器人运动学，第一反应往往是：方程欠定了。三个方程解七个未知角，解有无穷多个，控制器到底该挑哪一个？更棘手的是，生物的神经和肌肉远没有伺服电机那么听话。运动神经元放电有随机涨落，肌纤维收缩会发抖，本体感觉和视觉传回大脑还要花上几十毫秒。既然底层元件处处都在漏进噪声，你把伸手拿水杯的动作重复一百遍，轨迹有出入毫不稀奇。</p>
+<p>真正让人困惑的是波动的形状：为什么在同一个动作里，有些维度的误差被压得死死的，另一些维度的偏差却大摇大摆地留着，甚至顺势帮了忙？2002 年 11 月，当时在加州大学圣迭戈分校工作的伊曼纽尔·托多罗夫（Emanuel Todorov）与伯克利的迈克尔·乔丹（Michael I. Jordan）在《自然·神经科学》上发表了这篇十页长文，把这桩困扰学界七十年的自由度难题整个翻了过来。</p>
+</section>
+
+<section id="s1"><div class="index">第二节</div><h2>大脑在出发前先画好一条标准路线了吗？</h2>
+<p>在托多罗夫和乔丹动笔之前，主流运动控制理论对伯恩斯坦难题给出过一套非常符合工程师直觉的解答：把“怎么走”拆成上下两级，上级负责规划一条唯一的最优参考轨迹，下级负责像工业机械臂的伺服回路那样，沿着这条轨迹死盯不放。</p>
+<p>这套“期望轨迹”传统在二十世纪八九十年代战绩斐然。1985 年，弗拉什（Tamar Flash）与霍根（Neville Hogan）提出最小急动度模型，假设大脑规划点到点伸手动作时在最小化加速度变化率的平方积分，算出的平滑直线与对称钟形速度曲线和人类平均伸手数据高度吻合。1989 年，宇野洋二、川人光男与铃木良次改取关节力矩变化率最小，解释了略带弧度的真实轨迹。1998 年，哈里斯（Christopher Harris）与沃尔珀特（Daniel Wolpert）又指出生物运动噪声的幅度随控制信号增大而水涨船高，大脑偏爱平滑速度曲线，归根结底是为了压低动作终点处的位置方差。</p>
+<p>注意这三代模型共同的骨架——不管优化指标是急动度、力矩变化还是终点方差，规划器都在动作开始前先敲定了一条唯一的理想路线，然后把这条路线交给底层的反馈执行器去跟踪。途中手要是被外力碰偏了两厘米，或者哪块肌肉少发了一点力，执行器唯一的职责就是算出“当前位置减去理想路线位置”，发力把手拉回原定轨道。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 240" role="img" aria-label="上下对比传统轨迹跟踪管线与最优反馈控制闭环：前者把规划与执行割裂，偏离参考线即拉回；后者不预设唯一路线，直接按任务代价在线生成反馈动作">
+  <rect x="14" y="14" width="632" height="96" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="28" y="38" font-size="13.5" font-weight="600" fill="#4e5b64">早期两阶段管线：规划与执行分家</text>
+  <g transform="translate(28,50)" font-size="13">
+    <rect x="0" y="0" width="122" height="44" rx="6" fill="#fff" stroke="#8a9297"/>
+    <text x="61" y="27" text-anchor="middle" fill="#22303a">任务目标与代价</text>
+    <path d="M126 22 H154" stroke="#8a9297" stroke-width="1.8" marker-end="url(#arw2)"/>
+    <rect x="158" y="0" width="144" height="44" rx="6" fill="#fff" stroke="#8a9297"/>
+    <text x="230" y="27" text-anchor="middle" fill="#22303a">离线算出唯一轨迹</text>
+    <path d="M306 22 H334" stroke="#8a9297" stroke-width="1.8" marker-end="url(#arw2)"/>
+    <rect x="338" y="0" width="132" height="44" rx="6" fill="#fff" stroke="#8a9297"/>
+    <text x="404" y="27" text-anchor="middle" fill="#22303a">伺服跟踪控制器</text>
+    <path d="M474 22 H502" stroke="#b45521" stroke-width="1.8" marker-end="url(#arw1)"/>
+    <rect x="506" y="0" width="96" height="44" rx="6" fill="#fbf3e6" stroke="#b45521"/>
+    <text x="554" y="27" text-anchor="middle" fill="#b45521">偏了必拉回</text>
+  </g>
+  <defs><marker id="arw2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#8a9297"/></marker></defs>
+
+  <rect x="14" y="126" width="632" height="102" rx="8" fill="#eef3ef" stroke="#35573f" stroke-width="1.4"/>
+  <text x="28" y="150" font-size="13.5" font-weight="600" fill="#35573f">托多罗夫与乔丹的闭环框架：直接规划反馈策略</text>
+  <g transform="translate(28,162)" font-size="13">
+    <rect x="0" y="0" width="136" height="46" rx="6" fill="#fff" stroke="#35573f"/>
+    <text x="68" y="28" text-anchor="middle" fill="#35573f" font-weight="600">任务代价函数 J</text>
+    <path d="M140 23 H172" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+    <rect x="176" y="0" width="156" height="46" rx="6" fill="#35573f"/>
+    <text x="254" y="28" text-anchor="middle" fill="#fff" font-weight="600">最优反馈律 u = -L x̂</text>
+    <path d="M336 23 H368" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+    <rect x="372" y="0" width="112" height="46" rx="6" fill="#fff" stroke="#35573f"/>
+    <text x="428" y="28" text-anchor="middle" fill="#22303a">肌肉与肢体</text>
+    <path d="M488 23 H514" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+    <rect x="518" y="0" width="84" height="46" rx="6" fill="#fff" stroke="#35573f"/>
+    <text x="560" y="28" text-anchor="middle" fill="#22303a">感官估计</text>
+    <path d="M560 46 V58 H254 V49" fill="none" stroke="#35573f" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arw3)"/>
+  </g>
+  <defs><marker id="arw3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#35573f"/></marker></defs>
+</svg></div><figcaption>图 2　两阶段管线先敲定单一路径再交由底层盲目纠偏，最优反馈控制则把任务代价直接编译成随时见机行事的反馈增益矩阵。</figcaption></figure>
+<p>托多罗夫和乔丹在论文引言里指出了这条思路的死穴：一旦上级只交给下级一条参考曲线，下级就弄丢了任务说明书。它分不清曲线上哪些点是砸铁钉的落点、差半毫米就会砸偏，哪些点只是铁锤在半空中顺路经过的走廊、偏五厘米也无伤大雅。</p>
+<p>当然，实验生理学家早就注意到了身体各关节之间的默契补位。肩膀这回少转了一点，手肘就多伸一点，研究者把这种配合称作<strong>运动协同</strong>。1999 年，约翰·肖尔茨（John Scholz）与格雷戈尔·舍纳（Gregor Schöner）还提出了著名的“不受控流形”（Uncontrolled Manifold，简称 UCM）分析法：把所有关节角度张成的空间切成两半，一半是不改变末端任务指标的流形子空间，另一半是直接改变任务指标的正交子空间，再去量实验数据里哪一边的方差更大。可是，不受控流形是一把事后量数据的几何尺子，它量出了波动往哪个方向躲，却没有给出一套动力学控制方程，解释神经系统在面对延迟、噪声和肌肉能耗的时候，究竟该怎么在线算出每一毫秒的肌肉指令。托多罗夫和乔丹决定从头改写控制问题：不先画路线，只给系统写明“怎样算把事办成、花力气要付多少代价”，看反馈控制律自己会长出什么模样。</p>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>两根手指都偏了，为什么反倒得了满分？</h2>
+<p>为了把道理讲透，论文第 1227 页图 1 没有一上来就搬出七自由度手臂，而是构造了一个两步加减法就能心算清楚的双通道模型。不妨把它摆到桌面上：面前放着左右两台电子秤，左右手食指各按一台，过关规则只有一句话——两台秤的读数加起来正好等于 1000 克。</p>
+<p>起初你打算两边平分，左手按 500 克，右手也按 500 克。按着按着神经信号飘了一点：左手涨到了 600 克，右手掉到了 400 克。和各按 500 克的腹稿相比，左手多了 100 克，右手少了 100 克，没有一只手守在原位。可抬头看一眼总分牌，600 加 400 等于 1000 克，任务误差偏偏是零。</p>
+<p>这时候问题就来了：大脑要是察觉到左手重了、右手轻了，该不该发一道指令，把两只手拉回各 500 克的标准姿态？直觉似乎觉得“拉回来更整齐，至少没坏处”。托多罗夫和乔丹却算了一笔账，证明多管这桩闲事非但费力，还会实实在在地破坏总成绩。</p>
+<p>病根就出在生物肌肉的<strong>信号依赖噪声</strong>上。肌肉和理想电压源不同，它是由成百上千个从小到大依次招募的运动单位组成的：你下达的发力指令越大，被唤醒的大运动单位就越多，力量输出的随机抖动标准差也跟着成比例放大。我们拿一个好算的比例系数来心算：假设每发出调节幅度为 u 克的纠偏指令，肌肉就会顺带混进标准差为 0.1|u| 克的随机误差，对应的噪声方差就是 0.01u²。</p>
+<p>现在看左手 600 克、右手 400 克的局面。如果你按“不干涉”策略行事，两边指令都发零，控制能耗是零，新添的噪声方差也是零，总和稳稳停在 1000 克。反过来，如果你按“各自归位”的轨迹跟踪策略行事，命令左手减 100 克、右手加 100 克：首先，你白白付出了 100² + 100² = 20000 单位的发力平方代价；更糟的是，左手减力时混进了标准差 10 克（方差 100）的抖动，右手加力时也混进了标准差 10 克（方差 100）的抖动。两手噪声独立叠加，总和的方差凭空暴涨了 100 + 100 = 200，相当于标准差约 14.1 克的随机摇晃。也许这一纠，左手实际减了 112 克变成 488 克，右手只加上了 88 克变成 488 克，总读数反倒从满分摔到了 976 克。</p>
+<p>再换一种真出了错的局面算算：假设左手飘到了 600 克，右手还停在 500 克，总和 1100 克，真比目标超了 100 克，非纠不可了。既然是左手闯的祸，是不是该让左手独自减去 100 克，右手别动？再算一下平方账就清楚了：左手独挑 100 克，发力平方和是 100² + 0² = 10000，带进来的噪声方差是 0.01 × 10000 = 100；要是让无辜的右手也搭把手，左右手各减 50 克，总和照样减掉 100 克回到 1000 克，可发力平方和顿时降到了 50² + 50² = 5000，带进总和的噪声方差也跟着腰斩成了 50。冗余的右手非但不是累赘，反倒帮左手分摊了一半的噪声风险。</p>
+
+<figure class="lab" id="lab-scales">
+  <div class="controls">
+    <button type="button" class="on" data-mode="sum">只管总和 1000 克</button>
+    <button type="button" data-mode="each">各守 500 克原位</button>
+  </div>
+  <div class="opts">
+    <label>左手当前读数（克）<b>600</b><input aria-label="左手当前读数" type="range" min="360" max="640" step="20" value="600"></label>
+    <label>右手当前读数（克）<b>400</b><input aria-label="右手当前读数" type="range" min="360" max="640" step="20" value="400"></label>
+    <label>肌肉噪声比例 k<b>0.10</b><input aria-label="肌肉噪声比例" type="range" min="0.05" max="0.25" step="0.05" value="0.10"></label>
+  </div>
+  <div class="vis"></div>
+  <output aria-live="polite"></output>
+  <button type="button" class="reset">还原</button>
+  <figcaption>图 3　两台电子秤上的两种纠偏法则。斜虚线代表总和等于 1000 克的零误差流形，橙色虚线圆代表纠偏指令激起的信号依赖噪声范围。</figcaption>
+</figure>
+<script>(()=>{
+  const fig=document.getElementById('lab-scales'),vis=fig.querySelector('.vis'),out=fig.querySelector('output');
+  const btns=[...fig.querySelectorAll('.controls button')],ins=[...fig.querySelectorAll('input')];
+  const bs=[...fig.querySelectorAll('.opts label b')];
+  let mode='sum';
+  function render(){
+    const x1=+ins[0].value, x2=+ins[1].value, k=+ins[2].value;
+    bs[0].textContent=x1; bs[1].textContent=x2; bs[2].textContent=k.toFixed(2);
+    btns.forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+    const errSum=(x1+x2)-1000;
+    let u1,u2;
+    if(mode==='sum'){ u1=-errSum/2; u2=-errSum/2; }
+    else { u1=500-x1; u2=500-x2; }
+    const effort=Math.round(u1*u1+u2*u2);
+    const varSum=k*k*(u1*u1+u2*u2);
+    const sdSum=Math.sqrt(varSum);
+    const tx1=x1+u1, tx2=x2+u2;
+    const mapX=v=>370+(v-320)/360*250;
+    const mapY=v=>218-(v-320)/360*184;
+    const px=mapX(x1),py=mapY(x2),qx=mapX(tx1),qy=mapY(tx2),cx=mapX(500),cy=mapY(500);
+    const rNoise=Math.max(2.5, sdSum/360*250*2);
+    const barH=v=>Math.max(6,Math.min(82,(v-300)*0.22));
+    const h1=barH(x1),h2=barH(x2);
+    vis.innerHTML=`<svg viewBox="0 0 660 250" role="img" aria-label="双秤读数与二维状态空间纠偏轨迹">
+      <rect x="10" y="12" width="318" height="226" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+      <text x="24" y="35" font-size="13.5" font-weight="600" fill="#35573f">左右手按压读数与纠偏指令</text>
+      <g transform="translate(96,0)">
+        <text x="0" y="60" font-size="13" text-anchor="middle" fill="#4e5b64">左手</text>
+        <rect x="-34" y="${152-h1}" width="68" height="${h1}" rx="4" fill="#89ad93"/>
+        <rect x="-46" y="152" width="92" height="10" rx="3" fill="#35573f"/>
+        <rect x="-40" y="162" width="80" height="34" rx="5" fill="#fff" stroke="#35573f"/>
+        <text x="0" y="184" font-size="14" font-weight="600" text-anchor="middle" fill="#22303a">${x1} g</text>
+        <text x="0" y="216" font-size="12.5" text-anchor="middle" fill="${u1===0?'#6b7378':'#b45521'}">指令 ${u1>0?'+'+u1:u1} g</text>
+      </g>
+      <g transform="translate(238,0)">
+        <text x="0" y="60" font-size="13" text-anchor="middle" fill="#4e5b64">右手</text>
+        <rect x="-34" y="${152-h2}" width="68" height="${h2}" rx="4" fill="#89ad93"/>
+        <rect x="-46" y="152" width="92" height="10" rx="3" fill="#35573f"/>
+        <rect x="-40" y="162" width="80" height="34" rx="5" fill="#fff" stroke="#35573f"/>
+        <text x="0" y="184" font-size="14" font-weight="600" text-anchor="middle" fill="#22303a">${x2} g</text>
+        <text x="0" y="216" font-size="12.5" text-anchor="middle" fill="${u2===0?'#6b7378':'#b45521'}">指令 ${u2>0?'+'+u2:u2} g</text>
+      </g>
+      <rect x="342" y="12" width="308" height="226" rx="8" fill="#fff" stroke="#dedbd2"/>
+      <text x="358" y="34" font-size="13.5" font-weight="600" fill="#35573f">状态平面 (左手 x₁, 右手 x₂)</text>
+      <line x1="370" y1="218" x2="624" y2="218" stroke="#8a9297"/><line x1="370" y1="34" x2="370" y2="218" stroke="#8a9297"/>
+      <text x="496" y="234" font-size="12" text-anchor="middle" fill="#5a6268">左手读数 x₁ (320–680 g)</text>
+      <text x="356" y="128" font-size="12" text-anchor="middle" fill="#5a6268" transform="rotate(-90 356 128)">右手 x₂</text>
+      <line x1="${mapX(320)}" y1="${mapY(680)}" x2="${mapX(680)}" y2="${mapY(320)}" stroke="#35573f" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <text x="${mapX(612)}" y="${mapY(395)-8}" font-size="11.5" fill="#35573f" text-anchor="middle">x₁+x₂=1000</text>
+      <circle cx="${cx}" cy="${cy}" r="4.5" fill="#fff" stroke="#35573f" stroke-width="1.8"/>
+      <text x="${cx+8}" y="${cy-7}" font-size="11.5" fill="#35573f">(500,500)</text>
+      <circle cx="${qx}" cy="${qy}" r="${rNoise}" fill="rgba(180,85,33,0.16)" stroke="#b45521" stroke-dasharray="3 2"/>
+      ${(Math.hypot(qx-px,qy-py)>2)?`<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="#b45521" stroke-width="2.2"/>`:''}
+      <circle cx="${px}" cy="${py}" r="5.5" fill="#22303a"/>
+      <circle cx="${qx}" cy="${qy}" r="4.5" fill="#b45521"/>
+    </svg>`;
+    const sumNow=x1+x2;
+    if(mode==='sum'){
+      out.textContent=`当前两手总和为 ${sumNow} 克，偏离目标 ${errSum} 克。最小干预策略令左右手各调整 ${u1>0?'+'+u1:u1} 克，用力平方代价为 ${effort}，纠偏动作带入总和的噪声标准差约为 ${sdSum.toFixed(1)} 克。`;
+    }else{
+      out.textContent=`当前两手总和为 ${sumNow} 克，各自归位策略把左手调整 ${u1>0?'+'+u1:u1} 克、右手调整 ${u2>0?'+'+u2:u2} 克，用力平方代价升至 ${effort}，纠偏带入总和的噪声标准差约为 ${sdSum.toFixed(1)} 克。`;
+    }
+  }
+  btns.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render();});
+  ins.forEach(i=>i.oninput=render);
+  fig.querySelector('.reset').onclick=()=>{mode='sum';ins[0].value=600;ins[1].value=400;ins[2].value='0.10';render();};
+  render();
+})();</script>
+</section>
+<section id="s3"><div class="index">第四节</div><h2>最小干预：不该管的不管，该管的狠管</h2>
+<p>把两台电子秤上的算术推广到全身的运动协调，就得到了这篇论文最响亮的一块基石——<strong>最小干预原则</strong>（Minimal Intervention Principle）。作者在摘要里用半句话把它钉死：</p>
+<blockquote>“correcting only those deviations that interfere with task goals.”<small>原刊第 1226 页摘要。只纠正那些会妨碍任务目标实现的偏差。</small></blockquote>
+<p>初读“最小干预”这四个字，很容易产生一种望文生义的误会，以为最优控制就是偷懒，或者把全身所有关节的反馈增益都调得软绵绵的。其实恰恰相反：在真正威胁任务成败的方向上，控制器的出手比谁都果断；只有在那些不影响任务得分的冗余方向上，控制器才收手不管。</p>
+<p>回到刚才的二维状态平面（x₁, x₂），我们换一组正交坐标轴来看就一目了然了。第一根轴顺着 x₁ + x₂ 的方向走，衡量的是两手总和变了多少，这叫“任务相关维度”；第二根轴顺着 x₁ − x₂ 的方向走，衡量的是左手比右手多按了多少，这叫“任务无关维度”，也就是线性代数里常说的零空间方向。当左手增加 60 克、右手减少 60 克时，状态点纯粹沿着 x₁ − x₂ 的斜线滑行，在 x₁ + x₂ 轴上的投影纹丝不动。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 250" role="img" aria-label="对比轨迹跟踪控制与最优反馈控制在二维状态平面上的终点分布椭圆：圆形分布看似整齐但在任务轴上误差更宽，沿无害对角线舒展的狭长椭圆在任务轴上的误差反而极窄">
+  <rect x="14" y="12" width="306" height="224" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="28" y="36" font-size="13.5" font-weight="600" fill="#4e5b64">处处纠偏的跟踪控制</text>
+  <line x1="56" y1="202" x2="288" y2="202" stroke="#8a9297"/><line x1="56" y1="54" x2="56" y2="202" stroke="#8a9297"/>
+  <line x1="76" y1="62" x2="264" y2="194" stroke="#35573f" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <ellipse cx="170" cy="128" rx="46" ry="44" fill="rgba(180,85,33,0.16)" stroke="#b45521" stroke-width="2"/>
+  <line x1="135" y1="153" x2="205" y2="103" stroke="#b45521" stroke-width="2.2"/>
+  <text x="170" y="222" font-size="12.5" text-anchor="middle" fill="#b45521">任务方向误差较宽</text>
+
+  <rect x="340" y="12" width="306" height="224" rx="8" fill="#eef3ef" stroke="#35573f"/>
+  <text x="354" y="36" font-size="13.5" font-weight="600" fill="#35573f">最小干预的最优反馈控制</text>
+  <line x1="382" y1="202" x2="614" y2="202" stroke="#8a9297"/><line x1="382" y1="54" x2="382" y2="202" stroke="#8a9297"/>
+  <line x1="402" y1="62" x2="590" y2="194" stroke="#35573f" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <g transform="translate(496,128) rotate(35)">
+    <ellipse cx="0" cy="0" rx="86" ry="17" fill="rgba(53,87,63,0.22)" stroke="#35573f" stroke-width="2.2"/>
+    <line x1="0" y1="-17" x2="0" y2="17" stroke="#b45521" stroke-width="2.4"/>
+  </g>
+  <text x="560" y="92" font-size="12" fill="#35573f">无害方向任其舒展</text>
+  <text x="496" y="222" font-size="12.5" text-anchor="middle" fill="#35573f" font-weight="600">任务方向误差收束极窄</text>
+</svg></div><figcaption>图 4　重绘自原文图 1 的终点一倍标准差椭圆。放任无害对角线上的自然漂移，省下的控制预算能让真正决定成败的正交方向收得更紧。</figcaption></figure>
+<p>原文图 1 跑了大批量随机仿真，把两种控制器在终点的状态分布画成一倍标准差椭圆。跟踪理想轨迹的控制器四面出击，哪个方向偏了都拉，最后交出一个接近正圆的分布团：单独看 x₁ 或 x₂ 波动都不算大，可投影到 x₁ + x₂ 的任务误差轴上，宽度却相当可观。最优反馈控制器交出的则是斜躺在对角线上的细长椭圆：沿着 x₁ + x₂ = T 这条无害斜线，状态点散得很开；可垂直于斜线的厚度却被压得极扁——正因为放任了无害方向的波动，省下了纠偏带来的信号依赖噪声，任务方向上的精度才推到了极限。</p>
+<p>一个偏差算不算“无害”，从来不是解剖结构写死的，它取决于当下的任务规则和余下的路程。还是左手 600 克、右手 400 克这同一姿态，只要计分牌从“合计 1000 克”切成“左右各 500 克”，刚才还躺在零空间里的正负 100 克差值瞬间变成扣分项，控制器必须立刻双向出手。就像开车去机场错过路口，只要顺着眼前的岔路往前开一样能准点上高架，导航犯不着逼你掉头去踩原定蓝线；可要是前方五百米就是唯一的高架入口，错过得多绕十五公里，那现在就得立刻变道。</p>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>当噪声跟着力气长，经典分离原理为什么失效了？</h2>
+<p>学过现代控制理论的同学读到这里，大概已经认出了论文背后的数学底盘：把线性动力学、二次型代价函数和高斯白噪声放在一起，不就是教科书里的线性二次高斯控制（LQG）吗？确实如此，但托多罗夫和乔丹往经典 LQG 里塞进了一颗生物运动系统独有的钉子，整座大厦的求解结构随之发生了微妙的扭转。</p>
+<p>我们先看他们写下的离散时间随机受控系统方程。设 t 时刻肢体的真实状态向量为 xₜ（包含各关节的位置、角速度以及肌肉激活状态），大脑下发的控制指令向量为 uₜ，感官传回的带噪观测向量为 yₜ：</p>
+<div class="eq">xₜ₊₁ = A xₜ + B (I + εₜᵘ) uₜ + ξₜ
+yₜ = H xₜ + ωₜ</div>
+<p>这两个式子里，ξₜ 是外加的常规过程噪声，ωₜ 是视觉与本体感觉的测量噪声，而夹在控制矩阵 B 后面的那一项 B εₜᵘ uₜ，就是刚才唱主角的信号依赖噪声——其中 εₜᵘ 是均值为零的随机矩阵，它让噪声项的协方差直接与控制量 uₜ 的二次方成正比。至于什么叫“把任务做好”，则由整个运动时长 T 内的期望二次代价函数来刻画：</p>
+<div class="eq">J = E [ xᵀ_T Q_T x_T + ∑ ( xₜᵀ Qₜ xₜ + uₜᵀ R uₜ ) ]</div>
+<p>这里的 R 矩阵惩罚肌肉发力（力气花得越猛，uₜᵀ R uₜ 越大），而 Qₜ 与终端矩阵 Q_T 惩罚任务误差。这里藏着第一个数学上的漂亮机关：为什么最小干预原则不需要程序员手写任何“如果偏差在零空间就跳过”的判断语句？看一眼双秤求和任务的终端代价就明白了。任务只考核 (x₁ + x₂) 与目标的差，写成矩阵形式，Q_T 的核心子块正比于第一行 [1, 1]、第二行 [1, 1] 的二阶方阵。算一下这个方阵的特征值：在 [1, 1]ᵀ 方向上特征值是 2，在 [1, −1]ᵀ 方向上特征值恰好是 0。顺着动态规划的贝尔曼方程从终点 T 一步步往回递推黎卡提（Riccati）矩阵时，这个零特征值就像基因一样一路遗传给反馈增益矩阵 Lₜ，使得控制律 uₜ = −Lₜ x̂ₜ 对 [1, −1]ᵀ 方向上的状态偏差天生失明。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 255" role="img" aria-label="广义LQG控制回路图：展示信号依赖噪声如何把控制输出与卡尔曼滤波器的状态不确定度耦合在一起，打破经典分离原理">
+  <rect x="12" y="12" width="636" height="231" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <rect x="234" y="34" width="186" height="54" rx="7" fill="#fff" stroke="#35573f" stroke-width="1.6"/>
+  <text x="327" y="57" font-size="13.5" font-weight="600" text-anchor="middle" fill="#35573f">肌肉骨骼动力学</text>
+  <text x="327" y="76" font-size="12" text-anchor="middle" fill="#4e5b64">xₜ₊₁ = Axₜ + B(I+εᵘ)uₜ + ξₜ</text>
+
+  <rect x="478" y="34" width="144" height="54" rx="7" fill="#fff" stroke="#8a9297"/>
+  <text x="550" y="57" font-size="13.5" font-weight="600" text-anchor="middle" fill="#22303a">延迟与带噪感官</text>
+  <text x="550" y="76" font-size="12" text-anchor="middle" fill="#4e5b64">yₜ = Hxₜ + ωₜ</text>
+
+  <rect x="444" y="156" width="178" height="58" rx="7" fill="#eef3ef" stroke="#35573f" stroke-width="1.6"/>
+  <text x="533" y="180" font-size="13.5" font-weight="600" text-anchor="middle" fill="#35573f">内部状态估计器</text>
+  <text x="533" y="200" font-size="12" text-anchor="middle" fill="#4e5b64">融合预测与反馈得 x̂ₜ</text>
+
+  <rect x="36" y="156" width="178" height="58" rx="7" fill="#35573f"/>
+  <text x="125" y="180" font-size="13.5" font-weight="600" text-anchor="middle" fill="#fff">最优反馈控制器</text>
+  <text x="125" y="200" font-size="12" text-anchor="middle" fill="#ffe4af">uₜ = −Lₜ x̂ₜ</text>
+
+  <path d="M420 61 H474" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+  <path d="M550 88 V152" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+  <path d="M444 185 H218" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+  <path d="M125 156 V61 H230" fill="none" stroke="#35573f" stroke-width="1.8" marker-end="url(#arw3)"/>
+  <path d="M168 156 V126 H490 V152" fill="none" stroke="#6b8f74" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arw3)"/>
+  <text x="332" y="120" font-size="12" text-anchor="middle" fill="#35573f">运动指令副本（内部前向模型预测）</text>
+
+  <path d="M125 96 C205 96 245 138 440 170" fill="none" stroke="#b45521" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arw1)"/>
+  <rect x="218" y="196" width="210" height="34" rx="5" fill="#fbf3e6" stroke="#b45521"/>
+  <text x="323" y="218" font-size="12" font-weight="600" text-anchor="middle" fill="#b45521">uₜ 越大 → 乘性噪声越大 → 估计协方差膨胀</text>
+</svg></div><figcaption>图 5　广义 LQG 闭环耦合结构。由于肌肉发力会成比例放大过程噪声，控制律与状态估计器不再彼此独立，经典分离原理在此失效。</figcaption></figure>
+<p>第二个机关则正好打在自动控制系学生最熟悉的一条定理上。在没有 εₜᵘ 的经典 LQG 里，卡尔曼的滤波器有一个很朴素的性质：方差怎么变，和你推了多大的力无关。这就是教科书里的<strong>分离原理</strong>（Separation Principle）——工程师可以把任务劈成两半，左手独立设计一个最优卡尔曼滤波器算状态估计 x̂ₜ，右手把真实状态当成已知量独立解一个确定性 LQR 控制器算增益 Lₜ，最后把两者往一块儿一拼，天然就是全局最优。</p>
+<p>可是一旦加上了信号依赖噪声 B εₜᵘ uₜ，这条用了四十年的分离原理当场就失灵了。道理非常直白：你这一步推的力气 uₜ 越大，灌进肢体的乘性噪声就越猛，下一刻真实状态散得越开，卡尔曼滤波器手里的状态估计也就跟着变模糊；反过来，滤波器要是看不太清手到底在哪儿，控制器下一步做决策时就得把这笔额外的不确定度算进未来期望代价里，不敢贸然猛推。控制器和观测器就这样咬成了死扣：算最优反馈增益 Lₜ 时必须知道滤波器的误差协方差，而算滤波器的最优卡尔曼增益 Kₜ 时又必须知道控制器准备怎么发力。</p>
+<p>在 2002 年论文的方法栏及托多罗夫 2005 年发表于《神经计算》的专门推导里，作者证明该广义 LQG 问题可用耦合的修正黎卡提方程求解：先固定滤波增益从后往前算控制增益 Lₜ，再固定控制增益从前往后算卡尔曼增益 Kₜ，交替迭代几轮即可收敛。这揭示了一条深刻的生理事实——大脑决定要不要纠偏时，不仅在算力气够不够，还在算“这一用力把感官估计搞模糊之后，后面还收不收得住场”。</p>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>端着满杯水穿过走廊，哪些关节误差不必纠正？</h2>
+<p>有了广义 LQG 工具，我们可以回到开头的生活场景，拆解一道具体问题：单手端着一只快满溢的敞口水杯穿过走廊时，全身每时每刻都在冒出微小的关节角度偏差，到底哪些关节误差没有必要纠正，哪些又必须寸土必争？</p>
+<p>先给“水不洒出来”列一张物理账单。水会不会漫过杯沿，第一取决于杯口平面相对于重力方向的倾角，也就是俯仰角（pitch）和横滚角（roll）——杯身只要歪上五六度，水面就会扑到杯口边缘；第二取决于杯子在水平和竖直方向上的剧烈加速度变化，猛停猛起会在杯里激起晃动波。因此，在代价矩阵 Qₜ 里，杯口的俯仰角、横滚角以及高阶冲击加速度背着极重的罚分权重，属于必须死守的任务相关维度。</p>
+<p>那哪些运动学维度在代价矩阵里权重几乎为零呢？仔细一数，至少有三类偏差大可以放任自流。</p>
+<p>第一类是杯子绕竖直重力轴的自转，也就是偏航角（yaw）。只要你端的是只圆口水杯，前臂轻微旋内或腕部水平偏转了八度，让杯子在水平面上顺时针转了一点，杯口平面依然严格水平，水面连一丝涟漪都不会起。除非你走到终点要把杯把精准递到客人指间，否则途中的偏航误差全无纠正的必要。</p>
+<p>第二类是整条手臂的<strong>零空间自运动</strong>。就像第一节里按住桌面墨点抬放手肘一样，连接你的肩关节球心与手腕中心有一条虚拟轴线，肘关节绕着这条肩—腕连线往上抬高五度或往下沉五度时，只要肩部的旋转与腕部的屈伸顺势做相反方向的几何补偿，手掌在空间里的三维位置与水平姿态可以保持分毫不差。如果有人在走廊里擦肩而过，轻轻碰了一下你的手肘，一个死盯各关节参考角度的控制器会立刻调集肩肘大肌群把胳膊肘猛顶回原位——那股剧烈的关节力矩不仅耗能、激起强烈的信号依赖噪声，还会通过惯性耦合把腕上的水杯震得直晃。而遵循最小干预原则的控制器则会顺水推舟：手肘被碰低了就让它留在低处，只在手腕和肩部做一丁点轻巧的姿态配平，锁死杯口水平即可。</p>
+<p>第三类更容易被忽略：水杯整体在走廊空间里的缓慢平移偏移。走廊宽两米，并没有谁在半空中画一条离地 1.05 米、距左墙 0.90 米的钢丝逼着水杯走直线。如果一阵步态起伏让水杯整体往左偏了三厘米、或者往下降了两厘米，只要这一下过渡得平缓、杯口依旧端平，水就不会洒。强行把这三厘米横向位移追回来，反而要制造一次横向加速再加一次横向刹车，等于自己动手去晃水杯。</p>
+
+<figure class="lab" id="lab-cup">
+  <div class="controls">
+    <button type="button" class="on" data-ctrl="ofc">最小干预控制（死守杯口水平）</button>
+    <button type="button" data-ctrl="track">关节轨迹死守（强拉回原姿态）</button>
+  </div>
+  <div class="opts">
+    <label>手肘受碰偏移角（度）<b>+16</b><input aria-label="手肘受碰偏移角" type="range" min="-22" max="22" step="2" value="16"></label>
+    <label>走廊门框侧距余量（厘米）<b>24</b><input aria-label="走廊门框侧距余量" type="range" min="8" max="28" step="2" value="24"></label>
+  </div>
+  <div class="vis"></div>
+  <output aria-live="polite"></output>
+  <button type="button" class="reset">还原</button>
+  <figcaption>图 6　端水手臂遭遇肘部扰动后的两种反馈响应。虚线为受碰前的参考构型，把走廊门框侧距余量调窄看看手肘何时会主动避让。</figcaption>
+</figure>
+<script>(()=>{
+  const fig=document.getElementById('lab-cup'),vis=fig.querySelector('.vis'),out=fig.querySelector('output');
+  const btns=[...fig.querySelectorAll('.controls button')],ins=[...fig.querySelectorAll('input')];
+  const bs=[...fig.querySelectorAll('.opts label b')];
+  let ctrl='ofc';
+  function render(){
+    const perturb=+ins[0].value, wallCm=+ins[1].value;
+    bs[0].textContent=(perturb>0?'+':'')+perturb; bs[1].textContent=wallCm;
+    btns.forEach(b=>b.classList.toggle('on',b.dataset.ctrl===ctrl));
+    const sx=74, sy=128;
+    const baseEx=182, baseEy=154, baseWx=298, baseWy=126;
+    const wallY=baseEy + wallCm*2.4;
+    let elbowKeep, tiltDeg, effortPct, wallWarn=false;
+    if(ctrl==='track'){
+      elbowKeep=perturb*0.15;
+      tiltDeg=Math.min(16, Math.abs(perturb)*0.56 + 0.8);
+      effortPct=Math.min(98, Math.round(12 + Math.abs(perturb)*3.7));
+    }else{
+      const rawEy=baseEy + perturb*1.9;
+      if(rawEy > wallY - 14){
+        const allowed=(wallY - 14 - baseEy)/1.9;
+        elbowKeep=allowed;
+        const corr=Math.abs(perturb-allowed);
+        tiltDeg=Math.min(12, 0.4 + corr*0.14);
+        effortPct=Math.min(92, Math.round(8 + Math.abs(perturb)*0.45 + corr*2.1));
+        wallWarn=true;
+      }else{
+        elbowKeep=perturb*0.92;
+        tiltDeg=0.3 + Math.abs(perturb)*0.03;
+        effortPct=Math.round(7 + Math.abs(perturb)*0.55);
+      }
+    }
+    const ey=baseEy + elbowKeep*1.9;
+    const ex=baseEx - Math.abs(elbowKeep)*0.45;
+    const wy=baseWy + (ctrl==='track'? perturb*0.25 : elbowKeep*0.35);
+    const wx=baseWx - Math.abs(elbowKeep)*0.25;
+    const tiltRad=(perturb>=0?1:-1)*tiltDeg*Math.PI/180;
+    const spill=tiltDeg>8.5;
+    const barTilt=Math.min(160, tiltDeg/16*160);
+    const barEff=Math.min(160, effortPct/100*160);
+    vis.innerHTML=`<svg viewBox="0 0 660 250" role="img" aria-label="端水手臂零空间补偿与杯口水面倾角对比">
+      <rect x="10" y="12" width="402" height="226" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+      <text x="24" y="35" font-size="13.5" font-weight="600" fill="#35573f">手臂姿态与杯口水面响应</text>
+      <line x1="26" y1="${Math.min(224,wallY)}" x2="394" y2="${Math.min(224,wallY)}" stroke="#b45521" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="388" y="${Math.min(220,wallY)-6}" font-size="11.5" text-anchor="end" fill="#b45521">走廊门框边界（余量 ${wallCm} cm）</text>
+      <path d="M${sx} ${sy} L${baseEx} ${baseEy} L${baseWx} ${baseWy}" fill="none" stroke="#8a9297" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <path d="M${sx} ${sy} L${ex.toFixed(1)} ${ey.toFixed(1)} L${wx.toFixed(1)} ${wy.toFixed(1)}" fill="none" stroke="#35573f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${sx}" cy="${sy}" r="7" fill="#22303a"/>
+      <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="6" fill="#35573f"/>
+      <circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="5" fill="#35573f"/>
+      <text x="${sx-6}" y="${sy-12}" font-size="12" fill="#4e5b64">肩</text>
+      <text x="${ex.toFixed(1)}" y="${(ey+19).toFixed(1)}" font-size="12" text-anchor="middle" fill="#35573f">肘</text>
+      <text x="${wx.toFixed(1)}" y="${(wy+19).toFixed(1)}" font-size="12" text-anchor="middle" fill="#35573f">腕</text>
+      <g transform="translate(${(wx+34).toFixed(1)},${(wy-12).toFixed(1)}) rotate(${(tiltRad*180/Math.PI).toFixed(1)})">
+        <line x1="-34" y1="12" x2="-16" y2="12" stroke="#35573f" stroke-width="3.5"/>
+        <path d="M-18 -22 L-14 20 L18 20 L22 -22 Z" fill="#fff" stroke="#22303a" stroke-width="2"/>
+        <g transform="rotate(${(-tiltRad*180/Math.PI*0.35).toFixed(1)})">
+          <path d="M-16 -12 L18 -12 L16 18 L-13 18 Z" fill="${spill?'rgba(180,85,33,0.45)':'rgba(107,143,116,0.48)'}"/>
+          <line x1="-16" y1="-12" x2="18" y2="-12" stroke="${spill?'#b45521':'#35573f'}" stroke-width="2"/>
+        </g>
+        ${spill?'<circle cx="24" cy="-16" r="3" fill="#b45521"/><circle cx="29" cy="-8" r="2.3" fill="#b45521"/>':''}
+      </g>
+      <rect x="424" y="12" width="226" height="226" rx="8" fill="#fff" stroke="#dedbd2"/>
+      <text x="440" y="35" font-size="13.5" font-weight="600" fill="#35573f">控制指标读数</text>
+      <text x="440" y="72" font-size="12.5" fill="#4e5b64">水面最大晃动倾角：${tiltDeg.toFixed(1)}°</text>
+      <rect x="440" y="80" width="170" height="14" rx="4" fill="#eef3ef"/>
+      <rect x="440" y="80" width="${barTilt.toFixed(1)}" height="14" rx="4" fill="${spill?'#b45521':'#35573f'}"/>
+      <text x="440" y="132" font-size="12.5" fill="#4e5b64">关节总发力与噪声代价：${effortPct}%</text>
+      <rect x="440" y="140" width="170" height="14" rx="4" fill="#eef3ef"/>
+      <rect x="440" y="140" width="${barEff.toFixed(1)}" height="14" rx="4" fill="#b45521"/>
+      <text x="440" y="192" font-size="12.5" fill="${spill||wallWarn?'#b45521':'#35573f'}" font-weight="600">${spill?'急拉引发惯性冲击，水已溅出':(wallWarn?'逼近门框，主动收肘避碰':'手肘留驻新位，水面平稳')}</text>
+    </svg>`;
+    if(ctrl==='track'){
+      out.textContent=`手肘受碰偏移 ${perturb} 度后，轨迹死守控制器动用大扭矩把肘部拉回原定路线，总发力代价达 ${effortPct}%，横向急加速使水面晃动倾角升至 ${tiltDeg.toFixed(1)} 度。`;
+    }else if(wallWarn){
+      out.textContent=`手肘偏移 ${perturb} 度已逼近 ${wallCm} 厘米处的门框边界，最小干预控制器提前介入收拢肘部，同时由腕部反向配平，水面晃动倾角控制在 ${tiltDeg.toFixed(1)} 度。`;
+    }else{
+      out.textContent=`手肘受碰偏移 ${perturb} 度未触及门框边界，最小干预控制器容忍肘部留在新姿态，仅靠肩腕协同锁住杯口水平，水面倾角仅 ${tiltDeg.toFixed(1)} 度，发力代价 ${effortPct}%。`;
+    }
+  }
+  btns.forEach(b=>b.onclick=()=>{ctrl=b.dataset.ctrl;render();});
+  ins.forEach(i=>i.oninput=render);
+  fig.querySelector('.reset').onclick=()=>{ctrl='ofc';ins[0].value=16;ins[1].value=24;render();};
+  render();
+})();</script>
+
+<p>当然，无害与有害之间并没有一堵永久的墙。假使你的手肘越抬越高，眼看离走廊门框只剩几厘米了，或者肩关节已经快拧到生理极限、再遇到下一脚绊蒜就腾不出缓冲余地了，这个原本躺在零空间里的肘部角度就会立刻撞上边界代价，唤醒控制器的干预。决定一个关节误差值不值得管，看的永远是从当下这一毫秒直到把水杯稳稳放上桌为止的整盘未来账。</p>
+</section>
+<section id="s6"><div class="index">第七节</div><h2>同一条平均路线，为什么松紧分布完全变了？</h2>
+<p>理论讲得再圆融，终归要站到实验室的测量仪面前领受证伪的考验。如果期望轨迹假说和最优反馈控制都能解释平滑的平均伸手路线，怎样设计一个实验，逼着两种理论对同一个动作给出截然相反的预测？</p>
+<p>托多罗夫和乔丹在论文第 1229 页设计的实验一（原文图 3a），称得上运动控制史上四两拨千斤的手笔。他们请来 8 名受试者，手握桌面上的发光指示器，连续滑过投影在桌面上的 5 个圆形目标，反反复复做满 40 次。做完第一轮后，研究者把每个人这 40 次滑行的平均路线算了出来，然后顺着每个人自己刚刚走熟的那条平均曲线，在原本空旷的路段上额外补画了 16 个一模一样的目标圆圈，凑成 21 个密集排列的目标，再请同一个人沿着它们滑行 40 次。</p>
+<p>妙就妙在这 16 个新目标没有把人往别处拐——它们不偏不倚地坐落在受试者原本最爱走的平均路线上。第一轮像隔着空当连点，第二轮像顺着自己刚画的铅笔印描红。假如大脑的执行系统真像两阶段模型说的那样，只拿到一条理想参考曲线并负责把偏差拉回来，那么既然两轮的参考曲线几乎重合，沿途各处的位置方差分布理应大同小异；就算第二轮看得更仔细，也该是整条路线一齐收紧才对。</p>
+<p>最优反馈控制算出来的账却完全不同：只有 5 个目标时，两目标之间的中点属于无人计分的冗余过道，控制器在那里省力放行，到了目标跟前才收拢误差；一旦沿路摆满 21 个目标，过道变成了考卡，控制器不得不一路发力纠偏。可别忘了信号依赖噪声——你在途中多花的每一分纠偏力气，都会往系统里灌进新的随机抖动。在总发力代价与噪声的掣肘下，最优策略不得不从原本最紧的那 5 个老目标身上匀出一点精度预算，拿去补贴新设的 16 个关卡。</p>
+
+<figure class="lab" id="lab-viapoints">
+  <div class="controls">
+    <button type="button" class="on" data-cond="five">5 个目标（连点）</button>
+    <button type="button" data-cond="twentyone">21 个目标（沿原路加密）</button>
+    <button type="button" data-cond="shrink">缩小第 2 个中间目标</button>
+  </div>
+  <div class="opts">
+    <label>执行噪声倍率<b>1.0</b><input aria-label="执行噪声倍率" type="range" min="0.6" max="1.4" step="0.2" value="1.0"></label>
+  </div>
+  <div class="vis"></div>
+  <output aria-live="polite"></output>
+  <button type="button" class="reset">还原</button>
+  <figcaption>图 7　重绘自原文图 3 的多目标滑行实验。上方为同一平均路线上的多次轨迹束，下方为沿程位置方差曲线；留意切换至 21 个目标时老目标处的方差如何反向微升。</figcaption>
+</figure>
+<script>(()=>{
+  const fig=document.getElementById('lab-viapoints'),vis=fig.querySelector('.vis'),out=fig.querySelector('output');
+  const btns=[...fig.querySelectorAll('.controls button')],inp=fig.querySelector('input'),bVal=fig.querySelector('.opts label b');
+  let cond='five';
+  function render(){
+    const nz=+inp.value;
+    bVal.textContent=nz.toFixed(1);
+    btns.forEach(b=>b.classList.toggle('on',b.dataset.cond===cond));
+    const X=t=>44+572*t;
+    const Y=t=>84+36*Math.cos(t*Math.PI*2.6+0.35);
+    const varAt=t=>{
+      if(t<0.12){ const p=t/0.12; return (0.04+0.10*p)*nz; }
+      const u=(t-0.2)/0.8;
+      const between=Math.pow(Math.sin(4*Math.PI*Math.max(0,u)),2);
+      if(cond==='twentyone') return (0.175+0.012*between)*nz;
+      if(cond==='five') return (0.14+0.12*between)*nz;
+      // shrink 2nd intermediate target (around t=0.6)
+      const dip=Math.exp(-Math.pow((t-0.60)/0.075,2));
+      return (0.165+0.115*between - 0.065*dip)*nz;
+    };
+    let paths='';
+    for(let k=0;k<7;k++){
+      let d='';
+      for(let j=0;j<=140;j++){
+        const t=j/140;
+        const v=varAt(t);
+        const amp=Math.min(1,t*10)*(v*58);
+        const wave=0.76*Math.sin((1.3+k*0.28)*Math.PI*2*t+k*2.1)+0.24*Math.sin(5.5*Math.PI*2*t+k);
+        d+=(j?'L':'M')+X(t).toFixed(1)+' '+(Y(t)+amp*wave).toFixed(1);
+      }
+      paths+=`<path d="${d}" fill="none" stroke="#35573f" stroke-width="1.5" opacity="0.62"/>`;
+    }
+    let targets='';
+    for(let i=0;i<=20;i++){
+      const t=0.2+0.04*i;
+      if(cond==='twentyone' || i%5===0){
+        let r=8.5;
+        if(cond==='shrink'){ r=(i===10)?4.8:9.8; }
+        const hi=(cond==='shrink' && i===10);
+        targets+=`<circle cx="${X(t).toFixed(1)}" cy="${Y(t).toFixed(1)}" r="${r}" fill="rgba(255,255,255,0.65)" stroke="${hi?'#b45521':'#22303a'}" stroke-width="${hi?2.2:1.4}"/>`;
+      }
+    }
+    let vCurve='';
+    for(let j=0;j<=140;j++){
+      const t=j/140;
+      const vx=X(t), vy=244 - (varAt(t)/0.42)*68;
+      vCurve+=(j?'L':'M')+vx.toFixed(1)+' '+vy.toFixed(1);
+    }
+    const y018=244-(0.18/0.42)*68;
+    vis.innerHTML=`<svg viewBox="0 0 660 272" role="img" aria-label="多目标轨迹松紧分布与沿程位置方差曲线">
+      <rect x="12" y="10" width="636" height="142" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+      <text x="26" y="30" font-size="13" font-weight="600" fill="#35573f">多次滑行轨迹束（方块为起点，圆圈为途经目标）</text>
+      ${paths}
+      ${targets}
+      <rect x="${(X(0)-6).toFixed(1)}" y="${(Y(0)-6).toFixed(1)}" width="12" height="12" fill="#b45521"/>
+
+      <rect x="12" y="162" width="636" height="100" rx="8" fill="#fff" stroke="#dedbd2"/>
+      <text x="26" y="181" font-size="12.5" font-weight="600" fill="#4e5b64">沿程位置方差（cm²）</text>
+      <line x1="44" y1="${y018.toFixed(1)}" x2="616" y2="${y018.toFixed(1)}" stroke="#8a9297" stroke-dasharray="4 4"/>
+      <text x="620" y="${(y018+4).toFixed(1)}" font-size="11" fill="#6b7378">0.18</text>
+      <line x1="44" y1="244" x2="616" y2="244" stroke="#dedbd2"/>
+      <path d="${vCurve}" fill="none" stroke="#b45521" stroke-width="2.3"/>
+      <text x="${X(0.2).toFixed(1)}" y="258" font-size="11" text-anchor="middle" fill="#6b7378">目标 1</text>
+      <text x="${X(0.4).toFixed(1)}" y="258" font-size="11" text-anchor="middle" fill="#6b7378">目标 2</text>
+      <text x="${X(0.6).toFixed(1)}" y="258" font-size="11" text-anchor="middle" fill="#6b7378">目标 3</text>
+      <text x="${X(0.8).toFixed(1)}" y="258" font-size="11" text-anchor="middle" fill="#6b7378">目标 4</text>
+      <text x="${X(1.0).toFixed(1)}" y="258" font-size="11" text-anchor="middle" fill="#6b7378">终点</text>
+    </svg>`;
+    if(cond==='five'){
+      out.textContent=`5 个目标条件下，轨迹在各目标处收束、在目标之间散开；基准噪声倍率 1.0 时，原目标处位置方差约 ${(0.14*nz).toFixed(2)} 平方厘米，两目标中点处升至 ${(0.26*nz).toFixed(2)} 平方厘米。`;
+    }else if(cond==='twentyone'){
+      out.textContent=`沿原平均路线加密至 21 个目标后，原中点处位置方差压低至 ${(0.18*nz).toFixed(2)} 平方厘米，而原先最稳的老目标处反而略微放松至 ${(0.18*nz).toFixed(2)} 平方厘米，全程精度被重新分配。`;
+    }else{
+      out.textContent=`圆心不动、仅把中间一个目标圈缩小时，轨迹束专门在该小圆圈处局部收紧，其余宽大目标处仍保留较大余地。`;
+    }
+  }
+  btns.forEach(b=>b.onclick=()=>{cond=b.dataset.cond;render();});
+  inp.oninput=render;
+  fig.querySelector('.reset').onclick=()=>{cond='five';inp.value='1.0';render();};
+  render();
+})();</script>
+
+<p>测量结果出来后，数据稳稳站在了最优反馈控制这一边。把 8 名受试者的实测位置方差列在一起，反差格外醒目：</p>
+<div class="wrap"><table>
+  <tr><td>沿程测量位置</td><td>5 个目标（平方厘米）</td><td>21 个目标（平方厘米）</td></tr>
+  <tr><td>原有中间目标处</td><td>0.14</td><td>0.18</td></tr>
+  <tr><td>原目标之间的中点</td><td>0.26</td><td>0.18</td></tr>
+</table></div>
+<p>先看第二行：填上新目标后，原本散漫的中点路段方差从 0.26 降到了 0.18，这不难猜到。真正让轨迹跟踪假说答不上来的是第一行：<strong>原先最稳的老目标处，位置方差反倒从 0.14 涨到了 0.18。</strong>不是目标越多动作就一味越准，身体像一位精明的管家，把有限的控制精度沿着路线重新调配了一遍。（作者在正文中也坦诚核查过两轮平均路线的细微出入，确认那一点点几何偏差远不足以解释方差格局的翻转。）</p>
+<p>紧接着，作者又用实验二和实验三把退路堵死。实验二请 8 名受试者对比穿过 6 个离散目标与描摹桌面连续光滑曲线，验证了连续约束与离散关卡的方差差异；实验三（原文图 3b）则请 7 名受试者滑过中间目标，一轮只把第一个中间圆圈缩小，另一轮只把第二个中间圆圈缩小。圆心坐标分毫未动，受试者经过小圆圈时的位置方差平均为 0.34 平方厘米，经过大圆圈时则放宽到 0.42 平方厘米。这就排除了“某个空间位置天生骨骼顺手、容易控制”的侥幸解释——精度收得多紧，看的是那一点上的任务容差有多严。</p>
+</section>
+
+<section id="s7"><div class="index">第八节</div><h2>乒乓球离拍之后，手停在哪里还重要吗？</h2>
+<p>空间上有必经的关卡与自由的过道，时间轴上同样有关键瞬间与事不关己的尾声。想一想打乒乓球抽杀的一拍：球拍胶皮撞上白球的那几毫秒里，拍面的三维位置、挥拍速度和倾角，直接决定了球是砸在对手台角还是飞出底线。可一旦白球弹离胶皮飞过球网，因果链条就当场切断——往后的半秒钟里，手臂顺势挥到耳根也好、停在胸前也罢，还能把半空中的球拽偏一毫米吗？</p>
+<p>要是大脑真的在执行一条从引拍直到收拍终点的完整预设轨迹，随挥阶段偏离了路线也该照纠不误；可按最小干预原则推演，击球那一刻之后，与球落点相关的任务代价骤然归零，余下唯一要管的只是让高速挥出的手臂平顺减速、别拉伤肩关节韧带而已。因此，手部轨迹的波动应当在击球瞬间收成一道极窄的咽喉，而在球离拍之后像喇叭口一样迅速敞开。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 225" role="img" aria-label="乒乓球挥拍轨迹束在击球瞬间高度收束，随挥结束时三维位置变异指标放大至击球瞬间的7.6倍">
+  <rect x="12" y="12" width="636" height="201" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <line x1="320" y1="26" x2="320" y2="178" stroke="#b45521" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="320" y="24" font-size="12.5" font-weight="600" text-anchor="middle" fill="#b45521">击球瞬间（咽喉收束）</text>
+  <g fill="none" stroke="#35573f" stroke-width="2.2" stroke-linecap="round">
+    <path d="M36 154 C140 42 232 116 320 102 S492 38 612 40"/>
+    <path d="M36 112 C148 134 232 96 320 100 S512 88 612 162" opacity=".68"/>
+    <path d="M36 52 C168 48 186 110 320 99 S530 92 612 74"/>
+    <path d="M36 138 C126 108 188 68 320 104 S502 128 612 112" opacity=".76"/>
+    <path d="M36 74 C142 144 226 98 320 105 S498 58 612 142" opacity=".56"/>
+  </g>
+  <circle cx="320" cy="102" r="8.5" fill="#b45521" stroke="#fff" stroke-width="2.5"/>
+  <!-- Bracket at follow-through -->
+  <path d="M622 40 H630 V162 H622" fill="none" stroke="#b45521" stroke-width="1.6"/>
+  <text x="540" y="196" font-size="12.5" font-weight="600" text-anchor="middle" fill="#b45521">随挥终点变异指标 = 击球时的 7.6 倍</text>
+  <text x="108" y="196" font-size="12.5" text-anchor="middle" fill="#4e5b64">引拍与加速挥拍</text>
+  <text x="320" y="196" font-size="12.5" text-anchor="middle" fill="#35573f" font-weight="600">触球</text>
+</svg></div><figcaption>图 8　乒乓球挥拍动作的时间冗余示意（对应原文实验四与图 4）。多条挥拍轨迹在触球一刻锁紧，球离拍后控制约束解除，随挥散布大幅敞开。</figcaption></figure>
+<p>论文实验四（原文图 4，第 1230 至 1231 页）重新分析了 9 名受试者打乒乓球的实测三维运动数据：手在随挥结束时的三维位置变异指标，平均高达击球瞬间的 <strong>7.6 倍</strong>。（这里比较的是三维位置分散程度的统计指标，并非偏离的直线距离有 7.6 倍。）作者还在图 4 配套做了投掷仿真：在同等信号依赖噪声下，死盯参考轨迹的控制器每次挥臂姿势更整齐，投出的落点却更散；最优反馈控制器出手前后的轨迹次次不同，把控制力攒在决定离手速度矢量的窗口上，落点反而准得多。</p>
+<p>如果把任务冗余推到极致，甚至会出现“从头到尾没有任何一段标准轨迹，却次次都能做成”的奇观。论文实验五（原文图 5）请 5 名受试者用惯用手把一张边长 20 厘米的正方形纸片尽快揉成紧实的纸团，每人连做 40 次，手上戴着数据手套同步记录 20 个手指与手掌关节的角度。数据摊开一看，同一个人前后两次揉纸的手指动作简直像换了一双手：任意挑一个时刻去量某个关节的跨试次角度标准差，它的波动幅度竟然赶得上这个关节在平均动作里从头到尾走过的全部活动范围。可在纳入分析的全部试次里，每一次都稳稳当当地揉出了合格的纸团。</p>
+<p>作者在这里保持了很诚实的科学分寸：单凭揉纸团这一项观察，只能证明高度多变的关节细节与百分之百的任务成功率完全可以并存，还不足以单独锁定大脑一定用了广义 LQG 算法。要想拿到关节之间在线互相补位的硬证据，还得把藏在试次配对关系里的协同结构拆开来看。</p>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>打乱左右手的配对记录，满分的动作怎么全垮了？</h2>
+<p>怎样证明两个关节的波动是在“互相补台”，而不只是各自胡乱抖动？论文在图 5d 和图 6f 里用了一种既简单又犀利的统计手术：跨试次洗牌（trial shuffling）。</p>
+<p>用两台电子秤算三行数字，一眼就能看穿这台手术的刀法。假设你连续做三次双秤按压，目标仍是总和 1000 克。三次做下来，左手的记录依次是 500、600、400 克；右手在同一时刻的记录恰好依次是 500、400、600 克。现在，我们不动左手的数据，只把右手那三次记录的先后顺序抽签打乱，比如洗牌成了 400、600、500 克，再和左手重新配成三对：</p>
+<div class="wrap"><table>
+  <tr><td>试次序号</td><td>左手实测（克）</td><td>原配对总和（克）</td><td>右手洗牌后配对总和（克）</td></tr>
+  <tr><td>第一次</td><td>500</td><td>500 + 500 = 1000</td><td>500 + 400 = 900</td></tr>
+  <tr><td>第二次</td><td>600</td><td>600 + 400 = 1000</td><td>600 + 600 = 1200</td></tr>
+  <tr><td>第三次</td><td>400</td><td>400 + 600 = 1000</td><td>400 + 500 = 900</td></tr>
+</table></div>
+<p>仔细端详这张表：洗牌前后，左手那三行数的平均值还是 500 克，波动幅度分毫未变；右手那三个数的平均值也还是 500 克，波动幅度同样分毫未变。如果一位研究者只分别统计单只手的均值和方差，他会觉得洗牌前和洗牌后是同一批数据。可一旦加起来考核任务成绩，原配对三次全拿满分、总和误差为零，洗牌后却一下子冒出了负 100 克和正 200 克的大窟窿。<strong>真正兜住任务精度的信息，根本不在单个关节有多稳，而在不同关节同一瞬间此消彼长的负协方差里。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 660 250" role="img" aria-label="重绘原文图6的零均值补位执行器与洗牌检验：左侧展示平均轨迹看似静止不动的关节在单次试次中剧烈反向运动以抵消邻近关节误差，右侧展示打乱试次配对后末端任务误差急剧放大">
+  <rect x="12" y="12" width="372" height="226" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="26" y="35" font-size="13.5" font-weight="600" fill="#35573f">平均曲线掩盖的“隐形补位手”（原文图 6）</text>
+  <!-- Joint A and Compensating Joint B -->
+  <text x="28" y="62" font-size="12" fill="#4e5b64">主发力关节单次波动</text>
+  <line x1="28" y1="92" x2="366" y2="92" stroke="#dedbd2"/>
+  <path d="M28 92 Q115 54 200 88 T366 76" fill="none" stroke="#35573f" stroke-width="1.8"/>
+  <path d="M28 92 Q115 126 200 96 T366 108" fill="none" stroke="#89ad93" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <text x="28" y="142" font-size="12" fill="#4e5b64">补位关节：单次反向抵消，多次平均却近乎水平直线</text>
+  <line x1="28" y1="180" x2="366" y2="180" stroke="#b45521" stroke-width="2.4"/>
+  <path d="M28 180 Q115 216 200 184 T366 196" fill="none" stroke="#35573f" stroke-width="1.7"/>
+  <path d="M28 180 Q115 144 200 176 T366 164" fill="none" stroke="#89ad93" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <text x="286" y="173" font-size="11.5" fill="#b45521" font-weight="600">40 次平均 ≈ 0（看似没动）</text>
+
+  <rect x="398" y="12" width="250" height="226" rx="8" fill="#fff" stroke="#dedbd2"/>
+  <text x="414" y="35" font-size="13.5" font-weight="600" fill="#35573f">跨试次洗牌检验</text>
+  <text x="414" y="62" font-size="12" fill="#4e5b64">末端位置标准差对比</text>
+  <!-- Bars -->
+  <rect x="448" y="148" width="52" height="52" rx="4" fill="#35573f"/>
+  <text x="474" y="140" font-size="13" font-weight="600" text-anchor="middle" fill="#35573f">极小</text>
+  <text x="474" y="218" font-size="12" text-anchor="middle" fill="#22303a">原始同次配对</text>
+
+  <rect x="546" y="80" width="52" height="120" rx="4" fill="#b45521"/>
+  <text x="572" y="72" font-size="13" font-weight="600" text-anchor="middle" fill="#b45521">暴涨数倍</text>
+  <text x="572" y="218" font-size="12" text-anchor="middle" fill="#22303a">打乱试次配对</text>
+  <line x1="424" y1="200" x2="624" y2="200" stroke="#8a9297"/>
+</svg></div><figcaption>图 9　运动协同的涌现与洗牌检验。只看多次平均曲线会误以为补位关节全程闲置，而打乱各关节的同次配对会让末端误差成倍放大。</figcaption></figure>
+<p>为了展示这种默契配合是怎么从最优控制方程里自己长出来的，论文第 1232 至 1233 页的图 6 搭建了一个相当贴近生物解剖结构的多关节模型：一根竖直伸缩杆，要在重力场里依次穿过一串高低错落的目标，驱动它的既有只跨单个关节的短肌执行器，也有同时横跨两个关节的双关节执行器。作者没有往模型里写半行“某肌肉必须与某肌肉协同”的硬编码指令，只是把目标误差代价与发力代价交给广义 LQG 去解。</p>
+<p>仿真结果把运动生理学争论多年的两个现象合在一处解释了。第一，反馈矩阵 Lₜ 的非对角线元素自动非零：一号关节因噪声慢了半拍，状态估计 x̂ₜ 传进 uₜ = −Lₜ x̂ₜ，二号关节同刻便收到反向补偿指令——运动协同无需另建模板，它是任务代价在反馈矩阵上的自然投影。第二，模型中有一个执行器的跨试次平均轨迹近乎贴零的水平线。若只把几十次运动曲线求平均，准会误判它全程闲置；剥开单次试次才看见它每回都在上下忙碌，专门替邻近关节擦拭误差。一旦像图 6f 那样打乱试次配对，穿靶误差瞬间暴涨。</p>
+<p>写到这里，托多罗夫和乔丹在论文讨论部分第 1233 页写下了那句后来被无数综述与教科书反复征引的结语：</p>
+<blockquote>“redundancy is not a ‘problem’; on the contrary, it is part of the solution”<small>原刊第 1233 页讨论部分。冗余并不是一个“问题”；恰恰相反，它是解决问题的一部分。</small></blockquote>
+<p>伯恩斯坦当年担心自由度太多会让大脑无所适从；七十年后答案揭晓，正是因为身体到处留着富余的关节和肌肉，控制器才能一边把无害的噪声放进零空间里卸掉，一边调集相邻关节平摊纠偏力气、压低信号依赖噪声。富余不是包袱，富余是身体对抗不确定世界的缓冲垫。</p>
+</section>
+<section id="s9"><div class="index">第十节</div><h2>这套理论解释不了什么，后来又走向了哪里？</h2>
+<p>读一篇经典论文，既要看懂它凭什么势如破竹，也要看清它的方程在哪里停住了脚步。托多罗夫和乔丹在 2002 年搭起的是一个“计算层”的规范性框架——借用视觉科学家大卫·马尔（David Marr）的三层划分，它回答了“一个追求最优表现的运动系统理应算出什么样的反馈行为”，却还留着三处扎实的硬骨头没有啃完。</p>
+<p>第一块硬骨头是非线性。广义 LQG 之所以能漂亮地写出修正黎卡提递推式，仰仗的是线性系统矩阵 A、B 和二次型代价 Q、R。可真实的人体手臂是一串由旋转关节铰接起来的刚体链，动力学方程里满是科里奥利力、离心力和随角度正余弦变化的重力项，骨骼肌的力—长度—速度关系也是高度非线性的。更要紧的是，二次型代价只能描绘单一谷底的地形；要是桌面上立着一只花瓶，手从左边绕过去和从右边绕过去都是好主意，唯独取左右两边的平均路线会一头撞碎花瓶——面对这种非凸障碍，纯线性的 LQG 就会束手无策。</p>
+<p>第二块硬骨头是生理传导延迟与极快动作的边界。视觉信号从视网膜传到大脑皮层再发回肌肉，大约要花 100 至 150 毫秒；本体感觉经由脊髓长潜伏期跨皮层回路绕一圈，也要 50 至 100 毫秒。虽说内部前向模型能靠运动指令副本先做无延迟预测，可面对迎面飞来的快速球或是几十毫秒内结束的弹道式击打，等新反馈送达时动作早就结束了。在这种来不及在线改主意的场合，神经系统还会动用另一件武器：同时绷紧屈肌和伸肌（协同收缩），靠提高关节自身的机械阻抗来硬扛外力。纯线性的 LQG 模型对这种靠肌肉非线性刚度实现的被动抗扰，刻画得相当吃力。</p>
+<p>第三块硬骨头在神经实现与学习：大脑皮层、小脑和基底节里当然没有一块芯片在每秒钟做矩阵求逆和黎卡提反向递推。代价函数里的权重是怎么选出来的？婴儿学抓积木时，又是怎么靠一次次试错把这套反馈策略学到手的？2002 年的论文直接假定系统已经拿到了收敛后的最优增益 Lₜ，把学习过程留给了后人。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 235" role="img" aria-label="迪德里克森2007年双手光标扰动实验：双光标独立任务中仅受推的左手纠偏，单共享光标任务中未受推的右手在几十毫秒内主动向左协力补位">
+  <rect x="12" y="12" width="310" height="211" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="26" y="36" font-size="13.5" font-weight="600" fill="#4e5b64">双光标独立任务（各自进靶）</text>
+  <circle cx="112" cy="64" r="9" fill="none" stroke="#35573f" stroke-width="1.8"/>
+  <circle cx="226" cy="64" r="9" fill="none" stroke="#35573f" stroke-width="1.8"/>
+  <!-- Left hand perturbed right, corrects back -->
+  <path d="M112 186 C112 150 150 132 146 112 C142 92 114 82 112 66" fill="none" stroke="#b45521" stroke-width="2.4"/>
+  <path d="M90 132 H130" stroke="#b45521" stroke-width="1.8" marker-end="url(#arw1)"/>
+  <text x="64" y="126" font-size="11.5" fill="#b45521">外力推左手</text>
+  <!-- Right hand straight -->
+  <line x1="226" y1="186" x2="226" y2="66" stroke="#35573f" stroke-width="2.4"/>
+  <circle cx="112" cy="186" r="5" fill="#22303a"/><circle cx="226" cy="186" r="5" fill="#22303a"/>
+  <text x="167" y="208" font-size="12" text-anchor="middle" fill="#4e5b64">右手毫不过问，独自走直线</text>
+
+  <rect x="338" y="12" width="310" height="211" rx="8" fill="#eef3ef" stroke="#35573f"/>
+  <text x="352" y="36" font-size="13.5" font-weight="600" fill="#35573f">单光标共享任务（取两手中点）</text>
+  <circle cx="493" cy="64" r="10" fill="none" stroke="#35573f" stroke-width="2.2"/>
+  <!-- Left hand perturbed right, partially corrects -->
+  <path d="M436 186 C436 150 476 132 474 108 C472 88 462 76 458 66" fill="none" stroke="#b45521" stroke-width="2.4"/>
+  <path d="M412 132 H452" stroke="#b45521" stroke-width="1.8" marker-end="url(#arw1)"/>
+  <!-- Right hand unperturbed, moves LEFT to compensate! -->
+  <path d="M550 186 C550 146 550 124 538 102 C530 86 528 76 528 66" fill="none" stroke="#35573f" stroke-width="2.6"/>
+  <!-- Midpoint cursor straight -->
+  <line x1="493" y1="186" x2="493" y2="66" stroke="#35573f" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="493" cy="108" r="4.5" fill="#35573f"/>
+  <circle cx="436" cy="186" r="5" fill="#22303a"/><circle cx="550" cy="186" r="5" fill="#22303a"/>
+  <text x="588" y="108" font-size="11.5" fill="#35573f" font-weight="600">右手主动左偏补位</text>
+  <text x="493" y="208" font-size="12" text-anchor="middle" fill="#35573f" font-weight="600">两手共同稳住中点光标</text>
+</svg></div><figcaption>图 10　迪德里克森（2007）双手外力扰动实验。同一记推在左手上的机械扰动，会不会唤起右手的快速反射，完全取决于两只手在屏幕上是不是共用同一个任务光标。</figcaption></figure>
+<p>恰恰是这些留白，引爆了随后二十年的实验与算法浪潮。2004 年，加拿大神经科学家斯蒂芬·斯科特（Stephen Scott）在《自然·综述·神经科学》上撰文，把最优反馈控制与初级运动皮层（M1）的长潜伏期拉伸反射直接对接起来：实验发现，同样是肌肉被外力猛拽一下，约 25 至 45 毫秒的脊髓短潜伏期反射比较死板，而 50 至 100 毫秒经由运动皮层折返的长潜伏期反馈，已经像极了矩阵 Lₜ——它会根据当前任务目标的形状当场切换增益大小甚至正负号。</p>
+<p>2007 年，约恩·迪德里克森（Jörn Diedrichsen）在《当代生物学》上发表了一个更绝的双手实验：受试者双手各握一根机械臂往前推。第一组条件里，左右手分别控制屏幕上的两个光标进两个靶子；途中机械臂突然把左手往右推偏，结果只有左手的肌肉发力往回拉，没挨推的右手纹丝不动。第二组条件里，屏幕上只剩一个共享光标，位置等于左右两手坐标的平均值（跟两台秤求和一模一样）；这回机械臂还是只推左手，短短几十毫秒之内，<strong>根本没挨碰的右手竟然主动往左发力偏转</strong>，替左手把共享光标稳稳托进了靶心。2010 年，迪德里克森与礼萨·沙德梅尔（Reza Shadmehr）、理查德·艾夫里（Richard Ivry）合写综述，将这一系列证据总结为现代运动协调的理论基座：大脑皮层里的快速反馈回路不是死板的伺服电线，而是一张随任务目标实时重编程的协同网。</p>
+</section>
+
+<section id="s10"><div class="index">第十一节</div><h2>从冗余机械臂到具身智能：别再死盯参考轨迹</h2>
+<p>如果你主修自动化或机器人工程，合上这篇神经科学论文时，大概会听见控制柜里传来一阵熟悉的回响。工业机器人走过的弯路，和早期运动神经科学几乎是一个模子刻出来的。</p>
+<p>传统汽车焊装车间里，六自由度工业臂靠高增益轨迹跟踪干活：离线规划器先把焊枪走过的关节角算成参考序列 q_d(t)，伺服驱动器再拿大比例—积分—微分（PID）增益咬死参考角，差零点一毫米就输出大电流顶回去。在铁笼围起的产线上这又快又准；可一旦让七自由度冗余机械臂（如 Franka Panda 或 KUKA iiwa）走出铁笼给人递一杯热咖啡，高增益关节轨迹跟踪就显得笨拙又危险——人手不小心碰它一下，死守原定关节角的伺服回路会像铁墙一样硬顶回来，轻则撞翻咖啡，重则伤人。</p>
+<p>怎么让机器人的身体也学会“不该管的不管、该管的握稳”？早在 1987 年，斯坦福大学的奥萨马·哈提卜（Oussama Khatib）提出操作空间控制（Operational Space Control）时，就已经从动力学上劈出了一条相通的路：用任务雅可比矩阵把控制力矩拆成互不干扰的两半，一半在末端任务空间里维持高刚度（比如用 200 牛·米每弧度的旋转刚度锁死咖啡杯的俯仰角与横滚角），另一半通过动力学一致零空间投影矩阵 (I − Jᵀ J̄ᵀ) 投进肘部的冗余零空间，把那里的刚度设成接近于零。这样一来，你在机械臂递咖啡时伸手轻轻一推它的手肘，整条臂膀就会像人的胳膊一样柔顺地绕着肩—腕轴线滑开，而末端的咖啡杯依然端得平平常常，一滴不洒。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 250" role="img" aria-label="左侧展示七自由度冗余机械臂在任务空间锁死杯口倾角而在肘部零空间柔顺让位，右侧展示从2002年OFC到2005年iLQG再到2012年MuJoCo与现代具身智能的演进脉络">
+  <rect x="12" y="12" width="356" height="226" rx="8" fill="#f5f7f4" stroke="#dedbd2"/>
+  <text x="26" y="35" font-size="13.5" font-weight="600" fill="#35573f">七自由度机械臂的任务—零空间解耦</text>
+  <!-- Base -->
+  <rect x="44" y="188" width="46" height="16" rx="3" fill="#22303a"/>
+  <line x1="32" y1="204" x2="104" y2="204" stroke="#22303a" stroke-width="2"/>
+  <!-- Ghost posture -->
+  <path d="M67 188 L112 106 L204 148 L272 118" fill="none" stroke="#89ad93" stroke-width="5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <!-- Active yielded posture -->
+  <path d="M67 188 L134 86 L216 116 L272 118" fill="none" stroke="#35573f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="67" cy="188" r="6" fill="#fff" stroke="#22303a" stroke-width="2"/>
+  <circle cx="134" cy="86" r="6" fill="#fff" stroke="#35573f" stroke-width="2"/>
+  <circle cx="216" cy="116" r="5.5" fill="#fff" stroke="#35573f" stroke-width="2"/>
+  <circle cx="272" cy="118" r="5" fill="#b45521"/>
+  <!-- Human push arrow on elbow -->
+  <path d="M196 168 L212 130" stroke="#b45521" stroke-width="2" marker-end="url(#arw1)"/>
+  <text x="192" y="184" font-size="11.5" text-anchor="middle" fill="#b45521">人手轻推肘部（零刚度顺应）</text>
+  <!-- Gripper + Coffee cup -->
+  <path d="M272 118 H292 M292 108 V128" stroke="#22303a" stroke-width="3"/>
+  <rect x="296" y="102" width="26" height="30" rx="3" fill="#fff" stroke="#22303a" stroke-width="1.8"/>
+  <rect x="298" y="110" width="22" height="20" fill="rgba(53,87,63,0.45)"/>
+  <text x="309" y="92" font-size="11.5" text-anchor="middle" fill="#35573f" font-weight="600">杯口高刚度锁平</text>
+
+  <rect x="382" y="12" width="266" height="226" rx="8" fill="#eef3ef" stroke="#35573f"/>
+  <text x="398" y="35" font-size="13.5" font-weight="600" fill="#35573f">一条贯通二十年的学术血脉</text>
+  <g transform="translate(398,52)" font-size="12.2">
+    <rect x="0" y="0" width="234" height="42" rx="6" fill="#fff" stroke="#35573f"/>
+    <text x="12" y="18" font-weight="600" fill="#35573f">2002 · 最优反馈控制 (OFC)</text>
+    <text x="12" y="34" fill="#4e5b64">Todorov &amp; Jordan：最小干预与广义 LQG</text>
+    <path d="M117 42 V58" stroke="#35573f" stroke-width="1.6" marker-end="url(#arw3)"/>
+
+    <rect x="0" y="62" width="234" height="42" rx="6" fill="#fff" stroke="#35573f"/>
+    <text x="12" y="80" font-weight="600" fill="#35573f">2005 · 迭代线性二次高斯 (iLQG)</text>
+    <text x="12" y="96" fill="#4e5b64">Todorov &amp; Li：攻克非线性肢体轨迹与反馈</text>
+    <path d="M117 104 V120" stroke="#35573f" stroke-width="1.6" marker-end="url(#arw3)"/>
+
+    <rect x="0" y="124" width="234" height="46" rx="6" fill="#35573f"/>
+    <text x="12" y="143" font-weight="600" fill="#fff">2012–今 · MuJoCo 与具身策略</text>
+    <text x="12" y="160" fill="#ffe4af">接触动力学实时模型预测控制与多模态策略</text>
+  </g>
+</svg></div><figcaption>图 11　冗余机械臂的任务空间—零空间解耦控制，以及托多罗夫从生物最优反馈控制一路走向非线性 iLQG 与 MuJoCo 物理引擎的演化脉络。</figcaption></figure>
+<p>更有一段学术佳话：这篇论文的第一作者托多罗夫并未停步于解释人手。为跨过非线性难关，他在 2005 年与李伟威（Weiwei Li）提出迭代线性二次高斯算法（iLQG），沿名义轨迹局部线性化并迭代更新时变反馈增益矩阵 Lₜ。再往后，为了让多关节接触机器人在几毫秒内跑通这套模型预测控制，他与埃雷兹（Tom Erez）、塔萨（Yuval Tassa）编写了专攻多关节接触动力学与解析导数的物理引擎，于 2012 年发布——名字正是 MuJoCo（Multi-Joint dynamics with Contact）。今天人形机器人与灵巧手实验室里日夜运转的仿真器，追根溯源正是从“人手为什么次次动作不同却能稳稳抓起水杯”长出来的。</p>
+<p>这套思想甚至照亮了当下最热闹的具身智能模仿学习。早年用神经网络做行为克隆（Behavioral Cloning）时，研究者习惯拿均方误差去逼着策略一帧不差地复刻人类示范的每一个关节角；结果人类示范者抓杯子时本就带着大量无害的零空间随兴发挥，强行对所有自由度一视同仁地算平均误差，反而常常训出僵硬打颤、遇到轻微扰动就卡死的脆弱策略。近两年兴起的扩散策略（Diffusion Policy）与任务代价引导的强化学习微调，之所以在擦桌子、叠衣服、倒水这些高自由度任务上表现大进，底层的哲学与二十多年前那两台电子秤如出一辙：<strong>别逼身体去死背一条唯一的标准动作，把什么叫作“把事办成”写清楚，把不该管的余地还给反馈。</strong></p>
+<p>现在，不妨再看一眼你手边那只水杯。伸手去拿它的时候，也许你的手肘比五分钟前抬高了一点，手腕顺势多折了一点，指腹却依然不偏不倚地扣住了杯把。那一点点从不重复的偏差既不是失误，也不是粗糙——那是你的神经系统正在熟练地借用身体的冗余，在充满噪声的世界里，轻轻松松地把事情做成。</p>
+</section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1038/nn963" target="_blank" rel="noopener">Optimal feedback control as a theory of motor coordination</a>　Emanuel Todorov · Michael I. Jordan · <i>Nature Neuroscience</i>, Vol. 5, No. 11, pp. 1226–1235 · 2002</p>
+<p>对照原刊细读时，建议先看第 1227 至 1228 页的图 1 与图 2，那里用双通道求和与途经点仿真把“最小干预原则”与轨迹跟踪假说的几何分歧画得极为透彻；接着翻到第 1229 至 1232 页对照图 3（5 目标与 21 目标加密滑行、目标圈缩放）、图 4（乒乓球随挥变异与投掷仿真）和图 5（数据手套记录的快速揉纸团实验）；最后细读第 1232 至 1233 页的图 6 与讨论部分，体会多关节伸缩杆模型中“平均看似不动、单次积极补位”的协同机制，以及第 1234 页方法栏里含信号依赖噪声的广义线性二次高斯方程。</p>
+<p>若想顺着这条脉络往后读，可参看托多罗夫 2005 年发表于 <i>Neural Computation</i>（17 卷 1084–1108 页）的广义 LQG 耦合黎卡提迭代推导、2005 年与李伟威提出的非线性 iLQG 算法，以及迪德里克森 2007 年在 <i>Current Biology</i> 上发表的双手共享光标扰动实验。</p>
+<p class="note">文中的双秤克数与噪声系数算例为便于心算而设，原文的实测方差与统计倍数均已在正文中据实注明。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

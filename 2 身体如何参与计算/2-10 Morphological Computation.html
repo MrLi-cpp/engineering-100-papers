@@ -1,0 +1,672 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2-10 · 一块硅胶，能替芯片省掉多少方程？ · Morphological Computation</title><style>
+:root{--c:#35573f;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#526056;margin:6px 0 2px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <circle cx="185" cy="148" r="46" fill="rgba(255,228,175,.14)" stroke="#ffe4af" stroke-width="2.2"/>
+    <path d="M52 196 L96 196 L124 156 L154 114 L196 96" stroke-width="8" opacity=".25"/>
+    <rect x="44" y="184" width="52" height="22" rx="6" fill="rgba(243,239,228,.14)"/>
+    <line x1="96" y1="195" x2="132" y2="150" stroke-width="5"/>
+    <circle cx="96" cy="195" r="6" fill="#35573f" stroke="#ffe4af" stroke-width="2"/>
+    <line x1="132" y1="150" x2="168" y2="106" stroke-width="4.5"/>
+    <circle cx="132" cy="150" r="5.5" fill="#35573f" stroke="#ffe4af" stroke-width="2"/>
+    <line x1="168" y1="106" x2="214" y2="96" stroke-width="4"/>
+    <circle cx="168" cy="106" r="5" fill="#35573f" stroke="#ffe4af" stroke-width="2"/>
+    <path d="M48 180 Q92 178 126 142 Q158 102 208 93" stroke="#ffe4af" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <path d="M236 198 A78 78 0 0 1 286 112" stroke="#f3efe4" opacity=".6"/>
+    <line x1="230" y1="156" x2="294" y2="156" opacity=".55"/>
+    <line x1="230" y1="156" x2="292" y2="147" opacity=".55"/>
+    <line x1="230" y1="156" x2="288" y2="135" opacity=".55"/>
+    <line x1="230" y1="156" x2="278" y2="118" opacity=".55"/>
+    <line x1="230" y1="156" x2="260" y2="98" opacity=".55"/>
+  </g>
+</svg>
+<span class="kicker">2-10　身体如何参与计算</span>
+<h1>一块硅胶，<br>能替芯片省掉多少方程？</h1>
+<p>抓起桌上一颗凹凸不平的草莓，你可以用双目相机重建三维点云、给十二个关节逐一解算接触力，也可以只拉紧一根细线，让裹着软垫的欠驱动手指顺着果皮自己合拢。当材料、几何与环境接手了本该写在代码里的活儿，控制与计算的边界就开始重新划分了。</p>
+<small><a href="https://doi.org/10.1126/science.1145803" target="_blank" rel="noopener">Self-Organization, Embodiment, and Biologically Inspired Robotics ↗</a><br>Rolf Pfeifer · Max Lungarella · Fumiya Iida · Science 318 (5853), 1088–1093 · 2007</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>越装传感器，动作怎么反而越僵</a>
+<a href="#s1"><span>二</span>把“计算”从硅片里请出来</a>
+<a href="#s2"><span>三</span>一根细线抓万物：软指里的分力算盘</a>
+<a href="#s3"><span>四</span>神经脉冲赶到前，肌肉已经救完场</a>
+<a href="#s4"><span>五</span>苍蝇不解除法：刻进复眼网格的变换</a>
+<a href="#s5"><span>六</span>蝾螈下水不必换脑子</a>
+<a href="#s6"><span>七</span>动作怎样替眼睛整理房间</a>
+<a href="#s7"><span>八</span>给身体算了多少立一本定量账</a>
+<a href="#s8"><span>九</span>软夹爪省了什么，又藏起什么代价</a>
+<a href="#s9"><span>十</span>当深度强化学习遇上身体共同设计</a>
+<a href="#s10"><span>十一</span>第二卷收束：脑、身、境的分工图</a>
+</nav>
+<main>
+<p class="epigraph">Intelligence requires a body.<small>Rolf Pfeifer 等，原刊第 1088 页。智能并非悬在半空的符号程序，它必须依托一具与真实物理世界推搡交手的身体才能生长出来。</small></p>
+
+<section id="s0"><div class="index">第一节</div><h2>越装传感器，动作怎么反而越僵</h2>
+<p>如果你在二十世纪九十年代末走进一间机器人实验室，大概率会看到这样一幕奇景：一台造价高昂的工业机械手正准备去捏桌上一只鸡蛋。头顶两台标定好的相机先拍下照片，工作站花几百毫秒分割出蛋壳轮廓、拟合椭球方程、规划出三条指尖的接近轨迹；接着每个指节上的高减速比电机严格按毫秒级插补指令推进，指尖压阻传感器一旦读到接触力跨过阈值，立刻把信号传回主控板，主控板再算出新的位置修正量发回驱动器。</p>
+<p>按理说，这套“感知—建模—规划—执行”的流水线考虑得滴水不漏。可一旦现场有人把桌面垫高了三毫米，或者换上一颗表面带棱的核桃，整套系统轻则悬在半空不敢合拢，重则在接触瞬间因为二十毫秒的通信延迟引起力控震颤，啪的一声把蛋壳捏碎。再扭头看看窗台上一只体长不过三厘米的美洲大蠊：它大脑里的神经元总数还不到人类的一万分之一，腿上没有光学编码器，更没有矩阵求逆芯片，却能以每秒一米五的速度狂奔过撒满碎石的木板，撞上比自己膝盖还高的木块时连步频都不带乱一下。</p>
+<p>为什么算力悬殊几百万倍，真刀真枪碰上复杂物理世界时，赢下来的反而是那只虫子？二〇〇七年十一月，苏黎世大学人工智能实验室的罗尔夫·普费弗（Rolf Pfeifer）与马克斯·伦加雷拉（Max Lungarella）、饭田史也（Fumiya Iida）在《科学》杂志发表了一篇仅六页却影响深远的综述。他们指出的症结非常直白：传统人工智能与早期机器人学默认了一个“脑身分离”的隐喻——把智能全部归功于中央处理器里的算法，把机械身体仅仅当成一套听候差遣、越刚硬越听话越好使的输出外设。</p>
+<figure><div class="pic"><svg viewBox="0 0 660 270" role="img" aria-label="原刊图1重绘：控制器、身体材料与生态环境的双环耦合">
+  <defs>
+    <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#35573f"/></marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#b45521"/></marker>
+  </defs>
+  <rect x="26" y="72" width="166" height="126" rx="12" fill="#eef3ef" stroke="#35573f" stroke-width="2"/>
+  <text x="109" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#35573f">神经与控制器</text>
+  <text x="109" y="132" text-anchor="middle" font-size="13" fill="#3e5144">稀疏节律驱动</text>
+  <text x="109" y="154" text-anchor="middle" font-size="13" fill="#3e5144">慢速高层调制</text>
+  <text x="109" y="176" text-anchor="middle" font-size="12" fill="#6a786e">信息域（毫秒至秒级）</text>
+
+  <rect x="247" y="54" width="176" height="162" rx="12" fill="#fdf6ea" stroke="#b45521" stroke-width="2.2"/>
+  <text x="335" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#b45521">身体形态与材料</text>
+  <text x="335" y="114" text-anchor="middle" font-size="13" fill="#5a4535">肌腱几何 · 弹性关节</text>
+  <text x="335" y="136" text-anchor="middle" font-size="13" fill="#5a4535">软组织阻尼 · 传感器排布</text>
+  <rect x="267" y="152" width="136" height="46" rx="7" fill="#fff" stroke="#dfc6a8"/>
+  <text x="335" y="172" text-anchor="middle" font-size="12.5" font-weight="600" fill="#b45521">零延迟形态计算</text>
+  <text x="335" y="190" text-anchor="middle" font-size="11.5" fill="#705a49">物理规律直接化解冲击与分力</text>
+
+  <rect x="476" y="72" width="158" height="126" rx="12" fill="#eef3ef" stroke="#35573f" stroke-width="2"/>
+  <text x="555" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#35573f">任务与生态环境</text>
+  <text x="555" y="132" text-anchor="middle" font-size="13" fill="#3e5144">重力场 · 地面摩擦</text>
+  <text x="555" y="154" text-anchor="middle" font-size="13" fill="#3e5144">流体阻力 · 接触表面</text>
+  <text x="555" y="176" text-anchor="middle" font-size="12" fill="#6a786e">物理域（连续瞬时作用）</text>
+
+  <path d="M192 108 L245 108" stroke="#35573f" stroke-width="2.2" marker-end="url(#ar1)"/>
+  <text x="219" y="99" text-anchor="middle" font-size="12" fill="#35573f">运动指令</text>
+
+  <path d="M423 110 C446 96, 454 96, 474 110" fill="none" stroke="#b45521" stroke-width="2.6" marker-end="url(#ar2)"/>
+  <path d="M474 160 C454 174, 446 174, 423 160" fill="none" stroke="#b45521" stroke-width="2.6" marker-end="url(#ar2)"/>
+  <text x="449" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#b45521">机械力流</text>
+  <text x="449" y="189" text-anchor="middle" font-size="12" font-weight="600" fill="#b45521">反作用与形变</text>
+
+  <path d="M555 72 C555 22, 109 22, 109 70" fill="none" stroke="#35573f" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#ar1)"/>
+  <text x="335" y="24" text-anchor="middle" font-size="12.5" fill="#35573f">经由身体形态筛选与自组织后的感觉输入流</text>
+
+  <path d="M247 166 L194 166" stroke="#35573f" stroke-width="2" marker-end="url(#ar1)"/>
+  <text x="220" y="183" text-anchor="middle" font-size="12" fill="#35573f">本体感觉</text>
+</svg></div><figcaption>图 1　按原刊第 1088 页图 1 核心关系重绘。行为并非由控制器单向发号施令，而是在“信息回路”与“物理动力学回路”两条紧耦合通道的合奏中涌现出来。</figcaption></figure>
+<p>一旦换上原刊图 1 这副眼光，刚才那只工业机械手为什么笨拙就一目了然了。当机械手指做成毫无退让余地的刚性铝合金时，指尖碰到蛋壳的最初一毫米位移就会激起几百牛顿的接触力尖峰；为了不捏碎鸡蛋，工程师被迫用超高采样率的力传感器和极复杂的顺应算法去“装作自己很软”。反过来，真实生物从来不用算法去假装柔软——<strong>凡是能交给肌腱几何、皮肤粘弹性与重力惯性当场办妥的事，大脑绝不多写一行神经方程。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>把“计算”从硅片里请出来</h2>
+<p>听到“形态计算”（Morphological Computation）这个词，学自动化或计算机的读者心里难免会犯嘀咕：弹簧受压变形、圆弧脚底在斜坡上滚动，那明明只是牛顿力学和胡克定律，怎么能跟图灵机、微积分并列叫“计算”呢？</p>
+<p>这正是普费弗在论文里刻意澄清的一层窗户纸。假如我们从任务目标往回看：要把一颗偏离中心的圆柱体稳稳拢进掌心，或者要在奔跑踩中石子时稳住躯干俯仰角，系统客观上必须完成一套“从外部扰动或物体形状到合适恢复力分布”的数学映射。在全刚性、全驱动的传统机器人身上，这套映射必须先由传感器采样成数字，再由处理器做坐标变换、求逆矩阵、算力矩指令，最后变成电机电流；而在一具设计得当的身体里，弹性连杆与肌腱滑轮组顺着物理定律自然演化出的力学响应，恰好直接给出了那套映射的解。</p>
+<div class="eq">控制总负担 ＝ 显式算法计算（硅片与神经） ＋ 隐式形态计算（几何、材料与环境耦合）</div>
+<p>换句话说，“形态计算”并不是说硅胶块里藏着逻辑门，而是说<strong>某些原本非得由控制器费力算出来的函数变换，被身体的物理动力学等价地代劳了</strong>。回想前面读过的几篇经典，其实每一篇都已经摸到了这头大象的一条腿：麦克吉尔那台不装一颗电池的双足步行机，靠圆弧脚底和腿部配重“算”出了稳定的步态极限环；雷伯特的单腿跳跃机，靠气缸空气弹簧自动完成了动能与势能的往返记账；霍根的阻抗控制更是点明，在接触发生的那几毫秒里，机械本体的固有惯量与物理柔顺度才是决定稳不稳的第一道防线。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 225" role="img" aria-label="两类机器人在感知、规划与接触稳定三项任务上的控制预算对比">
+  <rect x="24" y="24" width="286" height="178" rx="10" fill="#f5f3ec" stroke="#d8d4c8"/>
+  <text x="167" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#22303a">刚性全驱动范式（全靠软件买单）</text>
+  <rect x="48" y="72" width="238" height="28" rx="5" fill="#35573f"/><text x="167" y="91" text-anchor="middle" font-size="12.5" fill="#fff">高精度三维重建与接触点位姿估计</text>
+  <rect x="48" y="110" width="238" height="28" rx="5" fill="#4b6e56"/><text x="167" y="129" text-anchor="middle" font-size="12.5" fill="#fff">多指逐关节逆运动学与内力优化</text>
+  <rect x="48" y="148" width="238" height="28" rx="5" fill="#688871"/><text x="167" y="167" text-anchor="middle" font-size="12.5" fill="#fff">千赫兹高频力反馈抑制碰撞震颤</text>
+
+  <rect x="340" y="24" width="286" height="178" rx="10" fill="#eef3ef" stroke="#35573f" stroke-width="1.5"/>
+  <text x="483" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#35573f">具身形态卸载范式（脑身协同买单）</text>
+  <rect x="364" y="72" width="96" height="28" rx="5" fill="#35573f"/><text x="412" y="91" text-anchor="middle" font-size="12" fill="#fff">粗略方位引导</text>
+  <rect x="466" y="72" width="136" height="28" rx="5" fill="#fdf6ea" stroke="#b45521"/><text x="534" y="91" text-anchor="middle" font-size="12" fill="#b45521">传感器排布消解视差</text>
+  <rect x="364" y="110" width="72" height="28" rx="5" fill="#35573f"/><text x="400" y="129" text-anchor="middle" font-size="12" fill="#fff">拉紧主腱</text>
+  <rect x="442" y="110" width="160" height="28" rx="5" fill="#fdf6ea" stroke="#b45521"/><text x="522" y="129" text-anchor="middle" font-size="12" fill="#b45521">欠驱动差速机构自适应包络</text>
+  <rect x="364" y="148" width="238" height="28" rx="5" fill="#fdf6ea" stroke="#b45521" stroke-width="1.6"/><text x="483" y="167" text-anchor="middle" font-size="12.5" font-weight="600" fill="#b45521">软垫粘弹性与关节预反射零延迟吸能</text>
+</svg></div><figcaption>图 2　同一桩接触操作在不同身体设计下的账单拆分。深绿块由处理器显式运算承担，暖黄块由机械几何与材料物理当场代劳。</figcaption></figure>
+<p>普费弗团队把散落在生物力学、神经科学与软体机器人里的证据聚拢起来，归纳出身体替大脑分担工作的三条主渠道：第一是靠柔顺机构与材料自适应地形或物体轮廓，直接免掉精细轨迹规划；第二是靠非线性动力学与机械“预反射”实现高速运动下的自稳定；第三是靠身体运动与感受器排布主动重塑感觉输入流，替下游学习算法做降维。顺着这三条线索挨个算一笔细账，你就能看清一块硅胶和一根肌腱到底省掉了哪些方程。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>一根细线抓万物：软指里的分力算盘</h2>
+<p>先算第一笔账：抓东西。普费弗在苏黎世实验室与横井浩史（Hiroshi Yokoi）合作研究过一种肌腱驱动的仿生假肢手——整只手有十三个关节自由度，却只装了寥寥两三颗驱动电机，指骨外面裹着柔性硅胶与弹性指垫。令人惊讶的是，使用者不需要切换任何“抓球模式”“抓笔模式”“抓酒杯模式”，只要发出同一个收拢指令把主肌腱往回拉，这只手碰到网球就圆弧包拢，碰到细柄螺丝刀就指尖扣紧，碰到熟透的桃子也能均匀贴合而不留指印。</p>
+<p>没有触觉阵列，也没有三维点云，手指是怎么“知道”物体长什么样、又该在何时停下某一节指骨的？答案全写在一套极简的欠驱动滑轮—弹簧静力学里。设想一根由近节、中节、远节三段指骨串成的手指，三个关节各装有一只扭转复位弹簧，刚度依次记作 k₁、k₂、k₃；一根连续的无摩擦肌腱穿过三个关节处的导轮直通指尖，导轮半径依次记作 r₁、r₂、r₃。当你用张力 T 拉动这根肌腱时，同一根绳上的张力处处相等，因此肌腱在三个关节上施加的驱动力矩天然满足固定比例：</p>
+<div class="eq">τ₁ ＝ T · r₁ ，　τ₂ ＝ T · r₂ ，　τ₃ ＝ T · r₃</div>
+<p>只要在设计时让近端导轮略大、远端复位弹簧略硬（例如取 r₁ ＝ 12 毫米、r₂ ＝ 9 毫米、r₃ ＝ 6 毫米，复位刚度相当），手指悬空收拢时，近节指骨总是跑在最前面。一旦近节指肚率先贴上了草莓或木块的表面，物体表面立刻给近节施加一个法向支撑反力 N₁，把肌腱分给第一关节的多余力矩稳稳抵消掉。此时近节停住不动了，但肌腱并没有卡死——只要电机继续抽拉绳索，张力 T 升高，第二关节上的力矩 T·r₂ 随即跨过弹簧门槛，推动中节指骨继续往里弯折，直到中节也贴上物体表面；最后轮到远节指尖合拢锁死。</p>
+
+<figure class="lab" id="lab-grip">
+<div class="controls" id="grip-shapes">
+  <button type="button" data-shape="berry" class="on">不规则果体</button>
+  <button type="button" data-shape="prism">偏心斜棱块</button>
+  <button type="button" data-shape="rod">细长圆杆</button>
+</div>
+<div class="opts">
+  <label>肌腱抽拉行程（毫米）<strong id="grip-pull-val">22</strong><input id="grip-pull" aria-label="肌腱抽拉行程" type="range" min="2" max="34" step="1" value="22"></label>
+  <label>指垫与关节柔顺度<strong id="grip-soft-val">0.75</strong><input id="grip-soft" aria-label="指垫与关节柔顺度" type="range" min="0.10" max="1.00" step="0.05" value="0.75"></label>
+</div>
+<div class="vis" id="grip-vis"></div>
+<output id="grip-out" aria-live="polite"></output>
+<button type="button" class="reset" id="grip-reset">还原</button>
+<figcaption>图 3　单根肌腱驱动的三节欠驱动软指（左侧绿指）与等角度刚性夹爪（右侧灰指）同抓一物。切换上方物体形状或调低柔顺度，观察接触面积与局部峰值压强的消长。</figcaption>
+</figure>
+<script>(()=>{
+  const shapes={
+    berry:{name:"不规则果体",cx:190,cy:128,pts:[[190,82],[224,94],[236,128],[220,162],[188,170],[158,158],[146,126],[160,92]],rEq:43,fragile:18},
+    prism:{name:"偏心斜棱块",cx:196,cy:130,pts:[[165,86],[232,96],[240,156],[172,168],[150,126]],rEq:41,fragile:35},
+    rod:{name:"细长圆杆",cx:186,cy:136,pts:[[186,114],[204,122],[208,136],[202,152],[186,158],[170,152],[164,136],[170,122]],rEq:22,fragile:45}
+  };
+  let cur="berry";
+  const pullEl=document.getElementById("grip-pull"),softEl=document.getElementById("grip-soft");
+  const pullV=document.getElementById("grip-pull-val"),softV=document.getElementById("grip-soft-val");
+  const vis=document.getElementById("grip-vis"),out=document.getElementById("grip-out");
+  const btns=[...document.querySelectorAll("#grip-shapes button")];
+
+  function distToObj(x,y,sh){
+    const dx=x-sh.cx,dy=y-sh.cy;
+    const ang=Math.atan2(dy,dx);
+    const mod=(sh===shapes.prism)?(1+0.14*Math.cos(2*ang-0.6)):(sh===shapes.berry?(1+0.08*Math.sin(3*ang)):1);
+    return Math.hypot(dx,dy)-sh.rEq*mod;
+  }
+
+  function solveFinger(baseX,baseY,dir,pull,soft,isRigid,sh){
+    const L=[54,44,34];
+    const baseAng=dir>0?-2.18:-0.96;
+    let a=[baseAng,0,0];
+    let contacts=[0,0,0];
+    const steps=50;
+    for(let s=1;s<=steps;s++){
+      const drive=(pull/34)*(s/steps);
+      if(isRigid){
+        a[0]=baseAng+dir*drive*0.95;
+        a[1]=dir*drive*0.72;
+        a[2]=dir*drive*0.55;
+      }else{
+        if(!contacts[0]) a[0]+=dir*(pull/34)/steps*1.12;
+        if(!contacts[1]) a[1]+=dir*(pull/34)/steps*(contacts[0]?1.45:0.55);
+        if(!contacts[2]) a[2]+=dir*(pull/34)/steps*(contacts[1]?1.65:0.35);
+      }
+      let x=baseX,y=baseY,th=0;
+      for(let j=0;j<3;j++){
+        th=(j===0)?a[0]:(th+a[j]);
+        const nx=x+L[j]*Math.cos(th),ny=y+L[j]*Math.sin(th);
+        const mx=(x+nx)/2,my=(y+ny)/2;
+        const qx=x*0.25+nx*0.75,qy=y*0.25+ny*0.75;
+        if(distToObj(mx,my,sh)<7||distToObj(qx,qy,sh)<6||distToObj(nx,ny,sh)<6){
+          contacts[j]=1;
+          if(isRigid) break;
+        }
+        x=nx;y=ny;
+      }
+      if(isRigid&&contacts.some(Boolean)) break;
+    }
+    const nodes=[[baseX,baseY]];
+    let th=0;
+    for(let j=0;j<3;j++){
+      th=(j===0)?a[0]:(th+a[j]);
+      const prev=nodes[nodes.length-1];
+      nodes.push([prev[0]+L[j]*Math.cos(th),prev[1]+L[j]*Math.sin(th)]);
+    }
+    return {nodes,contacts};
+  }
+
+  function render(){
+    const pull=+pullEl.value,soft=+softEl.value;
+    pullV.textContent=pull;softV.textContent=soft.toFixed(2);
+    const sh=shapes[cur];
+    const leftSoft=solveFinger(126,204,1,pull,soft,false,sh);
+    const rightSoft=solveFinger(254,204,-1,pull,soft,false,sh);
+
+    const shR={...sh,cx:sh.cx+280,pts:sh.pts.map(p=>[p[0]+280,p[1]])};
+    const leftRig=solveFinger(406,204,1,pull,0.1,true,shR);
+    const rightRig=solveFinger(534,204,-1,pull,0.1,true,shR);
+
+    const nSoft=leftSoft.contacts.reduce((a,b)=>a+b,0)+rightSoft.contacts.reduce((a,b)=>a+b,0);
+    const nRig=leftRig.contacts.reduce((a,b)=>a+b,0)+rightRig.contacts.reduce((a,b)=>a+b,0);
+    const areaSoft=(nSoft*(4.5+9.5*soft)).toFixed(1);
+    const areaRig=Math.max(1.2,nRig*1.8).toFixed(1);
+    const tension=Math.max(1,pull*0.65);
+    const pSoft=nSoft>0?(tension/(nSoft*(0.42+0.75*soft))*4.2).toFixed(1):"0.0";
+    const pRig=nRig>0?(tension/(nRig*0.22)*5.4).toFixed(1):"0.0";
+
+    const drawF=(f,col,padCol)=>{
+      let s="";
+      for(let j=0;j<3;j++){
+        const [x1,y1]=f.nodes[j],[x2,y2]=f.nodes[j+1];
+        s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${padCol}" stroke-width="${13-j*1.5}" stroke-linecap="round" opacity=".45"/>`;
+        s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="4.5" stroke-linecap="round"/>`;
+        if(f.contacts[j]){
+          const mx=((x1+x2)/2).toFixed(1),my=((y1+y2)/2).toFixed(1);
+          s+=`<circle cx="${mx}" cy="${my}" r="5.5" fill="#b45521" opacity=".88"/>`;
+        }
+      }
+      f.nodes.forEach(([x,y],i)=>{if(i<3)s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#fff" stroke="${col}" stroke-width="2"/>`;});
+      return s;
+    };
+
+    const poly1=sh.pts.map(p=>p.join(",")).join(" ");
+    const poly2=shR.pts.map(p=>p.join(",")).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 245" role="img" aria-label="欠驱动软指与刚性夹爪包络对比">
+      <rect x="14" y="12" width="298" height="220" rx="9" fill="#f6f8f5" stroke="#d5ddd6"/>
+      <text x="163" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#35573f">单肌腱欠驱动软指（${nSoft} 处贴合面）</text>
+      <polygon points="${poly1}" fill="#f3d6c6" stroke="#b45521" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="114" y="198" width="152" height="18" rx="5" fill="#35573f" opacity=".85"/>
+      ${drawF(leftSoft,"#35573f","#7aa688")}
+      ${drawF(rightSoft,"#35573f","#7aa688")}
+      <text x="163" y="226" text-anchor="middle" font-size="12" fill="#3f5144">有效接触面积 ${areaSoft} cm² · 峰值压强 ${pSoft} kPa</text>
+
+      <rect x="336" y="12" width="298" height="220" rx="9" fill="#f8f6f2" stroke="#dedbd2"/>
+      <text x="485" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5c6468">等转角刚性夹爪（${nRig} 处点线顶死）</text>
+      <polygon points="${poly2}" fill="#f3d6c6" stroke="#b45521" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="394" y="198" width="152" height="18" rx="5" fill="#6b7378" opacity=".85"/>
+      ${drawF(leftRig,"#5c6468","#bcc2c6")}
+      ${drawF(rightRig,"#5c6468","#bcc2c6")}
+      <text x="485" y="226" text-anchor="middle" font-size="12" fill="#5c6468">有效接触面积 ${areaRig} cm² · 峰值压强 ${pRig} kPa</text>
+    </svg>`;
+
+    const crushed=(+pRig>sh.fragile&&nRig>0);
+    const safeSoft=(+pSoft<=sh.fragile);
+    out.textContent=`抓取${sh.name}（表面耐压上限约 ${sh.fragile} kPa）：欠驱动软指顺着阻挡次序依次贴合 ${nSoft} 个指节段，局部峰值压强仅 ${pSoft} kPa${safeSoft?"，处于果皮安全阈值之内":"，柔顺度过低时亦接近损伤线"}；刚性夹爪在首处碰撞后即被卡住，压强升至 ${pRig} kPa${crushed?"，已超过表皮耐压上限":""}。`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.shape;render();}));
+  pullEl.addEventListener("input",render);softEl.addEventListener("input",render);
+  document.getElementById("grip-reset").addEventListener("click",()=>{cur="berry";btns.forEach(x=>x.classList.toggle("on",x.dataset.shape==="berry"));pullEl.value=22;softEl.value=0.75;render();});
+  render();
+})();</script>
+
+<p>看懂了这个过程，你会发现那根穿过三个滑轮的细线干了一件非常漂亮的算术活儿：它充当了一台机械式的“条件分支求解器”。哪里还没贴紧，力矩就自动流向哪里；哪一节已经贴实了，接触反力就原地接管平衡，同时硅胶指垫通过局部弹性形变把尖锐点接触摊平为几平方厘米的面接触。整个自适应包络过程耗时不过几十毫秒，既不需要提前知道果实的曲率半径，也不怕目标往左偏了八毫米——耶鲁大学阿伦·多勒（Aaron Dollar）与哈佛大学罗伯特·豪（Robert Howe）后来用聚合物浇铸出的单电机四指手，正是凭着同一套几何分力算盘，闭着眼睛抓稳了从高脚酒杯到电钻的几十种日常杂物。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>神经脉冲赶到前，肌肉已经救完场</h2>
+<p>如果说抓草莓省掉的是几何建模，那么在碎石地上高速奔跑省掉的，就是芯片根本来不及算的救命时间。控制理论里有一条绕不过去的硬约束：任何闭环反馈能压住的最高扰动频率，都受限于回路总延迟的倒数。哺乳动物和昆虫的神经轴突传导速度并不算快——蟑螂腿部感受器的脉冲传到胸神经节、再把运动指令发回肌肉并建立张力，一个来回至少要二十五到四十毫秒；人类脚踝崴了一下，脊髓反射弧跑完一圈也要四十毫秒上下，等大脑皮层反应过来更是已经过去了一百二十毫秒。</p>
+<p>可加州大学伯克利分校的罗伯特·富尔（Robert Full）用高速摄像机拍美洲大蠊越障时，量出了一个起初让控制工程师难以置信的数字：蟑螂以每秒五十步的步频冲过一道障碍时，从足尖撞上台阶到身体姿态开始恢复平稳，前后只过了五到八毫秒。也就是说，<strong>在第一串求救的神经动作电位还没走到半路的时候，腿上的纠偏动作就已经做完了。</strong></p>
+<p>谁在替神经系统抢这最初的黄金十毫秒？答案被生物力学家起名叫“预反射”（Preflex）——肌肉、肌腱与外骨骼在特定几何张角下天然具备的零延迟粘弹性恢复力。受到这股启发，马克·卡特科斯基（Mark Cutkosky）与富尔合作造出了原刊图 2C 里的六足奔跑机器人 Sprawlita：他们没有给每条腿装三颗伺服电机去精细描绘足端轨迹，而是用形状沉积制造工艺直接把聚氨酯柔性铰链浇铸进腿骨，每条腿只保留一只按固定节拍充放气的气动活塞，并且故意把前腿髋部装成略向后倾、后腿髋部装成略向前撑的八字角度。结果这台巴掌大的小机器一开气阀就能以每秒五倍体长的速度冲过乱石板：前脚迎面撞上凸石时，倾斜的柔性髋铰链顺着冲击力的方向自然往后上方折弯卸力，既不卡死也不翻车，等石块过去又像压弯的竹片一样自己弹回原位。</p>
+<p>普费弗团队在原刊图 3 与自家的四足机器狗 Puppy 身上，把这种“开环驱动＋被动自稳”推到了更极致的境地。饭田史也造的 Puppy 四条腿膝盖上连一颗电机都没有，只有一截普通螺旋弹簧；髋关节电机也只干一件最偷懒的事——不管脚下踩空还是踩高，一律按固定的正弦波来回摆动，全身上下不装一只触地开关。按传统控制教科书的直觉，没有触地反馈的开环正弦驱动走不出三步就得乱套；可真把 Puppy 放到跑步机上，它却能自己找准腾空与落地的节拍，稳稳当当地小跑起来，甚至地面突然垫高一块薄木板也能在两三步之内重新卡回节奏。</p>
+
+<figure class="lab" id="lab-hop">
+<div class="opts">
+  <label>膝部被动刚度 k（N/m）<strong id="hop-k-val">320</strong><input id="hop-k" aria-label="膝部被动刚度" type="range" min="160" max="520" step="20" value="320"></label>
+  <label>第 3 步突发台阶扰动（厘米）<strong id="hop-dh-val">2.5</strong><input id="hop-dh" aria-label="突发台阶扰动" type="range" min="0.5" max="5.0" step="0.5" value="2.5"></label>
+  <label>对比回路延迟（毫秒）<strong id="hop-lat-val">28</strong><input id="hop-lat" aria-label="对比回路延迟" type="range" min="8" max="48" step="4" value="28"></label>
+</div>
+<div class="vis" id="hop-vis"></div>
+<output id="hop-out" aria-live="polite"></output>
+<button type="button" class="reset" id="hop-reset">还原</button>
+<figcaption>图 4　按原刊第 1091 页图 3 自稳定跳跃与 Puppy 跑动机制绘制。绿线为纯开环正弦摆腿配弹簧膝盖的触地攻角收敛轨迹，橙虚线为带通信延迟的刚性高增益姿态反馈轨迹。</figcaption>
+</figure>
+<script>(()=>{
+  const kEl=document.getElementById("hop-k"),dhEl=document.getElementById("hop-dh"),latEl=document.getElementById("hop-lat");
+  const kV=document.getElementById("hop-k-val"),dhV=document.getElementById("hop-dh-val"),latV=document.getElementById("hop-lat-val");
+  const vis=document.getElementById("hop-vis"),out=document.getElementById("hop-out");
+
+  function render(){
+    const k=+kEl.value,dh=+dhEl.value,lat=+latEl.value;
+    kV.textContent=k;dhV.textContent=dh.toFixed(1);latV.textContent=lat;
+    const nominal=18.0;
+    const optFactor=Math.abs(k-320)/220;
+    const rho=0.34+0.48*optFactor;
+    const sign=(k>320)?-1:0.65;
+    const passive=[],digital=[];
+    let ep=0,ed=0;
+    const rDig=0.30+(lat/36)*0.78;
+    for(let step=1;step<=10;step++){
+      if(step===3){
+        ep=dh*2.3;
+        ed=dh*2.4;
+      }else if(step>3){
+        ep=ep*rho*sign;
+        ed=-ed*rDig;
+        if(Math.abs(ed)>14) ed=Math.sign(ed)*14;
+      }
+      passive.push(nominal+ep);
+      digital.push(nominal+ed);
+    }
+
+    const x0=56,x1=614,y0=30,y1=186;
+    const sx=i=>x0+(i/(9))*(x1-x0);
+    const sy=v=>y1-((v-4)/28)*(y1-y0);
+    const pPts=passive.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const dPts=digital.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    let grid="";
+    [8,13,18,23,28].forEach(val=>{
+      const y=sy(val).toFixed(1);
+      grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${val===18?"#bfd0c4":"#ebe8df"}" stroke-width="${val===18?1.6:1}" stroke-dasharray="${val===18?"5 3":""}"/>`;
+      grid+=`<text x="${x0-8}" y="${+y+4}" text-anchor="end" font-size="11.5" fill="#6b7378">${val}°</text>`;
+    });
+    let dots="";
+    for(let i=0;i<10;i++){
+      const x=sx(i).toFixed(1);
+      grid+=`<text x="${x}" y="${y1+20}" text-anchor="middle" font-size="11.5" fill="#6b7378">第${i+1}步</text>`;
+      dots+=`<circle cx="${x}" cy="${sy(passive[i]).toFixed(1)}" r="4" fill="#35573f"/>`;
+      dots+=`<circle cx="${x}" cy="${sy(digital[i]).toFixed(1)}" r="3.6" fill="#fff" stroke="#b45521" stroke-width="2"/>`;
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 226" role="img" aria-label="弹簧腿被动相位自锁定与延迟数字反馈的步间攻角对比">
+      ${grid}
+      <rect x="${sx(2)-16}" y="${y0}" width="32" height="${y1-y0}" fill="rgba(180,85,33,.09)"/>
+      <text x="${sx(2)}" y="${y0+14}" text-anchor="middle" font-size="11" fill="#b45521">踩中台阶</text>
+      <polyline points="${dPts}" fill="none" stroke="#b45521" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <polyline points="${pPts}" fill="none" stroke="#35573f" stroke-width="2.8"/>
+      ${dots}
+      <line x1="365" y1="18" x2="391" y2="18" stroke="#35573f" stroke-width="2.8"/><text x="397" y="22" font-size="12" fill="#35573f">开环摆腿＋弹簧膝自稳</text>
+      <line x1="518" y1="18" x2="544" y2="18" stroke="#b45521" stroke-width="2.2" stroke-dasharray="5 3"/><text x="550" y="22" font-size="12" fill="#b45521">刚性延迟反馈</text>
+    </svg>`;
+
+    const pEnd=Math.abs(passive[9]-nominal).toFixed(2);
+    const dEnd=Math.abs(digital[9]-nominal).toFixed(2);
+    const digFail=rDig>=1.0;
+    out.textContent=`第 3 步遇到 ${dh.toFixed(1)} 厘米凸起后：弹簧刚度 ${k} N/m 的开环柔性腿借着提前触地带来的水平减速冲量自动对齐相位，第 10 步攻角残差收至 ${pEnd}°；而回路延迟 ${lat} 毫秒的刚性反馈${digFail?"因滞后纠正反相放大，步间摆幅发散至 "+dEnd+"°":"虽勉强收敛，第 10 步仍残留 "+dEnd+"° 振荡"}。`;
+  }
+
+  [kEl,dhEl,latEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("hop-reset").addEventListener("click",()=>{kEl.value=320;dhEl.value=2.5;latEl.value=28;render();});
+  render();
+})();</script>
+
+<p>没有传感器报信，开环正弦波凭什么能和地面贴合同步？奥秘藏在触地时机与前向冲量的几何耦合里。因为髋部正弦摆动一直在往回拉腿，假如某一步地面突然变高了，脚掌就会在摆动周期里偏早撞上地板；此时腿伸在身体偏前方，落地的切向角度更陡，弹簧压缩过程中产生的向后制动力比平时大一截，正好把前冲速度拖慢一点，下一拍腾空时间随之微调，重新锁回稳态相位点（前提是弹簧刚度与摆频落在匹配的稳定窗口内）。约翰·林罗斯（John Ringrose）早年设计的圆弧大脚独腿跳跃机，同样没用半点传感器反馈就跑出了这种物理吸引子——机械几何与重力场自己组成了一道看不见的相位锁相环。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>苍蝇不解除法：刻进复眼网格的变换</h2>
+<p>身体能替执行器省掉力控方程，能不能也替传感器省掉视觉方程？一提到视觉芯片，人们脑海里浮现的总是整整齐齐的矩形像素阵列——横平竖直、间距相等，仿佛只有先把外部世界不偏不倚地采样成均匀网格，后面的卷积核才好干活。可普费弗在综述里特意把法国生物控制论学者尼古拉·弗朗西斯基尼（Nicolas Franceschini）对家蝇复眼的解剖搬了出来：大自然在造眼睛这件事上，偏偏讨厌均匀网格。</p>
+<p>回到前面吉布森讲过的运动视差与光流。假设一只家蝇以恒定水平速度 v 在离地高度 D 的空中平飞，地面上某处花纹与飞行正前方的视线夹角记为 φ（正前方 φ ＝ 0°，正下方 φ ＝ 90°）。由最基础的三角几何就能算出，那块地面花纹扫过苍蝇眼睛的角速度 ω（即光流大小）并不是常数，而是随视角剧烈变化：</p>
+<div class="eq">ω(φ) ＝ (v ／ D) · sin²φ</div>
+<p>你看这个式子有多讨厌：在正下方（φ ＝ 90°）光流最大，等于 v／D；越往正前方看（φ 趋近 0°），sin²φ 迅速缩水，光流小得几乎测不出来。假如你给微型无人机装上一块像素间距 Δφ 处处相等的标准相机，想靠相邻像素捕捉到的运动时间差 Δt ＝ Δφ ／ ω 来判断离地高度 D 会不会撞地，你就必须在每一对像素后面都配上一套不同的 sin²φ 三角函数和除法校准电路。</p>
+<p>弗朗西斯基尼在显微镜下逐一测量家蝇复眼从前到侧的小眼（Ommatidia）光轴夹角，发现了一个精巧得令人屏息的几何排布：家蝇正前方的小眼挤得极密，越往侧面与下方，相邻小眼之间的光轴夹角 Δφ 拉得越开，而且拉开的幅度恰好与 sin²φ 成正比！我们把 Δφ(φ) ＝ c · sin²φ 代回相邻两个感光细胞先后被同一道地面边缘触发的时间差公式里心算一下：</p>
+<div class="eq">Δt(φ) ＝ Δφ(φ) ／ ω(φ) ＝ [c · sin²φ] ／ [(v ／ D) · sin²φ] ＝ c · (D ／ v)</div>
+<p>分子和分母里的 sin²φ 当场约得干干净净。不管地面花纹出现在前方二十度还是下方八十度，它在相邻两只小眼之间跳一格所花的时间 Δt 全都一模一样，只取决于离地高度与飞行速度之比 D／v。这意味着家蝇大脑里根本不需要存一张视角修正表，只要把完全相同的一套基础运动检测神经元原封不动地复制到整只复眼背后，一旦发现全局触发间隔 Δt 短于某个固定毫秒阈值，立刻拉起翅膀爬升，就能在贴地疾飞时稳稳保持安全高度。</p>
+
+<figure class="lab" id="lab-eye">
+<div class="controls" id="eye-mode">
+  <button type="button" data-eye="fly" class="on">家蝇非均匀复眼（Δφ ∝ sin²φ）</button>
+  <button type="button" data-eye="cam">均匀等距像素阵列（Δφ 恒定）</button>
+</div>
+<div class="opts">
+  <label>飞行速度 v（米/秒）<strong id="eye-v-val">2.0</strong><input id="eye-v" aria-label="飞行速度" type="range" min="0.8" max="4.0" step="0.2" value="2.0"></label>
+  <label>离地高度 D（米）<strong id="eye-d-val">0.50</strong><input id="eye-d" aria-label="离地高度" type="range" min="0.20" max="1.20" step="0.05" value="0.50"></label>
+</div>
+<div class="vis" id="eye-vis"></div>
+<output id="eye-out" aria-live="polite"></output>
+<button type="button" class="reset" id="eye-reset">还原</button>
+<figcaption>图 5　左侧为贴地平飞时的视线扇面，右侧为不同俯角 φ 处相邻感光单元的触发时间差 Δt。切换上方排布方式，观察几何间距如何直接消掉 sin²φ 非线性。</figcaption>
+</figure>
+<script>(()=>{
+  let mode="fly";
+  const vEl=document.getElementById("eye-v"),dEl=document.getElementById("eye-d");
+  const vV=document.getElementById("eye-v-val"),dV=document.getElementById("eye-d-val");
+  const vis=document.getElementById("eye-vis"),out=document.getElementById("eye-out");
+  const btns=[...document.querySelectorAll("#eye-mode button")];
+
+  function render(){
+    const v=+vEl.value,D=+dEl.value;
+    vV.textContent=v.toFixed(1);dV.textContent=D.toFixed(2);
+    const angles=[];
+    if(mode==="cam"){
+      for(let a=16;a<=88;a+=8) angles.push(a);
+    }else{
+      let a=16;
+      while(a<=89){
+        angles.push(a);
+        const s=Math.sin(a*Math.PI/180);
+        a+=Math.max(2.2,13.5*s*s);
+      }
+    }
+
+    const ex=82,ey=54,gy=184;
+    let rays="";
+    angles.forEach(a=>{
+      const rad=a*Math.PI/180;
+      const gx=ex+(gy-ey)/Math.tan(rad);
+      if(gx<305){
+        rays+=`<line x1="${ex}" y1="${ey}" x2="${gx.toFixed(1)}" y2="${gy}" stroke="#35573f" stroke-width="1.15" opacity=".62"/>`;
+        rays+=`<circle cx="${(ex+28*Math.cos(rad)).toFixed(1)}" cy="${(ey+28*Math.sin(rad)).toFixed(1)}" r="2.1" fill="#b45521"/>`;
+      }
+    });
+
+    const c0=0.075;
+    const pts=[];
+    for(let deg=20;deg<=88;deg+=4){
+      const rad=deg*Math.PI/180;
+      const s2=Math.sin(rad)**2;
+      const dt=(mode==="fly")?(c0*(D/v)*1000):((0.048/( (v/D)*s2 ))*1000);
+      pts.push([deg,Math.min(180,dt)]);
+    }
+
+    const x0=358,x1=622,y0=28,y1=184;
+    const sx=deg=>x0+((deg-20)/68)*(x1-x0);
+    const sy=ms=>y1-(ms/180)*(y1-y0);
+    const poly=pts.map(([d,m])=>`${sx(d).toFixed(1)},${sy(m).toFixed(1)}`).join(" ");
+
+    let grid="";
+    [0,45,90,135,180].forEach(ms=>{
+      const y=sy(ms).toFixed(1);
+      grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#ebe8df"/>`;
+      grid+=`<text x="${x0-6}" y="${+y+4}" text-anchor="end" font-size="11" fill="#6b7378">${ms}</text>`;
+    });
+    [20,40,60,80].forEach(deg=>{
+      grid+=`<text x="${sx(deg).toFixed(1)}" y="${y1+18}" text-anchor="middle" font-size="11" fill="#6b7378">${deg}°</text>`;
+    });
+
+    const flatMs=(c0*(D/v)*1000).toFixed(1);
+    const cam25=((0.048/((v/D)*(Math.sin(25*Math.PI/180)**2)))*1000).toFixed(1);
+    const cam85=((0.048/((v/D)*(Math.sin(85*Math.PI/180)**2)))*1000).toFixed(1);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 222" role="img" aria-label="复眼射线排布与各俯角相邻通道触发时间差曲线">
+      <rect x="14" y="14" width="298" height="196" rx="8" fill="#f6f8f5" stroke="#d8e0d9"/>
+      <line x1="24" y1="${gy}" x2="302" y2="${gy}" stroke="#8b7355" stroke-width="3"/>
+      <path d="M24 ${gy} L302 ${gy} L302 ${gy+14} L24 ${gy+14} Z" fill="#e6dccb"/>
+      <ellipse cx="${ex}" cy="${ey}" rx="16" ry="11" fill="#35573f"/>
+      <path d="M${ex+16} ${ey} L${ex+46} ${ey}" stroke="#b45521" stroke-width="2.2"/>
+      <text x="${ex+52}" y="${ey+4}" font-size="12" font-weight="600" fill="#b45521">v = ${v.toFixed(1)} m/s</text>
+      <path d="M${ex-22} ${ey} A28 28 0 0 1 ${ex+28} ${ey+2}" fill="none" stroke="none"/>
+      ${rays}
+      <line x1="42" y1="${ey}" x2="42" y2="${gy}" stroke="#6b7378" stroke-dasharray="4 3"/>
+      <text x="47" y="${(ey+gy)/2}" font-size="11.5" fill="#4f5b52">D=${D.toFixed(2)}m</text>
+
+      ${grid}
+      <text x="${(x0+x1)/2}" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#35573f">相邻感光单元触发间隔 Δt（毫秒）— 视线俯角 φ</text>
+      <polyline points="${poly}" fill="none" stroke="${mode==="fly"?"#35573f":"#b45521"}" stroke-width="3"/>
+    </svg>`;
+
+    if(mode==="fly"){
+      out.textContent=`采用家蝇前密侧疏的 sin²φ 排布时，从俯角 20° 到 88° 的相邻小眼触发间隔拉平为恒定的 ${flatMs} 毫秒，整只复眼共用同一套固定延迟神经元即可直接读出高速比 D/v。`;
+    }else{
+      out.textContent=`采用均匀像素间距时，同一高度与速度下俯角 85° 处触发间隔为 ${cam85} 毫秒，而前下方 25° 处暴涨至 ${cam25} 毫秒，下游处理器必须逐像素做三角除法校准才能还原真实高度。`;
+    }
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.eye;render();}));
+  [vEl,dEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("eye-reset").addEventListener("click",()=>{mode="fly";btns.forEach(x=>x.classList.toggle("on",x.dataset.eye==="fly"));vEl.value=2.0;dEl.value=0.50;render();});
+  render();
+})();</script>
+
+<p>原刊图 2B 展示的啮齿动物胡须阵列也是一曲异曲同工的物理预处理。老鼠脸颊两侧的胡须按从后往前、由粗长到细短的严格梯度排列，每一根角蛋白须毛都是根粗尖细的圆锥悬臂梁，固有共振频率各自对应一段不同的空间纹理波长。当老鼠贴着砖墙跑过时，粗糙表面的高频微凸起专门激起前排短须的共振，大尺度的凹槽专门拨动后排长须——整排毛囊机械感受器还没把信号送进三叉神经，胡须阵列本身就已经替大脑做完了一轮空间频率的机械傅里叶分解。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>蝾螈下水不必换脑子</h2>
+<p>看完单只手和单只眼，再把视野放大到全身协调：一只两栖动物从河滩爬进水里，四脚迈步突然变成全身蛇形游动，难道它脊髓里装了两套截然不同的运动控制程序，岸边装有一只湿度传感器负责切换档位吗？</p>
+<p>洛桑联邦理工学院的奥克·伊斯佩尔特（Auke Ijspeert）团队在二〇〇七年同期发表、并被普费弗选作原刊图 2A 头牌案例的机器蝾螈（Salamandra robotica），给出了一个优雅得多的回答。研究者顺着七鳃鳗向陆生四足动物演化的神经解剖线索，在机器蝾螈体内搭了一条由非线性耦合振荡器组成的脊髓中枢模式发生器（CPG）：躯干两侧排着一串节段振荡器，四条腿的髋部又接了四个本征频率偏低、饱和阈值也偏低的肢体振荡器。整套系统从“脑干”往下发出的控制指令极度吝啬——只有一个标量电压信号 d，相当于动物想跑多快的“油门踏板”。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 232" role="img" aria-label="机器蝾螈单标量驱动下的水陆步态自组织切换">
+  <rect x="20" y="20" width="292" height="192" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#22303a">低标量驱动 d ＜ d*（陆地对角缓行）</text>
+  <path d="M62 118 Q115 96 168 118 T272 118" fill="none" stroke="#35573f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="54" cy="118" r="10" fill="#35573f"/>
+  <line x1="104" y1="107" x2="90" y2="74" stroke="#b45521" stroke-width="4" stroke-linecap="round"/>
+  <line x1="104" y1="107" x2="118" y2="144" stroke="#b45521" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <line x1="214" y1="127" x2="228" y2="92" stroke="#b45521" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <line x1="214" y1="127" x2="198" y2="160" stroke="#b45521" stroke-width="4" stroke-linecap="round"/>
+  <text x="166" y="184" text-anchor="middle" font-size="12" fill="#4f5b52">四肢振荡器主导锁相 · 躯干呈驻波S形弯曲</text>
+  <text x="166" y="201" text-anchor="middle" font-size="11.5" fill="#777f78">地面摩擦支撑足端，协同跨大步幅</text>
+
+  <rect x="338" y="20" width="292" height="192" rx="10" fill="#edf4f3" stroke="#35573f" stroke-width="1.4"/>
+  <text x="484" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#35573f">高标量驱动 d ＞ d*（入水行波游动）</text>
+  <path d="M376 116 C404 86, 430 146, 458 116 C486 86, 512 146, 540 116 C566 88, 588 140, 608 118" fill="none" stroke="#35573f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="368" cy="116" r="10" fill="#35573f"/>
+  <line x1="414" y1="108" x2="394" y2="114" stroke="#6c8776" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="518" y1="126" x2="498" y2="130" stroke="#6c8776" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M402 74 L584 74" stroke="#b45521" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <polygon points="584,74 575,69 575,79" fill="#b45521"/>
+  <text x="493" y="67" text-anchor="middle" font-size="11.5" fill="#b45521">头→尾恒定相差行波推进</text>
+  <text x="484" y="184" text-anchor="middle" font-size="12" fill="#35573f">肢体振荡器饱和静默 · 四肢贴身收拢减阻</text>
+  <text x="484" y="201" text-anchor="middle" font-size="11.5" fill="#52665a">水体粘性阻力与柔韧脊柱共同塑出推进波形</text>
+</svg></div><figcaption>图 6　原刊图 2A 机器蝾螈的水陆步态切换机理。高层只调节单一标量驱动强度 d，耦合振荡器网络与水陆介质力学便自动涌现出截然不同的两种全身协调模式。</figcaption></figure>
+<p>当驱动信号 d 较低时，四个肢体振荡器处于活跃区，凭着较强的下行耦合把整条躯干锁成两端固定的驻波——左前腿与右后腿前迈时脊柱朝一侧弯成弓形，恰好拉长步幅，走出地道的陆生蝾螈对角步态；一旦机器爬进斜坡下的水池、操作者把同一个标量信号 d 推高越过临界阈值 d*，肢体振荡器因为跟不上高频节拍而自动进入饱和静默态，四条腿顺势贴回身体两侧减少水阻，原本被压制的躯干节段振荡器立刻接管全场，自头向尾传递固定相位差的行波，推着水流轻快游走。</p>
+<p>这里最值得玩味的一点在于：机器蝾螈在水里摆出的那条流畅波形，并不是电机死板执行某条预设正弦函数的产物，而是脊髓振荡节律、柔韧硅胶躯壳的弹性恢复力与周围水体的流体动力压差三方实时博弈出来的物理平衡态。高层大脑省掉了几十个自由度的关节协调规划，只握住一根“快慢旋钮”，剩下的模式切换全交给了低层动力学与环境介质自己去商量。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>动作怎样替眼睛整理房间</h2>
+<p>读到这里，你可能会形成一种印象：形态计算好像专门照顾机械腿和软手指，跟高层认知、机器学习没什么直接瓜葛。普费弗与伦加雷拉在原刊后半篇幅（特别是第 1091 页图 4）专门扭转了这个偏见——<strong>具身行动不仅在物理世界里省力气，它还在信息世界里替大脑“打扫房间”。</strong></p>
+<p>设想你把一台固定不动的广角摄像头架在桌角，录下整间屋子一天二十四小时的像素流，指望一个无监督学习模型自己从中领悟出“杯子是一个独立刚体”。对这个可怜的模型来说，输入空间是一片杂乱无章的汪洋大海：窗外树影晃动、走廊人影掠过、日光灯频闪、桌面反光，几百万个像素彼此纠缠，统计熵高得吓人。现在换一种做法，像几个月大的婴儿或者伦加雷拉与奥拉夫·斯波恩斯（Olaf Sporns）在二〇〇六年实验里搭的那台主动视觉机械臂一样：让带中央凹的相机盯着自己伸出去拨弄杯子的那只手，杯子被推往哪里，眼球就跟着转往哪里，手再顺势把杯子翻个面。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 235" role="img" aria-label="原刊图4重绘：无协调随机注视与主动感觉运动协调下的感觉信息结构对比">
+  <rect x="22" y="20" width="286" height="196" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#5c6468">被动或随机扫视（感觉与动作脱钩）</text>
+  <rect x="54" y="64" width="96" height="76" rx="6" fill="#e6e3da" stroke="#b9b4a8"/>
+  <circle cx="82" cy="112" r="11" fill="#b45521" opacity=".55"/>
+  <line x1="102" y1="68" x2="102" y2="136" stroke="#8c9296" stroke-dasharray="3 3"/>
+  <line x1="58" y1="102" x2="146" y2="102" stroke="#8c9296" stroke-dasharray="3 3"/>
+  <text x="214" y="84" text-anchor="middle" font-size="12" fill="#5c6468">全局像素熵：极高</text>
+  <rect x="168" y="92" width="92" height="10" rx="3" fill="#b45521" opacity=".75"/>
+  <text x="214" y="122" text-anchor="middle" font-size="12" fill="#5c6468">邻域互信息：稀疏弥散</text>
+  <rect x="168" y="130" width="28" height="10" rx="3" fill="#8c9296"/>
+  <text x="165" y="172" text-anchor="middle" font-size="12" fill="#5c6468">目标在视野里忽隐忽现，背景杂波淹没前景</text>
+  <text x="165" y="192" text-anchor="middle" font-size="12" fill="#7a8185">下游网络需耗费海量样本硬背伪相关</text>
+
+  <rect x="342" y="20" width="286" height="196" rx="10" fill="#eef3ef" stroke="#35573f" stroke-width="1.5"/>
+  <text x="485" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#35573f">主动感觉运动协调（手眼闭环锁定）</text>
+  <rect x="374" y="64" width="96" height="76" rx="6" fill="#fff" stroke="#35573f"/>
+  <circle cx="422" cy="102" r="14" fill="#b45521"/>
+  <circle cx="422" cy="102" r="24" fill="none" stroke="#35573f" stroke-dasharray="4 3"/>
+  <line x1="422" y1="68" x2="422" y2="136" stroke="#35573f" opacity=".4"/>
+  <line x1="378" y1="102" x2="466" y2="102" stroke="#35573f" opacity=".4"/>
+  <text x="536" y="84" text-anchor="middle" font-size="12" fill="#35573f">有效条件熵：显著压缩</text>
+  <rect x="490" y="92" width="42" height="10" rx="3" fill="#35573f"/>
+  <text x="536" y="122" text-anchor="middle" font-size="12" fill="#35573f">中心区互信息：高度富集</text>
+  <rect x="490" y="130" width="88" height="10" rx="3" fill="#35573f"/>
+  <text x="485" y="172" text-anchor="middle" font-size="12" fill="#35573f">杯子始终锚定中央凹，前景与乱背景自然剥离</text>
+  <text x="485" y="192" text-anchor="middle" font-size="12" fill="#4f6355">跨模态时间相关性涌现，简单赫布法则即可收敛</text>
+</svg></div><figcaption>图 7　按原刊第 1091 页图 4（伦加雷拉与斯波恩斯实验）核心结论绘制。协调的身体动作在图像进入大脑皮层之前，就已经替学习算法完成了前景锚定与统计降维。</figcaption></figure>
+<p>伦加雷拉团队用香农熵、互信息与整合度把这两种状态下的原始视觉—本体感觉数据流逐帧算了一遍，拿到了非常硬核的定量证据：一旦手眼进入闭环协调，视野中央凹区域的像素条件熵大幅跳水，而相邻通道之间以及视觉与关节角之间的互信息成倍跃升。道理其实一点也不玄妙——当你注视着自己拨动的物体时，被操作对象的尺度、亮度与轮廓始终稳稳停在高分辨率中心区，而无关的墙壁与路人则在周边视野里被运动模糊自然抹平；更要紧的是，手指触碰的瞬间恰好对应视觉速度突变的瞬间，这种精确到毫秒级的跨模态同步关联，纯粹是“你自己动手去推它”在物理世界里制造出来的。</p>
+<p>把这一发现和前一篇奥里根与诺伊的感觉运动理论放在一处对照，脉络就完全打通了：被动看一万小时互联网录像的离线模型，必须靠几亿参数去茫茫背景里硬筛因果不变量；而一个会转头、会伸手拨弄物体的具身智能体，靠着最基础的注视与抓握动作，先把投射到视网膜上的原始数据清洗成了低维、干净、因果对齐的好样本。这种借由物理接触在数据源头生成统计规律的本领，正是论文标题里“信息自组织”（Information Self-Structuring）的真意。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>给身体算了多少立一本定量账</h2>
+<p>综述发表之初，不少严谨的控制学者曾提出过一个尖锐批评：“你们举的软手、机器狗、苍蝇眼睛个个都很巧妙，可‘形态计算’到底能不能写成一个数学定理或可测量的指标？一具身体究竟算了五比特还是五十比特，总不能全凭嘴上夸吧？”</p>
+<p>这个追问直接催生了二〇〇七年之后两条非常漂亮的理论支脉。第一条支脉由赫尔穆特·豪泽（Helmut Hauser）、沃尔夫冈·马斯（Wolfgang Maass）与普费弗本人在二〇一一年前后打通，叫作“物理水塘计算”（Physical Reservoir Computing）。想象你往一池平静的水里扔一颗石子，水面上激起的层层涟漪其实是一组包含不同频率、不同相位延迟与非线性交叉项的高维时空基函数；只要你在水面不同位置摆几个浮标，拿一组最简单的线性权重把浮标高度加权求和，就能拟合出极其复杂的非线性滤波器甚至极限环发生器。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 220" role="img" aria-label="非线性质量弹簧身体作为物理水塘计算器的原理示意">
+  <rect x="22" y="76" width="110" height="68" rx="8" fill="#eef3ef" stroke="#35573f" stroke-width="1.8"/>
+  <text x="77" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#35573f">一维粗糙输入</text>
+  <text x="77" y="126" text-anchor="middle" font-size="12" fill="#4f5b52">u(t) 阶跃 / 脉冲</text>
+
+  <rect x="176" y="24" width="268" height="172" rx="12" fill="#fdf6ea" stroke="#b45521" stroke-width="2"/>
+  <text x="310" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45521">非线性柔顺身体（质量—阻尼—软弹簧网）</text>
+  <line x1="218" y1="88" x2="296" y2="74" stroke="#b45521" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="218" y1="88" x2="282" y2="144" stroke="#b45521" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="296" y1="74" x2="386" y2="96" stroke="#b45521" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="282" y1="144" x2="386" y2="96" stroke="#b45521" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="296" y1="74" x2="366" y2="154" stroke="#b45521" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="282" y1="144" x2="366" y2="154" stroke="#b45521" stroke-width="2" stroke-dasharray="4 2"/>
+  <circle cx="218" cy="88" r="10" fill="#35573f"/><circle cx="296" cy="74" r="12" fill="#35573f"/>
+  <circle cx="282" cy="144" r="11" fill="#35573f"/><circle cx="386" cy="96" r="13" fill="#35573f"/>
+  <circle cx="366" cy="154" r="9" fill="#35573f"/>
+  <text x="310" y="182" text-anchor="middle" font-size="11.5" fill="#705a49">非线性刚度 ＋ 渐消记忆 → 高维时空形变模态 x₁(t)…xₙ(t)</text>
+
+  <rect x="490" y="64" width="138" height="92" rx="8" fill="#eef3ef" stroke="#35573f" stroke-width="1.8"/>
+  <text x="559" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#35573f">极简线性读出</text>
+  <text x="559" y="114" text-anchor="middle" font-size="12.5" fill="#22303a">y(t) ＝ ∑ wᵢ xᵢ(t)</text>
+  <text x="559" y="136" text-anchor="middle" font-size="11.5" fill="#52665a">仅训练末端一组权重 wᵢ</text>
+
+  <line x1="132" y1="110" x2="174" y2="110" stroke="#35573f" stroke-width="2.2"/>
+  <line x1="444" y1="92" x2="488" y2="92" stroke="#35573f" stroke-width="1.6"/>
+  <line x1="444" y1="110" x2="488" y2="110" stroke="#35573f" stroke-width="1.6"/>
+  <line x1="444" y1="128" x2="488" y2="128" stroke="#35573f" stroke-width="1.6"/>
+</svg></div><figcaption>图 8　豪泽与普费弗提出的物理水塘计算框架。复杂的非线性微分动力学由软体网格的弹性与阻尼承担，控制器只需学习最后一层静态线性加权即可生成稳定步态或状态估计。</figcaption></figure>
+<p>豪泽用严格的函数逼近定理证明：一具由许多非线性达芬弹簧（拉得越长刚度越硬的普通生物软组织特性）与阻尼质量块组成的柔性身体，只要具备“渐消记忆”（过去的冲撞余波会持续一小段时间再慢慢平息）和足够的模态多样性，它本身就是一座现成的物理水塘计算器。比如章鱼那条软绵绵的硅胶触手在水里摆动时，基座电机哪怕只给一个粗陋的方波，沿着触手分布的十几个应变片读出的弯曲波形就已经包含了丰富的滞后与倍频成分；大脑一丁点递归神经网络都不用跑，只拿一个静态线性回归矩阵把应变片读数乘一下再反馈回去，就能稳稳维持复杂的周期游动曲线。倘若把触手换成一根笔直的刚性铁棒，所有质量点同进同退、退化成单一线性模态，这口“物理水塘”瞬间干涸，控制器就不得不自己去跑一整套庞大的非线性微分方程了。</p>
+<p>第二条支脉则从信息论直接给身体记功。克扬·加齐-扎赫迪（Keyan Ghazi-Zahedi）与尼哈特·艾（Nihat Ay）把世界与身体的下一刻状态记作 W'，把当前身体与环境状态记作 W，把控制器显式发出的动作指令记作 A，然后用条件互信息 I(W' ; W | A) 去度量：在扣除了控制器动作 A 所能解释的那部分变化之后，下一刻的良性演化还有多少信息量是纯粹由当前身体与环境的物理耦合 W 直接决定的。在麦克吉尔的纯被动步行机上，控制器压根不发指令（A 为常数），整步演化百分之百记在身体的账上；而在高增益锁死轨迹的刚性机械臂上，电机硬生生碾平了一切顺应特性，下一刻去哪儿全凭指令 A 说了算，身体的形态计算得分便跌近于零。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>软夹爪省了什么，又藏起什么代价</h2>
+<p>把形态计算的功劳算清楚之后，千万别掉进另一个极端——以为只要把机器人全身都换成软硅胶、砍掉所有电机和传感器，具身智能的难题就能迎刃而解。工程世界里从来没有白吃的午餐，<strong>软夹爪与欠驱动身体每替你省掉一笔感知和计算开销，都在暗地里拿另一项硬指标做了抵押。</strong></p>
+<p>我们不妨拿今天工业分拣线上最常见的软体气动夹爪（或第三节的单肌腱欠驱动软手）做一次冷峻的盘点。它省掉的东西实实在在：抓苹果、抓面包、抓散乱快递袋时，不用激光雷达扫高精度三维网格，不用算指尖法向力平衡，也不怕视觉定位偏了一厘米把货品戳烂。可一旦任务从“把东西抓起来扔进筐里”升级成“捏住一颗 M3 螺母旋进螺杆”或者“拿钥匙对准零点二毫米余量的锁孔插进去”，软夹爪藏起来的四笔代价就会立刻找上门来：</p>
+<p>第一笔代价叫欠驱动不可观测（状态不可逆）。一根肌腱牵着三个指节，电机编码器只知道绳子往回抽了二十二毫米，却根本分不清此刻究竟是“近节弯了六十度、指尖伸直抓着一根细杆”，还是“三节各弯二十度抱住了一只苹果”。因为自由度比驱动器多，从电机角度反推手指姿态的方程是欠定的。如果你想知道手里抓的到底是什么形状、有没有歪斜，就得在硅胶里埋设柔性液态金属或电容应变传感器；可高分子弹性体天生带有粘弹性蠕变与迟滞——同样弯三十度，快弯和慢弯、早上第一回弯和下午第一千回弯，电阻读数都能飘出一大截，标定起来往往比标定刚性编码器还让人头疼。</p>
+<p>第二笔代价叫手内精巧重定位能力的丧失。人手之所以厉害，在于既能在抓苹果时放松成顺应果皮的软兜，又能在捏绣花针或拧瓶盖时靠拮抗肌群瞬间绷紧，在特定方向上亮出极高的刚度（回想霍根那篇讲阻抗各向异性的文章）。纯被动软夹爪擅长“包络抓取”（Power Grasp），却很难在掌心里把一枚硬币翻个面，也没法在横向顶住切削阻力的同时只在轴向微微进给。</p>
+<figure><div class="wrap"><table>
+  <tr><td>身体构型方案</td><td>省掉的感知与计算</td><td>牺牲或恶化的能力</td><td>最对口的任务生态位</td></tr>
+  <tr><td>刚性全驱动多指手（每关节独立电机＋编码器）</td><td>几乎不省；依赖精确接触建模与高频力控</td><td>碰撞容错窄、硬件昂贵沉重、易震颤碎物</td><td>精密装配、拧螺母、拨开关等手内微操作</td></tr>
+  <tr><td>纯软体／单腱欠驱动夹爪（硅胶腔体或差速肌腱）</td><td>免去三维曲面重建、接触点规划与防撞力控</td><td>姿态不可逆观测、难做手内重定位、带宽仅数赫兹</td><td>果蔬采摘、电商异形杂货抓取、人机安全共处</td></tr>
+  <tr><td>刚柔耦合／变刚度构型（刚性骨架＋软指垫＋可控阻抗）</td><td>软垫吸收首波十毫秒冲击，骨架保留几何可测性</td><td>机构设计与协同标定复杂度上升</td><td>既要快速抗冲击又要精准对位的通用具身操作</td></tr>
+</table></div><figcaption>图 9　三种手部形态在计算卸载与控制精度之间的得失权衡。身体越软越欠驱动，容错包络越轻松，但状态可观性与定向高刚度操作能力也随之退让。</figcaption></figure>
+<p>第三笔与第四笔代价则是响应带宽上限与材料疲劳寿命。弹性体靠大形变蓄能与粘滞耗散稳住冲击，反过来也意味着它像一只低通滤波器，把你主动发出的高频微调指令一并吞掉了——气动软指每秒开合两三次就接近极限，远不及刚性连杆每秒几十次的敏捷度；再加上硅胶在反复拉伸几万次后容易出现微裂纹、漏气与刚度衰减，这正是为什么今天真正走向实用化的灵巧手与双足机器人，大多不走“纯软”或“纯刚”的极端，而是走上了图 9 第三行那条刚柔耦合的折中路线：用金属或碳纤骨架保住关节几何的可观测性与大负载传力通道，再在准直驱低阻抗电机与末端三毫米厚的非线性软垫之间，精细调配每一毫秒的柔顺分工。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>当深度强化学习遇上身体共同设计</h2>
+<p>二〇〇七年普费弗写下这篇综述时，深度学习的浪潮还没有席卷机器人界；那时候设计身体靠的是机械工程师的直觉与生物解剖图谱。站在二十年后的今天回头看，当大模型与深度强化学习已经能把几千台虚拟机器人在显卡里并行训练几十亿步时，“形态计算”是不是已经过时了，靠大力出奇迹的神经网络直接硬控一副随便拼出来的身体行不行？</p>
+<p>恰恰相反，最近几年做仿真到真机迁移（Sim-to-Real）的一线工程师，几乎人人都重新撞上了普费弗当年画出的那堵墙。在仿真器里，时间步长可以切到千分之一秒，接触力可以算得干净利落；可一旦把策略搬到真机上，二十毫秒的视觉推理延迟加上高减速比关节的反射惯量，照样会让机器人在脚跟落地或指尖碰桌的那一刻撞得七荤八素。为什么近几年四足和双足人形机器人的实机强化学习突然突飞猛进？一半功劳固然属于训练算法，另一半常被外行忽略的功劳，恰恰是硬件全面换成了低减速比准直驱电机配轻质弹性连杆与橡胶足垫——身体先用物理柔顺性扛住了仿真器最算不准的那十毫秒高频碰撞，神经网络策略才能从容地在五十赫兹的慢节拍上专心管好落足点与重心平衡。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 218" role="img" aria-label="形态参数与控制策略的双层共同演化闭环">
+  <rect x="34" y="42" width="246" height="134" rx="11" fill="#fdf6ea" stroke="#b45521" stroke-width="2"/>
+  <text x="157" y="72" text-anchor="middle" font-size="14.5" font-weight="700" fill="#b45521">外层：身体形态演化 φ</text>
+  <text x="157" y="98" text-anchor="middle" font-size="12.5" fill="#5a4535">连杆长比例 · 肌腱力臂 rᵢ</text>
+  <text x="157" y="120" text-anchor="middle" font-size="12.5" fill="#5a4535">被动弹簧刚度 k · 传感器倾角</text>
+  <text x="157" y="148" text-anchor="middle" font-size="11.5" fill="#7c6350">改动两厘米力臂，重塑动力学吸引盆</text>
+
+  <rect x="370" y="42" width="246" height="134" rx="11" fill="#eef3ef" stroke="#35573f" stroke-width="2"/>
+  <text x="493" y="72" text-anchor="middle" font-size="14.5" font-weight="700" fill="#35573f">内层：闭环控制学习 πθ</text>
+  <text x="493" y="98" text-anchor="middle" font-size="12.5" fill="#3e5144">在给定身体 φ 下做强化学习</text>
+  <text x="493" y="120" text-anchor="middle" font-size="12.5" fill="#3e5144">仅在形态兜不住的分岔处出力</text>
+  <text x="493" y="148" text-anchor="middle" font-size="11.5" fill="#576a5c">回传任务得分、能耗与控制力矩方差</text>
+
+  <path d="M280 84 L368 84" stroke="#b45521" stroke-width="2.4"/>
+  <polygon points="368,84 358,79 358,89" fill="#b45521"/>
+  <text x="325" y="74" text-anchor="middle" font-size="11.5" fill="#b45521">实例化物理躯体</text>
+
+  <path d="M370 134 L282 134" stroke="#35573f" stroke-width="2.4"/>
+  <polygon points="282,134 292,129 292,139" fill="#35573f"/>
+  <text x="325" y="153" text-anchor="middle" font-size="11.5" fill="#35573f">物理梯度 / 进化适应度</text>
+</svg></div><figcaption>图 10　现代具身智能的形态—控制共同设计（Co-design）。不再把机械结构当成不可更改的常量，而是让几何刚度参数 φ 与策略网络权重 θ 在同一任务目标下联合寻优。</figcaption></figure>
+<p>更进一步，当年卡尔·西姆斯（Karl Sims）在虚拟方块生物上埋下的“形态与大脑共同进化”种子，今天正借着可微物理仿真器变成实打实的工程工具（Co-design）。在图 10 这样的双层优化里，连杆长度、被动扭簧刚度、指垫曲率不再是机械组画死之后扔给算法组将就的既成事实，而是和策略网络权重放在同一个损失函数底下联合求导。大量实验反复印证了普费弗当年的预言：很多让几百万参数的策略网络苦苦学不稳、或者耗电量居高不下的步态与抓取难题，只要把跟腱弹簧的挂载点挪动八毫米、把足底圆弧半径放大一成，策略网络哪怕砍掉四分之三的隐层神经元，也能跑得既稳又省电。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>第二卷收束：脑、身、境的分工图</h2>
+<p>这篇二〇〇七年的《科学》综述，正好替我们整整十篇的第二卷《身体如何参与计算》画上了一枚圆融的句号。现在把这十篇横跨半个世纪的论文摊在同一张书桌上，你会惊讶地发现，它们从头到尾其实只在联手回答同一个大问题：<strong>面对嘈杂、延迟、充满碰撞的真实物理世界，一个有限带宽的大脑究竟该把哪些活儿外包给身体和环境，又该把宝贵的神经算力留给哪一寸刀刃？</strong></p>
+<p>顺着这十章走过来的路，我们可以把答案清清楚楚地收拢成三道拱门：</p>
+<p>第一道拱门在感觉入口。莱特文笔下的青蛙视网膜告诉我们，外周感受器从不照单全收地搬运像素，在信号进脑之前就已经筛出了“飞虫”与“暗影”；吉布森指出观察者只要自己迈步向前，漫天光流场的扩张中心当场就指明了去路，无需先在脑子里建一座三维模型；弗朗西斯基尼的家蝇复眼用前密侧疏的小眼几何直接约掉了三角除法；奥里根、诺伊与伦加雷拉则进一步证明，主动转头和伸手拨弄本身就在清洗数据的统计结构，掌握“怎么动会引起感觉怎么变”，才是看见与理解的根基。</p>
+<p>第二道拱门在力学躯体。麦克吉尔砍掉全部电机与芯片，证明光靠缓坡重力、摆腿惯量与圆弧脚底就能走出渐近稳定的双足步态极限环；雷伯特拿一条空气弹簧腿把跳跃拆成弹跳高度、前冲落足点与姿态三个互不打架的简明回路；霍根告诉我们接触操作绝不能死磕位置轨迹，而要把机械手调成一副方向各异的弹簧阻尼器；普费弗则把这些洞见全面贯通到软体材料、欠驱动肌腱、零延迟预反射与两栖耦合振荡器上，立下了“物理动力学本身就是计算资源”的总纲。</p>
+<p>第三道拱门在大脑出手的分寸。既然身体和外周已经包办了八成顺水推舟的活儿，中枢控制器该干什么？布鲁克斯的行为分层架构说，别搞包揽一切的中央独裁规划，让贴近传感器的低层避障回路随时保命，高层只做慢节拍的目标抑制与引导；沃尔珀特的内部模型说，因为感觉反馈永远慢半拍，大脑必须备一份轻量级的前向预测模型，在闭环信号赶到之前先拿运动指令副本稳住估计；托多罗夫与乔丹的最小干预原理则给出了最克制的收尾——哪怕检出了动作偏差，只要它落在了不影响任务成败的冗余流形上，最优的策略就是忍住别管，只在真正危及目标的那一维关键方向上精准发力。带着这三道拱门沉淀下来的直觉，下一卷我们再去读强化学习、模仿学习与世界模型时，你就再也不会把机器人策略当成悬在真空里的纯数学函数了。</p>
+
+<details><summary>软体欠驱动夹爪既然能免去三维点云和精细力控直接抓起草莓，它付出了哪两项最核心的工程代价？</summary><p>一是欠驱动导致的状态不可观测（仅凭单一肌腱行程无法反推出手指的确切几何姿态与所抓物体形状，而柔性应变传感器又受粘弹性迟滞与蠕变困扰）；二是丧失了手内精巧重定位与定向高刚度能力，能稳稳包络抓取，却难以完成拧螺母、插窄锁孔等需要各向异性高刚度的微操作，同时响应带宽也被材料阻尼限制在数赫兹以内。</p></details>
+<details><summary>家蝇复眼为什么能不靠除法与三角函数电路，直接用同一套运动检测神经元测出离地高度与速度之比？</summary><p>平飞时地面特征扫过视线的光流角速度为 ω(φ) ＝ (v/D)·sin²φ，随俯角 φ 剧烈变化。家蝇复眼在生长时将相邻小眼的光轴夹角排布成前密侧疏的 Δφ(φ) ∝ sin²φ，使得图像扫过相邻小眼的触发时间差 Δt ＝ Δφ/ω 中的 sin²φ 项在物理几何层面直接约消，化为与视角无关的常数 c·(D/v)。</p></details>
+<details><summary>美洲大蠊高速越障或 Puppy 机器狗开环跑动时，为什么能在神经反馈根本来不及赶到的前十毫秒内稳住步伐？</summary><p>依靠零延迟的机械“预反射”与相位自锁定动力学。肌肉肌腱与倾斜柔性铰链在碰撞瞬间无需等待神经脉冲即可顺势折弯吸能；而在开环正弦摆腿配弹簧膝的构型中，地面偏高导致提前触地会自然增大腿的落地倾角与水平制动冲量，自动拖慢该步节奏，将步态相位拉回稳定吸引域。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1126/science.1145803" target="_blank" rel="noopener">Self-Organization, Embodiment, and Biologically Inspired Robotics</a>　Rolf Pfeifer · Max Lungarella · Fumiya Iida · Science, Vol. 318, No. 5853, pp. 1088–1093 · 16 November 2007</p>
+<p>对照原刊细读时，建议先看第 1088 页图 1 给出的信息流与物理力流双环耦合总图；第 1089–1090 页结合图 2 五台代表性仿生样机（机器蝾螈 Salamandra robotica、啮齿动物胡须阵列、气动柔顺六足机 Sprawlita、平地被动双足机与微型扑翼机）逐一剖析了材料柔顺性与传感器形态；第 1091 页图 3 与图 4 则分别展示了欠驱动跳跃/奔跑的自稳定吸引子以及主动手眼协调下的感觉信息自组织实验。</p>
+<p>若想继续深挖形态计算的数学化与工程落地，可延伸阅读普费弗与邦加德合著的专著 <em>How the Body Shapes the Way We Think</em>（MIT Press, 2007），豪泽等（2011）将柔性质量弹簧网形式化为物理水塘计算器的论文，以及伊斯佩尔特（2007）同刊发表的机器蝾螈水陆步态详文与多勒、豪（2010）关于聚合物欠驱动顺应手的设计分析。</p>
+<p class="note">文中的单腱三节包络压强、弹簧膝步间攻角收敛及复眼触发间隔算例均为便于直观观察与心算而设，原刊各实验样机机制与信息自组织结论均按原文及所引文献据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

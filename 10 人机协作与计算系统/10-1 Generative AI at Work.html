@@ -1,0 +1,501 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10-1 · 给五千名员工配大语言模型，为什么受益最多的是新手？ · Generative AI at Work</title><style>
+:root{--c:#34485e;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="48" y1="214" x2="276" y2="214" opacity=".6"/>
+    <rect x="64" y="168" width="26" height="46" rx="3" fill="rgba(243,239,228,.16)"/>
+    <rect x="64" y="106" width="26" height="62" rx="3" fill="rgba(255,228,175,.32)" stroke="#ffe4af"/>
+    <rect x="108" y="150" width="26" height="64" rx="3" fill="rgba(243,239,228,.16)"/>
+    <rect x="108" y="110" width="26" height="40" rx="3" fill="rgba(255,228,175,.25)" stroke="#ffe4af"/>
+    <rect x="152" y="132" width="26" height="82" rx="3" fill="rgba(243,239,228,.16)"/>
+    <rect x="152" y="108" width="26" height="24" rx="3" fill="rgba(255,228,175,.2)" stroke="#ffe4af"/>
+    <rect x="196" y="112" width="26" height="102" rx="3" fill="rgba(243,239,228,.16)"/>
+    <rect x="196" y="102" width="26" height="10" rx="2" fill="rgba(255,228,175,.18)" stroke="#ffe4af"/>
+    <rect x="240" y="92" width="26" height="122" rx="3" fill="rgba(243,239,228,.22)"/>
+    <path d="M77 96 Q156 82 253 84" stroke="#ffe4af" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <text x="77" y="232" text-anchor="middle" font-size="11" fill="#ffe4af" stroke="none">新手</text>
+    <text x="253" y="232" text-anchor="middle" font-size="11" fill="#f3efe4" stroke="none">老手</text>
+  </g>
+</svg>
+<span class="kicker">10-1　人机协作与计算系统</span>
+<h1>给五千名员工配大语言模型，<br>为什么受益最多的是新手？</h1>
+<p>过去四十年里，每一轮电脑与工业软件普及几乎都在拉大顶尖熟手与普通新手的差距；可当一家企业软件公司把生成式对话助手分批接入五千一百七十二名技术客服的工位时，账面却倒了过来——顶尖老手几乎原地踏步，入职两个月的新人却一跃追上了干满半年的熟手。更妙的是服务器意外宕机的那几个小时：拐杖突然抽走了，新手刚涨上去的本事还在不在？</p>
+<small><a href="https://doi.org/10.1093/qje/qjae044" target="_blank" rel="noopener">Generative AI at Work ↗</a><br>Erik Brynjolfsson · Danielle Li · Lindsey R. Raymond · The Quarterly Journal of Economics 140 (2), 889–942 · May 2025</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>波兰尼悖论与四十年铁律的反转</a>
+<a href="#s1"><span>二</span>五千张真实工位上的分批准实验</a>
+<a href="#s2"><span>三</span>三成四对零：谁在坐火箭，谁在交税</a>
+<a href="#s3"><span>四</span>拐杖还是教练：服务器宕机露出的真相</a>
+<a href="#s4"><span>五</span>设计双阶段撤除实验：怎样测真学会</a>
+<a href="#s5"><span>六</span>少挨骂、少找主管、少辞职的情绪账</a>
+<a href="#s6"><span>七</span>参差技术边界与自动驾驶走神陷阱</a>
+<a href="#s7"><span>八</span>新手靠老手语料长大，下代老手哪儿来</a>
+<a href="#s8"><span>九</span>从泰勒秒表到隐性知识副驾驶</a>
+<a href="#s9"><span>十</span>读论文时，哪几步苦功夫不该外包</a>
+<a href="#s10"><span>十一</span>第十卷开篇路标：人机系统的总图纸</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>波兰尼悖论与四十年铁律的反转</h2>
+<p>如果你去翻二十世纪八十年代到二〇二〇年之间的劳动经济学教科书，几乎每一本都会讲同一条铁律：信息技术与自动化软件越普及，高技能精英与普通熟练工之间的生产力鸿沟就拉得越宽。经济学家给这条规律起名叫“技能偏向型技术进步”（Skill-Biased Technological Change）。道理并不难懂：早年的数据库、电子表格与企业资源规划软件，全都是按照程序员事先写死的显式逻辑规则运转的——但凡能写成“如果……那么……”标准流程的常规记账、抄表、分拣工作，全被计算机低成本接管了；而那些需要揣摩客户弦外之音、权衡模糊异常的活儿，计算机一筹莫展，反倒替站在金字塔尖的分析师、主治医师和资深工程师放大了杠杆。</p>
+<p>为什么传统软件替不了新手去学老师傅的手艺？科学哲学家迈克尔·波兰尼（Michael Polanyi）早在一九六六年就点破了症结，后来被经济学家大卫·奥托（David Autor）称作“波兰尼悖论”：<strong>我们懂得的，远比我们能用嘴巴讲清楚的要多得多。</strong>一位在软件公司干了五年的王牌技术支持专家，一眼扫过客户发来的三行报错描述和暴躁语气，脑子里十秒钟就能判断出“他八成是跨州发薪时把税率表年份勾错了，而且现在正赶着发工资火冒三丈，得先安抚一句再让他点第三页折叠菜单”。可你要是请这位老师傅坐下来，把脑子里这套本事写成一本五百页的《新手培训规则手册》，他憋上一星期也写不出十条有用的死规矩——那些分寸感全泡在成千上万次实战攒下的“隐性知识”（Tacit Knowledge）里。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 218" role="img" aria-label="传统规则软件与生成式大模型在隐性知识传递方向上的对比">
+  <rect x="20" y="18" width="290" height="182" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#525c65">传统规则软件时代（1980s–2010s）</text>
+  <rect x="44" y="64" width="110" height="42" rx="6" fill="#fff" stroke="#7c8790"/><text x="99" y="89" text-anchor="middle" font-size="12" fill="#22303a">人类显式写规则</text>
+  <rect x="182" y="64" width="106" height="42" rx="6" fill="#eae8e1" stroke="#7c8790"/><text x="235" y="89" text-anchor="middle" font-size="12" fill="#22303a">自动化常规岗</text>
+  <line x1="154" y1="85" x2="182" y2="85" stroke="#525c65" stroke-width="2"/>
+  <text x="165" y="134" text-anchor="middle" font-size="12" fill="#525c65">波兰尼高墙：老师傅说不清隐性直觉，</text>
+  <text x="165" y="154" text-anchor="middle" font-size="12" fill="#525c65">无法编成 if-else 教给新人</text>
+  <text x="165" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5b3e">结果：熟手与新手差距持续拉大</text>
+
+  <rect x="338" y="18" width="292" height="182" rx="9" fill="#edf2f6" stroke="#34485e" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#34485e">生成式大模型协作（原刊核心机制）</text>
+  <rect x="358" y="62" width="82" height="46" rx="6" fill="#fff" stroke="#34485e"/><text x="399" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#34485e">顶尖老手</text><text x="399" y="99" text-anchor="middle" font-size="10.5" fill="#5a6875">实战历史记录</text>
+  <rect x="454" y="62" width="70" height="46" rx="6" fill="#34485e"/><text x="489" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">模型蒸馏</text>
+  <rect x="538" y="62" width="74" height="46" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/><text x="575" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">一线新手</text><text x="575" y="99" text-anchor="middle" font-size="10.5" fill="#854e25">实时侧栏提示</text>
+  <line x1="440" y1="85" x2="454" y2="85" stroke="#34485e" stroke-width="2"/>
+  <line x1="524" y1="85" x2="538" y2="85" stroke="#b45521" stroke-width="2"/>
+  <text x="484" y="134" text-anchor="middle" font-size="12" fill="#34485e">绕开人工写规则：直接从高绩效历史对话中</text>
+  <text x="484" y="154" text-anchor="middle" font-size="12" fill="#34485e">统计提炼排障路径与安抚措辞，实时喂给新人</text>
+  <text x="484" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">结果：底层新手暴涨 +34%，能力方差显著收敛</text>
+</svg></div><figcaption>图 1　生成式人工智能为何逆转了四十年来的技能分化趋势。模型充当了隐性经验的“非显式蒸馏管道”，把原本锁在顶尖员工头脑里的实战分寸批量搬到了新手屏幕旁。</figcaption></figure>
+<p>生成式大语言模型恰恰绕过了波兰尼这堵墙（图 1）。它根本不要求老师傅开口总结规则，而是直接把公司过去几年里几百万通已经圆满解决的真实排障对话喂进语言模型，还特意给那些解决问题快、客户好评高的金牌老手记录赋予更高的训练权重。老手自己说不清的隐性套路，被自注意力网络从字里行间自动蒸馏成了随时待命的上下文建议。斯坦福大学的埃里克·布林约尔松（Erik Brynjolfsson）与麻省理工学院的丹妮尔·李（Danielle Li）、林赛·雷蒙德（Lindsey Raymond）在二〇二五年《经济学季刊》（QJE）正式刊出的这篇五十四页长文，正是人类第一份在数千人真实企业现场把这一逆转机制算得清清楚楚的微观实证经典。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>五千张真实工位上的分批准实验</h2>
+<p>在读任何关于“人工智能提升生产力百分之多少”的报告之前，先得拿我们在第八卷费希尔篇练出来的挑剔眼光审一审它的现场成色。以前不少实验室小测试，是找几十名大学生来写一段两百字的广告文案或二十行玩具代码，限时二十分钟打分；那种测试虽然干净，却离真实职场里错综复杂的系统查障、跨部门扯皮与情绪消耗隔着十万八千里。</p>
+<p>这篇论文抓到的是一座极难得的富矿：一家名列美国财富五百强的企业级业务软件巨头，主营中小企业的财税核算、薪资发放与人事管理软件。给这家公司打电话或发在线工单求助的，不是问“怎么改密码”的普通网民，而是月底发不出薪水、账目对不平的小企业会计和店主——单次在线技术排障平均要持续三四十分钟，既要查清后台税表配置漏洞，又要安抚焦头烂额的客户。研究团队拿到了二〇二〇年至二〇二一年间整整 5,172 名全职客服技术专员（主力团队位于菲律宾，其余分布在美欧等地）总计约三百万通工单的细颗粒度后台日志。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 208" role="img" aria-label="分批次交错上线时间轴与接入前后每小时解决工单数事件研究跃迁图">
+  <rect x="20" y="18" width="276" height="172" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="158" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#34485e">按团队分批交错上线（Staggered Rollout）</text>
+  <g font-size="11" fill="#4a555e">
+    <text x="34" y="74">第1批团队</text><rect x="94" y="63" width="54" height="14" fill="#dedbd2"/><rect x="148" y="63" width="132" height="14" fill="#34485e"/>
+    <text x="34" y="102">第2批团队</text><rect x="94" y="91" width="96" height="14" fill="#dedbd2"/><rect x="190" y="91" width="90" height="14" fill="#34485e"/>
+    <text x="34" y="130">第3批团队</text><rect x="94" y="119" width="138" height="14" fill="#dedbd2"/><rect x="232" y="119" width="48" height="14" fill="#34485e"/>
+    <text x="34" y="158">未上线对照</text><rect x="94" y="147" width="186" height="14" fill="#dedbd2"/>
+  </g>
+  <text x="158" y="180" text-anchor="middle" font-size="11" fill="#6b7378">灰段为纯人工期，深蓝段为开通 AI 侧栏助手期</text>
+
+  <rect x="318" y="18" width="312" height="172" rx="9" fill="#edf2f6" stroke="#34485e" stroke-width="1.4"/>
+  <text x="474" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#34485e">事件研究法：接入当月立竿见影跃升 ~15%</text>
+  <line x1="354" y1="154" x2="606" y2="154" stroke="#9aa8b4"/>
+  <line x1="466" y1="54" x2="466" y2="154" stroke="#b45521" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="354" y1="130" x2="606" y2="130" stroke="#cbd4dc" stroke-dasharray="3 3"/>
+  <polyline points="366,132 390,129 416,131 442,130 466,130 492,92 518,84 544,81 570,79 596,78" fill="none" stroke="#34485e" stroke-width="2.8"/>
+  <g fill="#34485e">
+    <circle cx="390" cy="129" r="3.5"/><circle cx="442" cy="130" r="3.5"/><circle cx="466" cy="130" r="3.5"/>
+    <circle cx="492" cy="92" r="4.2" fill="#b45521"/><circle cx="544" cy="81" r="4.2" fill="#b45521"/><circle cx="596" cy="78" r="4.2" fill="#b45521"/>
+  </g>
+  <text x="410" y="172" text-anchor="middle" font-size="10.5" fill="#5a6875">上线前各月（平行趋势平稳）</text>
+  <text x="544" y="172" text-anchor="middle" font-size="10.5" fill="#b45521" font-weight="600">上线后各月（平均 +14%–15%）</text>
+</svg></div><figcaption>图 2　按原刊交错双重差分（DID）与事件研究曲线重绘。上线前数月已接入组与待接入组趋势平行，跨过接入时点后每小时解决工单量即刻跳升并长期维持。</figcaption></figure>
+<p>更幸运的是上线方式天然构成了一场“准实验”。因为培训督导人手有限，公司没法在同一天给五千人一齐打开基于 GPT 模型微调的实时对话助手，而是按小组名单在一年多时间里分批交错开通（图 2 左）。这就给了经济学家绝佳的参照系：在同一个报税旺季星期一，有的小组刚刚用上助手，隔壁同样业务线的另一个小组还要等两个月才排上号。</p>
+<p>作者在回归方程里同时锁死了“员工个体固定效应”（每个人跟自己接入前的老底子比，消除天生手快手慢）、“年月时间固定效应”（消除报税季工单潮汐）以及“工龄自然成长曲线”，还用现代异质性交错双重差分估计量严密核查了早上线组与晚上线组之间不存在偷跑趋势（图 2 右，上线前曲线紧贴零线纹丝不动）。把所有混杂水分挤干之后，核心总账落锤：开通生成式助手让员工平均<strong>每小时成功解决的工单数（Resolutions Per Hour）提升了约 14% 至 15%</strong>——其中单次对话平均耗时缩短了约 9%，省下来的心力还能让专员同时并行应付更多聊天窗口，而且工单一次解决率非但没有因为图快而缩水，反而稳中有升。</p>
+<p>这里值得专门夸一句三位作者拆解指标的严谨劲儿。在客服行业里，要是只考核“每小时接待了多少人”，员工很容易钻空子——胡乱贴一段答非所问的套话就把聊天窗口硬关掉，表面吞吐量上去了，客户过五分钟又得气冲冲地重新排队。为此原刊第三节把“每小时成功解决工单数”严格拆成了三个乘数因子逐一过筛：一是单次对话平均处理时长（下降约百分之八点五至百分之九），二是同一小时内并行接待的会话窗口数（上升约百分之十四，因为不必再手忙脚乱地满世界翻查文档，大脑腾出了并行切换的余量），三是工单最终真被妥善解决、客户不再返工重提的解决率（微幅正增长）。更讲究的是计量手法：近年计量经济学界发现，在分批交错上线的数据里直接跑传统的双向固定效应回归，会把“早几个月就已经用上 AI 并正在继续成长的老批次”拿去当“晚接入新批次”的对照组，从而在异质性动态效应下混入负权重偏误；作者特意换用孙—亚伯拉罕（Sun &amp; Abraham）与博鲁萨克等人的干净队列估计量，只拿“此刻尚未接入或从未接入”的纯净未受治员工做参照，确认那百分之十四到十五的净跃升经得起最挑剔的因果复核。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>三成四对零：谁在坐火箭，谁在交税</h2>
+<p>平均数涨了百分之十五固然喜人，但真正让这篇论文轰动经济学界与软件工业界的，是把这五千多名员工按接入前的历史水平从低到高切成五等份（Q1 最低分位到 Q5 最高分位）之后跳出来的那张阶梯图。</p>
+<p>原本在接入前垫底的第五分位（Q1 低熟练度组），一接上对话助手，每小时解决工单量猛增了<strong>约 34% 到 35%</strong>；排在中间三档的员工也各自拿到了百分之十到二十不等的可观提速；可等目光移到最顶尖的第一分位（Q5 王牌老手组）时，增长柱子突然贴到了地板上——净提升几乎等于零，甚至在单次平均通话时长上还微微慢了一丁点。</p>
+<p>如果再换一把按“入职月数（工龄）”刻度的尺子去量，追赶的速度还要直观：在没有 AI 辅助的传统组里，一名刚入职的新员工要摸爬滚打整整六个多月，每小时解决工单数才能爬到每小时约 2.4 单的熟手平台；而配上了实时侧栏助手的新人，入职仅仅两个月就已经稳稳站上了同一条高产线——整整四个月的痛苦学徒期被折叠掉了。</p>
+
+<figure class="lab" id="lab-quin">
+<div class="opts">
+  <label>员工对 AI 建议的采纳权重<strong id="qn-adh-val">0.65</strong><input id="qn-adh" aria-label="建议采纳权重" type="range" min="0.10" max="1.00" step="0.05" value="0.65"></label>
+  <label>阅读侧栏提示的注意力打断开销（%）<strong id="qn-tax-val">4.5</strong><input id="qn-tax" aria-label="注意力打断开销" type="range" min="1.0" max="10.0" step="0.5" value="4.5"></label>
+</div>
+<div class="vis" id="qn-vis"></div>
+<output id="qn-out" aria-live="polite"></output>
+<button type="button" class="reset" id="qn-reset">还原</button>
+<figcaption>图 3　按原刊核心异质性发现构建的五档技能增益与工龄成长曲线对比。调节采纳权重与阅读打断开销，观察为何同样一套提示对新手是雪中送炭，对顶尖老手却可能变成轻微累赘。</figcaption>
+</figure>
+<script>(()=>{
+  const adhEl=document.getElementById("qn-adh"),taxEl=document.getElementById("qn-tax");
+  const adhV=document.getElementById("qn-adh-val"),taxV=document.getElementById("qn-tax-val");
+  const vis=document.getElementById("qn-vis"),out=document.getElementById("qn-out");
+
+  function render(){
+    const adh=+adhEl.value,tax=+taxEl.value;
+    adhV.textContent=adh.toFixed(2);taxV.textContent=tax.toFixed(1);
+
+    const basePotential=[44, 29, 19, 11, 2.5];
+    const adhScale=[1.0, 0.92, 0.82, 0.68, 0.45];
+    const gains=basePotential.map((p,i)=>{
+      const effAdh=adh*adhScale[i];
+      return p*Math.pow(effAdh/0.65,0.72) - tax*(0.55+0.55*effAdh);
+    });
+
+    const bx0=46,by1=154;
+    let bars=`<line x1="${bx0}" y1="${by1}" x2="294" y2="${by1}" stroke="#9aa8b4"/>`;
+    const labels=["Q1最低","Q2","Q3","Q4","Q5最高"];
+    gains.forEach((g,i)=>{
+      const x=56+i*47;
+      const h=Math.abs(g)*2.6;
+      const y=g>=0?(by1-h):by1;
+      const lblY=g>=0?(y-5):(by1-5);
+      bars+=`<rect x="${x}" y="${y.toFixed(1)}" width="30" height="${Math.max(2,h).toFixed(1)}" rx="3" fill="${i===0?"#b45521":(g<0?"#8e99a2":"#34485e")}"/>`;
+      bars+=`<text x="${x+15}" y="${lblY.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${i===0?"#b45521":"#22303a"}">${g>=0?"+":""}${g.toFixed(1)}%</text>`;
+      bars+=`<text x="${x+15}" y="${by1+24}" text-anchor="middle" font-size="10" fill="#5a6875">${labels[i]}</text>`;
+    });
+
+    const tx0=348,tx1=620,ty0=30,ty1=166;
+    const sx=m=>tx0+(m/10)*(tx1-tx0);
+    const sy=r=>ty1-((r-1.3)/1.5)*(ty1-ty0);
+    const noAi=[],withAi=[];
+    for(let m=0;m<=10;m++){
+      const r0=1.55+1.02*(1-Math.exp(-m/3.6));
+      const boost=(0.48*Math.pow(adh/0.65,0.65)-tax*0.012)*Math.exp(-m/6.5)+0.14;
+      const r1=Math.min(2.72,r0+boost);
+      noAi.push(`${sx(m).toFixed(1)},${sy(r0).toFixed(1)}`);
+      withAi.push(`${sx(m).toFixed(1)},${sy(r1).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="五档技能分位生产率增幅与入职0至10个月工龄爬坡曲线">
+      <text x="170" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34485e">接入前各技能分位的解决率增幅</text>
+      ${bars}
+
+      <text x="484" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34485e">工龄经验爬坡（每小时解决工单数）</text>
+      <line x1="${tx0}" y1="${ty1}" x2="${tx1}" y2="${ty1}" stroke="#9aa8b4"/>
+      <line x1="${tx0}" y1="${sy(2.38).toFixed(1)}" x2="${tx1}" y2="${sy(2.38).toFixed(1)}" stroke="#e3b16a" stroke-dasharray="4 3"/>
+      <text x="${tx1-4}" y="${sy(2.38)-5}" text-anchor="end" font-size="10" fill="#b45521">6个月熟手线</text>
+      <polyline points="${noAi.join(" ")}" fill="none" stroke="#8a96a0" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${withAi.join(" ")}" fill="none" stroke="#34485e" stroke-width="2.8"/>
+      <text x="${tx0}" y="${ty1+16}" text-anchor="middle" font-size="10" fill="#5a6875">入职</text>
+      <text x="${sx(2).toFixed(1)}" y="${ty1+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">2个月</text>
+      <text x="${sx(6).toFixed(1)}" y="${ty1+16}" text-anchor="middle" font-size="10" fill="#5a6875">6个月</text>
+      <text x="${sx(10).toFixed(1)}" y="${ty1+16}" text-anchor="middle" font-size="10" fill="#5a6875">10个月</text>
+      <line x1="360" y1="194" x2="382" y2="194" stroke="#34485e" stroke-width="2.8"/><text x="387" y="198" font-size="11" fill="#34485e">配备 AI 助手</text>
+      <line x1="482" y1="194" x2="504" y2="194" stroke="#8a96a0" stroke-width="2" stroke-dasharray="5 3"/><text x="509" y="198" font-size="11" fill="#5a6875">无 AI 对照组</text>
+    </svg>`;
+
+    out.textContent=`在当前采纳率与 ${tax.toFixed(1)}% 阅读打断开销下：Q1 底层新手生产率跃升 +${gains[0].toFixed(1)}%，两个月即追平传统六个月熟手水平；而 Q5 顶尖老手本身已掌握模型所蒸馏的排障捷径，额外分神审阅侧栏弹出的平庸建议反而带来 ${gains[4]>=0?"+"+gains[4].toFixed(1):gains[4].toFixed(1)}% 的净变动。`;
+  }
+
+  [adhEl,taxEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("qn-reset").addEventListener("click",()=>{adhEl.value=0.65;taxEl.value=4.5;render();});
+  render();
+})();</script>
+
+<p>为什么顶尖老手几乎吃不到红利？答案恰恰呼应了第一节的蒸馏机制：这台大模型肚子里装的“标准答案”，本来就是拿 Q5 老手过去几年的聊天记录喂出来的。对不知去哪一页翻税法手册的 Q1 新人来说，侧栏每秒钟弹出的操作步骤和回复草稿等于请了一位金牌师傅站在肩膀后面指路；可对金牌师傅本人来说，模型推荐的话他自己十秒钟就能盲打出来，侧栏老往外蹦提示框反倒打断了他的心流（后台采纳日志也印证了这一点：低技能员工采纳模型建议的频率显著高于顶尖员工，而顶尖员工一旦强行去读每条建议，速度反而轻微受损）。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>拐杖还是教练：服务器宕机露出的真相</h2>
+<p>看到新手靠侧栏提示涨了三成四的业绩，每一个冷静的读者心里都会立刻冒出一个尖锐的怀疑：<strong>这群新手到底是真正学会了怎么给客户排障，还是变成了一群只会无脑复制粘贴 AI 提示框的“提线木偶”？一旦把大模型关掉，他们是比以前更强了，还是连路都不会走了？</strong></p>
+<p>在真实企业里想回答这道题非常棘手。你没法挑一拨员工对他们说“今天你自己决定关不关助手”，因为只有胸有成竹的熟手才敢关，那叫自选择偏误；你也很难故意把正在赚钱的生产线掐断一周去做人为撤除实验。布林约尔松、李与雷蒙德在成百上千天的服务器监控日志里，找到了一把天赐的解剖刀——意外技术宕机（Technical Outages）。</p>
+<p>由于这套对话助手部署在外部云端推理服务器上，在一年多的运营期里，曾先后发生过好几次完全不可预测的后台服务崩溃或高负载超时：在这几个小时的宕机窗口里，工单聊天系统本身照常运转，客户照常涌进来提问，唯独右侧那个平时会弹建议的 AI 辅助栏完全黑屏哑火了。不管你是入职两周的新手还是干了三年的老手，也不管你平时多依赖提示框，在这一刻统统被迫回到了裸手答题的状态。</p>
+
+<figure class="lab" id="lab-outage">
+<div class="controls" id="ot-type">
+  <button type="button" data-u="copy">假说 A：纯拐杖复制型（断网即塌）</button>
+  <button type="button" data-u="learn" class="on">实测形态 B：边用边学内化型（断网留存）</button>
+</div>
+<div class="opts">
+  <label>宕机前累计使用 AI 周数<strong id="ot-wk-val">10</strong><input id="ot-wk" aria-label="宕机前累计使用周数" type="range" min="2" max="18" step="2" value="10"></label>
+</div>
+<div class="vis" id="ot-vis"></div>
+<output id="ot-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ot-reset">还原</button>
+<figcaption>图 4　利用意外服务器宕机窗口区分“在线工具加速”与“持久能力内化”。阴影带标出 AI 服务中断时段；切换上方两种机制假说，对照断网瞬间的生产率落点。</figcaption>
+</figure>
+<script>(()=>{
+  let mode="learn";
+  const wkEl=document.getElementById("ot-wk"),wkV=document.getElementById("ot-wk-val");
+  const vis=document.getElementById("ot-vis"),out=document.getElementById("ot-out");
+  const btns=[...document.querySelectorAll("#ot-type button")];
+
+  function render(){
+    const wk=+wkEl.value;
+    wkV.textContent=wk;
+    const x0=54,x1=618,y0=26,y1=178;
+    const sx=t=>x0+(t/20)*(x1-x0);
+    const sy=v=>y1-((v-1.4)/1.35)*(y1-y0);
+
+    const ctrl=[],treat=[];
+    let dropVal=0,ctrlAtOut=0,onlineVal=0;
+    for(let t=0;t<=20;t++){
+      const c=1.65+0.48*(1-Math.exp(-t/9.5));
+      ctrl.push([t,c]);
+      let tr=c;
+      if(t>=2){
+        const expT=t-2;
+        const retained=0.32*(1-Math.exp(-expT/6.0));
+        if(t>=wk && t<=wk+2){
+          tr=(mode==="learn")?(c+retained):(c-0.11);
+          if(t===wk+1){dropVal=tr;ctrlAtOut=c;}
+        }else{
+          tr=c+0.42;
+          if(t===wk-1) onlineVal=tr;
+        }
+      }
+      treat.push([t,tr]);
+    }
+    if(!onlineVal) onlineVal=ctrl[wk][1]+0.42;
+
+    const pCtrl=ctrl.map(([t,v])=>`${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const pTr=treat.map(([t,v])=>`${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    let grid="";
+    [1.6,2.0,2.4].forEach(v=>{
+      const y=sy(v).toFixed(1);
+      grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#eae7de"/>`;
+      grid+=`<text x="${x0-8}" y="${+y+4}" text-anchor="end" font-size="10.5" fill="#6b7378">${v.toFixed(1)}</text>`;
+    });
+
+    const ox=sx(wk),ow=sx(wk+2)-sx(wk);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 212" role="img" aria-label="服务器意外宕机前后的工单解决率时间序列">
+      ${grid}
+      <rect x="${ox.toFixed(1)}" y="${y0}" width="${ow.toFixed(1)}" height="${y1-y0}" fill="rgba(180,85,33,.13)"/>
+      <text x="${(ox+ow/2).toFixed(1)}" y="${y0+15}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">AI 意外宕机断网</text>
+      <polyline points="${pCtrl}" fill="none" stroke="#8a96a0" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pTr}" fill="none" stroke="#34485e" stroke-width="2.8"/>
+      <circle cx="${sx(wk+1).toFixed(1)}" cy="${sy(dropVal).toFixed(1)}" r="5" fill="#b45521"/>
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#9aa8b4"/>
+      <text x="${sx(2).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#34485e">第2周接入AI</text>
+      <text x="${sx(wk+1).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521">第${wk+1}周裸测</text>
+      <text x="${sx(19).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第19周</text>
+      <line x1="330" y1="15" x2="354" y2="15" stroke="#34485e" stroke-width="2.8"/><text x="360" y="19" font-size="11" fill="#34485e">曾用过 AI 的员工</text>
+      <line x1="474" y1="15" x2="498" y2="15" stroke="#8a96a0" stroke-width="2" stroke-dasharray="5 3"/><text x="504" y="19" font-size="11" fill="#5a6875">同工龄从未用过 AI 对照组</text>
+    </svg>`;
+
+    const retainPct=Math.max(0,Math.round(((dropVal-ctrlAtOut)/(onlineVal-ctrlAtOut))*100));
+    if(mode==="copy"){
+      out.textContent=`若员工只是无脑复制粘贴的“拐杖依赖者”：第 ${wk+1} 周服务器断网瞬间，其裸手解决率会跌至 ${dropVal.toFixed(2)} 单/小时，甚至低于同工龄纯人工苦练组的 ${ctrlAtOut.toFixed(2)} 单/小时（技能萎缩）。`;
+    }else{
+      out.textContent=`原刊实测结果对应“边用边学内化型”：经历 ${wk-2} 周辅助后突遇服务器宕机，员工在完全失去 AI 提示的裸手状态下仍达 ${dropVal.toFixed(2)} 单/小时，显著高于同工龄未接触 AI 组的 ${ctrlAtOut.toFixed(2)} 单/小时（约 ${retainPct}% 的在线增益已内化为个人真本事）。`;
+    }
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.u;render();}));
+  wkEl.addEventListener("input",render);
+  document.getElementById("ot-reset").addEventListener("click",()=>{mode="learn";btns.forEach(x=>x.classList.toggle("on",x.dataset.u==="learn"));wkEl.value=10;render();});
+  render();
+})();</script>
+
+<p>统计结果令许多人松了一口气（图 4）：在完全断掉 AI 的宕机时段里，那些此前已经用过几周乃至几个月助手的员工，解决工单的速度依然显著快于同工龄、但从未接入过助手的纯人工对照组，而且用过助手的周数越长，断网时留下的裸手优势越厚实。为什么每天看提示框还能长真本事？因为这套系统弹出的不是一句神秘黑箱口令，而是把“该查哪条知识库文档、该按哪三步核对税表、老手通常怎么向客户解释原因”摊开在新人眼前——每一次采纳并微调回复的过程，都相当于金牌导师在旁边手把手做了一次案例复盘。</p>
+<p>为了把“学到了真东西”这件证据钉得更牢，三位作者还从文本语义和工单稀有度两个侧面做了交叉查验。他们先把所有进线问题按员工此前遇到过的频率切成“高频熟题”和“低频生题”：上线初期，AI 在两类题目上都大显身手；随着使用月数增加，员工处理高频熟题时已经不用再等提示框弹完就能自己敲出排查步骤，对 AI 建议的逐字依赖度自然回落，把好钢留在了真正棘手的低频生题上。更有意思的是语言指纹追踪：研究者计算了低分位新手自己敲出的文字与 Q5 王牌老手历史高分语料之间的语义向量相似度，发现哪怕在宕机断网或者员工并未直接采纳推荐草稿的会话里，用过几个月助手的新手，其追问故障细节的先后章法与安抚措辞也已经悄悄长出了王牌老手的神韵——隐性知识真的跨过屏幕搬进人脑里去了。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>设计双阶段撤除实验：怎样测真学会</h2>
+<p>在企业现场碰上服务器宕机靠的是运气，假如轮到你自己去评测一款编程副驾驶、一套外科手术导航辅助或者一台机器人遥操作力反馈手柄，想严格区分“开着工具时干得更快”（即时脚手架效应）和“关掉工具后人本身也变强了”（持久技能习得），该怎么主动设计实验？</p>
+<p>只要把费希尔的随机分块思想往前推一步，就能搭出一套标准化的<strong>“双阶段随机撤除与迁移实验”（Two-Stage Withdrawal Design）</strong>。整个实验分前后两幕，并在两幕交界处安排二次抽签：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 214" role="img" aria-label="区分工具脚手架效应与真实能力内化的双阶段四组随机撤除实验设计">
+  <rect x="22" y="54" width="144" height="110" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="94" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34485e">第一幕：训练期</text>
+  <text x="94" y="108" text-anchor="middle" font-size="11.5" fill="#4a555e">同质新人随机平分</text>
+  <text x="94" y="128" text-anchor="middle" font-size="11.5" fill="#4a555e">连续实战 K 周</text>
+
+  <rect x="206" y="28" width="148" height="62" rx="7" fill="#edf2f6" stroke="#34485e" stroke-width="1.5"/>
+  <text x="280" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#34485e">训练组 T（配 AI 工具）</text>
+  <text x="280" y="75" text-anchor="middle" font-size="11" fill="#5a6875">记录在线期速度 Y_on</text>
+
+  <rect x="206" y="126" width="148" height="62" rx="7" fill="#f7f5ee" stroke="#8a96a0" stroke-width="1.5"/>
+  <text x="280" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#525c65">对照组 C（纯人工苦练）</text>
+  <text x="280" y="173" text-anchor="middle" font-size="11" fill="#6b7378">记录自然成长率 Y_0</text>
+
+  <rect x="398" y="16" width="230" height="42" rx="6" fill="#edf2f6" stroke="#34485e"/><text x="513" y="41" text-anchor="middle" font-size="11.5" fill="#34485e"><b>T₁ 保留工具组</b>：测人机合体上限</text>
+  <rect x="398" y="68" width="230" height="44" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/><text x="513" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">T₂ 强制撤除工具组：测裸手真留存</text>
+  <rect x="398" y="122" width="230" height="40" rx="6" fill="#f7f5ee" stroke="#8a96a0"/><text x="513" y="146" text-anchor="middle" font-size="11.5" fill="#525c65"><b>C₁ 临时新配工具组</b>：测纯即插即用增益</text>
+  <rect x="398" y="170" width="230" height="36" rx="6" fill="#f7f5ee" stroke="#8a96a0"/><text x="513" y="192" text-anchor="middle" font-size="11.5" fill="#525c65"><b>C₂ 全程无工具基准</b>：测纯人工基准线</text>
+
+  <path d="M166 90 L206 59 M166 126 L206 157" stroke="#34485e" stroke-width="1.8"/>
+  <path d="M354 50 L398 37 M354 68 L398 90" stroke="#34485e" stroke-width="1.8"/>
+  <path d="M354 148 L398 142 M354 166 L398 188" stroke="#8a96a0" stroke-width="1.6"/>
+</svg></div><figcaption>图 5　双阶段四分支交叉撤除设计。把“撤除工具后的 T₂”与“全程无工具的 C₂”对撞，即可干净剥离出真正沉淀在人脑里的技能增量。</figcaption></figure>
+<p>看图 5 右边这四个终点格子的减法有多清爽：拿 T₂（先用工具练 K 周、考核时收走工具裸考）减去 C₂（全程没碰过工具、纯靠自己苦练 K 周后裸考），如果差值显著大于零，说明工具当了加速内化的好教练；如果差值接近零，说明工具只是一根随插随拔的临时拐杖；万一差值显著小于零，那就敲响了警钟——过度依赖自动提示已经让人的独立排障肌肉发生了废用性萎缩。再拿 T₁ 减去 C₁（长期用工具的人 vs 考核当天才第一次拿到工具的纯人工熟手），还能单独量出“学会怎样向 AI 提问与甄别建议”这项人机磨合技能本身值多少分。最后别忘了在考核题里塞进三分之一工具从未见过的分布外变体新题，专门检验受试者学到的是死套路还是可迁移的底层原理。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>少挨骂、少找主管、少辞职的情绪账</h2>
+<p>如果只盯着“每小时多结了几张工单”，还会漏掉原刊第五部分揭示的另一半职场巨变。在全世界的呼叫中心与技术支持部门里，最烧钱的无底洞往往不是工单慢了三分钟，而是高达百分之六十的年均离职率——刚花两个月培训出来的新人，每天隔着屏幕被焦躁的客户连珠炮似地责骂，自己翻遍文档又找不到答案，心态一崩交了辞职信，企业又得重头招人。</p>
+<p>研究团队用自然语言情感分类模型把三百万通对话里客户与客服双方的语气逐句打分，发现接入 AI 助手之后，<strong>屏幕对面客户的情绪评分显著变温和了，而客户拍桌子要求“把你们主管叫来接电话”（Escalation，工单升级投诉）的比例大幅下降了约四分之一</strong>。有趣的是，客服专员自己发出的话在情感词典上并没有变得更肉麻——客户之所以不骂人了，一方面是因为新人不再支支吾吾让人干等二十分钟，另一方面是因为模型帮新人避开了容易火上浇油的生硬官腔，学会了老手那种“先接住情绪、再给明确排查步骤”的稳重章法。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="生成式助手对新老员工在客户情绪改善、主管升级投诉下降与员工离职率下降三项指标上的异质性影响">
+  <rect x="20" y="18" width="194" height="162" rx="9" fill="#edf2f6" stroke="#34485e"/>
+  <text x="117" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#34485e">客户对话正面情绪净增</text>
+  <rect x="56" y="72" width="44" height="72" rx="4" fill="#b45521"/><text x="78" y="65" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">大幅改善</text>
+  <rect x="134" y="136" width="44" height="8" rx="2" fill="#7c8a96"/><text x="156" y="129" text-anchor="middle" font-size="11" fill="#5a6875">近乎持平</text>
+  <line x1="42" y1="144" x2="192" y2="144" stroke="#9aa8b4"/>
+  <text x="78" y="162" text-anchor="middle" font-size="11" fill="#22303a">新手 / 低分位</text>
+  <text x="156" y="162" text-anchor="middle" font-size="11" fill="#5a6875">王牌老手</text>
+
+  <rect x="228" y="18" width="194" height="162" rx="9" fill="#edf2f6" stroke="#34485e"/>
+  <text x="325" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#34485e">要求找主管投诉率（下降）</text>
+  <rect x="264" y="78" width="44" height="66" rx="4" fill="#34485e"/><text x="286" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#34485e">显著减少</text>
+  <rect x="342" y="134" width="44" height="10" rx="2" fill="#7c8a96"/><text x="364" y="127" text-anchor="middle" font-size="11" fill="#5a6875">微幅波动</text>
+  <line x1="250" y1="144" x2="400" y2="144" stroke="#9aa8b4"/>
+  <text x="286" y="162" text-anchor="middle" font-size="11" fill="#22303a">新手 / 低分位</text>
+  <text x="364" y="162" text-anchor="middle" font-size="11" fill="#5a6875">王牌老手</text>
+
+  <rect x="436" y="18" width="194" height="162" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="533" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">员工月度离职率（降幅）</text>
+  <rect x="472" y="66" width="44" height="78" rx="4" fill="#b45521"/><text x="494" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">相对降 ~40%</text>
+  <rect x="550" y="130" width="44" height="14" rx="2" fill="#7c8a96"/><text x="572" y="123" text-anchor="middle" font-size="11" fill="#5a6875">原本即稳</text>
+  <line x1="458" y1="144" x2="608" y2="144" stroke="#c8b39b"/>
+  <text x="494" y="162" text-anchor="middle" font-size="11" fill="#22303a">入职半年内新人</text>
+  <text x="572" y="162" text-anchor="middle" font-size="11" fill="#5a6875">资深老员工</text>
+</svg></div><figcaption>图 6　原刊第五部分揭示的情绪劳动与留存收益。工具替新人挡住了初上岗最狼狈的挨骂期，使半年内新员工离职率大幅回落约四成。</figcaption></figure>
+<p>少挨骂带来的连锁反应直接体现在人事报表上：开通 AI 助手后，整体员工离职率下降了约十个百分点；其中最容易崩溃辞职的入职不满半年新员工，离职率相对暴跌了约四成（图 6 右）。这给所有设计人机协作系统的工程师提了一个醒：评价一套人在回路系统好不好，不能光拿秒表掐吞吐率，还要看它是在替一线操作者分担最熬人的认知与情绪高压，还是把人逼成了更疲惫的流水线纠错机器。</p>
+<p>原刊还点出了一个极有现实温度的跨国协作细节：这家软件公司的客户大多是北美本土的小企业主，而五千多名专员的主力梯队设在菲律宾马尼拉等地。对许多刚毕业的菲律宾年轻工程师而言，软件会计逻辑本身并不难学，真正让他们在高压在线对话里吃亏的，是一边查后台数据库、一边还要在几十秒内用纯正地道的美式商务英语安抚盛怒的北美店主——一旦措辞稍显生硬或卡壳半分钟，大洋彼岸的客户立刻就火了。生成式副驾驶恰恰在跨语言、跨文化商务表达上替这批非母语新人垫平了隐形门槛，让他们不必因为英语套话不够圆融而白白挨骂。算上招收并带熟一名企业级财税软件专员动辄几千美元的招聘与带薪培训成本，单是“新员工留存率提高四成”省下的真金白银，就已经不亚于那百分之十五的工单提速本身。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>参差技术边界与自动驾驶走神陷阱</h2>
+<p>读到这里，你可别以为只要随便买个大模型 API 塞进公司后台，全员生产力就会自动涨百分之十五。仔细拆解这家软件公司的界面设计，会发现一条极其克制的工程边界：<strong>那台大模型从头到尾没有直接向客户发送过哪怕半个字。</strong>它永远只待在专员自己才看得见的右侧私密副屏上，实时检索文档并拟出回复草稿，最后要不要用、改哪几个数字、什么时候按发送键，决定权百分之百握在人类专员手里。</p>
+<p>为什么非留着这道人工把关不可？因为今天的大语言模型能力边界不是一个整齐的圆，而是一条犬牙交错的“参差海岸线”（Jagged Technological Frontier，哈佛商学院法布里齐奥·德尔阿夸等人在管理咨询顾问实验里提出的概念）：有两道看起来难度差不多的财税问题，第一道在训练语料里出现过上千回，模型答得比金牌专家还周全；第二道刚好涉及上个月刚改的地方税抵扣细则，模型照样用无比自信流畅的语气编造了一个错税率（回想第六卷开篇图灵模仿游戏诱发的流畅幻觉）。</p>
+
+<figure class="lab" id="lab-front">
+<div class="opts">
+  <label>分布外冷门险题占比（%）<strong id="fr-ood-val">20</strong><input id="fr-ood" aria-label="分布外冷门险题占比" type="range" min="5" max="55" step="5" value="20"></label>
+  <label>人类专员交叉核验警觉度<strong id="fr-vig-val">0.75</strong><input id="fr-vig" aria-label="人类核验警觉度" type="range" min="0.10" max="0.95" step="0.05" value="0.75"></label>
+</div>
+<div class="vis" id="fr-vis"></div>
+<output id="fr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fr-reset">还原</button>
+<figcaption>图 7　参差技术边界下的四种人机分工模式对比。调高分布外冷门险题占比或调低人类警觉度，观察“全自动直发”与“盲信走神”如何在边界外发生准确率塌方。</figcaption>
+</figure>
+<script>(()=>{
+  const oodEl=document.getElementById("fr-ood"),vigEl=document.getElementById("fr-vig");
+  const oodV=document.getElementById("fr-ood-val"),vigV=document.getElementById("fr-vig-val");
+  const vis=document.getElementById("fr-vis"),out=document.getElementById("fr-out");
+
+  function render(){
+    const ood=+oodEl.value/100,vig=+vigEl.value;
+    oodV.textContent=Math.round(ood*100);vigV.textContent=vig.toFixed(2);
+    const inF=1-ood;
+
+    const accHuman = 100*(inF*0.80 + ood*0.64);
+    const accAuto  = 100*(inF*0.95 + ood*0.18);
+    const accSleep = 100*(inF*0.94 + ood*(0.18 + 0.22*vig));
+    const accCoop  = 100*(inF*0.95 + ood*(0.18 + 0.62*vig));
+
+    const modes=[
+      {name:"纯人工独立排障（无AI）",acc:accHuman,spd:2.0,col:"#7c8a96"},
+      {name:"AI 全自动直发（无人把关）",acc:accAuto,spd:3.1,col:"#9e5b36"},
+      {name:"新手盲信走神（低警觉照抄）",acc:accSleep,spd:2.7,col:"#c4874b"},
+      {name:"侧栏建议＋人工核验协作",acc:accCoop,spd:2.45-0.18*vig+0.12,col:"#34485e"}
+    ];
+
+    const x0=192,x1=588;
+    let rows="";
+    modes.forEach((m,i)=>{
+      const y=32+i*38;
+      const w=Math.max(6,(m.acc/100)*(x1-x0));
+      rows+=`<text x="${x0-10}" y="${y+18}" text-anchor="end" font-size="11.5" font-weight="600" fill="#22303a">${m.name}</text>`;
+      rows+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="24" rx="4" fill="#efede6"/>`;
+      rows+=`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="24" rx="4" fill="${m.col}"/>`;
+      rows+=`<text x="${(x0+w+8).toFixed(1)}" y="${y+17}" font-size="11.5" font-weight="700" fill="#22303a">${m.acc.toFixed(1)}%</text>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 196" role="img" aria-label="四种人机协作模式的最终方案准确率对比">
+      <text x="${(x0+x1)/2}" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#34485e">工单最终排障准确率（含常规题与边界外险题综合）</text>
+      ${rows}
+    </svg>`;
+
+    out.textContent=`当边界外冷门险题占 ${Math.round(ood*100)}%、人工核验警觉度为 ${vig.toFixed(2)} 时：AI 全自动直发虽快，综合准确率却跌至 ${accAuto.toFixed(1)}%；唯有“侧栏草稿＋人工把关”模式兼顾边界内提速与边界外纠偏，以 ${accCoop.toFixed(1)}% 稳居榜首${accSleep<accHuman?"（注意：若专员犯懒盲信走神，准确率 "+accSleep.toFixed(1)+"% 甚至不如纯人工 "+accHuman.toFixed(1)+"%）":""}。`;
+  }
+
+  [oodEl,vigEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("fr-reset").addEventListener("click",()=>{oodEl.value=20;vigEl.value=0.75;render();});
+  render();
+})();</script>
+
+<p>这正是工程心理学家莉萨娜·班布里奇（Lisanne Bainbridge）早在一九八三年就警告过的“自动化讽刺”：系统在百分之八十五的常规时刻表现得越顺滑可靠，坐在屏幕前负责兜底的人类监控者就越容易放松警惕（“方向盘打瞌睡”），等到真正撞上那百分之十五模型搞不定的冷门险题时，人反而因为长期不亲手推演而丧失了救场能力。这也解释了第四卷读“人在回路强化学习”与“SayCan 可行性接地”时的一条共同准则——好的辅助界面不该替人把判断权一并吞掉，而应该把不确定度最高的那道检查点亮在明处，逼着人类操作者保持清醒的肌肉记忆。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>新手靠老手语料长大，下代老手哪儿来</h2>
+<p>合上那张漂亮的“新手暴涨三成四、老手零增长”成绩单，三位作者在原刊结尾处却抛出了一道让所有企业管理者和人工智能学者心里一沉的长期动态隐忧——<strong>公地悲剧式的知识源头枯竭</strong>。</p>
+<p>把整套系统的因果链条倒过来捋一遍：为什么今天刚入职两个月的新手能坐上火箭？因为大模型吃透了 Q5 王牌老手过去几年留下的高分排障记录。那么 Q5 老手为什么能攒出那些高分记录？因为当公司每个季度发布新模块、冒出从未见过的新报错时，这批老手顶在一线翻源码、试配置、挨个排除死胡同，在成百上千次失败与探索里硬啃出了新解法。现在问题来了：在这套按工单提成或固定月薪计酬的体系里，王牌老手替全公司贡献了最值钱的训练语料，自己用上 AI 后业绩却一分没涨，也没拿到半毛钱“语料版税”。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="企业内部知识探索与模型蒸馏的长期动态反馈闭环及枯竭风险">
+  <rect x="28" y="64" width="146" height="72" rx="8" fill="#fdf6ec" stroke="#b45521" stroke-width="1.8"/>
+  <text x="101" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45521">资深专家前沿探索</text>
+  <text x="101" y="114" text-anchor="middle" font-size="11" fill="#6b533e">死磕新版软件未知故障</text>
+
+  <rect x="242" y="64" width="152" height="72" rx="8" fill="#edf2f6" stroke="#34485e" stroke-width="1.8"/>
+  <text x="318" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34485e">大模型语料蒸馏</text>
+  <text x="318" y="114" text-anchor="middle" font-size="11" fill="#4a5a67">把老手新解法编入权重</text>
+
+  <rect x="462" y="64" width="158" height="72" rx="8" fill="#edf2f6" stroke="#34485e" stroke-width="1.8"/>
+  <text x="541" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34485e">大批新手快速利用</text>
+  <text x="541" y="114" text-anchor="middle" font-size="11" fill="#4a5a67">直接复用现成套路提速</text>
+
+  <line x1="174" y1="100" x2="242" y2="100" stroke="#34485e" stroke-width="2"/>
+  <line x1="394" y1="100" x2="462" y2="100" stroke="#34485e" stroke-width="2"/>
+  <path d="M541 136 C541 178, 101 178, 101 138" fill="none" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="325" y="182" text-anchor="middle" font-size="11.5" fill="#b45521">隐患：若人人停留在“利用”旧建议、无人获激励“探索”新难题，知识水池将在产品换代后干涸</text>
+</svg></div><figcaption>图 8　生成式工作流的长期知识生态闭环。静态看是隐性经验的高效扩散，动态看则必须为高成本的前沿探索保留专门激励。</figcaption></figure>
+<p>如果你读过第九卷詹姆斯·马奇（James March）那篇讲组织学习中“探索与利用”（Exploration and Exploitation）的经典，一眼就能认出图 8 里潜伏的慢性危机。生成式助手是一台效率惊人的“利用放大器”，它让全员以极低成本迅速向现有最佳答案看齐；可一旦软件明年大改版、外部环境发生分布漂移，旧语料库里的答案纷纷过期，谁去替下一代大模型趟出新的训练轨迹？倘若年轻员工从入职第一天起就习惯了等侧栏喂答案、错过了独自在黑暗里摸索排障逻辑的淬炼，同时资深专家啃硬骨头又不被单独奖励，两三年后整个组织就会陷入“模型嚼自己反刍过的旧草料”的停滞泥潭。把资深员工重新定位成专门攻坚未知疑难杂症、并按“贡献高质量新案例入库”计酬的“知识探路人与模型教官”，才是人机组织能长期转下去的制度底座。</p>
+<p>这一层组织重塑，也正好解开了经济学家罗伯特·索洛（Robert Solow）那句著名的时代之问：“为什么在街头巷尾到处都能看见计算机的身影，唯独在宏观生产率统计报表里看不见它？”布林约尔松在另一系列研究里提出过“生产力 J 型曲线”：任何一项通用目的技术刚进车间时，倘若企业只是把新机器硬塞进旧的考核与分工流程里——就像十九世纪末工厂刚换上电动机时，老板仍按蒸汽机时代的老习惯把所有机床挤在一根天轴底下——账面总产出往往先经历一段令人失望的平缓期；只有等组织把激励合同、质检边界与人才晋升通道一并围绕新技术重新排兵布阵之后，曲线才会真正昂起头来。客服工位上这百分之十五的平均跃升只是一个微观切面，真正决定一家企业或一间具身机器人实验室五年后能走多远的，从来不是谁先买到了同一张大模型入场券，而是谁先替“探索未知的人”和“放大已知的机器”定好了互不拆台的分工契约。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>从泰勒秒表到隐性知识副驾驶</h2>
+<p>把视角拉长到一百年来人类组织与机器打交道的历史，我们可以把这场五千人工位实验放进一张极清晰的演进坐标表里：</p>
+<figure><div class="wrap"><table>
+  <tr><td>人机协作范式</td><td>知识编码与传递方式</td><td>对新手与专家的分配效应</td><td>典型失效模式</td><td>长期组织挑战</td></tr>
+  <tr><td>泰勒制科学管理／早期呼叫话术卡</td><td>管理层拿秒表拆解动作，强令全员背诵死板话术树</td><td>压缩下限，但也捆死了高手的灵活应变空间</td><td>遇非标诉求只会机械复读，激怒客户</td><td>一线高流失率与情绪倦怠</td></tr>
+  <tr><td>传统规则软件与数据库自动化</td><td>程序员将可明言规则写成确定性代码（受限于波兰尼悖论）</td><td>替代中低技能常规岗，显著放大高技能专家优势</td><td>规则边界外直接报错停摆</td><td>技能与收入差距持续拉大</td></tr>
+  <tr><td>生成式隐性知识副驾驶（原刊系统）</td><td>从高绩效实战日志自监督蒸馏隐性经验，侧栏实时提示</td><td>大幅抬升新手与低分位（+34%），快速拉平工龄鸿沟</td><td>参差边界外流畅幻觉、操作者盲信走神</td><td>需单独激励专家持续探索未知新样本</td></tr>
+</table></div><figcaption>图 9　三代工作场所技术范式的制度与认知对比。生成式工具第一次绕开显式规则编写，实现了隐性实战技艺的大规模平权扩散。</figcaption></figure>
+<p>对照图 9 这三行，你会发现一个很有趣的历史回旋：一百年前泰勒拿着秒表进工厂，想把老师傅手里的窍门收缴上来编成标准作业卡发给学徒，结果因为人类语言写不全复杂情境，最后把活生生的人管成了僵硬的齿轮；一百年后的生成式副驾驶同样在干“把老师傅窍门传给学徒”这件事，只因为换用了高维上下文条件生成、并且把最终裁量权留在了人的指尖，第一次在提速的同时还保住了现场的温度与体面。</p>
+<p>这条发现搬到第四卷我们读过的具身机器人遥操作与共享自主（Shared Autonomy）里，同样是一面极亮的镜子。今天训练通用灵巧操作大模型（如 ALOHA、π₀ 等）最卡脖子的环节之一，就是需要雇佣大批人类采集员日复一日遥操作双臂去叠衣服、穿线束、装零件——熟手采集员一小时能录出四十条干净利落的黄金示范轨迹，刚上手的新采集员手忙脚乱半天还老撞坏夹爪。如果你给遥操作手柄配的是一套“越俎代庖型”共享控制，后台策略偷偷把新人的摇杆指令全抹平替换掉，新人就算摇上一个月也练不出手感；反过来，假如像这家软件公司的侧栏助手一样，通过半透明视觉虚影或轻柔的触觉导引锥（Haptic Guidance），把熟手面对卡死边缘时的入位倾角与减力时机实时“透”给新手体会，同时保留新手亲手扣动夹爪的闭环反馈，新手采集员就能在短短几天内把示范质量追平半年老手，整座具身数据工厂的产能与留存率也会随之脱胎换骨。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>读论文时，哪几步苦功夫不该外包</h2>
+<p>既然聊到了“拐杖还是教练”，不妨顺手拿这篇论文照一照我们自己——此时此刻正在屏幕前精读一百篇跨学科经典的你。今天几乎每位同学手边都开着一个随时能喂进三十页 PDF、十秒钟吐出中文摘要的大模型窗口，正好提前撞上了本卷下一篇利克莱德《人机共生》留下的那道灵魂追问：<strong>在读论文做研究这件事上，哪些费力步骤尽可以放手交给机器代劳，哪些看似笨拙费力的苦功夫，恰恰是你死活不该外包出去的大脑训练？</strong></p>
+<p>拿第四节的“服务器宕机检验”一量，界限立刻清清楚楚。查一串陌生缩写词的出处、把一段拗口的十九世纪英文长句翻成通顺白话、写二十行脚本把原刊表格画成折线图——这些活儿就像客服专员去三百页手册里翻某张税表编号，外包给机器不仅省下大把时间，还让你少在琐碎语法上耗尽耐心。</p>
+<p>可另外三步慢功夫，一旦图省事让大模型替你代答了，你就会变成图 4 里那条“一断网就跌回原形”的虚线：第一步是在看作者解法之前，先自己合上书页猜一猜旧方法的死穴在哪儿、换作你会怎么改关键假设；第二步是遇到核心算式或两代对照实验时，自己拿铅笔在草稿纸上带入两个简单数字心算一遍；第三步是读完结论后，强迫自己挑出一个同样能解释那张实验图的替代假说（比如“会不会是下午电池没电了？”“会不会只是在线拐杖而非真学会？”）。正因为人脑只有在“自己先做了一次预测、再被原文证据狠狠修正”的预测误差冲击下才会真正改写突触权重，直接吞下别人嚼碎的十条要点摘要，哪怕当时觉得头头是道，关掉电脑走进白板讨论室（你的专属“宕机时刻”）时，脑子里依然一片空白。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>第十卷开篇路标：人机系统的总图纸</h2>
+<p>把二〇二五年这篇热气腾腾的《工作中的生成式 AI》摆在全书压轴的第十卷《人机协作与计算系统》开篇，恰如站在今天回望整条河流的源头。前面九卷里，我们先后拆解了控制回路、物理身体、强化学习、视觉语言模型、科学实验与市场制度；到了最后一卷，所有这些智能模块终究要放进人类社会与分布式工程系统的真实底座里，跟活生生的人并肩干活。</p>
+<p>顺着这五千张客服工位往回溯源，本卷接下来的七篇传世经典会一块块拼出整座现代人机计算大厦的承重梁：一九六〇年利克莱德在《人机共生》里算过研究者一天八小时怎么全浪费在了画图与查表上，预言了人与机器实时互补的蓝图；萨瑟兰的 Sketchpad 第一次让人类只用光笔指明“这两条线必须垂直”的几何约束，把繁琐方程求解留给后台；恩格尔巴特展示了团队怎样用自己造的协作工具反过来改造集体智力。而后半卷的四篇系统基石——萨尔茨等人的“端到端原则”、兰波特的“逻辑时钟”、布林与佩奇的网页链接结构搜索，以及汉明的“检错与纠错码”——则会从计算机系统底层回答那个更冷峻的可靠性追问：<strong>当每一个局部节点、每一条通信信道、乃至每一个人类与大模型组件都注定会延迟、会失步、会犯错时，怎样靠精妙的系统架构与距离设计，在不可靠的零件之上托起一座可靠的整体？</strong></p>
+
+<details><summary>为什么传统计算机软件往往拉大熟手与新手的差距，而这篇论文里的生成式 AI 助手却显著缩小了两者差距？</summary><p>传统软件依赖程序员将业务编写成显式规则（受波兰尼悖论限制，难以编码顶尖专家说不清的隐性实战直觉），因此主要替代中低端常规工作并放大专家杠杆；而生成式大模型直接从顶尖熟手的历史高绩效对话记录中统计蒸馏出隐性排障路径与安抚措辞，再通过侧栏实时提示转移给经验匮乏的新手，使底层分位员工获得约 34% 的跃升，而早已掌握这些技巧的顶尖老手则几乎无额外增益。</p></details>
+<details><summary>原刊作者是如何利用现场数据，证明新手不仅“开着工具干得更快”，而且“离开工具后自身能力也真提高了”？</summary><p>作者利用了云端 AI 服务器发生的多次意外技术宕机（Outages）作为外生自然实验。在全员被动断掉 AI 实时提示的宕机时段内，此前曾使用过 AI 助手数周的员工，其裸手每小时解决工单数依然显著高于同等工龄但从未接触过 AI 的对照组员工，证明员工在日常审阅和微调 AI 建议的过程中已将部分排障知识与沟通范式内化为自身技能。</p></details>
+<details><summary>如果企业内所有新手都靠大模型蒸馏老手语料快速成长，长期来看可能面临什么知识生态风险？</summary><p>存在“探索枯竭”的动态隐患。大模型的高质量语料源自资深专家在面对新产品故障与未知边缘案例时付出的高成本试错探索；但在现有体系下顶尖老手使用 AI 的直接效率收益近乎为零。若组织只享受模型扩散旧经验的短期“利用”红利，却不为专家攻克未知难题、产出新训练样本提供专门激励，一旦业务发生分布漂移，模型与团队都会面临新知识源头断流的困境。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1093/qje/qjae044" target="_blank" rel="noopener">Generative AI at Work</a>　Erik Brynjolfsson · Danielle Li · Lindsey R. Raymond · The Quarterly Journal of Economics, Vol. 140, Issue 2, pp. 889–942 · May 2025（早期工作论文版首发于 NBER Working Paper No. 31161，2023 年 4 月）</p>
+<p>对照原刊细读时，建议先看第 I–II 节关于波兰尼悖论、企业软件技术支持业务场景及分阶段交错上线准实验设计的交代；第 III 节呈现了全体 5,172 名专员平均每小时解决工单数提升约 14%–15% 的事件研究主图；第 IV 节是全文最核心的异质性与机制拆解，包括五等分技能分位增益图、两个月追平六个月的工龄成长曲线，以及利用服务器意外宕机检验持久技能习得的精妙识别；第 V–VI 节则进一步核算了客户情绪改善、主管升级投诉下降、新人离职率大幅回落以及组织长期知识探索激励问题。</p>
+<p>延伸阅读可结合奥托、列维与默南（2003）关于常规任务偏向型技术进步的经济学基准论文，德尔阿夸等（2023）关于咨询顾问在“参差技术边界”内外使用大模型表现分化的随机实验，以及本卷下一篇利克莱德（1960）《人机共生》与第九卷马奇（1991）《组织学习中的探索与利用》前后互参。</p>
+<p class="note">文中的注意力打断开销折算、宕机留存曲线模拟及参差边界准确率权重为便于直观推演而设，原刊样本规模、平均与分位数生产率增幅、工龄追赶月数及离职率降幅均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

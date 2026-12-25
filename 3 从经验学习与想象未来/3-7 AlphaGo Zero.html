@@ -1,0 +1,576 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-7 · 不读一局人类古谱，搜索与直觉如何互为师徒？ · AlphaGo Zero</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="54" width="132" height="132" rx="6" stroke="#ffe4af" stroke-width="2.1"/>
+    <line x1="67" y1="54" x2="67" y2="186" stroke="rgba(243,239,228,.4)"/><line x1="100" y1="54" x2="100" y2="186" stroke="rgba(243,239,228,.4)"/><line x1="133" y1="54" x2="133" y2="186" stroke="rgba(243,239,228,.4)"/>
+    <line x1="34" y1="87" x2="166" y2="87" stroke="rgba(243,239,228,.4)"/><line x1="34" y1="120" x2="166" y2="120" stroke="rgba(243,239,228,.4)"/><line x1="34" y1="153" x2="166" y2="153" stroke="rgba(243,239,228,.4)"/>
+    <circle cx="67" cy="87" r="9" fill="#1e1a26" stroke="#ffe4af" stroke-width="1.6"/>
+    <circle cx="100" cy="87" r="9" fill="#f3efe4" stroke="none"/>
+    <circle cx="100" cy="120" r="9" fill="#1e1a26" stroke="#ffe4af" stroke-width="1.6"/>
+    <circle cx="133" cy="120" r="9" fill="#ffe4af" stroke="none"/>
+    <circle cx="67" cy="153" r="9" fill="#f3efe4" stroke="none"/>
+
+    <circle cx="246" cy="70" r="8" fill="#ffe4af" stroke="none"/>
+    <line x1="246" y1="78" x2="212" y2="126" stroke="#ffe4af" stroke-width="2.2"/>
+    <line x1="246" y1="78" x2="248" y2="126" stroke="rgba(243,239,228,.65)"/>
+    <line x1="246" y1="78" x2="284" y2="126" stroke="rgba(243,239,228,.45)"/>
+    <circle cx="212" cy="132" r="7" fill="#ffe4af" stroke="none"/>
+    <circle cx="248" cy="132" r="6" fill="#f3efe4" stroke="none"/>
+    <circle cx="284" cy="132" r="5" stroke="#f3efe4"/>
+    <line x1="212" y1="139" x2="196" y2="184" stroke="#ffe4af" stroke-width="2"/>
+    <line x1="212" y1="139" x2="228" y2="184" stroke="rgba(243,239,228,.6)"/>
+    <circle cx="196" cy="190" r="6" fill="#ffe4af" stroke="none"/>
+    <circle cx="228" cy="190" r="5" fill="#f3efe4" stroke="none"/>
+
+    <path d="M174 96 C192 78, 212 72, 232 72" stroke="#ffe4af" stroke-dasharray="4 3"/>
+    <path d="M202 206 C176 224, 134 222, 106 196" stroke="#ffe4af" stroke-dasharray="4 3"/>
+  </g>
+</svg>
+<span class="kicker">3-7　从经验学习与想象未来</span>
+<h1>不读一局人类古谱，<br>搜索与直觉如何互为师徒？</h1>
+<p>二〇一六年春天击败李世石的初代 AlphaGo，肚子里还装着人类棋手攒下的三千万个历史局面和几十项手工围棋特征。仅仅一年半之后，大卫·席尔瓦团队把所有人类棋谱、定式口诀与快速走子网络一扫而空，只给一座双头残差神经网络留下一张空白十九路棋盘与最基础的提子数子规则。凭借蒙特卡洛树搜索对直觉的步步提纯、再把提纯后的落子分布刻回明日直觉的闭环，它在短短三十六小时后超越了击败李世石的前辈，七十二小时后打出了 100 比 0 的比分。</p>
+<small><a href="https://doi.org/10.1038/nature24270" target="_blank" rel="noopener">Mastering the Game of Go without Human Knowledge ↗</a><br>David Silver · Julian Schrittwieser · Karen Simonyan · Ioannis Antonoglou · Demis Hassabis 等 · Nature 550, 354–359 · October 2017</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>甩掉三千万局人类棋谱的拐杖</a>
+<a href="#s1"><span>二</span>一体两翼：策略与价值共住残差躯干</a>
+<a href="#s2"><span>三</span>树搜索不是拐杖，而是策略改进算子</a>
+<a href="#s3"><span>四</span>一千六百次推演：先验导引与妙手翻盘</a>
+<a href="#s4"><span>五</span>蒸馏闭环：把深算刻回明天的第一直觉</a>
+<a href="#s5"><span>六</span>三天重演三千年：定式的浮现与扬弃</a>
+<a href="#s6"><span>七</span>拆掉哪块积木会塌：原刊两组消融账</a>
+<a href="#s7"><span>八</span>把围棋换成真实抓取，哪些特权会消失</a>
+<a href="#s8"><span>九</span>棋盘公理与具身操作现场对账表</a>
+<a href="#s9"><span>十</span>从白板围棋到 MuZero：连规则也拿掉</a>
+<a href="#s10"><span>十一</span>下一站路标：没有规则书，先学做梦</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>甩掉三千万局人类棋谱的拐杖</h2>
+<p>二〇一六年三月首尔四季酒店那场震动世界的人机五番棋落幕之后，局外人大多以为围棋已经被强化学习拿下了；可亲自写下那套代码的伦敦 DeepMind 团队心里却比谁都清楚，击败李世石的初代 AlphaGo（后称 AlphaGo Lee）身上还绑着一副沉甸甸的人类拐杖。</p>
+<p>翻开二〇一六年初代论文的工程清单，你会看到一座由四块异构零件勉强铆合起来的庞大机器：首先得去弈城和 KGS 围棋服务器上搜集人类高段棋手下出的三千万个历史局面，用监督学习先喂出一座模仿人类落子的策略网络；再靠策略梯度对打微调出一座强化策略网络；另起炉灶单独训练一座预测胜率的价值网络；甚至在树搜索的叶子节点底下，还得专门养一座几微秒走完一盘棋的小型“快速走子网络”，外加“气数、征子成败、提子规模”等四十八个由懂棋程序员亲手编写的输入特征平面。人类几千年积累的棋谱确实帮神经网络度过了最艰难的冷启动期，却也顺手给它扣上了一层无形的天花板——在真实世界的大多数科学探索与具身机器人难题里，既没有三千万份大师示范可抄，人类专家自己积攒的经验口诀里也往往夹杂着传承了几百年的局部偏见。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 212" role="img" aria-label="2016年初代AlphaGo四网拼接加人类监督流水线与2017年AlphaGo Zero单网双头纯自我对弈闭环对比">
+  <rect x="20" y="18" width="292" height="176" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="42" text-anchor="middle" font-size="12.8" font-weight="700" fill="#5e596b">2016 初代 AlphaGo Lee：人类棋谱四网拼接</text>
+  <rect x="38" y="56" width="118" height="44" rx="5" fill="#fff" stroke="#9e99a8"/>
+  <text x="97" y="75" text-anchor="middle" font-size="10.5" fill="#4a4656">3000万人类棋谱</text>
+  <text x="97" y="91" text-anchor="middle" font-size="10" fill="#7a4c2a">+ 48层手工气数征子特征</text>
+  <rect x="176" y="56" width="118" height="44" rx="5" fill="#fff" stroke="#9e99a8"/>
+  <text x="235" y="75" text-anchor="middle" font-size="10.5" fill="#4a4656">监督策略网 + 强化网</text>
+  <text x="235" y="91" text-anchor="middle" font-size="10" fill="#6b6875">两套独立卷积权重</text>
+  <rect x="38" y="114" width="118" height="44" rx="5" fill="#fff" stroke="#9e99a8"/>
+  <text x="97" y="133" text-anchor="middle" font-size="10.5" fill="#4a4656">独立价值评估网</text>
+  <text x="97" y="149" text-anchor="middle" font-size="10" fill="#6b6875">易对胜负标签过拟合</text>
+  <rect x="176" y="114" width="118" height="44" rx="5" fill="#fff" stroke="#9e99a8"/>
+  <text x="235" y="133" text-anchor="middle" font-size="10.5" fill="#4a4656">快速随机走子网</text>
+  <text x="235" y="149" text-anchor="middle" font-size="10" fill="#6b6875">搜到终局掺杂大量噪声</text>
+  <text x="166" y="178" text-anchor="middle" font-size="10.5" fill="#7a4c2a">耗电数十台 TPU 机柜 · 受限于人类先验定式视野</text>
+
+  <rect x="336" y="18" width="294" height="176" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.6"/>
+  <text x="483" y="42" text-anchor="middle" font-size="12.8" font-weight="700" fill="#4a3d63">2017 AlphaGo Zero：白板起步一体双头闭环</text>
+  <rect x="358" y="60" width="116" height="58" rx="6" fill="#fff" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="416" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#4a3d63">单一双头残差网</text>
+  <text x="416" y="101" text-anchor="middle" font-size="10" fill="#5e596b">fθ(s) → (策略 p, 胜率 v)</text>
+  <rect x="500" y="60" width="112" height="58" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.5"/>
+  <text x="556" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">1600次树搜索</text>
+  <text x="556" y="101" text-anchor="middle" font-size="10" fill="#7a4c2a">无随机走子 · 直接估叶</text>
+  <path d="M474 78 L500 78" stroke="#4a3d63" stroke-width="1.8"/>
+  <path d="M500 102 L474 102" stroke="#b45521" stroke-width="1.8"/>
+  <text x="483" y="144" text-anchor="middle" font-size="11" fill="#3e394a">零人类棋谱 · 零手工战术特征 · 仅知黑白石子位置</text>
+  <text x="483" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#4a3d63">单机 4 颗 TPU 训练 3 天 → 100 : 0 击败 AlphaGo Lee</text>
+</svg></div><figcaption>图 1　两代系统的做减法革命。AlphaGo Zero 砍掉了全部人类监督预训练、手工特征平面与随机快速走子，把四座分散模型浓缩成一座与树搜索咬合共进的双头残差网络。</figcaption></figure>
+<p>二〇一七年十月十九日，大卫·席尔瓦、朱利安·施里特维泽与戴密斯·哈萨比斯等十七位作者在《自然》杂志发表了《不借助人类知识精通围棋》（AlphaGo Zero）。他们立下了一条近乎洁癖的实验规矩——<strong>拉丁语里所说的“白板起步”（tabula rasa）</strong>：不给智能体看哪怕半盘人类历史棋谱，不写一条“征子怎么算、角部金角银边草肚皮”的人工特征，只告诉它十九乘十九的交叉点上摆的是黑子还是白子，以及终局按中国规则（特罗普—泰勒数子法）谁在盘面上占据的子空多就算谁赢。第零个小时，这座随机初始化的网络在棋盘上东拍一子、西填一眼，棋力连刚学五分钟规则的孩童都不如；三十六个小时后，它的等级分穿过了击败李世石的前辈；七十二个小时（累计自我对弈四百九十万局）后，它与当年战胜李世石的原版系统正式对弈一百局，比分定格在一百比零。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>一体两翼：策略与价值共住残差躯干</h2>
+<p>要想看懂这七十二小时里究竟发生了什么，先得拆开那座被大幅瘦身却反而强得惊人的神经网络 f<sub>θ</sub>(s) ＝ (p, v)。在上一篇读 DQN 时，输入是最近四帧 84×84 的灰度游戏画面；到了围棋棋盘上，作者用完全相同的极简哲学设计了维度为 19×19×17 的原始历史张量 s<sub>t</sub>：其中 8 个二值平面记录己方最近八步棋盘上黑子的有无，另外 8 个二值平面记录对方最近八步白子的位置（之所以回看八步历史，与 DQN 叠四帧如出一辙，是为了让网络一眼认出刚刚提过哪颗劫材，满足全局禁全同的打劫马尔可夫无后效性），最后再附上 1 个全一或全零的常数平面标明当前轮到黑下还是白下。四十八项繁琐的人类气数特征被删得干干净净，只剩棋盘上纯粹的黑白石头。</p>
+<p>这 17 张黑白平面送进网络后，不再像老版那样分成两套互不相干的卷积权重，而是共同穿过同一具由二十个（三天速成版）或四十个（四十天完全体版）残差块（每块含两层 256 通道的 3×3 卷积、批归一化与整流激活，外加跨层恒等捷径连接）叠成的主干躯体，直到最顶端才分叉伸出两只轻巧的触角：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 204" role="img" aria-label="19x19x17原始棋盘历史输入穿过共享残差塔分叉为362维策略头p与标量胜率价值头v并联合反传梯度">
+  <rect x="20" y="16" width="610" height="172" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">双头共享残差网络 fθ(s) ＝ (p, v) 与联合损失梯度回传</text>
+
+  <g font-size="10.8" text-anchor="middle">
+    <rect x="38" y="68" width="96" height="76" rx="6" fill="#fff" stroke="#4a3d63" stroke-width="1.5"/>
+    <text x="86" y="94" font-weight="700" fill="#4a3d63">19×19×17</text>
+    <text x="86" y="112" fill="#5e596b">己方8帧 + 对方8帧</text>
+    <text x="86" y="128" fill="#6b6875">+ 执黑执白标志层</text>
+
+    <rect x="166" y="64" width="166" height="84" rx="7" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.6"/>
+    <text x="249" y="91" font-weight="700" fill="#4a3d63">共享残差卷积主干塔</text>
+    <text x="249" y="110" fill="#5e596b">20 或 40 个残差块 (256通道)</text>
+    <text x="249" y="128" fill="#6b6875">跨层跳跃连接抽取死活厚薄</text>
+
+    <rect x="372" y="54" width="118" height="44" rx="6" fill="#fff" stroke="#4a3d63"/>
+    <text x="431" y="73" font-weight="700" fill="#4a3d63">策略头 p (362维)</text>
+    <text x="431" y="89" font-size="10" fill="#5e596b">361落点 + 虚着概率</text>
+
+    <rect x="372" y="114" width="118" height="44" rx="6" fill="#fdf1e0" stroke="#b45521"/>
+    <text x="431" y="133" font-weight="700" fill="#b45521">价值头 v ∈ [−1, 1]</text>
+    <text x="431" y="149" font-size="10" fill="#7a4c2a">tanh 预测当前盘面胜率</text>
+
+    <rect x="520" y="54" width="94" height="44" rx="5" fill="#ebe7f2" stroke="#4a3d63" stroke-dasharray="4 2"/>
+    <text x="567" y="74" font-weight="700" fill="#4a3d63">搜索分布 π</text>
+    <text x="567" y="89" font-size="9.8" fill="#5e596b">交叉熵 −πᵀ log p</text>
+
+    <rect x="520" y="114" width="94" height="44" rx="5" fill="#faebd4" stroke="#b45521" stroke-dasharray="4 2"/>
+    <text x="567" y="134" font-weight="700" fill="#b45521">终局真胜负 z</text>
+    <text x="567" y="149" font-size="9.8" fill="#7a4c2a">均方误差 (z − v)²</text>
+  </g>
+  <g stroke="#4a3d63" stroke-width="1.7">
+    <line x1="134" y1="106" x2="166" y2="106"/>
+    <line x1="332" y1="90" x2="372" y2="76"/>
+    <line x1="332" y1="122" x2="372" y2="136" stroke="#b45521"/>
+    <line x1="490" y1="76" x2="520" y2="76" stroke-dasharray="3 2"/>
+    <line x1="490" y1="136" x2="520" y2="136" stroke="#b45521" stroke-dasharray="3 2"/>
+  </g>
+  <text x="325" y="177" text-anchor="middle" font-size="10.8" fill="#4a3d63">总损失 l ＝ (z − v)² − πᵀ log p ＋ c‖θ‖²：用 362 维丰富搜索软标签帮单标量胜率头抵抗过拟合</text>
+</svg></div><figcaption>图 2　一体双头架构与联合损失函数。判断一块棋是死是活与找到杀死它的那颗急所本是同一枚硬币的两面，共享底层特征既省去一半推理耗时，又实现了多任务互相正则化。</figcaption></figure>
+<p>一只触角是策略头 p，通过归一化指数函数给出全盘 361 个交叉点外加“停着虚手”（Pass）共 362 个合法动作的先验落子概率 p<sub>a</sub> ＝ Pr(a | s)——它扮演的是棋手扫一眼棋盘在零点一秒内涌现的“第一感选点”；另一只触角是价值头 v，通过双曲正切函数 tanh 吐出一个介于 −1（必败）到 ＋1（必胜）之间的连续标量——它扮演的是棋手对当前大局形势优劣的整体判断。</p>
+<p>为什么要让这两只性格截然不同的触角共住同一具残差躯干？表面看是为了省一半显卡推理时间，深层原因却是一笔精妙的统计账。在围棋里，一盘长达两百五十手的棋局最终只有一个孤零零的 ＋1 或 −1 终局标签 z；如果单独训练一座几十层的深度价值网络去硬背每盘棋这唯一的一比特胜负信号，网络极容易死记硬背整盘棋的偶然特征而发生严重过拟合（初代 AlphaGo 为此不得不专门从三千万局棋里每局只抽取一个孤立局面来防过拟合）。可一旦让策略头和价值头共享底层躯干，每走一步棋，树搜索都会给策略头提供一份包含 362 个连续概率权重的密集软标签 π。<strong>这 362 维的高信息量梯度顺着残差主干往回流，逼着底层卷积核老老实实去提炼“眼位真假、厚薄强弱、断点急所”等真正普适的几何表征</strong>——第七节的消融数据会清晰印证，单凭把两套独立网络合并成这一体双头结构，棋力就凭空跃升了约六百等级分。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>树搜索不是拐杖，而是策略改进算子</h2>
+<p>在上一篇结尾我们曾感叹，DQN 在落子出手的那一刻往前想了零步，纯粹靠单次前传的“系统一”快直觉打天下；而早期计算机博弈程序（如深蓝国际象棋）则处在另一个极端，几乎全靠暴力的阿尔法—贝塔剪枝树搜索（“系统二”慢推演）硬算几亿个局面，下完一盘棋却半点长进都不留，第二天遇到一模一样的开局还得从头再算几亿遍。</p>
+<p>席尔瓦在这篇论文里给出的核心洞见，是用我们在本卷前四篇反复打磨过的广义策略迭代（GPI）框架，把深度神经网络与蒙特卡洛树搜索（MCTS）紧密缝成了一架永不停歇的互哺引擎。回忆一下传统动态规划里的策略迭代：先做“策略评估”算准当前策略的价值，再做一次一步贪心贝尔曼前瞻完成“策略改进”，如此交替攀升。在 AlphaGo Zero 里，<strong>蒙特卡洛树搜索恰恰扮演了一个威力放大了上千倍的“策略改进算子”</strong>：</p>
+<p>不管你今天手头那座神经网络 f<sub>θ</sub> 的直觉有多粗糙，只要以当前盘面 s 为树根，利用已知的围棋落子规则在脑海里往前做一千六百次假想推演，树搜索就能在几十步深处提前撞见那些“表面诱人、实则大龙愤死”的陷阱，把它们从候选名单里筛掉，最终在树根处统计出一份按各分支访问次数折算的新落子分布 π。因为经过了一千六百次深思熟虑的战术验算，这份搜索分布 π 的实际棋力一定稳稳压过神经网络未经深算的原始先验 p<sub>θ</sub>。接着，智能体就按这个更强的 π 在自我对弈棋盘上真正落下一子，一直下到终局数子决出真胜负 z ∈ {−1, +1}；最后回过头来，拿每一步深算出来的分布 π<sub>t</sub> 当老师去教明天的策略头 p<sub>θ</sub>，拿终局真胜负 z 当老师去教明天的价值头 v<sub>θ</sub>（这就是“策略评估”）。</p>
+<p>尤其值得称道的是，AlphaGo Zero 顺手砍掉了自二〇〇六年蒙特卡洛树搜索诞生以来人人奉为圭臬的“随机快速走子”（Rollouts）。老派 MCTS 每展开到一个陌生叶子节点，都得派一个极其简陋的快走子小网络噼里啪啦胡乱下完后一百五十步直到终局，靠统计成百上千次胡乱终局的平均胜负来猜这个叶子好不好——那种随机乱走掺进来的巨幅方差，跟我们在本卷第三篇 REINFORCE 里吃尽苦头的蒙特卡洛轨迹噪声一模一样。而在本篇里，每当树搜索走到一处尚未拓荒的叶子节点 s<sub>L</sub>，根本不再往下乱走半步，直接请双头残差网络做一次前传，拿策略头 p<sub>θ</sub>(s<sub>L</sub>) 给它的子节点挂上先验门牌，再拿价值头 v<sub>θ</sub>(s<sub>L</sub>) 当场给出这个叶子的平滑胜率估值，扭头就往树根回传（恰似本卷第一篇用平滑的时序差分自举取代高方差的终局采样）。整套算法连一根多余的螺丝钉都没有留下。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>一千六百次推演：先验导引与妙手翻盘</h2>
+<p>钻进单步落子前那零点四秒的脑内推演里，我们能清楚看见一千六百次树模拟是怎样把一手看似不起眼的冷门妙手从角落里扶上王座的。每一次推演都从当前真实棋盘根节点 s<sub>0</sub> 出发，严格踏着“向下挑选—拓荒评估—向上回传”的三拍节拍行进：</p>
+<p>在已经展开过的树干内部，模拟指针每到一个节点 s，都要在合法落点里挑选最大化<strong>多项式置信上限树（PUCT）</strong>总分的那一着 a* 往下走：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.1em 0;color:#2c2538">a* ＝ argmax<sub>a</sub> [ Q(s, a) ＋ c<sub>puct</sub> · P(s, a) · √(∑<sub>b</sub> N(s, b)) ／ (1 ＋ N(s, a)) ]</p>
+<p>请把加号左右这两项拆开细品。左边第一项 Q(s, a) 是迄今为止所有走过这根树枝的子孙叶子回传回来的平均实测胜率，代表“深算验证后的硬实力”；右边第二项 U(s, a) 则是受神经网络先验概率 P(s, a) 加权的未充分探索红利（在根节点处，为了防止自我对弈永远只搜同一条窄路，作者还给先验掺入了四分之一权重的狄利克雷随机噪声 Dir(0.03)，确保冷门落点也总有机会被抽查）。</p>
+<p>在第一遍、第二遍推演刚刚起步时，所有分支的访问次数 N(s, a) 都是零，左边实测项没有话语权，全听右边神经网络第一直觉 P(s, a) 的指挥——全盘三百多个交叉点里，只有网络觉得最像棋的那三五个选点会被优先点亮，替搜索树一刀剪掉了九成九的无用废枝。可是随着总模拟次数往几百次攀升，假若网络第一眼最偏爱的那着“俗手 A”（先验高达 0.62）在五步之后藏着一处严厉的反击手段，每次顺着 A 往下搜都会抬回负面的叶子胜率，它的平均 Q(s, A) 就会迅速滑落，同时分母上越垒越高的 1 ＋ N(s, A) 把它的探索红利压得越来越薄；反观另一着起初只分到 0.23 先验概率的“隐蔽妙手 B”，由于分子上挂着总访问次数的平方根，终究会被好奇心推着去深探几回——一旦顺着 B 探下去发现条条支路都通向 ＋0.52 的厚势胜局，高企的 Q(s, B) 便会接管方向盘，吸引后续上千次算力汹涌灌入 B 分支完成逆转翻盘。</p>
+
+<figure class="lab" id="lab-puct">
+<div class="opts">
+  <label>每步树搜索前瞻模拟总预算 M（次）<strong id="mc-sim-val">800</strong><input id="mc-sim" aria-label="模拟总预算" type="range" min="10" max="1600" step="10" value="800"></label>
+  <label>先验探索系数 c_puct（平衡直觉先验与实测价值）<strong id="mc-cp-val">1.40</strong><input id="mc-cp" aria-label="先验探索系数" type="range" min="0.30" max="3.20" step="0.10" value="1.40"></label>
+</div>
+<div class="vis" id="mc-vis"></div>
+<output id="mc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mc-reset">还原</button>
+<figcaption>图 3　根节点三处候选在 PUCT 法则下的访问份额翻转。俗手 A 先验最高（0.62）却暗藏亏损（−0.15），妙手 B 先验仅 0.23 却通向胜局（＋0.52）；增加模拟预算 M 可观察深算如何纠偏第一直觉。</figcaption>
+</figure>
+<script>(()=>{
+  const sEl=document.getElementById("mc-sim"),cEl=document.getElementById("mc-cp");
+  const sV=document.getElementById("mc-sim-val"),cV=document.getElementById("mc-cp-val");
+  const vis=document.getElementById("mc-vis"),out=document.getElementById("mc-out");
+
+  const priors=[0.62,0.23,0.15];
+  const names=["候选 A：俗手本能 (先验 0.62)","候选 B：隐蔽妙手 (先验 0.23)","候选 C：平庸缓手 (先验 0.15)"];
+  const cols=["#9a6b56","#4a3d63","#8e8999"];
+
+  function leafEval(idx,n){
+    if(idx===0) return n<6 ? 0.28 : (-0.15 + 0.35*Math.exp(-n/14));
+    if(idx===1) return n<4 ? 0.12 : (0.52 - 0.25*Math.exp(-n/10));
+    return 0.04;
+  }
+
+  function runSim(M,cp){
+    const N=[0,0,0],W=[0,0,0],Q=[0,0,0];
+    const histA=[],histB=[],histC=[];
+    const checkpoints=[];
+    for(let step=1;step<=M;step++){
+      const tot=N[0]+N[1]+N[2];
+      const sq=Math.sqrt(Math.max(1,tot));
+      let best=0,bestScore=-1e9;
+      for(let i=0;i<3;i++){
+        const u=cp*priors[i]*sq/(1+N[i]);
+        const sc=Q[i]+u;
+        if(sc>bestScore){bestScore=sc;best=i;}
+      }
+      N[best]++;
+      const v=leafEval(best,N[best]);
+      W[best]+=v;
+      Q[best]=W[best]/N[best];
+      if(step===1 || step%Math.max(1,Math.floor(M/40))===0 || step===M){
+        checkpoints.push(step);
+        histA.push(N[0]/step);histB.push(N[1]/step);histC.push(N[2]/step);
+      }
+    }
+    return {N,Q,checkpoints,histA,histB,histC};
+  }
+
+  function render(){
+    const M=+sEl.value,cp=+cEl.value;
+    sV.textContent=M;cV.textContent=cp.toFixed(2);
+    const res=runSim(M,cp);
+    const shares=res.N.map(n=>n/M);
+
+    const lx0=44,lx1=316,ly0=34,ly1=174;
+    const sx=s=>lx0+((s-1)/Math.max(1,M-1))*(lx1-lx0);
+    const sy=p=>ly1-p*(ly1-ly0);
+    const pA=res.checkpoints.map((s,i)=>`${sx(s).toFixed(1)},${sy(res.histA[i]).toFixed(1)}`).join(" ");
+    const pB=res.checkpoints.map((s,i)=>`${sx(s).toFixed(1)},${sy(res.histB[i]).toFixed(1)}`).join(" ");
+
+    let bars="";
+    for(let i=0;i<3;i++){
+      const by=48+i*46;
+      const pw=priors[i]*152;
+      const sw=shares[i]*152;
+      bars+=`<text x="342" y="${by-4}" font-size="10.8" font-weight="700" fill="${cols[i]}">${names[i]}</text>`;
+      bars+=`<rect x="342" y="${by+2}" width="${pw.toFixed(1)}" height="9" rx="2" fill="#d9d4e4"/><text x="${(348+pw).toFixed(1)}" y="${by+10}" font-size="9.5" fill="#6b6875">直觉 ${(priors[i]*100).toFixed(0)}%</text>`;
+      bars+=`<rect x="342" y="${by+14}" width="${sw.toFixed(1)}" height="11" rx="2" fill="${cols[i]}"/><text x="${(348+sw).toFixed(1)}" y="${by+24}" font-size="10" font-weight="700" fill="${cols[i]}">搜索 ${(shares[i]*100).toFixed(1)}% (Q=${res.Q[i].toFixed(2)})</text>`;
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="PUCT搜索随模拟次数推进从高先验俗手翻盘转向高价值妙手的演化曲线与柱状对比">
+      <text x="180" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#4a3d63">搜索访问占比 N(s,a)/M 随推演推进翻转</text>
+      <line x1="${lx0}" y1="${ly1}" x2="${lx1}" y2="${ly1}" stroke="#ccc7d6"/>
+      <line x1="${lx0}" y1="${sy(0.5).toFixed(1)}" x2="${lx1}" y2="${sy(0.5).toFixed(1)}" stroke="#eeeaf2"/>
+      <polyline points="${pA}" fill="none" stroke="#9a6b56" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <polyline points="${pB}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <text x="${lx0-6}" y="${ly1+4}" text-anchor="end" font-size="10" fill="#6b7378">0</text>
+      <text x="${lx0-6}" y="${sy(0.5)+4}" text-anchor="end" font-size="10" fill="#6b7378">0.5</text>
+      <text x="${lx0-6}" y="${sy(1.0)+4}" text-anchor="end" font-size="10" fill="#6b7378">1.0</text>
+      <text x="${lx0}" y="${ly1+16}" text-anchor="middle" font-size="10" fill="#5e596b">第1次</text>
+      <text x="${lx1}" y="${ly1+16}" text-anchor="middle" font-size="10" fill="#5e596b">第${M}次模拟</text>
+      <line x1="60" y1="198" x2="80" y2="198" stroke="#4a3d63" stroke-width="2.8"/><text x="85" y="201" font-size="10" fill="#4a3d63">妙手 B 份额</text>
+      <line x1="176" y1="198" x2="196" y2="198" stroke="#9a6b56" stroke-width="2.2" stroke-dasharray="5 3"/><text x="201" y="201" font-size="10" fill="#7a4c2a">俗手 A 份额</text>
+      ${bars}
+    </svg>`;
+
+    const winIdx=res.N[1]>res.N[0]?1:0;
+    out.textContent=`完成 ${M} 次模拟后（c_puct ＝ ${cp.toFixed(2)}）：俗手 A 被访问 ${res.N[0]} 次（占 ${(shares[0]*100).toFixed(1)}%），妙手 B 被访问 ${res.N[1]} 次（占 ${(shares[1]*100).toFixed(1)}%）。${winIdx===0?"由于搜索预算过浅或过度迷信初始先验，树搜索尚未揭穿 A 分支深处的陷阱，最终仍被错误的第一直觉牵着走；":"前十余次推演揭穿了俗手 A 的负向实测回报后，PUCT 将主力算力果断转向妙手 B，输出远比原始先验更清醒的决策分布 π。"}`;
+  }
+
+  [sEl,cEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("mc-reset").addEventListener("click",()=>{sEl.value=800;cEl.value=1.40;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>蒸馏闭环：把深算刻回明天的第一直觉</h2>
+<p>一千六百次推演跑完的那一刻，真正点石成金的一步才刚刚开始。注意，AlphaGo Zero 在树根处并不是看哪个分支的平均胜率 Q(s<sub>0</sub>, a) 最高就挑哪个（因为偶尔被搜了一两次的冷门分支可能靠运气碰上虚高的孤立估值，抗噪性极差），而是严格按各分支实打实攒下的访问计数 N(s<sub>0</sub>, a) 的幂次来构造落子策略分布：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.1em 0;color:#2c2538">π(a | s<sub>0</sub>) ＝ N(s<sub>0</sub>, a)<sup>1/τ</sup> ／ ∑<sub>b</sub> N(s<sub>0</sub>, b)<sup>1/τ</sup></p>
+<p>这里的温度系数 τ 控制着探索与定型的松紧：在每局自我对弈的前三十手开局阶段，系统令 τ ＝ 1，直接按访问次数正比例抽样落子，保证成千上万盘自弈能均匀铺开试遍星位、小目、三三、高目等五花八门的布局套路；一旦过完第三十手进入中盘肉搏，温度立刻收紧趋向零，只挑访问次数最多的那步最强正解落子，防止中后盘的随手失误污染整盘棋的终局胜负标签 z。</p>
+<p>每一盘自我对弈结束，棋谱上的每一步状态 s<sub>t</sub>、当时树搜索费尽心血算出来的访问分布 π<sub>t</sub> 以及最终黑白谁赢的真值 z<sub>t</sub> ∈ {−1, +1}，都会打包送进存有最近五十万盘自弈棋局的经验回放池。由于正方形十九路棋盘天然具备旋转与镜像对称性（在左上角挂角跟转过九十度在右上角挂角完全等价），训练器每次抽出一帧局面，还可以用二面体群的八种旋转翻转变换免费扩充成八倍无损样本，接着最小化图 2 底部的联合损失函数 l ＝ (z − v)<sup>2</sup> − π<sup>T</sup> log p ＋ c‖θ‖<sup>2</sup>。</p>
+<p>请体会中间那项交叉熵 −π<sup>T</sup> log p 的心理意义：<strong>今天耗费一千六百次“系统二”慢思考才好不容易看穿的妙手分布 π，被当成标准答案蒸馏刻进了明天神经网络“系统一”的第一直觉 p 里。</strong>到了明天新一轮自我对弈时，升级后的网络一眼扫过同一个局面，第一直觉就已经把七成以上的先验概率直接投给了昨天那步妙手；于是新的一千六百次树搜索不再需要浪费算力去排除昨天的低级俗手，而是踩着昨天妙手的肩膀，往更深十步的未知变化里继续拓荒（原刊还设了一道稳妥的守门员擂台：每隔一千步训练就把新网络拉去跟当前擂主对下四百盘快棋，只有胜率达到 55% 以上才准接任新擂主去生成下一批自弈棋谱）。直觉托举搜索，搜索反哺直觉，螺旋一旦转起来，几天之内就冲破了人类棋手三千年摸索的天际线。</p>
+
+<figure class="lab" id="lab-loop">
+<div class="opts">
+  <label>自我对弈策略迭代轮次 k（每轮将搜索分布蒸馏回先验）<strong id="lp-gen-val">4</strong><input id="lp-gen" aria-label="自我对弈策略迭代轮次" type="range" min="0" max="8" step="1" value="4"></label>
+  <label>树搜索计数蒸馏温度 τ（1 为开局宽采样，低温向最优招锐化）<strong id="lp-tau-val">0.65</strong><input id="lp-tau" aria-label="树搜索计数蒸馏温度" type="range" min="0.25" max="1.40" step="0.05" value="0.65"></label>
+</div>
+<div class="vis" id="lp-vis"></div>
+<output id="lp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="lp-reset">还原</button>
+<figcaption>图 4　五处候选选点从第 0 代均匀白板直觉出发，经多代“树搜索提纯 π → 交叉熵刻回先验 p”交替蒸馏的演化过程。推进轮次 k，观察最优正解（第 4 选点）如何从芸芸众点中脱颖而出成为本能直觉。</figcaption>
+</figure>
+<script>(()=>{
+  const gEl=document.getElementById("lp-gen"),tEl=document.getElementById("lp-tau");
+  const gV=document.getElementById("lp-gen-val"),tV=document.getElementById("lp-tau-val");
+  const vis=document.getElementById("lp-vis"),out=document.getElementById("lp-out");
+
+  const trueQ=[-0.35, -0.05, 0.18, 0.62, 0.24];
+  const labels=["废着","俗手","普通","正解急所","次优选"];
+
+  function evolve(K,tau){
+    let p=[0.20,0.20,0.20,0.20,0.20];
+    let pi=[...p];
+    const eloHist=[0];
+    for(let k=0;k<=K;k++){
+      const rawN=p.map((pr,i)=>pr*Math.exp(2.1*trueQ[i]) + 0.015);
+      const powN=rawN.map(n=>Math.pow(n,1/tau));
+      const sumPow=powN.reduce((a,b)=>a+b,0);
+      pi=powN.map(x=>x/sumPow);
+      if(k<K){
+        p=p.map((pr,i)=>0.32*pr + 0.68*pi[i]);
+        const sp=p.reduce((a,b)=>a+b,0);
+        p=p.map(x=>x/sp);
+        const expV=p.reduce((s,pr,i)=>s+pr*trueQ[i],0);
+        eloHist.push(Math.round((expV+0.15)*4600));
+      }
+    }
+    return {p,pi,eloHist};
+  }
+
+  function render(){
+    const K=+gEl.value,tau=+tEl.value;
+    gV.textContent=K;tV.textContent=tau.toFixed(2);
+    const {p,pi,eloHist}=evolve(K,tau);
+
+    let colsSvg="";
+    for(let i=0;i<5;i++){
+      const cx=54+i*56;
+      const hp=p[i]*120;
+      const hpi=pi[i]*120;
+      colsSvg+=`<rect x="${cx}" y="${(164-hp).toFixed(1)}" width="18" height="${hp.toFixed(1)}" rx="2" fill="#b9b1cc"/>`;
+      colsSvg+=`<rect x="${cx+20}" y="${(164-hpi).toFixed(1)}" width="18" height="${hpi.toFixed(1)}" rx="2" fill="${i===3?"#4a3d63":"#7c6896"}"/>`;
+      colsSvg+=`<text x="${cx+19}" y="180" text-anchor="middle" font-size="10.2" fill="${i===3?"#4a3d63":"#5e596b"}" font-weight="${i===3?"700":"400"}">${labels[i]}</text>`;
+    }
+
+    const rx0=376,rx1=616,ry0=38,ry1=164;
+    const sx=k=>rx0+(k/8)*(rx1-rx0);
+    const sy=e=>ry1-(Math.max(0,Math.min(3600,e))/3600)*(ry1-ry0);
+    const pts=eloHist.map((e,k)=>`${sx(k).toFixed(1)},${sy(e).toFixed(1)}`).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="多轮自我对弈蒸馏下直觉先验p与树搜索目标π的锐化柱状图及等效等级分攀升曲线">
+      <text x="184" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#4a3d63">第 ${K} 代：网络直觉 p（浅紫）与搜索改进 π（深紫）</text>
+      <line x1="40" y1="164" x2="332" y2="164" stroke="#ccc7d6"/>
+      ${colsSvg}
+
+      <text x="496" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#4a3d63">裸网络第一直觉等效等级分攀升</text>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#ccc7d6"/>
+      <polyline points="${pts}" fill="none" stroke="#b45521" stroke-width="2.6"/>
+      <circle cx="${sx(K).toFixed(1)}" cy="${sy(eloHist[K]).toFixed(1)}" r="4.8" fill="#b45521"/>
+      <text x="${rx0}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#5e596b">第0代(白板)</text>
+      <text x="${rx1}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#5e596b">第8代</text>
+      <text x="${sx(K).toFixed(1)}" y="${Math.max(32,sy(eloHist[K])-9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521">${Math.max(0,eloHist[K])} 分</text>
+    </svg>`;
+
+    out.textContent=`第 k ＝ ${K} 代（温度 τ ＝ ${tau.toFixed(2)}）：当前网络一眼投给“正解急所”的直觉先验 p 已达 ${(p[3]*100).toFixed(1)}%，而本轮树搜索在此基础上进一步将其提纯至 π ＝ ${(pi[3]*100).toFixed(1)}%。${K===0?"第 0 代完全随机初始化时，五处落点先验均等（各 20%），全靠第一轮树搜索在混沌中分辨出正解苗头；":"每一代树搜索都比当下的网络直觉更强半筹，交叉熵损失随即将这半筹优势固化为下一代的起跑线。"}`;
+  }
+
+  [gEl,tEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("lp-reset").addEventListener("click",()=>{gEl.value=4;tEl.value=0.65;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>三天重演三千年：定式的浮现与扬弃</h2>
+<p>原刊第 356–357 页的图 2 和图 3，记录了整部人工智能史上极富哲学意味的一段演化录像：当一台硅基机器不读半卷古谱、完全在真空里同自己左右互搏七十二个小时，它会不会殊途同归地走上人类棋手三千年走过的老路？</p>
+<p>答案既让人惊叹，又给人当头一棒。先看原刊专门做的一组对照实验：用人类高段棋谱监督训练出来的策略网络，去猜人类职业棋手下一手下在哪里的吻合率超过了 50%，而白板自我对弈练出来的 AlphaGo Zero 猜人类落子的吻合率反而明显更低；可真把这两位拉上棋盘真刀真枪对杀，猜不准人类心思的 AlphaGo Zero 却把人类模仿者杀得片甲不留。道理一戳就破：监督学习学到的是“人类大师会怎么下”，连同人类受限于算力与门派成见留下的盲区一并照单全收；而纯强化学习自我对弈追求的从来不是像不像人，而是冷酷到极致的终局胜率。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 212" role="img" aria-label="原刊图2与图3重绘：72小时自我对弈等级分超越历代AlphaGo曲线，以及人类经典角部定式先被独立重新发现后被新招取代的兴衰波形">
+  <rect x="20" y="16" width="296" height="180" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="168" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a3d63">72 小时速成版与 40 天完全体等级分跃迁</text>
+  <line x1="54" y1="166" x2="294" y2="166" stroke="#ccc7d6"/>
+  <line x1="54" y1="102" x2="294" y2="102" stroke="#b45521" stroke-dasharray="4 3"/>
+  <text x="292" y="97" text-anchor="end" font-size="9.8" fill="#b45521">AlphaGo Lee (3739分 · 36h超越)</text>
+  <line x1="54" y1="64" x2="294" y2="64" stroke="#8e8999" stroke-dasharray="3 3"/>
+  <text x="292" y="59" text-anchor="end" font-size="9.8" fill="#5e596b">AlphaGo Master (4858分)</text>
+  <path d="M54 164 Q82 132, 118 112 T196 86 T290 50" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+  <circle cx="152" cy="102" r="4" fill="#b45521"/>
+  <circle cx="290" cy="50" r="4.5" fill="#4a3d63"/>
+  <text x="252" y="49" font-size="10" font-weight="700" fill="#4a3d63">40天 5185分</text>
+  <text x="54" y="182" font-size="10" fill="#5e596b">0h</text>
+  <text x="152" y="182" text-anchor="middle" font-size="10" fill="#b45521">36h</text>
+  <text x="216" y="182" text-anchor="middle" font-size="10" fill="#5e596b">72h (100:0)</text>
+  <text x="284" y="182" text-anchor="end" font-size="10" fill="#4a3d63">40d</text>
+
+  <rect x="334" y="16" width="296" height="180" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.4"/>
+  <text x="482" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a3d63">原刊图 3：人类经典定式的独立重现与扬弃</text>
+  <line x1="364" y1="166" x2="608" y2="166" stroke="#ccc7d6"/>
+  <path d="M364 165 C392 164, 412 82, 444 78 C478 75, 502 146, 604 156" fill="none" stroke="#8e8999" stroke-width="2.3" stroke-dasharray="5 3"/>
+  <path d="M364 165 C430 165, 478 158, 514 108 C544 68, 574 58, 604 56" fill="none" stroke="#b45521" stroke-width="2.6"/>
+  <text x="444" y="69" text-anchor="middle" font-size="10" fill="#5e596b">10～30h 独立悟出人类常规定式</text>
+  <text x="556" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">50h后自创早点三三与肩冲新定式</text>
+  <text x="368" y="182" font-size="10" fill="#5e596b">0h 满盘乱抓死子</text>
+  <text x="606" y="182" text-anchor="end" font-size="10" fill="#4a3d63">72h 超人类阶段</text>
+</svg></div><figcaption>图 5　三天浓缩三千年围棋史。西侧曲线展示从白板超越历代前辈的等级分轨迹；东侧波形复现原刊图 3 统计：系统先自发重现多种人类百年角部定式，随后又亲手将不够紧凑的旧定式淘汰出局。</figcaption></figure>
+<p>更动人的是原刊图 3 截取的自弈棋风蜕变史：训练头几个小时，它像蒙童一样满盘贪吃单颗死子，完全不懂围空；练到第十至第三十个小时之间，中日韩棋手琢磨了几百年的星位小飞挂角、一间低夹、小目托退等<strong>经典人类角部定式</strong>，竟然一招不差地在它的自弈棋盘上自己长了出来——证明人类先贤总结的那些局部效率均衡点，确实是十九路网格几何在特定算力深度下的真实鞍点。然而故事并没有停在这里：跨过第五十个小时之后，其中好几套人类奉为教科书铁律的传统定式在 AlphaGo Zero 的对局里使用率陡然暴跌归零，取而代之的是序盘不到十手就直接钻进对方星位脚底下的“早点三三”，以及打破传统高低配合教条的凌空肩冲。为什么人类三千年间一直忌惮序盘早点三三？因为按人类局部算路，早早钻进角底虽然捞到了几目实地，却会把外侧筑成一道厚实的铁壁送给对手，人类棋手很难算清那道外势在一百手之后究竟值多少目，出于厌恶未知风险便立下了“序盘不点三三”的门规；而拥有全盘价值头 v<sub>θ</sub> 与四十层全局感受野的残差网络，却能在序盘第十手就冷静算出实地与外势在终局数子时的精确折算汇率，甚至在多局公布名局里主动弃掉局部十几颗棋子去换取先手转身。后来扩展到四十个残差块、训练四十天登顶 5185 等级分的完全体公布棋谱后，全世界职业棋院集体震动——曾经被老师傅拿扇子敲头训斥“贪小失大、俗不可耐”的序盘点三三，从此成了今天每一位人类世界冠军开局必下的标准招法。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>拆掉哪块积木会塌：原刊两组消融账</h2>
+<p>读完波澜壮阔的胜绩，工程师最该追问的是：在这套看似浑然一体的配方里，究竟哪块积木挑起了大梁？原刊第 357 页的图 4 做了一组极干净的正交消融对照，把网络结构与树搜索的真实贡献拆得明明白白。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="原刊图4架构四象限消融对比：分离卷积网、双头卷积网、分离残差网、双头残差网等级分递进，以及裸网络直觉与加树搜索的两千分跨度">
+  <rect x="20" y="16" width="356" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="198" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a3d63">原刊图 4a：残差跳连与双头共享的四档增益 (72h Elo)</text>
+  <g font-size="10.8" fill="#22303a">
+    <text x="128" y="68" text-anchor="end">分离双网 + 传统卷积</text><rect x="136" y="56" width="132" height="15" rx="3" fill="#b9b1cc"/><text x="274" y="68" fill="#5e596b">~3750 分</text>
+    <text x="128" y="96" text-anchor="end">一体双头 + 传统卷积</text><rect x="136" y="84" width="154" height="15" rx="3" fill="#8f82ad"/><text x="296" y="96" fill="#5e596b">~4060 分</text>
+    <text x="128" y="124" text-anchor="end">分离双网 + 残差主干</text><rect x="136" y="112" width="174" height="15" rx="3" fill="#6d5e8a"/><text x="316" y="124" fill="#4a3d63">~4330 分</text>
+    <text x="128" y="152" text-anchor="end" font-weight="700" fill="#4a3d63">一体双头 + 残差主干</text><rect x="136" y="140" width="212" height="15" rx="3" fill="#4a3d63"/><text x="342" y="152" text-anchor="end" font-weight="700" fill="#fff">4950+ 分</text>
+  </g>
+
+  <rect x="394" y="16" width="236" height="166" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.4"/>
+  <text x="512" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a3d63">直觉与深算缺一不可</text>
+  <rect x="434" y="106" width="54" height="52" rx="4" fill="#9a6b56"/>
+  <text x="461" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7a4c2a">~3050 分</text>
+  <text x="461" y="173" text-anchor="middle" font-size="10.2" fill="#5e596b">仅靠裸网络 p</text>
+  <rect x="534" y="56" width="54" height="102" rx="4" fill="#4a3d63"/>
+  <text x="561" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a3d63">5185 分</text>
+  <text x="561" y="173" text-anchor="middle" font-size="10.2" fill="#4a3d63" font-weight="700">网络 + 树搜索</text>
+</svg></div><figcaption>图 6　原刊消融实证。西侧四栏显示“残差网络”与“双头共躯干”各自贡献约 600 等级分跃升；东侧双柱显示即便练到满级，拿掉树搜索只凭单步前传落子仍会损失逾两千等级分。</figcaption></figure>
+<p>先看图 6 左半边的四档架构阶梯：如果退回初代 AlphaGo 那种“普通无跳连卷积层 ＋ 策略网与价值网各自独立”的老路，同样白板自我对弈三天，大约只能爬到 3750 分上下（勉强追平初代水平）；单把普通卷积换成带跨层捷径的残差塔，梯度能顺畅穿透四十层卷积去捕捉横跨全盘的大龙征子关系，棋力立涨近六百分；单把分离双网合并成一体双头，靠第二节分析过的多任务互相正则化堵住价值头的过拟合漏洞，棋力同样立涨数百至六百分；而把“残差主干”与“一体双头”两项合璧，三天等级分直接冲破四千九百大关，单挑赢下老架构九成以上的对局。</p>
+<p>再看图 6 右半边那道两千分的鸿沟：等四十层残差网络完全练成之后，倘若拔掉蒙特卡洛树搜索，只准按策略头 p<sub>θ</sub>(s) 做一次前向传播（就像上一篇 DQN 打砖块那样零步前瞻直觉落子），它的等级分大约在三千分出头——平心而论，单凭一眼零点几毫秒的视觉直觉就能达到人类业余顶尖乃至职业初段水准，已经证明蒸馏闭环把极高明的棋感刻进了权重里；可一旦接回每步一千六百次树搜索，等级分立刻再往上窜升两千一百分，达到人类顶尖九段棋手让两子都难求一胜的 5185 分。<strong>没有深度直觉领路，树搜索在 361<sup>200</sup> 的指数森林里寸步难行；没有树搜索在临界点把关验算，最聪明的直觉网络在四十手对杀悬崖边照样会一脚踏空。</strong></p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>把围棋换成真实抓取，哪些特权会消失</h2>
+<p>读到这里，几乎每一位做机器人或工业控制的研究者心头都会窜起同一个念头：既然“双头残差网络 ＋ 一千六百次蒙特卡洛树搜索 ＋ 白板自我对弈”连人类最深奥的围棋都能在三天内攻克，那明天在实验室买四张显卡接上机械臂，让它在桌面上“白板自我抓取”三天，岂不是就能练出无所不能的通用灵巧手了？</p>
+<p>先别急着通电。此处不妨冷静回答本篇最核心的一道跨域审视题：<strong>一旦把十九路围棋棋盘换成水槽里抓一只沾满洗洁精泡沫的瓷杯，AlphaGo Zero 赖以腾飞的哪些廉价隐形条件会在一秒钟之内烟消云散？</strong>仔细清点，至少有五项在棋盘上免费奉送、在物理世界里却贵如黄金的底层特权当场消失了：</p>
+<p>第一项消失的特权，是可随意克隆分叉且零误差的精确模拟器。仔细想一想，树搜索每落一子之前要在脑海里做一千六百次前瞻推演，靠的是什么？靠的是围棋规则连半丝摩擦力误差都没有，而且计算机可以把当前棋局内存一模一样拷贝一千六百份——第一份试着往左上角点三三，下坏了瞬间抹掉内存重回根节点；第二份试着往右下角小飞挂角……一盘真实棋局还没落下一颗真子，一千六百条平行宇宙已经在硅片里无损走完了。可当真实机械臂悬在半空准备去捏那只滑腻的瓷杯时，你没法在真实世界里把瓷杯摔碎一千六百次、再按撤回键把碎片吸回桌面去挑第 1601 种捏法；而倘若退一步在刚体物理引擎（如 MuJoCo 或 Isaac）里做这一千六百次推演，软指肚形变、洗洁精水膜摩擦与接触微滑移的建模误差会在连续碰撞五步之后迅速发散——树搜得越深，反而越容易钻进物理引擎算错的“穿模假稳态”里去（见下方图 7 推演）。</p>
+<p>第二项消失的特权，是百分之百完全可观测的透明状态。围棋是完全信息博弈，361 个交叉点上每一颗黑白子都明明白白摊在台面上，绝不存在“黑子底下偷偷藏着半块磁铁”。可在真实抓取现场，单目腕部相机只能看见瓷杯朝向镜头的前半圈弧面——杯子背面有没有把手、杯肚里还剩半杯重水还是空的、杯底沾没沾油污，在手指真正触碰上去感受到切向力矩之前全是未知隐变量。把不完全观测的残缺画面直接当成马尔可夫树节点去展开，树枝从第一步起就长在了流沙上。</p>
+<p>第三项消失的特权，是低维离散动作与宽裕的思考间隙。围棋每步至多 361 个离散落点，两步之间隔着好几秒钟；而一只七自由度机械臂配十六自由度五指灵巧手，控制指令是 23 维连续力矩向量 u ∈ R<sup>23</sup>，伺服回路每两毫秒（500 赫兹）就催着要下一拍力矩。在 23 维连续空间里哪怕每个维度只粗分三档（增力、保力、减力），单步分支因子也是 3<sup>23</sup> ≈ 940 亿，连第一层子节点的 PUCT 分数都枚举不完。</p>
+<p>第四与第五项消失的特权，则是免传感器的精确二值裁判与天生势均力敌的自我博弈课程表。围棋终局按特罗普—泰勒规则数子，赢半目就是 ＋1，输半目就是 −1，不花一分钱传感器成本；而在厨房里，“草莓抓起来了但表皮被捏烂了一块”该打几分，连写出无漏洞的奖励函数本身都是一桩视觉难题。更巧妙的是对称双人零和博弈自带的自动课程表：第零个小时白板黑棋笨得只会乱填，可坐在对面的白板白棋恰好也一样笨，双方新手互啄总能分出胜负拿到非零梯度；等黑棋练成业余五段，对面的影子白棋也同步涨到了业余五段，永远喂给它难度刚刚好够得着的黄金陪练题。反观单智能体抓取，你的对手是冷冰冰的地球引力与光滑桌面——地球引力可不会在第一天温柔地调成零点一倍重力陪新手练手，随机乱挥机械臂一万次，杯子掉在地上摔一万次，回放池里装满清一色的全零失败记录，自我对弈的上升螺旋根本转不起第一圈。</p>
+
+<figure class="lab" id="lab-grasp">
+<div class="opts">
+  <label>前瞻规划树搜索深度 D（往前推演步数）<strong id="gr-dep-val">12</strong><input id="gr-dep" aria-label="前瞻规划树搜索深度" type="range" min="1" max="24" step="1" value="12"></label>
+  <label>内部动力学模型单步接触误差 σ_sim（0 为围棋精确规则）<strong id="gr-err-val">0.18</strong><input id="gr-err" aria-label="单步接触误差" type="range" min="0.00" max="0.35" step="0.01" value="0.18"></label>
+</div>
+<div class="vis" id="gr-vis"></div>
+<output id="gr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="gr-reset">还原</button>
+<figcaption>图 7　精确围棋规则（σ_sim＝0，灰虚线）与含接触误差的抓取近似模型（紫实线）随搜索深度 D 的真实胜率对比。当 σ_sim＞0 时，过度深搜会专挑模型算错的虚假高分漏洞而致真实成功率冲高回落。</figcaption>
+</figure>
+<script>(()=>{
+  const dEl=document.getElementById("gr-dep"),eEl=document.getElementById("gr-err");
+  const dV=document.getElementById("gr-dep-val"),eV=document.getElementById("gr-err-val");
+  const vis=document.getElementById("gr-vis"),out=document.getElementById("gr-out");
+
+  const goPerf=d=>0.38 + 0.59*(1-Math.exp(-d/6.2));
+  function graspPerf(d,sig){
+    const base=goPerf(d);
+    const compound=sig*Math.pow(Math.max(0,d-1),1.45)*0.085;
+    return Math.max(0.08, base - compound);
+  }
+
+  function render(){
+    const D=+dEl.value,sig=+eEl.value;
+    dV.textContent=D;eV.textContent=sig.toFixed(2);
+
+    const x0=56,x1=616,y0=28,y1=172;
+    const sx=d=>x0+((d-1)/23)*(x1-x0);
+    const sy=v=>y1-v*(y1-y0);
+
+    const pGo=[],pGr=[],pHall=[];
+    let bestD=1,bestV=-1;
+    for(let d=1;d<=24;d++){
+      const vg=goPerf(d);
+      const vr=graspPerf(d,sig);
+      const vh=Math.min(0.99, vg + sig*Math.pow(d,0.95)*0.11);
+      if(vr>bestV){bestV=vr;bestD=d;}
+      pGo.push(`${sx(d).toFixed(1)},${sy(vg).toFixed(1)}`);
+      pGr.push(`${sx(d).toFixed(1)},${sy(vr).toFixed(1)}`);
+      pHall.push(`${sx(d).toFixed(1)},${sy(vh).toFixed(1)}`);
+    }
+
+    const curReal=graspPerf(D,sig);
+    const curHall=Math.min(0.99, goPerf(D)+sig*Math.pow(D,0.95)*0.11);
+    const bx=Math.max(105,Math.min(565,sx(bestD)));
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="规划深度D增加时围棋零误差单调上升与有误差物理模型真实成功率冲高回落对比曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(0.5).toFixed(1)}" x2="${x1}" y2="${sy(0.5).toFixed(1)}" stroke="#eeeaf2"/>
+      <polyline points="${pGo.join(" ")}" fill="none" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pHall.join(" ")}" fill="none" stroke="#b45521" stroke-width="1.8" stroke-dasharray="2 3"/>
+      <polyline points="${pGr.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <line x1="${sx(D).toFixed(1)}" y1="${y0}" x2="${sx(D).toFixed(1)}" y2="${y1}" stroke="#4a3d63" stroke-dasharray="3 3"/>
+      <circle cx="${sx(D).toFixed(1)}" cy="${sy(curReal).toFixed(1)}" r="5.2" fill="#4a3d63"/>
+      <circle cx="${sx(bestD).toFixed(1)}" cy="${sy(bestV).toFixed(1)}" r="4.2" fill="#b45521"/>
+      <text x="${bx.toFixed(1)}" y="${Math.max(42,sy(bestV)-10).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">最佳深度 D*=${bestD}</text>
+      <text x="${x0-8}" y="${y1+4}" text-anchor="end" font-size="10" fill="#6b7378">0%</text>
+      <text x="${x0-8}" y="${sy(0.5)+4}" text-anchor="end" font-size="10" fill="#6b7378">50%</text>
+      <text x="${x0-8}" y="${sy(1.0)+4}" text-anchor="end" font-size="10" fill="#6b7378">100%</text>
+      <text x="${x0}" y="${y1+17}" text-anchor="middle" font-size="10.2" fill="#5e596b">1步前瞻</text>
+      <text x="${(x0+x1)/2}" y="${y1+17}" text-anchor="middle" font-size="10.2" fill="#5e596b">12步中程推演</text>
+      <text x="${x1}" y="${y1+17}" text-anchor="middle" font-size="10.2" fill="#5e596b">24步深搜</text>
+      <line x1="94" y1="15" x2="116" y2="15" stroke="#4a3d63" stroke-width="2.8"/><text x="121" y="19" font-size="10.5" fill="#4a3d63">真机实际抓取成功率</text>
+      <line x1="258" y1="15" x2="280" y2="15" stroke="#b45521" stroke-width="1.8" stroke-dasharray="2 3"/><text x="285" y="19" font-size="10.5" fill="#b45521">模型脑内自评乐观预期</text>
+      <line x1="436" y1="15" x2="458" y2="15" stroke="#8e8999" stroke-width="2" stroke-dasharray="5 3"/><text x="463" y="19" font-size="10.5" fill="#6b6875">围棋零误差基准 (σ=0)</text>
+    </svg>`;
+
+    out.textContent=`在单步模型误差 σ_sim ＝ ${sig.toFixed(2)}、搜索深度 D ＝ ${D} 步时：规划器脑内乐观自评胜率高达 ${(curHall*100).toFixed(1)}%，但落地到真实物理现场的实际成功率仅为 ${(curReal*100).toFixed(1)}%（当前误差水平下最佳截断深度为 D* ＝ ${bestD} 步）。${sig<0.02?"当动力学规则像围棋一样精确无误时，算得越深决策严格越准；":(D>bestD+2?"由于推演链条过长，接触误差逐步累积放大，贪心树搜索专门钻进了近似模型算错的虚假高分漏洞，重现了下一篇《世界模型》即将剖析的梦境作弊现象。":"适度短视野前瞻（如模型预测控制与 Dreamer 的 15 步截断想象）在吸收前瞻红利的同时及时刹住了复合模型误差。")}`;
+  }
+
+  [dEl,eEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("gr-reset").addEventListener("click",()=>{dEl.value=12;eEl.value=0.18;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>棋盘公理与具身操作现场对账表</h2>
+<p>把第八节剥出来的五道物理鸿沟排成一张结构化清单，便能一眼看清当代具身智能是如何把 AlphaGo Zero 的“搜索＋学习”精神内核改造成适应泥泞现实的新工具的：</p>
+<figure><div class="wrap"><table>
+  <tr><td>系统要素维度</td><td>AlphaGo Zero 的围棋温室条件</td><td>真实灵巧抓取与操作现场</td><td>具身机器人的现代破局方案</td></tr>
+  <tr><td>前瞻动力学模型</td><td>人类写死的精确提子规则，零误差可无限克隆回滚</td><td>真实接触不可撤回，刚体仿真存在摩擦与形变失配</td><td>学习潜空间世界模型＋域随机化＋短视野滚动截断</td></tr>
+  <tr><td>状态可观测性</td><td>19×19 盘面完全透明，8 步历史即严格马尔可夫</td><td>物体背面遮挡，质量重心与干湿摩擦系数接触前未知</td><td>视觉—触觉—本体力矩循环状态估计与在线物理辨识</td></tr>
+  <tr><td>动作空间与节拍</td><td>至多 361 个离散交叉点，每步可从容深算数百毫秒</td><td>10～25 维高维连续关节力矩，百赫兹实时控制</td><td>连续采样规划（MPPI／CEM）或流匹配策略直出轨迹块</td></tr>
+  <tr><td>胜负奖励判据</td><td>终局盘面数子一锤定音，零传感器噪声与安全代价</td><td>无现成记分牌，试错易摔坏器物或卡死谐波减速器</td><td>视觉语言模型（VLM）过程判别＋安全控制屏障约束</td></tr>
+  <tr><td>课程演化机制</td><td>对称双人零和自博弈，天然匹配势均力敌的影子陪练</td><td>单智能体面对恒定物理定律，纯随机起步全零奖励</td><td>少量人类遥操作演示热启动＋由易到难自适应任务生成</td></tr>
+</table></div><figcaption>图 8　从完全信息离散棋盘走向非结构化物理操作现场的五维工程对账表。</figcaption></figure>
+<p>顺着这张表对照今天最前沿的机器人学习架构，处处都能认出二〇一七年这枚火种的影子：比如在连续关节空间里无法枚举三百六十一个离散分支，研究者便让扩散策略或流匹配演员网络充当“连续版策略头 p<sub>θ</sub>”，在当前视觉状态下先采样出十几条高先验候选轨迹束，再送进学习到的潜空间动力学模型与 Q 价值评论家做短视野打分择优——名字从 PUCT 换成了模型预测路径积分（MPPI），可骨子里依然是“用快直觉给高维搜索剪枝、再用慢前瞻替快直觉把关”的同一套哲学。</p>
+</section>
+
+<section id="s9"><div class="index">第十节</div><h2>从白板围棋到 MuZero：连规则也拿掉</h2>
+<p>哪怕在电子游戏与棋类家族内部，大卫·席尔瓦团队也没有停下继续做减法的脚步。回看二〇一七年这篇 AlphaGo Zero，它虽然扔掉了人类棋谱，却还留着三样专属于围棋的定制痕迹：利用正方形棋盘旋转翻转的八倍对称数据增强、每训一千步同旧擂主下四百盘达 55% 胜率才换代的守门员机制，以及写死在树搜索模拟器里的围棋提子规则。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 186" role="img" aria-label="从2016 AlphaGo到2017 AlphaGo Zero再到2020 MuZero的三级做减法阶梯演进图">
+  <rect x="20" y="18" width="610" height="150" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">席尔瓦团队四年三阶“拆拐杖”演进路线</text>
+
+  <g font-size="10.8" text-anchor="middle">
+    <rect x="38" y="60" width="170" height="90" rx="7" fill="#fff" stroke="#9e99a8"/>
+    <text x="123" y="82" font-weight="700" fill="#5e596b">AlphaGo (2016)</text>
+    <text x="123" y="102" fill="#6b6875">✓ 需人类大师棋谱预训练</text>
+    <text x="123" y="120" fill="#6b6875">✓ 需手工战术特征与快走子</text>
+    <text x="123" y="138" fill="#6b6875">✓ 需精确围棋规则模拟器</text>
+
+    <rect x="240" y="60" width="170" height="90" rx="7" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+    <text x="325" y="82" font-weight="700" fill="#4a3d63">AlphaGo Zero / AlphaZero</text>
+    <text x="325" y="102" fill="#4a3d63" font-weight="700">✗ 砍掉全部人类棋谱与特征</text>
+    <text x="325" y="120" fill="#5e596b">✗ 砍掉随机快速走子网</text>
+    <text x="325" y="138" fill="#7a4c2a">✓ 仍需已知环境精确规则书</text>
+
+    <rect x="442" y="60" width="170" height="90" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="527" y="82" font-weight="700" fill="#b45521">MuZero (2020)</text>
+    <text x="527" y="102" fill="#7a4c2a">✗ 砍掉人类经验与特征</text>
+    <text x="527" y="120" fill="#b45521" font-weight="700">✗ 砍掉环境规则说明书</text>
+    <text x="527" y="138" fill="#5a4535">仅在隐空间学“价值等价”动态</text>
+  </g>
+  <line x1="208" y1="105" x2="240" y2="105" stroke="#4a3d63" stroke-width="1.8"/>
+  <line x1="410" y1="105" x2="442" y2="105" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　层层剥离先验假设的三步曲。2017 年剥掉了人类棋谱，2018 年推广至国际象棋与将棋，2020 年 MuZero 则连环境转移规则本身都交由潜空间动力学网络自己去学。</figcaption></figure>
+<p>仅仅一年后的二〇一八年，团队推出通用版 AlphaZero，拿掉了棋盘旋转对称增强（因为国际象棋小兵只能往前冲、不能倒退旋转）和守门员擂台，只留一座持续在线更新的单网络自我对弈，用同一份代码在几个小时内横扫了围棋、国际象棋（击败统治多年的传统引擎 Stockfish）与日本将棋三大棋种。到了二〇二〇年底的 <strong>MuZero</strong>，他们终于把最后那本“已知环境规则说明书”也一把撕掉了：面对既不告诉提子规则、也不给模拟器源码的五十七款雅达利像素游戏和三大棋类，智能体自己在隐藏向量空间里学出一座内部动力学函数 g<sub>θ</sub>(s<sup>k−1</sup>, a<sup>k</sup>) ＝ (r<sup>k</sup>, s<sup>k</sup>)。更妙的是，MuZero 连下一帧电视画面长什么样都懒得解码还原，只要求想象出来的隐状态 s<sup>k</sup> 能够准确算出未来每一步的即时奖赏 r<sup>k</sup>、胜率价值 v<sup>k</sup> 和最优策略 p<sup>k</sup>（学界称之为“价值等价世界模型”），直接在学出来的隐空间里照常跑蒙特卡洛树搜索，一举把上一篇无模型雅达利与本篇白板树搜索两条大江汇入同一片大海。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：没有规则书，先学做梦</h2>
+<p>合上《自然》杂志上这篇改写博弈史的经典，回望本卷一路走来的脉络：从萨顿的时序差分、沃特金斯的 Q-learning、威廉姆斯的策略梯度，到 Dyna 的心智排练与 DQN 的原始像素直觉，AlphaGo Zero 第一次在超大规模复杂决策问题上向世人证明——直觉（函数逼近）与深算（前瞻搜索）从来不是水火不容的冤家，只要让树搜索充当策略改进老师去提纯直觉、再让提纯后的直觉充当先验明灯去替树搜索剪枝，智能体完全可以不倚仗任何人类历史二手答案，从一张白纸起步发现超越人类既有认知的新大陆。</p>
+<p>然而第八节图 7 那条冲高回落的紫色曲线，也给我们敲响了一记再清醒不过的警钟：AlphaGo Zero 之所以敢放开手脚往未来深算几十步而不出半点岔子，全靠程序员事先塞进它肚子里的那套十九路围棋规则是百分之百精确的真理。当我们离开黑白分明的棋盘，走进上一篇那样的连续像素视频流，甚至走进风吹草动、光影迷离的三维驾驶与射击世界时，世上再也没有现成的规则函数可供拷贝分叉了。智能体要想在出手之前先做一番白日梦推演，就必须自己睁开眼睛看画面、自己用神经网络去拟合出一座虚拟的“脑内梦境模拟器”。<strong>一旦让进化策略或强化学习钻进这座自己学出来的神经网络梦境里闭关苦练，聪明的优化器会不会像图 7 警告的那样，专门找出虚拟世界物理定律的漏勺，在梦里靠卡漏洞刷出逆天高分、一回到现实世界却撞得粉身碎骨？</strong>翻开下一篇，大卫·哈与于尔根·施密德胡伯二〇一八年那篇妙趣横生的《世界模型》（World Models），正等着带我们钻进赛车与火球的神经网络梦境里一探究竟。</p>
+
+<details><summary>为什么 AlphaGo Zero 把策略网络和价值网络合并为共享同一残差主干的“一体双头”结构后，不仅推理快了一倍，棋力反而大幅上升了约 600 等级分？</summary><p>每盘两百余手的棋局最终仅有一个 +1 或 −1 的终局胜负信号，独立训练深层价值网络极易对单局偶然特征发生严重过拟合；共享残差主干后，每一步由 1600 次树搜索统计出的 362 维密集访问分布 π 会通过策略头交叉熵提供丰富梯度，迫使底层主干提炼关于死活、厚薄与急所的通用几何表征，形成强有力的多任务联合正则化。</p></details>
+<details><summary>蒙特卡洛树搜索（MCTS）在 AlphaGo Zero 的训练循环中扮演了什么数学角色？为什么它不再需要初代 AlphaGo 的“快速随机走子”（Rollouts）？</summary><p>MCTS 扮演了广义策略迭代中的“策略改进算子”：以当前神经网络的原始先验 pθ 和估值 vθ 为起点，通过 1600 次基于 PUCT 公式的前瞻推演筛除战术陷阱，在根节点产生远强于原始 pθ 的访问分布 π，再用交叉熵将 π 蒸馏回下一代网络直觉。由于每展开到一个新叶子节点即可直接调用双头网络中的价值头 vθ(sL) 获得低方差平滑胜率估计，高方差且耗时的随机终局快速走子便被干脆取代。</p></details>
+<details><summary>把 AlphaGo Zero 的成功配方直接搬去解决真实机械臂灵巧抓取，哪五项在围棋里免费享有的底层条件会立刻失效？</summary><p>一是可零误差无限克隆与回滚的精确模拟器（真机接触不可撤回，刚体仿真存在摩擦形变失配，深搜易放大复合误差）；二是完全可观测状态（物体背面几何、质量重心与摩擦系数在接触前未知）；三是低维离散动作与充裕思考时间（灵巧手需在百赫兹下输出二十余维连续力矩）；四是免传感器的精确终局胜负裁判；五是对称双人零和自博弈天然提供的、难度始终与当前水平匹配的自动课程表。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1038/nature24270" target="_blank" rel="noopener">Mastering the Game of Go without Human Knowledge</a>　David Silver · Julian Schrittwieser · Karen Simonyan · Ioannis Antonoglou · Aja Huang · Arthur Guez · Thomas Hubert · Lucas Baker · Matthew Lai · Adrian Bolton · Yutian Chen · Timothy Lillicrap · Fan Hui · Laurent Sifre · George van den Driessche · Thore Graepel · Demis Hassabis · <em>Nature</em>, Vol. 550, pp. 354–359, October 2017</p>
+<p>对照原刊研读时，正文前半部与图 1 清晰界定了双头残差网络同无随机走子 MCTS 互为策略评估与策略改进的自我对弈闭环；图 2 与图 3 展示了 3 天（490 万局）超越 AlphaGo Lee、40 天超越 AlphaGo Master 的等级分曲线，以及人类经典角部定式在自弈中先自发浮现、后被自创招法超越的演化轨迹；图 4 给出了双头共享与残差连接的正交消融对比；文末 Methods 部分则完整列出了 19×19×17 输入平面定义、PUCT 超参数、狄利克雷根节点探索噪声及温度退火细节。</p>
+<p>顺着本篇往后拓展，最值得连读的两篇姐妹作是：席尔瓦等（2018）去除棋盘对称增强与守门员机制、以同一算法通吃围棋国际象棋将棋的 <em>A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go through Self-Play</em>（AlphaZero），以及施里特维泽等（2020）无需已知环境规则、在学习出的隐空间中直接运行树搜索的 <em>Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model</em>（MuZero）。</p>
+<p class="note">文中的三候选分支 PUCT 翻盘模拟、多代蒸馏锐化演示及含接触误差的规划深度权衡曲线均为便于直观推演而设的原理性刻画，原刊网络规格、训练时长、对局比分与消融等级分跨度均据 2017 年《自然》原文呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工科生的第一座思想书架 · 从自动控制到具身智能的 100 篇原典精读</title>
+<style>
+:root {
+  --paper: #faf8f3;
+  --card: #ffffff;
+  --ink: #1e242b;
+  --muted: #5c646d;
+  --line: #e5e0d5;
+  --hero: #232d3b;
+  --accent: #1f4c5c;
+  --warm: #b45521;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.75 "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(155deg, #1e2836 0%, #2b394c 58%, #354759 100%);
+  color: #f4f0e6;
+  padding: 56px 24px 46px;
+  border-bottom: 4px solid #d9c39a;
+}
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.kicker {
+  display: inline-block;
+  font: 600 12.5px/1.4 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .14em;
+  color: #ffe2ad;
+  background: rgba(255, 226, 173, .12);
+  border: 1px solid rgba(255, 226, 173, .3);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+header h1 {
+  margin: 0 0 16px;
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: #fffdf8;
+}
+header .lead {
+  max-width: 820px;
+  margin: 0 0 24px;
+  font-size: clamp(15.5px, 1.8vw, 17.5px);
+  line-height: 1.85;
+  color: rgba(244, 240, 230, .9);
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+  font: 13.5px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #e6dfd1;
+}
+.stat-pill {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+.stat-pill strong { color: #ffe2ad; font-weight: 700; }
+.gh-link {
+  color: #1e2836;
+  background: #ffe2ad;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 6px 15px;
+  border-radius: 8px;
+  transition: transform .15s ease, background .15s ease;
+}
+.gh-link:hover { background: #fff0d1; transform: translateY(-1px); }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.note-box {
+  background: #f3efe4;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+  margin-bottom: 32px;
+  font-size: 15px;
+  color: #2d353d;
+}
+.note-box b { color: #163a47; }
+
+.sec-title {
+  font-size: 20px;
+  margin: 0 0 6px;
+  color: #1d2630;
+}
+.sec-sub {
+  margin: 0 0 18px;
+  font: 14px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--muted);
+}
+
+.pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+  margin-bottom: 38px;
+}
+.pair-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(30, 36, 43, .03);
+}
+.pair-tag {
+  font: 700 11.5px/1 system-ui, -apple-system, sans-serif;
+  color: var(--warm);
+  letter-spacing: .08em;
+}
+.pair-card h3 {
+  margin: 8px 0 8px;
+  font-size: 16.5px;
+  line-height: 1.45;
+}
+.pair-card p {
+  margin: 0 0 14px;
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+.pair-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font: 12.5px/1.35 system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f1eee7;
+  color: #676e75;
+  text-decoration: none;
+}
+.pill.live {
+  background: #edf4f6;
+  color: #1a4959;
+  border: 1px solid #c5dbe2;
+  font-weight: 600;
+}
+.pill.live:hover { background: #dcecf1; }
+.cross { color: #9aa1a8; font-weight: 700; }
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 243, .95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 0 0 24px;
+}
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.search-row input {
+  flex: 1 1 240px;
+  padding: 9px 14px;
+  border: 1px solid #cfc9bc;
+  border-radius: 8px;
+  background: #fff;
+  font: 14px/1.4 system-ui, -apple-system, "PingFang SC", sans-serif;
+  color: var(--ink);
+}
+.search-row input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.filter-btns {
+  display: flex;
+  gap: 6px;
+}
+.filter-btns button {
+  cursor: pointer;
+  border: 1px solid #cfc9bc;
+  background: #fff;
+  color: #3b434b;
+  font: 600 13px/1.4 system-ui, -apple-system, "PingFang SC", sans-serif;
+  padding: 8px 13px;
+  border-radius: 8px;
+}
+.filter-btns button.on {
+  background: var(--hero);
+  color: #fff;
+  border-color: var(--hero);
+}
+.vol-jump {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+  scrollbar-width: thin;
+}
+.vol-jump a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f0ece2;
+  color: #2f3740;
+  text-decoration: none;
+  font: 12.5px/1.4 system-ui, -apple-system, "PingFang SC", sans-serif;
+  border-left: 3px solid var(--vc);
+}
+.vol-jump a:hover { background: #e5dfd1; }
+.vol-jump a b { color: var(--vc); }
+.vol-jump a em { font-style: normal; color: #737b82; font-size: 11.5px; }
+
+.vol {
+  margin-bottom: 48px;
+  scroll-margin-top: 126px;
+}
+.vol-head {
+  border-left: 5px solid var(--vc);
+  padding: 2px 0 4px 16px;
+  margin-bottom: 18px;
+}
+.vol-kicker {
+  font: 700 12px/1.4 system-ui, -apple-system, "PingFang SC", sans-serif;
+  color: var(--vc);
+  letter-spacing: .06em;
+}
+.vol-head h2 {
+  margin: 3px 0 6px;
+  font-size: 23px;
+  line-height: 1.35;
+  color: #182028;
+}
+.vol-head p {
+  margin: 0;
+  font-size: 14.8px;
+  color: var(--muted);
+  max-width: 860px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--vc);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card.live:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(30, 36, 43, .08);
+  border-color: var(--vc);
+}
+.card.pending {
+  background: #f6f3ec;
+  border-top-color: #c5bfb2;
+  opacity: .84;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font: 12.2px/1.3 system-ui, -apple-system, "PingFang SC", sans-serif;
+}
+.bnum {
+  font-weight: 700;
+  color: var(--vc);
+  background: rgba(0, 0, 0, .045);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.card.pending .bnum { color: #666d74; }
+.meta { color: #6c747c; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: #e9e4d8;
+  color: #6b7278;
+}
+.badge.on {
+  background: var(--vc);
+  color: #fff;
+  font-weight: 600;
+}
+.card h3 {
+  margin: 0 0 7px;
+  font-size: 17.5px;
+  line-height: 1.42;
+  color: #17202a;
+}
+.card.pending h3 { color: #3d454d; font-size: 16.5px; }
+.orig {
+  font: 12.8px/1.5 system-ui, -apple-system, "PingFang SC", sans-serif;
+  color: #656d75;
+  margin-bottom: 10px;
+}
+.orig a { color: #4c5864; text-decoration: underline; text-underline-offset: 2px; }
+.sum {
+  margin: 0 0 12px;
+  font-size: 14.2px;
+  line-height: 1.68;
+  color: #363e47;
+  flex: 1;
+}
+.think {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e0d4;
+  font-size: 13.3px;
+  line-height: 1.62;
+  color: #555e67;
+}
+.think b { color: #2b343d; }
+
+.empty-msg {
+  display: none;
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+  font: 15px/1.6 system-ui, sans-serif;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 20px 44px;
+  text-align: center;
+  font: 13.5px/1.7 system-ui, -apple-system, "PingFang SC", sans-serif;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  header { padding: 38px 18px 32px; }
+  .wrap { padding: 22px 14px 60px; }
+  .cards, .pairs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero-inner">
+    <span class="kicker">FIRST-PRINCIPLES ENGINEERING · 100 LANDMARK PAPERS</span>
+    <h1>工科生的第一座思想书架<br>从自动控制到具身智能的 100 篇原典精读</h1>
+    <p class="lead">大学工科课堂擅长传授打磨妥当的公式与标准答案，却常把前人面对物理世界时最惊心动魄的“第一性追问”留在了幕后。这座书架精选横跨百余年的 100 篇奠基论文，把每篇原典改写为一万余字、自带可交互推演图表的中文导读小书——点开任意一篇，即可在浏览器里亲手拨动参数，重历那些塑造现代工程与智能科学的思想现场。</p>
+    <div class="stats">
+      <span class="stat-pill">已上线精读小书：<strong>42 / 100 篇</strong>（持续更新中）</span>
+      <span class="stat-pill">已交付正文规模：<strong>约 46.1 万字</strong> · 均含可交互图表</span>
+      <span class="stat-pill">主题跨度：<strong>11 卷跨学科母题 · 1868—2026</strong></span>
+      <a class="gh-link" href="https://github.com/MrLi-cpp/engineering-100-papers" target="_blank" rel="noopener">GitHub 仓库与源码 ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="note-box">
+    <b>阅读建议：</b>编号按问题脉络编排，不代表数学难度。不必从第 1 篇按顺序硬啃——建议先从下方<b>六组跨卷问题对读</b>里挑一个最触动你的工程疑问点进去，带着问题拨动文中的推演图表，再顺藤摸瓜拓展到相邻章节。凡标有深色<b>“在线阅读 ↗”</b>卡片的篇章，点击即可直接在浏览器中全文阅读。
+  </div>
+
+  <h2 class="sec-title">先读这六组：跨越学科边界的思想对照</h2>
+  <p class="sec-sub">把相隔数十年、分属不同院系的两篇经典并排放在一起，往往能一眼看穿流行术语背后的同一个工程本质。</p>
+  <div class="pairs-grid">
+    <article class="pair-card">
+  <span class="pair-tag">对读一</span>
+  <h3>身体能替控制器省下多少计算？</h3>
+  <p>先看无电机双腿如何仅靠斜坡重力走出稳定步态，再看人脑最优反馈为何故意放任不影响目标的冗余偏差。</p>
+  <div class="pair-links"><a class="pill live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-4%20Passive%20Dynamic%20Walking.html">2-4 被动行走 · 在线读 ↗</a><span class="cross">×</span><a class="pill live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-7%20Optimal%20Feedback%20Control.html">2-7 最小干预 · 在线读 ↗</a></div>
+</article><article class="pair-card">
+  <span class="pair-tag">对读二</span>
+  <h3>为什么一次往后预测很多步，真正执行却只做前几步？</h3>
+  <p>跨越四十五年对照工业模型预测控制（MPC）与机器人扩散策略（Diffusion Policy）的滚动视野闭环哲学。</p>
+  <div class="pair-links"><a class="pill live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-7%20Model%20Predictive%20Heuristic%20Control.html">1-7 模型预测控制 · 在线读 ↗</a><span class="cross">×</span><a class="pill live" href="./4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-4%20Diffusion%20Policy.html">4-4 扩散策略 · 在线读 ↗</a></div>
+</article><article class="pair-card">
+  <span class="pair-tag">对读三</span>
+  <h3>眼睛直接看不见的隐状态，应该怎样在内部表示？</h3>
+  <p>一边是阿波罗登月时代的卡尔曼协方差滤波，一边是百万小时自监督视频训出的潜空间物理预测器。</p>
+  <div class="pair-links"><a class="pill live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-5%20A%20New%20Approach%20to%20Linear%20Filtering%20and%20Prediction%20Problems.html">1-5 状态估计 · 在线读 ↗</a><span class="cross">×</span><a class="pill live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-9%20V-JEPA%202.html">3-9 V-JEPA 2 · 在线读 ↗</a></div>
+</article><article class="pair-card">
+  <span class="pair-tag">对读四</span>
+  <h3>怎样设计一场实验，证明系统真的学会了因果而非死记硬背？</h3>
+  <p>把模仿学习里的复合误差纠偏（DAgger）同分子生物学史上最优雅的 DNA 半保留复制判别实验放在同一把解剖刀下。</p>
+  <div class="pair-links"><a class="pill live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-5%20DAgger.html">3-5 DAgger · 在线读 ↗</a><span class="cross">×</span><a class="pill live" href="./7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-3%20DNA%20Replication.html">7-3 判别性实验 · 在线读 ↗</a></div>
+</article><article class="pair-card">
+  <span class="pair-tag">对读五</span>
+  <h3>能逼真生成未来画面，离真正可靠控制物理未来还差多远？</h3>
+  <p>并排审视联合生成视频与动作的世界动作模型（DreamZero）与可引导通用机器人基座模型（π₀.₇）。</p>
+  <div class="pair-links"><a class="pill live" href="./4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-2%20DreamZero.html">4-2 DreamZero · 在线读 ↗</a><span class="cross">×</span><a class="pill live" href="./4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-10%20Pi%200.7.html">4-10 π₀.₇ · 在线读 ↗</a></div>
+</article><article class="pair-card">
+  <span class="pair-tag">对读六</span>
+  <h3>没有无所不知的中央大脑时，分散的个体如何协同应变？</h3>
+  <p>把哈耶克笔下传递局部稀缺信息的市场价格机制，同布鲁克斯无中央表征的行为分层移动机器人并置阅读。</p>
+  <div class="pair-links"><a class="pill live" href="./9%20%E5%B8%82%E5%9C%BA%E3%80%81%E5%88%B6%E5%BA%A6%E4%B8%8E%E9%9B%86%E4%BD%93%E8%A1%8C%E4%B8%BA/9-1%20The%20Use%20of%20Knowledge%20in%20Society.html">9-1 分散知识 · 在线读 ↗</a><span class="cross">×</span><a class="pill live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-3%20Layered%20Robot%20Control.html">2-3 行为分层 · 在线读 ↗</a></div>
+</article>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-row">
+      <input type="search" id="q" placeholder="搜索论文题目、作者、年份或工程问题（如：Kalman、调速器、扩散、因果、AlphaGo）…" aria-label="搜索论文">
+      <div class="filter-btns" id="fbtns">
+        <button type="button" data-f="all" class="on">全部 100 篇</button>
+        <button type="button" data-f="live">仅看已上线 (42)</button>
+      </div>
+    </div>
+    <nav class="vol-jump" aria-label="分卷快速跳转">
+      <a href="#vol-0" style="--vc:#3d4b63"><b>0</b>阅读起点<em>2/2</em></a><a href="#vol-1" style="--vc:#1f4c5c"><b>1</b>反馈、估计与控制<em>10/10</em></a><a href="#vol-2" style="--vc:#35573f"><b>2</b>身体如何参与计算<em>10/10</em></a><a href="#vol-3" style="--vc:#4a3d63"><b>3</b>从经验学习与想象未来<em>10/10</em></a><a href="#vol-4" style="--vc:#6a3f2c"><b>4</b>机器人如何把知识变成动作<em>3/10</em></a><a href="#vol-5" style="--vc:#2c5566"><b>5</b>视觉表征与生成<em>1/10</em></a><a href="#vol-6" style="--vc:#5e4a24"><b>6</b>语言、推理与验证<em>1/10</em></a><a href="#vol-7" style="--vc:#2c5a55"><b>7</b>生命、复杂性与科学发现<em>2/10</em></a><a href="#vol-8" style="--vc:#45484f"><b>8</b>实验、因果与证据<em>1/10</em></a><a href="#vol-9" style="--vc:#5b3448"><b>9</b>市场、制度与集体行为<em>1/10</em></a><a href="#vol-10" style="--vc:#34485e"><b>10</b>人机协作与计算系统<em>1/8</em></a>
+    </nav>
+  </div>
+
+  <div id="empty" class="empty-msg">没有找到匹配的篇章，请换一个关键词或切换至“全部 100 篇”。</div>
+
+  <section class="vol" id="vol-0" style="--vc:#3d4b63">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 0 卷 · 已上线 2 / 2 篇</span>
+      <h2>0 · 阅读起点</h2>
+      <p>从现代序列建模与生成式视觉两块路标出发，建立“表征—预测—行动”的第一幅全景坐标。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./0%20%E9%98%85%E8%AF%BB%E8%B5%B7%E7%82%B9/0-1%20Attention%20Is%20All%20You%20Need.html" data-live="1" data-q="0-1 001 自注意力与序列建模 attention is all you need vaswani 等 2017 河边的 crane，到底是一台起重机还是一只鹤？ 完全抛弃循环与卷积，仅靠多头自注意力捕捉任意距离的全局依赖，奠定当代大模型与跨模态序列决策的共同底座。 把序列建模搬进物理控制时，离散符号注意力与连续高频反馈各自擅长什么？" style="--vc:#3d4b63">
+  <div class="card-top">
+    <span class="bnum">0-1</span>
+    <span class="meta">Vaswani 等 · 2017</span>
+    <span class="badge on">在线阅读 · 10.7k字 ↗</span>
+  </div>
+  <h3>河边的 crane，到底是一台起重机还是一只鹤？</h3>
+  <div class="orig">自注意力与序列建模 — <em>Attention Is All You Need</em></div>
+  <p class="sum">完全抛弃循环与卷积，仅靠多头自注意力捕捉任意距离的全局依赖，奠定当代大模型与跨模态序列决策的共同底座。</p>
+  <p class="think"><b>想一想：</b>把序列建模搬进物理控制时，离散符号注意力与连续高频反馈各自擅长什么？</p>
+</a><a class="card live" href="./0%20%E9%98%85%E8%AF%BB%E8%B5%B7%E7%82%B9/0-2%20Vision%20Banana.html" data-live="1" data-q="0-2 002 生成式通用视觉学习 image generators are generalist vision learners gabeur 等 2026 会画画的模型，真能替机械臂看懂远近与朝向吗？ 把深度估计、语义分割等视觉理解任务统一改写为图像条件生成问题，考察重绘画布与抽象表征两条路线的分野。 能逼真重绘每一个像素的生成模型，与只保留任务关键特征的预测模型，谁更适合驱动具身行动？" style="--vc:#3d4b63">
+  <div class="card-top">
+    <span class="bnum">0-2</span>
+    <span class="meta">Gabeur 等 · 2026</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>会画画的模型，真能替机械臂看懂远近与朝向吗？</h3>
+  <div class="orig">生成式通用视觉学习 — <em>Image Generators are Generalist Vision Learners</em></div>
+  <p class="sum">把深度估计、语义分割等视觉理解任务统一改写为图像条件生成问题，考察重绘画布与抽象表征两条路线的分野。</p>
+  <p class="think"><b>想一想：</b>能逼真重绘每一个像素的生成模型，与只保留任务关键特征的预测模型，谁更适合驱动具身行动？</p>
+</a>
+  </div>
+</section><section class="vol" id="vol-1" style="--vc:#1f4c5c">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 1 卷 · 已上线 10 / 10 篇</span>
+      <h2>1 · 反馈、估计与控制</h2>
+      <p>从麦克斯韦调速器到控制障碍函数：当世界充满延迟、噪声与扰动，工程系统如何保持稳定、估计隐状态并守住安全边界。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-1%20On%20Governors.html" data-live="1" data-q="1-1 003 调速器 on governors maxwell 1868 纠偏越用力，怎么反而越晃？ 把蒸汽机反复摆动的故障写成特征根问题。 为什么纠偏更用力，转速反而可能越来越不稳？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-1</span>
+    <span class="meta">Maxwell · 1868</span>
+    <span class="badge on">在线阅读 · 11.4k字 ↗</span>
+  </div>
+  <h3>纠偏越用力，怎么反而越晃？</h3>
+  <div class="orig">调速器 — <em>On Governors</em></div>
+  <p class="sum">把蒸汽机反复摆动的故障写成特征根问题。</p>
+  <p class="think"><b>想一想：</b>为什么纠偏更用力，转速反而可能越来越不稳？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-2%20Regeneration%20Theory.html" data-live="1" data-q="1-2 004 频域稳定性 regeneration theory nyquist 1932 人都闭嘴了，音箱为什么还在叫？ 通过开环频率响应的绕行判断闭环稳定性。 如果只能做扫频实验，还需要知道系统内部的哪些信息？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-2</span>
+    <span class="meta">Nyquist · 1932</span>
+    <span class="badge on">在线阅读 · 11.4k字 ↗</span>
+  </div>
+  <h3>人都闭嘴了，音箱为什么还在叫？</h3>
+  <div class="orig">频域稳定性 — <em>Regeneration Theory</em></div>
+  <p class="sum">通过开环频率响应的绕行判断闭环稳定性。</p>
+  <p class="think"><b>想一想：</b>如果只能做扫频实验，还需要知道系统内部的哪些信息？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-3%20A%20Mathematical%20Theory%20of%20Communication.html" data-live="1" data-q="1-3 005 信息论 a mathematical theory of communication shannon 1948 夹爪说“滑了”，要花几比特？ 先搁置语义，用可能消息的概率刻画信息量。 对压缩足够的表征，为什么可能丢掉抓取时最需要的信号？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-3</span>
+    <span class="meta">Shannon · 1948</span>
+    <span class="badge on">在线阅读 · 11.9k字 ↗</span>
+  </div>
+  <h3>夹爪说“滑了”，要花几比特？</h3>
+  <div class="orig">信息论 — <em>A Mathematical Theory of Communication</em></div>
+  <p class="sum">先搁置语义，用可能消息的概率刻画信息量。</p>
+  <p class="think"><b>想一想：</b>对压缩足够的表征，为什么可能丢掉抓取时最需要的信号？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-4%20The%20Theory%20of%20Dynamic%20Programming.html" data-live="1" data-q="1-4 006 动态规划 the theory of dynamic programming bellman 1954 第一趟，先去哪座矿？ 用最优性原理把长程决策递归地拆开。 要把过去全部丢弃，当前状态必须保留什么？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-4</span>
+    <span class="meta">Bellman · 1954</span>
+    <span class="badge on">在线阅读 · 10.8k字 ↗</span>
+  </div>
+  <h3>第一趟，先去哪座矿？</h3>
+  <div class="orig">动态规划 — <em>The Theory of Dynamic Programming</em></div>
+  <p class="sum">用最优性原理把长程决策递归地拆开。</p>
+  <p class="think"><b>想一想：</b>要把过去全部丢弃，当前状态必须保留什么？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-5%20A%20New%20Approach%20to%20Linear%20Filtering%20and%20Prediction%20Problems.html" data-live="1" data-q="1-5 007 状态估计 a new approach to linear filtering and prediction problems kalman 1960 车轮说一百米，定位说一百一十米 让预测误差的协方差决定新观测有多大话语权。 两个传感器共享同一种偏差时，融合结果为什么可能过度自信？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-5</span>
+    <span class="meta">Kalman · 1960</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>车轮说一百米，定位说一百一十米</h3>
+  <div class="orig">状态估计 — <em>A New Approach to Linear Filtering and Prediction Problems</em></div>
+  <p class="sum">让预测误差的协方差决定新观测有多大话语权。</p>
+  <p class="think"><b>想一想：</b>两个传感器共享同一种偏差时，融合结果为什么可能过度自信？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-6%20On%20Self%20Tuning%20Regulators.html" data-live="1" data-q="1-6 008 自适应控制 on self tuning regulators åström &amp; wittenmark 1973 机器认错了，怎么还能调对？ 让估计器和调节器在同一个闭环中工作。 控制越平稳，系统辨识需要的变化会不会越少？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-6</span>
+    <span class="meta">Åström &amp; Wittenmark · 1973</span>
+    <span class="badge on">在线阅读 · 10.9k字 ↗</span>
+  </div>
+  <h3>机器认错了，怎么还能调对？</h3>
+  <div class="orig">自适应控制 — <em>On Self Tuning Regulators</em></div>
+  <p class="sum">让估计器和调节器在同一个闭环中工作。</p>
+  <p class="think"><b>想一想：</b>控制越平稳，系统辨识需要的变化会不会越少？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-7%20Model%20Predictive%20Heuristic%20Control.html" data-live="1" data-q="1-7 009 模型预测控制 model predictive heuristic control: applications to industrial processes richalet 等 1978 火还没烧到，为什么先收手？ 向前规划一段，再用新测量修正后续计划。 预测越远越不准，为什么仍值得算出暂时不执行的动作？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-7</span>
+    <span class="meta">Richalet 等 · 1978</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>火还没烧到，为什么先收手？</h3>
+  <div class="orig">模型预测控制 — <em>Model Predictive Heuristic Control: Applications to Industrial Processes</em></div>
+  <p class="sum">向前规划一段，再用新测量修正后续计划。</p>
+  <p class="think"><b>想一想：</b>预测越远越不准，为什么仍值得算出暂时不执行的动作？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-8%20Feedback%20and%20Optimal%20Sensitivity.html" data-live="1" data-q="1-8 010 鲁棒控制 feedback and optimal sensitivity: model reference transformations, multiplicative seminorms, and approximate inverses zames 1981 云台最怕哪一种振动？ 在一组可能的扰动中追问最坏情形下的表现。 如何选择权重，才能让最坏情况对应真实的工程代价？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-8</span>
+    <span class="meta">Zames · 1981</span>
+    <span class="badge on">在线阅读 · 10.7k字 ↗</span>
+  </div>
+  <h3>云台最怕哪一种振动？</h3>
+  <div class="orig">鲁棒控制 — <em>Feedback and Optimal Sensitivity: Model Reference Transformations, Multiplicative Seminorms, and Approximate Inverses</em></div>
+  <p class="sum">在一组可能的扰动中追问最坏情形下的表现。</p>
+  <p class="think"><b>想一想：</b>如何选择权重，才能让最坏情况对应真实的工程代价？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-9%20A%20Note%20on%20Persistency%20of%20Excitation.html" data-live="1" data-q="1-9 011 数据驱动控制 a note on persistency of excitation willems 等 2005 只动一次，能学会多少？ 在可控线性时不变系统等条件下，用一条足够丰富的轨迹张成其他有限长轨迹。 怎样判断一万次重复动作与一次充分探索谁更有用？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-9</span>
+    <span class="meta">Willems 等 · 2005</span>
+    <span class="badge on">在线阅读 · 10.7k字 ↗</span>
+  </div>
+  <h3>只动一次，能学会多少？</h3>
+  <div class="orig">数据驱动控制 — <em>A Note on Persistency of Excitation</em></div>
+  <p class="sum">在可控线性时不变系统等条件下，用一条足够丰富的轨迹张成其他有限长轨迹。</p>
+  <p class="think"><b>想一想：</b>怎样判断一万次重复动作与一次充分探索谁更有用？</p>
+</a><a class="card live" href="./1%20%E5%8F%8D%E9%A6%88%E3%80%81%E4%BC%B0%E8%AE%A1%E4%B8%8E%E6%8E%A7%E5%88%B6/1-10%20Control%20Barrier%20Functions.html" data-live="1" data-q="1-10 012 控制障碍函数 control barrier function based quadratic programs for safety critical systems ames 等 2017 还有四米余量，为什么现在就得刹车？ 把维持安全集合的条件写进实时优化。 执行器饱和或模型有误时，哪一步保证可能失效？" style="--vc:#1f4c5c">
+  <div class="card-top">
+    <span class="bnum">1-10</span>
+    <span class="meta">Ames 等 · 2017</span>
+    <span class="badge on">在线阅读 · 10.9k字 ↗</span>
+  </div>
+  <h3>还有四米余量，为什么现在就得刹车？</h3>
+  <div class="orig">控制障碍函数 — <em>Control Barrier Function Based Quadratic Programs for Safety Critical Systems</em></div>
+  <p class="sum">把维持安全集合的条件写进实时优化。</p>
+  <p class="think"><b>想一想：</b>执行器饱和或模型有误时，哪一步保证可能失效？</p>
+</a>
+  </div>
+</section><section class="vol" id="vol-2" style="--vc:#35573f">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 2 卷 · 已上线 10 / 10 篇</span>
+      <h2>2 · 身体如何参与计算</h2>
+      <p>控制并不只发生在大脑芯片里。几何结构、材料柔顺性、光学流与感觉运动闭环，能替算法卸下大半计算重担。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-1%20Frog%20Vision.html" data-live="1" data-q="2-1 013 生物视觉 what the frog’s eye tells the frog’s brain lettvin 等 1959 青蛙眼里，什么算一只虫？ 从视网膜输出反推感知已经做了哪些选择。 为捕虫而有用的视觉编码，给导航用会漏掉什么？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-1</span>
+    <span class="meta">Lettvin 等 · 1959</span>
+    <span class="badge on">在线阅读 · 10.9k字 ↗</span>
+  </div>
+  <h3>青蛙眼里，什么算一只虫？</h3>
+  <div class="orig">生物视觉 — <em>What the Frog’s Eye Tells the Frog’s Brain</em></div>
+  <p class="sum">从视网膜输出反推感知已经做了哪些选择。</p>
+  <p class="think"><b>想一想：</b>为捕虫而有用的视觉编码，给导航用会漏掉什么？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-2%20Visual%20Locomotion.html" data-live="1" data-q="2-2 014 生态知觉 visually controlled locomotion and visual orientation in animals gibson 1958 眼睛怎么知道你往哪儿走？ 从观察者运动带来的光学变化中寻找导航线索。 没有完整三维地图，哪些视觉变化仍能指示前进方向？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-2</span>
+    <span class="meta">Gibson · 1958</span>
+    <span class="badge on">在线阅读 · 10.8k字 ↗</span>
+  </div>
+  <h3>眼睛怎么知道你往哪儿走？</h3>
+  <div class="orig">生态知觉 — <em>Visually Controlled Locomotion and Visual Orientation in Animals</em></div>
+  <p class="sum">从观察者运动带来的光学变化中寻找导航线索。</p>
+  <p class="think"><b>想一想：</b>没有完整三维地图，哪些视觉变化仍能指示前进方向？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-3%20Layered%20Robot%20Control.html" data-live="1" data-q="2-3 015 行为分层 a robust layered control system for a mobile robot brooks 1986 车想去门口，人却挡在半道上 按可独立运行的行为逐层搭建机器人控制系统，让高层调制低层。 把高层规划拔掉，机器人还能做什么？哪些能力因此更可靠？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-3</span>
+    <span class="meta">Brooks · 1986</span>
+    <span class="badge on">在线阅读 · 11.1k字 ↗</span>
+  </div>
+  <h3>车想去门口，人却挡在半道上</h3>
+  <div class="orig">行为分层 — <em>A Robust Layered Control System for a Mobile Robot</em></div>
+  <p class="sum">按可独立运行的行为逐层搭建机器人控制系统，让高层调制低层。</p>
+  <p class="think"><b>想一想：</b>把高层规划拔掉，机器人还能做什么？哪些能力因此更可靠？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-4%20Passive%20Dynamic%20Walking.html" data-live="1" data-q="2-4 016 被动行走 passive dynamic walking mcgeer 1990 一颗电机也不装的两条腿，凭什么自己走下斜坡？ 用缓坡、重力与腿的几何结构产生稳定步态。 如果只能改一个机械参数，你会怎样扩大稳定步行所允许的初始条件范围？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-4</span>
+    <span class="meta">McGeer · 1990</span>
+    <span class="badge on">在线阅读 · 10.8k字 ↗</span>
+  </div>
+  <h3>一颗电机也不装的两条腿，凭什么自己走下斜坡？</h3>
+  <div class="orig">被动行走 — <em>Passive Dynamic Walking</em></div>
+  <p class="sum">用缓坡、重力与腿的几何结构产生稳定步态。</p>
+  <p class="think"><b>想一想：</b>如果只能改一个机械参数，你会怎样扩大稳定步行所允许的初始条件范围？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-5%20Impedance%20Control.html" data-live="1" data-q="2-5 017 阻抗控制 impedance control: an approach to manipulation: part i—theory hogan 1985 擦桌子，手腕到底要多硬？ 把目标写成接触时力与运动之间的动态关系。 擦桌子时，沿桌面与垂直桌面两个方向该有相同的刚度吗？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-5</span>
+    <span class="meta">Hogan · 1985</span>
+    <span class="badge on">在线阅读 · 11.1k字 ↗</span>
+  </div>
+  <h3>擦桌子，手腕到底要多硬？</h3>
+  <div class="orig">阻抗控制 — <em>Impedance Control: An Approach to Manipulation: Part I—Theory</em></div>
+  <p class="sum">把目标写成接触时力与运动之间的动态关系。</p>
+  <p class="think"><b>想一想：</b>擦桌子时，沿桌面与垂直桌面两个方向该有相同的刚度吗？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-6%20One-Legged%20Hopping.html" data-live="1" data-q="2-6 018 单腿跳跃 experiments in balance with a 2d one-legged hopping machine raibert &amp; brown 1984 连站都站不住的一条腿，怎么反而跑稳了？ 用一条腿隔离平衡难题，拆分跳高、前进与姿态控制。 这些回路依赖哪些近似才能分开调节？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-6</span>
+    <span class="meta">Raibert &amp; Brown · 1984</span>
+    <span class="badge on">在线阅读 · 12.4k字 ↗</span>
+  </div>
+  <h3>连站都站不住的一条腿，怎么反而跑稳了？</h3>
+  <div class="orig">单腿跳跃 — <em>Experiments in Balance With a 2D One-Legged Hopping Machine</em></div>
+  <p class="sum">用一条腿隔离平衡难题，拆分跳高、前进与姿态控制。</p>
+  <p class="think"><b>想一想：</b>这些回路依赖哪些近似才能分开调节？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-7%20Optimal%20Feedback%20Control.html" data-live="1" data-q="2-7 019 最小干预 optimal feedback control as a theory of motor coordination todorov &amp; jordan 2002 动作次次不同，结果为什么这么稳？ 用任务代价解释人为什么会容忍某些动作偏差。 端水时，哪些关节误差没有必要纠正？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-7</span>
+    <span class="meta">Todorov &amp; Jordan · 2002</span>
+    <span class="badge on">在线阅读 · 12.2k字 ↗</span>
+  </div>
+  <h3>动作次次不同，结果为什么这么稳？</h3>
+  <div class="orig">最小干预 — <em>Optimal Feedback Control as a Theory of Motor Coordination</em></div>
+  <p class="sum">用任务代价解释人为什么会容忍某些动作偏差。</p>
+  <p class="think"><b>想一想：</b>端水时，哪些关节误差没有必要纠正？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-8%20Sensorimotor%20Internal%20Model.html" data-live="1" data-q="2-8 020 内部模型 an internal model for sensorimotor integration wolpert、ghahramani &amp; jordan 1995 关掉灯伸手，大脑凭什么猜大拇指在哪儿？ 用人对手部位置的估计偏差检验内部预测。 如何设计一个实验，把感觉延迟和模型预测错误分开？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-8</span>
+    <span class="meta">Wolpert、Ghahramani &amp; Jordan · 1995</span>
+    <span class="badge on">在线阅读 · 11.0k字 ↗</span>
+  </div>
+  <h3>关掉灯伸手，大脑凭什么猜大拇指在哪儿？</h3>
+  <div class="orig">内部模型 — <em>An Internal Model for Sensorimotor Integration</em></div>
+  <p class="sum">用人对手部位置的估计偏差检验内部预测。</p>
+  <p class="think"><b>想一想：</b>如何设计一个实验，把感觉延迟和模型预测错误分开？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-9%20Sensorimotor%20Vision.html" data-live="1" data-q="2-9 021 感觉运动理论 a sensorimotor account of vision and visual consciousness o’regan &amp; noë 2001 视网膜破了两个洞，你眼前的世界为什么没黑一块？ 提出一种可争论的观点，把看见与掌握动作引发的感觉变化联系起来。 看过所有录像却从未自己移动过的智能体，能通过什么测试？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-9</span>
+    <span class="meta">O’Regan &amp; Noë · 2001</span>
+    <span class="badge on">在线阅读 · 11.1k字 ↗</span>
+  </div>
+  <h3>视网膜破了两个洞，你眼前的世界为什么没黑一块？</h3>
+  <div class="orig">感觉运动理论 — <em>A Sensorimotor Account of Vision and Visual Consciousness</em></div>
+  <p class="sum">提出一种可争论的观点，把看见与掌握动作引发的感觉变化联系起来。</p>
+  <p class="think"><b>想一想：</b>看过所有录像却从未自己移动过的智能体，能通过什么测试？</p>
+</a><a class="card live" href="./2%20%E8%BA%AB%E4%BD%93%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E8%AE%A1%E7%AE%97/2-10%20Morphological%20Computation.html" data-live="1" data-q="2-10 022 形态计算 self-organization, embodiment, and biologically inspired robotics pfeifer、lungarella &amp; iida 2007 一块硅胶，能替芯片省掉多少方程？ 从材料、形状和环境的相互作用理解控制负担。 软夹爪省掉了哪些感知和计算？又牺牲了什么？" style="--vc:#35573f">
+  <div class="card-top">
+    <span class="bnum">2-10</span>
+    <span class="meta">Pfeifer、Lungarella &amp; Iida · 2007</span>
+    <span class="badge on">在线阅读 · 11.7k字 ↗</span>
+  </div>
+  <h3>一块硅胶，能替芯片省掉多少方程？</h3>
+  <div class="orig">形态计算 — <em>Self-Organization, Embodiment, and Biologically Inspired Robotics</em></div>
+  <p class="sum">从材料、形状和环境的相互作用理解控制负担。</p>
+  <p class="think"><b>想一想：</b>软夹爪省掉了哪些感知和计算？又牺牲了什么？</p>
+</a>
+  </div>
+</section><section class="vol" id="vol-3" style="--vc:#4a3d63">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 3 卷 · 已上线 10 / 10 篇</span>
+      <h2>3 · 从经验学习与想象未来</h2>
+      <p>从时序差分、离策略学习一路走到 AlphaGo Zero 与潜空间世界模型：智能体如何从试错中提炼价值，又如何在脑海里预演未来。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-1%20Temporal%20Difference%20Learning.html" data-live="1" data-q="3-1 023 时序差分 learning to predict by the methods of temporal differences sutton 1988 还没开到家门口，哪条线索已经够你改口重猜？ 用相邻两次预测的差来更新更早的判断。 终点奖励还没出现，什么信息已经足以让你改主意？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-1</span>
+    <span class="meta">Sutton · 1988</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>还没开到家门口，哪条线索已经够你改口重猜？</h3>
+  <div class="orig">时序差分 — <em>Learning to Predict by the Methods of Temporal Differences</em></div>
+  <p class="sum">用相邻两次预测的差来更新更早的判断。</p>
+  <p class="think"><b>想一想：</b>终点奖励还没出现，什么信息已经足以让你改主意？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-2%20Q-learning.html" data-live="1" data-q="3-2 024 离策略学习 q-learning watkins &amp; dayan 1992 自己还在胡乱探路，怎么就已经把最优捷径算准了？ 把收集数据时的行为与想学到的贪心策略分离。 换成神经网络后，原文收敛证明的哪些条件消失了？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-2</span>
+    <span class="meta">Watkins &amp; Dayan · 1992</span>
+    <span class="badge on">在线阅读 · 10.5k字 ↗</span>
+  </div>
+  <h3>自己还在胡乱探路，怎么就已经把最优捷径算准了？</h3>
+  <div class="orig">离策略学习 — <em>Q-learning</em></div>
+  <p class="sum">把收集数据时的行为与想学到的贪心策略分离。</p>
+  <p class="think"><b>想一想：</b>换成神经网络后，原文收敛证明的哪些条件消失了？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-3%20REINFORCE.html" data-live="1" data-q="3-3 025 reinforce simple statistical gradient-following algorithms for connectionist reinforcement learning williams 1992 物理环境根本求不了导，神经网络怎么顺着梯度往上爬？ 通过动作的对数概率求梯度，绕开对环境求导。 为什么减去一个合适的基线能降低方差而不改变期望梯度？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-3</span>
+    <span class="meta">Williams · 1992</span>
+    <span class="badge on">在线阅读 · 10.5k字 ↗</span>
+  </div>
+  <h3>物理环境根本求不了导，神经网络怎么顺着梯度往上爬？</h3>
+  <div class="orig">REINFORCE — <em>Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</em></div>
+  <p class="sum">通过动作的对数概率求梯度，绕开对环境求导。</p>
+  <p class="think"><b>想一想：</b>为什么减去一个合适的基线能降低方差而不改变期望梯度？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-4%20Dyna%20Architecture.html" data-live="1" data-q="3-4 026 学习与规划 dyna, an integrated architecture for learning, planning, and reacting sutton 1991 什么时候在脑子里多演练一遍，反而比出去真摔一跤更糟？ 让真实经验和模拟经验更新同一套价值估计。 什么时候多做一次模拟，比再收集一条真实数据更糟？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-4</span>
+    <span class="meta">Sutton · 1991</span>
+    <span class="badge on">在线阅读 · 10.5k字 ↗</span>
+  </div>
+  <h3>什么时候在脑子里多演练一遍，反而比出去真摔一跤更糟？</h3>
+  <div class="orig">学习与规划 — <em>Dyna, an Integrated Architecture for Learning, Planning, and Reacting</em></div>
+  <p class="sum">让真实经验和模拟经验更新同一套价值估计。</p>
+  <p class="think"><b>想一想：</b>什么时候多做一次模拟，比再收集一条真实数据更糟？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-5%20DAgger.html" data-live="1" data-q="3-5 027 dagger a reduction of imitation learning and structured prediction to no-regret online learning ross、gordon &amp; bagnell 2011 为什么跟着高手学，偏偏学不会救车？ 让专家对学习者实际走到的状态给出示范。 离线动作准确率接近满分，机器人为什么仍会越走越偏？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-5</span>
+    <span class="meta">Ross、Gordon &amp; Bagnell · 2011</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>为什么跟着高手学，偏偏学不会救车？</h3>
+  <div class="orig">DAgger — <em>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</em></div>
+  <p class="sum">让专家对学习者实际走到的状态给出示范。</p>
+  <p class="think"><b>想一想：</b>离线动作准确率接近满分，机器人为什么仍会越走越偏？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-6%20Playing%20Atari%20with%20Deep%20RL.html" data-live="1" data-q="3-6 028 深度强化学习 playing atari with deep reinforcement learning mnih 等 2013 只看电视屏幕上的原始像素，怎样不发散地学会打砖块？ 用经验回放让卷积网络从游戏像素学习动作价值。 回放打破了什么相关性，又保留了哪些采样偏差？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-6</span>
+    <span class="meta">Mnih 等 · 2013</span>
+    <span class="badge on">在线阅读 · 11.2k字 ↗</span>
+  </div>
+  <h3>只看电视屏幕上的原始像素，怎样不发散地学会打砖块？</h3>
+  <div class="orig">深度强化学习 — <em>Playing Atari with Deep Reinforcement Learning</em></div>
+  <p class="sum">用经验回放让卷积网络从游戏像素学习动作价值。</p>
+  <p class="think"><b>想一想：</b>回放打破了什么相关性，又保留了哪些采样偏差？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-7%20AlphaGo%20Zero.html" data-live="1" data-q="3-7 029 alphago zero mastering the game of go without human knowledge silver 等 2017 不读一局人类古谱，搜索与直觉如何互为师徒？ 搜索改进策略，策略再引导下一轮自我对弈。 把围棋换成真实抓取，哪些廉价条件会立刻消失？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-7</span>
+    <span class="meta">Silver 等 · 2017</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>不读一局人类古谱，搜索与直觉如何互为师徒？</h3>
+  <div class="orig">AlphaGo Zero — <em>Mastering the Game of Go without Human Knowledge</em></div>
+  <p class="sum">搜索改进策略，策略再引导下一轮自我对弈。</p>
+  <p class="think"><b>想一想：</b>把围棋换成真实抓取，哪些廉价条件会立刻消失？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-8%20World%20Models.html" data-live="1" data-q="3-8 030 世界模型 world models ha &amp; schmidhuber 2018 先在脑海里建一座虚拟世界，策略怎样学会在梦里偷懒作弊？ 把感知压缩、动态预测和控制器分开，尝试在学到的模拟环境中训练策略。 策略如何利用虚拟世界的漏洞取得高分？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-8</span>
+    <span class="meta">Ha &amp; Schmidhuber · 2018</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>先在脑海里建一座虚拟世界，策略怎样学会在梦里偷懒作弊？</h3>
+  <div class="orig">世界模型 — <em>World Models</em></div>
+  <p class="sum">把感知压缩、动态预测和控制器分开，尝试在学到的模拟环境中训练策略。</p>
+  <p class="think"><b>想一想：</b>策略如何利用虚拟世界的漏洞取得高分？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-9%20V-JEPA%202.html" data-live="1" data-q="3-9 031 v-jepa 2 v-jepa 2: self-supervised video models enable understanding, prediction and planning assran 等 2025 看了百万小时视频，手就知道怎么动了吗？ 先从视频学表征，再用带动作的轨迹训练可用于规划的预测模型。 只看别人行动，哪些关于自己干预后果的知识仍然缺失？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-9</span>
+    <span class="meta">Assran 等 · 2025</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>看了百万小时视频，手就知道怎么动了吗？</h3>
+  <div class="orig">V-JEPA 2 — <em>V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</em></div>
+  <p class="sum">先从视频学表征，再用带动作的轨迹训练可用于规划的预测模型。</p>
+  <p class="think"><b>想一想：</b>只看别人行动，哪些关于自己干预后果的知识仍然缺失？</p>
+</a><a class="card live" href="./3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-10%20DreamerV3.html" data-live="1" data-q="3-10 032 dreamerv3 mastering diverse domains through world models hafner 等 2023 不改一行超参数横扫百余世界，模型算不准的地方恰是胜负手吗？ 在潜在空间中想象轨迹，追求跨任务复用相同的学习设置。 模型预测最不准的部分，是否恰好是影响决策的部分？" style="--vc:#4a3d63">
+  <div class="card-top">
+    <span class="bnum">3-10</span>
+    <span class="meta">Hafner 等 · 2023</span>
+    <span class="badge on">在线阅读 · 10.5k字 ↗</span>
+  </div>
+  <h3>不改一行超参数横扫百余世界，模型算不准的地方恰是胜负手吗？</h3>
+  <div class="orig">DreamerV3 — <em>Mastering Diverse Domains through World Models</em></div>
+  <p class="sum">在潜在空间中想象轨迹，追求跨任务复用相同的学习设置。</p>
+  <p class="think"><b>想一想：</b>模型预测最不准的部分，是否恰好是影响决策的部分？</p>
+</a>
+  </div>
+</section><section class="vol" id="vol-4" style="--vc:#6a3f2c">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 4 卷 · 已上线 3 / 10 篇</span>
+      <h2>4 · 机器人如何把知识变成动作</h2>
+      <p>从仿真迁移、扩散策略到视觉—语言—动作基座模型：如何把抽象语义与人类演示转化为毫秒级连续物理接触动作。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card pending" data-live="0" data-q="4-1 033 域随机化 domain randomization for transferring deep neural networks from simulation to the real world tobin 等 2017 域随机化 主动改变仿真中的外观，让现实有机会落在训练分布内。 如果任务依赖颜色，怎样随机化才能保留关键信息？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-1</span>
+    <span class="meta">Tobin 等 · 2017</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>域随机化</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/1703.06907" target="_blank" rel="noopener"><em>Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World</em> ↗</a></div>
+  <p class="sum">主动改变仿真中的外观，让现实有机会落在训练分布内。</p>
+  <p class="think"><b>想一想：</b>如果任务依赖颜色，怎样随机化才能保留关键信息？</p>
+</div><a class="card live" href="./4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-2%20DreamZero.html" data-live="1" data-q="4-2 034 dreamzero world action models are zero-shot policies ye 等 2026 它认得画笔，为什么不会画一条线？ 联合预测未来视频与动作，把物理运动的泛化单独拿出来测。 怎样拆开新物体、新环境与新动作，检验零样本能力？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-2</span>
+    <span class="meta">Ye 等 · 2026</span>
+    <span class="badge on">在线阅读 · 11.1k字 ↗</span>
+  </div>
+  <h3>它认得画笔，为什么不会画一条线？</h3>
+  <div class="orig">DreamZero — <em>World Action Models are Zero-shot Policies</em></div>
+  <p class="sum">联合预测未来视频与动作，把物理运动的泛化单独拿出来测。</p>
+  <p class="think"><b>想一想：</b>怎样拆开新物体、新环境与新动作，检验零样本能力？</p>
+</a><div class="card pending" data-live="0" data-q="4-3 035 saycan do as i can, not as i say: grounding language in robotic affordances ahn 等 2022 saycan 把语言模型建议的步骤与机器人执行技能的可行性结合。 语言上合理、物理上做不到的计划，在哪一步应该被否决？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-3</span>
+    <span class="meta">Ahn 等 · 2022</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>SayCan</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener"><em>Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</em> ↗</a></div>
+  <p class="sum">把语言模型建议的步骤与机器人执行技能的可行性结合。</p>
+  <p class="think"><b>想一想：</b>语言上合理、物理上做不到的计划，在哪一步应该被否决？</p>
+</div><a class="card live" href="./4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-4%20Diffusion%20Policy.html" data-live="1" data-q="4-4 036 扩散策略 diffusion policy: visuomotor policy learning via action diffusion chi 等 2023 两条路都走得通，平均一下却撞了杯子 把一段动作当作条件生成对象，并在执行中滚动重规划。 绕障有左右两种正确示范时，为什么平均动作可能直撞障碍？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-4</span>
+    <span class="meta">Chi 等 · 2023</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>两条路都走得通，平均一下却撞了杯子</h3>
+  <div class="orig">扩散策略 — <em>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</em></div>
+  <p class="sum">把一段动作当作条件生成对象，并在执行中滚动重规划。</p>
+  <p class="think"><b>想一想：</b>绕障有左右两种正确示范时，为什么平均动作可能直撞障碍？</p>
+</a><div class="card pending" data-live="0" data-q="4-5 037 act 与 aloha learning fine-grained bimanual manipulation with low-cost hardware zhao 等 2023 act 与 aloha 把低成本双臂遥操作、动作分块和时间集成放到同一系统检验。 块越长，纠错越慢吗？时间集成能弥补多少？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-5</span>
+    <span class="meta">Zhao 等 · 2023</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>ACT 与 ALOHA</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener"><em>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</em> ↗</a></div>
+  <p class="sum">把低成本双臂遥操作、动作分块和时间集成放到同一系统检验。</p>
+  <p class="think"><b>想一想：</b>块越长，纠错越慢吗？时间集成能弥补多少？</p>
+</div><div class="card pending" data-live="0" data-q="4-6 038 rt-2 rt-2: vision-language-action models transfer web knowledge to robotic control brohan 等 2023 rt-2 把机器人动作编码成符号，与网页视觉语言任务联合训练。 认得从未抓过的物体，能证明掌握了新的抓取动作吗？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-6</span>
+    <span class="meta">Brohan 等 · 2023</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>RT-2</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener"><em>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</em> ↗</a></div>
+  <p class="sum">把机器人动作编码成符号，与网页视觉语言任务联合训练。</p>
+  <p class="think"><b>想一想：</b>认得从未抓过的物体，能证明掌握了新的抓取动作吗？</p>
+</div><div class="card pending" data-live="0" data-q="4-7 039 跨机器人数据 open x-embodiment: robotic learning datasets and rt-x models open x-embodiment collaboration 2023 跨机器人数据 把不同实验室和不同机器人的数据放在一起检验迁移。 合并数据前，动作坐标系、控制频率和成功标准该如何对齐？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-7</span>
+    <span class="meta">Open X-Embodiment Collaboration · 2023</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>跨机器人数据</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener"><em>Open X-Embodiment: Robotic Learning Datasets and RT-X Models</em> ↗</a></div>
+  <p class="sum">把不同实验室和不同机器人的数据放在一起检验迁移。</p>
+  <p class="think"><b>想一想：</b>合并数据前，动作坐标系、控制频率和成功标准该如何对齐？</p>
+</div><div class="card pending" data-live="0" data-q="4-8 040 π₀ π₀: a vision-language-action flow model for general robot control black 等 2024 π₀ 用流匹配生成连续动作序列，把视觉语言知识接到控制上。 与 rt-2 对比时，怎样把动作表示的作用和训练数据规模分开？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-8</span>
+    <span class="meta">Black 等 · 2024</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>π₀</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener"><em>π₀: A Vision-Language-Action Flow Model for General Robot Control</em> ↗</a></div>
+  <p class="sum">用流匹配生成连续动作序列，把视觉语言知识接到控制上。</p>
+  <p class="think"><b>想一想：</b>与 RT-2 对比时，怎样把动作表示的作用和训练数据规模分开？</p>
+</div><div class="card pending" data-live="0" data-q="4-9 041 人在回路的强化学习 precise and dexterous robotic manipulation via human-in-the-loop reinforcement learning luo 等 2024 人在回路的强化学习 让人接管危险或困难片段，配合真机强化学习改进操作。 同样十分钟人工时间，用于完整示范还是关键时刻纠错更值？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-9</span>
+    <span class="meta">Luo 等 · 2024</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>人在回路的强化学习</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2410.21845" target="_blank" rel="noopener"><em>Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning</em> ↗</a></div>
+  <p class="sum">让人接管危险或困难片段，配合真机强化学习改进操作。</p>
+  <p class="think"><b>想一想：</b>同样十分钟人工时间，用于完整示范还是关键时刻纠错更值？</p>
+</div><a class="card live" href="./4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-10%20Pi%200.7.html" data-live="1" data-q="4-10 042 π₀.₇ π₀.₇: a steerable generalist robotic foundation model with emergent capabilities physical intelligence 2026 叠坏的那几条毛巾，值得留下来教机器人吗？ 把子目标图像、表现信息等作为条件，让策略可按不同方式完成任务。 提示里已经给出多少解题信息？去掉子目标后还剩多少泛化能力？" style="--vc:#6a3f2c">
+  <div class="card-top">
+    <span class="bnum">4-10</span>
+    <span class="meta">Physical Intelligence · 2026</span>
+    <span class="badge on">在线阅读 · 12.0k字 ↗</span>
+  </div>
+  <h3>叠坏的那几条毛巾，值得留下来教机器人吗？</h3>
+  <div class="orig">π₀.₇ — <em>π₀.₇: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</em></div>
+  <p class="sum">把子目标图像、表现信息等作为条件，让策略可按不同方式完成任务。</p>
+  <p class="think"><b>想一想：</b>提示里已经给出多少解题信息？去掉子目标后还剩多少泛化能力？</p>
+</a>
+  </div>
+</section><section class="vol" id="vol-5" style="--vc:#2c5566">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 5 卷 · 已上线 1 / 10 篇</span>
+      <h2>5 · 视觉表征与生成</h2>
+      <p>从猫视觉皮层感受野到 ResNet、NeRF、扩散模型与掩码自编码：机器如何从像素洪流中提炼几何结构与通用语义。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-1%20Visual%20Cortex%20Receptive%20Fields.html" data-live="1" data-q="5-1 043 感受野 receptive fields, binocular interaction and functional architecture in the cat’s visual cortex hubel &amp; wiesel 1962 照亮整面屏幕却一声不吭，猫的视觉皮层到底在等什么？ 用可控制的简单刺激探查神经元对方向和位置的选择性。 如果只能给视觉模型看十张图，你会怎样设计刺激来验证它学到了边缘？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-1</span>
+    <span class="meta">Hubel &amp; Wiesel · 1962</span>
+    <span class="badge on">在线阅读 · 10.7k字 ↗</span>
+  </div>
+  <h3>照亮整面屏幕却一声不吭，猫的视觉皮层到底在等什么？</h3>
+  <div class="orig">感受野 — <em>Receptive Fields, Binocular Interaction and Functional Architecture in the Cat’s Visual Cortex</em></div>
+  <p class="sum">用可控制的简单刺激探查神经元对方向和位置的选择性。</p>
+  <p class="think"><b>想一想：</b>如果只能给视觉模型看十张图，你会怎样设计刺激来验证它学到了边缘？</p>
+</a><div class="card pending" data-live="0" data-q="5-2 044 双目视觉 cooperative computation of stereo disparity marr &amp; poggio 1976 双目视觉 用唯一性和连续性约束让局部匹配彼此支持或抑制。 透明表面和遮挡边界分别会破坏哪条假设？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-2</span>
+    <span class="meta">Marr &amp; Poggio · 1976</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>双目视觉</h3>
+  <div class="orig"><a href="https://doi.org/10.1126/science.968482" target="_blank" rel="noopener"><em>Cooperative Computation of Stereo Disparity</em> ↗</a></div>
+  <p class="sum">用唯一性和连续性约束让局部匹配彼此支持或抑制。</p>
+  <p class="think"><b>想一想：</b>透明表面和遮挡边界分别会破坏哪条假设？</p>
+</div><div class="card pending" data-live="0" data-q="5-3 045 数据集设计 imagenet: a large-scale hierarchical image database deng 等 2009 数据集设计 用词义层级组织图像，把大规模标注本身做成研究贡献。 如果换成机器人技能数据集，你会按物体、动作还是接触方式分类？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-3</span>
+    <span class="meta">Deng 等 · 2009</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>数据集设计</h3>
+  <div class="orig"><a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener"><em>ImageNet: A Large-Scale Hierarchical Image Database</em> ↗</a></div>
+  <p class="sum">用词义层级组织图像，把大规模标注本身做成研究贡献。</p>
+  <p class="think"><b>想一想：</b>如果换成机器人技能数据集，你会按物体、动作还是接触方式分类？</p>
+</div><div class="card pending" data-live="0" data-q="5-4 046 alexnet imagenet classification with deep convolutional neural networks krizhevsky、sutskever &amp; hinton 2012 alexnet 读懂数据、gpu、网络结构和训练技巧如何共同促成跃迁。 若只能复现一项消融实验，你最想检验哪个贡献？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-4</span>
+    <span class="meta">Krizhevsky、Sutskever &amp; Hinton · 2012</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>AlexNet</h3>
+  <div class="orig"><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener"><em>ImageNet Classification with Deep Convolutional Neural Networks</em> ↗</a></div>
+  <p class="sum">读懂数据、GPU、网络结构和训练技巧如何共同促成跃迁。</p>
+  <p class="think"><b>想一想：</b>若只能复现一项消融实验，你最想检验哪个贡献？</p>
+</div><div class="card pending" data-live="0" data-q="5-5 047 resnet deep residual learning for image recognition he 等 2015 resnet 让深层网络有一条容易表达恒等映射的路径。 模型加深后连训练误差都升高，为什么很难归咎于过拟合？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-5</span>
+    <span class="meta">He 等 · 2015</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>ResNet</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener"><em>Deep Residual Learning for Image Recognition</em> ↗</a></div>
+  <p class="sum">让深层网络有一条容易表达恒等映射的路径。</p>
+  <p class="think"><b>想一想：</b>模型加深后连训练误差都升高，为什么很难归咎于过拟合？</p>
+</div><div class="card pending" data-live="0" data-q="5-6 048 nerf nerf: representing scenes as neural radiance fields for view synthesis mildenhall 等 2020 nerf 把场景写成连续函数，通过可微渲染让多视角图像提供监督。 新视角图像逼真，能证明物体表面的位置足够精确吗？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-6</span>
+    <span class="meta">Mildenhall 等 · 2020</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>NeRF</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener"><em>NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</em> ↗</a></div>
+  <p class="sum">把场景写成连续函数，通过可微渲染让多视角图像提供监督。</p>
+  <p class="think"><b>想一想：</b>新视角图像逼真，能证明物体表面的位置足够精确吗？</p>
+</div><div class="card pending" data-live="0" data-q="5-7 049 扩散模型 denoising diffusion probabilistic models ho、jain &amp; abbeel 2020 扩散模型 把复杂生成任务拆成一系列带噪水平不同的去噪任务。 迁移到控制时，多步去噪会怎样影响闭环延迟？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-7</span>
+    <span class="meta">Ho、Jain &amp; Abbeel · 2020</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>扩散模型</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener"><em>Denoising Diffusion Probabilistic Models</em> ↗</a></div>
+  <p class="sum">把复杂生成任务拆成一系列带噪水平不同的去噪任务。</p>
+  <p class="think"><b>想一想：</b>迁移到控制时，多步去噪会怎样影响闭环延迟？</p>
+</div><div class="card pending" data-live="0" data-q="5-8 050 clip learning transferable visual models from natural language supervision radford 等 2021 clip 用自然语言和图像的配对关系扩大视觉监督来源。 改写一句类别描述就改变预测，说明测到的是哪种能力？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-8</span>
+    <span class="meta">Radford 等 · 2021</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>CLIP</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener"><em>Learning Transferable Visual Models From Natural Language Supervision</em> ↗</a></div>
+  <p class="sum">用自然语言和图像的配对关系扩大视觉监督来源。</p>
+  <p class="think"><b>想一想：</b>改写一句类别描述就改变预测，说明测到的是哪种能力？</p>
+</div><div class="card pending" data-live="0" data-q="5-9 051 mae masked autoencoders are scalable vision learners he 等 2021 mae 遮住大部分图像，让模型从有限线索重建缺失内容。 更好的像素重建在什么情况下反而不利于学到语义？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-9</span>
+    <span class="meta">He 等 · 2021</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>MAE</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2111.06377" target="_blank" rel="noopener"><em>Masked Autoencoders Are Scalable Vision Learners</em> ↗</a></div>
+  <p class="sum">遮住大部分图像，让模型从有限线索重建缺失内容。</p>
+  <p class="think"><b>想一想：</b>更好的像素重建在什么情况下反而不利于学到语义？</p>
+</div><div class="card pending" data-live="0" data-q="5-10 052 sam segment anything kirillov 等 2023 sam 用提示统一分割接口，让模型参与下一轮数据采集。 用户点一下物体，已经替模型解决了多少歧义？" style="--vc:#2c5566">
+  <div class="card-top">
+    <span class="bnum">5-10</span>
+    <span class="meta">Kirillov 等 · 2023</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>SAM</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener"><em>Segment Anything</em> ↗</a></div>
+  <p class="sum">用提示统一分割接口，让模型参与下一轮数据采集。</p>
+  <p class="think"><b>想一想：</b>用户点一下物体，已经替模型解决了多少歧义？</p>
+</div>
+  </div>
+</section><section class="vol" id="vol-6" style="--vc:#5e4a24">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 6 卷 · 已上线 1 / 10 篇</span>
+      <h2>6 · 语言、推理与验证</h2>
+      <p>从图灵测试与反向传播到缩放定律、人类反馈对齐、过程监督与程序搜索：符号与神经网络如何学会推理并接受检验。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-1%20Computing%20Machinery%20and%20Intelligence.html" data-live="1" data-q="6-1 053 操作化定义 computing machinery and intelligence turing 1950 机器故意算错一道加法题，为什么反而更像在思考？ 把关于智能的抽象争论改写成有规则的模仿游戏。 怎样设计一场只能靠真实物理交互通过的模仿游戏？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-1</span>
+    <span class="meta">Turing · 1950</span>
+    <span class="badge on">在线阅读 · 10.5k字 ↗</span>
+  </div>
+  <h3>机器故意算错一道加法题，为什么反而更像在思考？</h3>
+  <div class="orig">操作化定义 — <em>Computing Machinery and Intelligence</em></div>
+  <p class="sum">把关于智能的抽象争论改写成有规则的模仿游戏。</p>
+  <p class="think"><b>想一想：</b>怎样设计一场只能靠真实物理交互通过的模仿游戏？</p>
+</a><div class="card pending" data-live="0" data-q="6-2 054 反向传播 learning representations by back-propagating errors rumelhart、hinton &amp; williams 1986 反向传播 从输出误差逐层分配责任，让隐藏层学出中间表示。 中间特征没有标签，为什么仍能出现有用的结构？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-2</span>
+    <span class="meta">Rumelhart、Hinton &amp; Williams · 1986</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>反向传播</h3>
+  <div class="orig"><a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener"><em>Learning Representations by Back-Propagating Errors</em> ↗</a></div>
+  <p class="sum">从输出误差逐层分配责任，让隐藏层学出中间表示。</p>
+  <p class="think"><b>想一想：</b>中间特征没有标签，为什么仍能出现有用的结构？</p>
+</div><div class="card pending" data-live="0" data-q="6-3 055 词向量 efficient estimation of word representations in vector space mikolov 等 2013 词向量 用简单的上下文预测任务换取更大规模的训练。 如果把词换成动作片段，什么叫两个动作的上下文相似？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-3</span>
+    <span class="meta">Mikolov 等 · 2013</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>词向量</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener"><em>Efficient Estimation of Word Representations in Vector Space</em> ↗</a></div>
+  <p class="sum">用简单的上下文预测任务换取更大规模的训练。</p>
+  <p class="think"><b>想一想：</b>如果把词换成动作片段，什么叫两个动作的上下文相似？</p>
+</div><div class="card pending" data-live="0" data-q="6-4 056 gpt-3 language models are few-shot learners brown 等 2020 gpt-3 保持参数固定，通过输入示例临时指定任务。 怎样判断模型学会了新规则，还是只认出了熟悉的题型？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-4</span>
+    <span class="meta">Brown 等 · 2020</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>GPT-3</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener"><em>Language Models are Few-Shot Learners</em> ↗</a></div>
+  <p class="sum">保持参数固定，通过输入示例临时指定任务。</p>
+  <p class="think"><b>想一想：</b>怎样判断模型学会了新规则，还是只认出了熟悉的题型？</p>
+</div><div class="card pending" data-live="0" data-q="6-5 057 chinchilla training compute-optimal large language models hoffmann 等 2022 chinchilla 固定训练计算预算，联合考察参数量和数据量。 如果把部署时的推理成本也算进去，最佳选择会变吗？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-5</span>
+    <span class="meta">Hoffmann 等 · 2022</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>Chinchilla</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener"><em>Training Compute-Optimal Large Language Models</em> ↗</a></div>
+  <p class="sum">固定训练计算预算，联合考察参数量和数据量。</p>
+  <p class="think"><b>想一想：</b>如果把部署时的推理成本也算进去，最佳选择会变吗？</p>
+</div><div class="card pending" data-live="0" data-q="6-6 058 instructgpt training language models to follow instructions with human feedback ouyang 等 2022 instructgpt 把示范、偏好比较与策略优化拆成几个可检查的环节。 评审偏爱流畅答案时，奖励模型可能把什么误当作正确？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-6</span>
+    <span class="meta">Ouyang 等 · 2022</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>InstructGPT</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener"><em>Training language models to follow instructions with human feedback</em> ↗</a></div>
+  <p class="sum">把示范、偏好比较与策略优化拆成几个可检查的环节。</p>
+  <p class="think"><b>想一想：</b>评审偏爱流畅答案时，奖励模型可能把什么误当作正确？</p>
+</div><div class="card pending" data-live="0" data-q="6-7 059 react react: synergizing reasoning and acting in language models yao 等 2022 react 让推理和行动交替进行，借助外部观测修订后续步骤。 当新证据推翻旧计划时，智能体真的会改变行为吗？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-7</span>
+    <span class="meta">Yao 等 · 2022</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>ReAct</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener"><em>ReAct: Synergizing Reasoning and Acting in Language Models</em> ↗</a></div>
+  <p class="sum">让推理和行动交替进行，借助外部观测修订后续步骤。</p>
+  <p class="think"><b>想一想：</b>当新证据推翻旧计划时，智能体真的会改变行为吗？</p>
+</div><div class="card pending" data-live="0" data-q="6-8 060 deepseek-r1 deepseek-r1: incentivizing reasoning capability in llms via reinforcement learning deepseek-ai 2025 deepseek-r1 对照 r1-zero 与 r1，观察强化学习和冷启动数据分别改变了什么。 答案易验证的任务里有效的奖励，如何迁移到开放式操作？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-8</span>
+    <span class="meta">DeepSeek-AI · 2025</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>DeepSeek-R1</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener"><em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em> ↗</a></div>
+  <p class="sum">对照 R1-Zero 与 R1，观察强化学习和冷启动数据分别改变了什么。</p>
+  <p class="think"><b>想一想：</b>答案易验证的任务里有效的奖励，如何迁移到开放式操作？</p>
+</div><div class="card pending" data-live="0" data-q="6-9 061 过程监督 let&#x27;s verify step by step lightman 等 2023 过程监督 比较只评价最终答案与逐步评价推理过程。 哪个实验能区分更好的错误定位与更多的标注投入？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-9</span>
+    <span class="meta">Lightman 等 · 2023</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>过程监督</h3>
+  <div class="orig"><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener"><em>Let&#x27;s Verify Step by Step</em> ↗</a></div>
+  <p class="sum">比较只评价最终答案与逐步评价推理过程。</p>
+  <p class="think"><b>想一想：</b>哪个实验能区分更好的错误定位与更多的标注投入？</p>
+</div><div class="card pending" data-live="0" data-q="6-10 062 funsearch mathematical discoveries from program search with large language models romera-paredes 等 2024 funsearch 让语言模型生成候选程序，让独立评估器筛选并推动下一轮搜索。 你研究的控制问题里，哪些目标能写成一个难以钻空子的评估器？" style="--vc:#5e4a24">
+  <div class="card-top">
+    <span class="bnum">6-10</span>
+    <span class="meta">Romera-Paredes 等 · 2024</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>FunSearch</h3>
+  <div class="orig"><a href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener"><em>Mathematical Discoveries from Program Search with Large Language Models</em> ↗</a></div>
+  <p class="sum">让语言模型生成候选程序，让独立评估器筛选并推动下一轮搜索。</p>
+  <p class="think"><b>想一想：</b>你研究的控制问题里，哪些目标能写成一个难以钻空子的评估器？</p>
+</div>
+  </div>
+</section><section class="vol" id="vol-7" style="--vc:#2c5a55">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 7 卷 · 已上线 2 / 10 篇</span>
+      <h2>7 · 生命、复杂性与科学发现</h2>
+      <p>从图灵斑图、神经脉冲、DNA 半保留复制判别实验到混沌、涌现与 AlphaFold 2：简单局部规则如何长出宏观秩序，实验又如何一锤定音。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card pending" data-live="0" data-q="7-1 063 反应扩散 the chemical basis of morphogenesis turing 1952 反应扩散 让扩散与局部反应耦合，解释均匀系统如何自发形成花纹。 向原本稳定的系统加入扩散，为什么反而能放大某些扰动？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-1</span>
+    <span class="meta">Turing · 1952</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>反应扩散</h3>
+  <div class="orig"><a href="https://doi.org/10.1098/rstb.1952.0012" target="_blank" rel="noopener"><em>The Chemical Basis of Morphogenesis</em> ↗</a></div>
+  <p class="sum">让扩散与局部反应耦合，解释均匀系统如何自发形成花纹。</p>
+  <p class="think"><b>想一想：</b>向原本稳定的系统加入扩散，为什么反而能放大某些扰动？</p>
+</div><div class="card pending" data-live="0" data-q="7-2 064 神经动力学 a quantitative description of membrane current and its application to conduction and excitation in nerve hodgkin &amp; huxley 1952 神经动力学 用电压钳实验分离电流，再把动力学方程合起来预测神经脉冲。 模型能重现波形，怎样进一步检验它的内部机制？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-2</span>
+    <span class="meta">Hodgkin &amp; Huxley · 1952</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>神经动力学</h3>
+  <div class="orig"><a href="https://doi.org/10.1113/jphysiol.1952.sp004764" target="_blank" rel="noopener"><em>A Quantitative Description of Membrane Current and Its Application to Conduction and Excitation in Nerve</em> ↗</a></div>
+  <p class="sum">用电压钳实验分离电流，再把动力学方程合起来预测神经脉冲。</p>
+  <p class="think"><b>想一想：</b>模型能重现波形，怎样进一步检验它的内部机制？</p>
+</div><a class="card live" href="./7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-3%20DNA%20Replication.html" data-live="1" data-q="7-3 065 判别性实验 the replication of dna in escherichia coli meselson &amp; stahl 1958 第一代只剩一道带，为什么还得再等一代？ 让几种复制假说对连续两代的密度分布作出不同预测。 第一代实验排除了哪一种假说？为什么还需要看第二代？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-3</span>
+    <span class="meta">Meselson &amp; Stahl · 1958</span>
+    <span class="badge on">在线阅读 · 10.7k字 ↗</span>
+  </div>
+  <h3>第一代只剩一道带，为什么还得再等一代？</h3>
+  <div class="orig">判别性实验 — <em>The Replication of DNA in Escherichia coli</em></div>
+  <p class="sum">让几种复制假说对连续两代的密度分布作出不同预测。</p>
+  <p class="think"><b>想一想：</b>第一代实验排除了哪一种假说？为什么还需要看第二代？</p>
+</a><div class="card pending" data-live="0" data-q="7-4 066 基因调控 genetic regulatory mechanisms in the synthesis of proteins jacob &amp; monod 1961 基因调控 用突变与调控现象区分制造产物的部分和决定何时制造的部分。 只看输入输出，哪些不同的内部调控结构会表现得一样？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-4</span>
+    <span class="meta">Jacob &amp; Monod · 1961</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>基因调控</h3>
+  <div class="orig"><a href="https://doi.org/10.1016/S0022-2836%2861%2980072-7" target="_blank" rel="noopener"><em>Genetic Regulatory Mechanisms in the Synthesis of Proteins</em> ↗</a></div>
+  <p class="sum">用突变与调控现象区分制造产物的部分和决定何时制造的部分。</p>
+  <p class="think"><b>想一想：</b>只看输入输出，哪些不同的内部调控结构会表现得一样？</p>
+</div><div class="card pending" data-live="0" data-q="7-5 067 随机网络 will a large complex system be stable? may 1972 随机网络 用随机矩阵建立复杂性与局部稳定性之间的基准关系。 把真实生态网络的结构随机打乱，会丢掉哪些稳定机制？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-5</span>
+    <span class="meta">May · 1972</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>随机网络</h3>
+  <div class="orig"><a href="https://doi.org/10.1038/238413a0" target="_blank" rel="noopener"><em>Will a Large Complex System Be Stable?</em> ↗</a></div>
+  <p class="sum">用随机矩阵建立复杂性与局部稳定性之间的基准关系。</p>
+  <p class="think"><b>想一想：</b>把真实生态网络的结构随机打乱，会丢掉哪些稳定机制？</p>
+</div><div class="card pending" data-live="0" data-q="7-6 068 混沌 deterministic nonperiodic flow lorenz 1963 混沌 用低维确定性方程展示长期轨迹对微小初值差异的敏感性。 逐点预测已失效时，哪些统计量仍值得预测？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-6</span>
+    <span class="meta">Lorenz · 1963</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>混沌</h3>
+  <div class="orig"><a href="https://doi.org/10.1175/1520-0469%281963%29020%3C0130%3ADNF%3E2.0.CO%3B2" target="_blank" rel="noopener"><em>Deterministic Nonperiodic Flow</em> ↗</a></div>
+  <p class="sum">用低维确定性方程展示长期轨迹对微小初值差异的敏感性。</p>
+  <p class="think"><b>想一想：</b>逐点预测已失效时，哪些统计量仍值得预测？</p>
+</div><a class="card live" href="./7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-7%20More%20Is%20Different.html" data-live="1" data-q="7-7 069 涌现 more is different anderson 1972 多了，究竟哪里不一样？ 从对称性破缺讨论不同层次为什么需要新的描述变量。 知道每台机器人的控制律，距离解释群体拥堵还差什么？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-7</span>
+    <span class="meta">Anderson · 1972</span>
+    <span class="badge on">在线阅读 · 11.7k字 ↗</span>
+  </div>
+  <h3>多了，究竟哪里不一样？</h3>
+  <div class="orig">涌现 — <em>More Is Different</em></div>
+  <p class="sum">从对称性破缺讨论不同层次为什么需要新的描述变量。</p>
+  <p class="think"><b>想一想：</b>知道每台机器人的控制律，距离解释群体拥堵还差什么？</p>
+</a><div class="card pending" data-live="0" data-q="7-8 070 联想记忆 neural networks and physical systems with emergent collective computational abilities hopfield 1982 联想记忆 用动力系统吸引子解释残缺输入如何恢复为完整记忆。 网络收敛到稳定状态，为什么仍可能回忆出错误对象？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-8</span>
+    <span class="meta">Hopfield · 1982</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>联想记忆</h3>
+  <div class="orig"><a href="https://doi.org/10.1073/pnas.79.8.2554" target="_blank" rel="noopener"><em>Neural Networks and Physical Systems with Emergent Collective Computational Abilities</em> ↗</a></div>
+  <p class="sum">用动力系统吸引子解释残缺输入如何恢复为完整记忆。</p>
+  <p class="think"><b>想一想：</b>网络收敛到稳定状态，为什么仍可能回忆出错误对象？</p>
+</div><div class="card pending" data-live="0" data-q="7-9 071 alphafold 2 highly accurate protein structure prediction with alphafold jumper 等 2021 alphafold 2 把进化线索、几何约束和反复修正结合到结构预测中。 为何预测最终结构的成功不能直接解释折叠过程？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-9</span>
+    <span class="meta">Jumper 等 · 2021</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>AlphaFold 2</h3>
+  <div class="orig"><a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener"><em>Highly Accurate Protein Structure Prediction with AlphaFold</em> ↗</a></div>
+  <p class="sum">把进化线索、几何约束和反复修正结合到结构预测中。</p>
+  <p class="think"><b>想一想：</b>为何预测最终结构的成功不能直接解释折叠过程？</p>
+</div><div class="card pending" data-live="0" data-q="7-10 072 材料发现 scaling deep learning for materials discovery merchant 等 2023 材料发现 把图网络筛选和更昂贵的计算验证接成主动学习循环。 从预测稳定到实验可合成，中间还差哪些证据？" style="--vc:#2c5a55">
+  <div class="card-top">
+    <span class="bnum">7-10</span>
+    <span class="meta">Merchant 等 · 2023</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>材料发现</h3>
+  <div class="orig"><a href="https://doi.org/10.1038/s41586-023-06735-9" target="_blank" rel="noopener"><em>Scaling Deep Learning for Materials Discovery</em> ↗</a></div>
+  <p class="sum">把图网络筛选和更昂贵的计算验证接成主动学习循环。</p>
+  <p class="think"><b>想一想：</b>从预测稳定到实验可合成，中间还差哪些证据？</p>
+</div>
+  </div>
+</section><section class="vol" id="vol-8" style="--vc:#45484f">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 8 卷 · 已上线 1 / 10 篇</span>
+      <h2>8 · 实验、因果与证据</h2>
+      <p>从费希尔田间随机化到珀尔因果图与阳性发现可信度：在充满混杂因素与研究者自由度的现实里，怎样才算站得住脚的工程证据。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./8%20%E5%AE%9E%E9%AA%8C%E3%80%81%E5%9B%A0%E6%9E%9C%E4%B8%8E%E8%AF%81%E6%8D%AE/8-1%20The%20Arrangement%20of%20Field%20Experiments.html" data-live="1" data-q="8-1 073 随机化与区组 the arrangement of field experiments fisher 1926 土地肥瘦不均，怎样证明多收的一成麦子真是化肥的功劳？ 在土地肥力不均时，用实验布局隔离处理效果。 机器人电量和操作者熟练度都随时间变化，两种算法应按什么顺序测试？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-1</span>
+    <span class="meta">Fisher · 1926</span>
+    <span class="badge on">在线阅读 · 10.6k字 ↗</span>
+  </div>
+  <h3>土地肥瘦不均，怎样证明多收的一成麦子真是化肥的功劳？</h3>
+  <div class="orig">随机化与区组 — <em>The Arrangement of Field Experiments</em></div>
+  <p class="sum">在土地肥力不均时，用实验布局隔离处理效果。</p>
+  <p class="think"><b>想一想：</b>机器人电量和操作者熟练度都随时间变化，两种算法应按什么顺序测试？</p>
+</a><div class="card pending" data-live="0" data-q="8-2 074 潜在结果 estimating causal effects of treatments in randomized and nonrandomized studies rubin 1974 潜在结果 把因果效应写成同一对象在不同处理下的结果之差。 同一台机器人无法同时经历两种训练，如何构造可信的对照？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-2</span>
+    <span class="meta">Rubin · 1974</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>潜在结果</h3>
+  <div class="orig"><a href="https://doi.org/10.1037/h0037350" target="_blank" rel="noopener"><em>Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies</em> ↗</a></div>
+  <p class="sum">把因果效应写成同一对象在不同处理下的结果之差。</p>
+  <p class="think"><b>想一想：</b>同一台机器人无法同时经历两种训练，如何构造可信的对照？</p>
+</div><div class="card pending" data-live="0" data-q="8-3 075 因果图 causal diagrams for empirical research pearl 1995 因果图 把关于数据生成过程的假设画成图，再判断调整哪些变量。 只分析成功抓取的记录，会凭空引入哪些关联？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-3</span>
+    <span class="meta">Pearl · 1995</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>因果图</h3>
+  <div class="orig"><a href="https://doi.org/10.1093/biomet/82.4.669" target="_blank" rel="noopener"><em>Causal Diagrams for Empirical Research</em> ↗</a></div>
+  <p class="sum">把关于数据生成过程的假设画成图，再判断调整哪些变量。</p>
+  <p class="think"><b>想一想：</b>只分析成功抓取的记录，会凭空引入哪些关联？</p>
+</div><div class="card pending" data-live="0" data-q="8-4 076 工具变量 does compulsory school attendance affect schooling and earnings? angrist &amp; krueger 1991 工具变量 利用出生季度和入学规则产生的受教育年限差异。 出生季节若还通过其他途径影响收入，结论会怎样变化？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-4</span>
+    <span class="meta">Angrist &amp; Krueger · 1991</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>工具变量</h3>
+  <div class="orig"><a href="https://doi.org/10.2307/2937954" target="_blank" rel="noopener"><em>Does Compulsory School Attendance Affect Schooling and Earnings?</em> ↗</a></div>
+  <p class="sum">利用出生季度和入学规则产生的受教育年限差异。</p>
+  <p class="think"><b>想一想：</b>出生季节若还通过其他途径影响收入，结论会怎样变化？</p>
+</div><div class="card pending" data-live="0" data-q="8-5 077 双重差分 minimum wages and employment: a case study of the fast-food industry in new jersey and pennsylvania card &amp; krueger 1994 双重差分 借邻州的同期变化估计政策未发生时的可能趋势。 哪些政策前数据能增加你对平行趋势假设的信心？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-5</span>
+    <span class="meta">Card &amp; Krueger · 1994</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>双重差分</h3>
+  <div class="orig"><a href="https://www.jstor.org/stable/2118030" target="_blank" rel="noopener"><em>Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania</em> ↗</a></div>
+  <p class="sum">借邻州的同期变化估计政策未发生时的可能趋势。</p>
+  <p class="think"><b>想一想：</b>哪些政策前数据能增加你对平行趋势假设的信心？</p>
+</div><div class="card pending" data-live="0" data-q="8-6 078 测量效度 convergent and discriminant validation by the multitrait-multimethod matrix campbell &amp; fiske 1959 测量效度 用多种方法测多种特质，分开能力相似与测量方法相似。 三个机器人基准若共用同一模拟器，能算三份独立证据吗？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-6</span>
+    <span class="meta">Campbell &amp; Fiske · 1959</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>测量效度</h3>
+  <div class="orig"><a href="https://doi.org/10.1037/h0046016" target="_blank" rel="noopener"><em>Convergent and Discriminant Validation by the Multitrait-Multimethod Matrix</em> ↗</a></div>
+  <p class="sum">用多种方法测多种特质，分开能力相似与测量方法相似。</p>
+  <p class="think"><b>想一想：</b>三个机器人基准若共用同一模拟器，能算三份独立证据吗？</p>
+</div><div class="card pending" data-live="0" data-q="8-7 079 多重检验 controlling the false discovery rate: a practical and powerful approach to multiple testing benjamini &amp; hochberg 1995 多重检验 把控制目标改为发现集合中错误比例的期望。 同时筛一百个改动时，这和限制出现任意一次误报有何区别？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-7</span>
+    <span class="meta">Benjamini &amp; Hochberg · 1995</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>多重检验</h3>
+  <div class="orig"><a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" target="_blank" rel="noopener"><em>Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing</em> ↗</a></div>
+  <p class="sum">把控制目标改为发现集合中错误比例的期望。</p>
+  <p class="think"><b>想一想：</b>同时筛一百个改动时，这和限制出现任意一次误报有何区别？</p>
+</div><div class="card pending" data-live="0" data-q="8-8 080 先验与可信度 why most published research findings are false ioannidis 2005 先验与可信度 用简化模型推演先验概率、统计功效和偏差如何影响阳性发现的可信度。 标题中的判断需要哪些数值假设？换一组参数还成立吗？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-8</span>
+    <span class="meta">Ioannidis · 2005</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>先验与可信度</h3>
+  <div class="orig"><a href="https://doi.org/10.1371/journal.pmed.0020124" target="_blank" rel="noopener"><em>Why Most Published Research Findings Are False</em> ↗</a></div>
+  <p class="sum">用简化模型推演先验概率、统计功效和偏差如何影响阳性发现的可信度。</p>
+  <p class="think"><b>想一想：</b>标题中的判断需要哪些数值假设？换一组参数还成立吗？</p>
+</div><div class="card pending" data-live="0" data-q="8-9 081 研究者自由度 false-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant simmons、nelson &amp; simonsohn 2011 研究者自由度 用反常结论揭示灵活停止、筛选样本和挑指标的风险。 如果论文只报告最好的种子和任务，你要哪些原始记录？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-9</span>
+    <span class="meta">Simmons、Nelson &amp; Simonsohn · 2011</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>研究者自由度</h3>
+  <div class="orig"><a href="https://doi.org/10.1177/0956797611417632" target="_blank" rel="noopener"><em>False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant</em> ↗</a></div>
+  <p class="sum">用反常结论揭示灵活停止、筛选样本和挑指标的风险。</p>
+  <p class="think"><b>想一想：</b>如果论文只报告最好的种子和任务，你要哪些原始记录？</p>
+</div><div class="card pending" data-live="0" data-q="8-10 082 预测与解释 statistical modeling: the two cultures breiman 2001 预测与解释 并置从机制建模和从预测性能出发的研究传统。 如果一个黑箱预测更准，一个物理模型更容易外推，你会用什么实验选？" style="--vc:#45484f">
+  <div class="card-top">
+    <span class="bnum">8-10</span>
+    <span class="meta">Breiman · 2001</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>预测与解释</h3>
+  <div class="orig"><a href="https://doi.org/10.1214/ss/1009213726" target="_blank" rel="noopener"><em>Statistical Modeling: The Two Cultures</em> ↗</a></div>
+  <p class="sum">并置从机制建模和从预测性能出发的研究传统。</p>
+  <p class="think"><b>想一想：</b>如果一个黑箱预测更准，一个物理模型更容易外推，你会用什么实验选？</p>
+</div>
+  </div>
+</section><section class="vol" id="vol-9" style="--vc:#5b3448">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 9 卷 · 已上线 1 / 10 篇</span>
+      <h2>9 · 市场、制度与集体行为</h2>
+      <p>从哈耶克分散知识、科斯企业边界、西蒙有限理性到谢林分隔与奥斯特罗姆公共治理：当无数有限理性的个体互动时，制度与价格如何传递信息。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./9%20%E5%B8%82%E5%9C%BA%E3%80%81%E5%88%B6%E5%BA%A6%E4%B8%8E%E9%9B%86%E4%BD%93%E8%A1%8C%E4%B8%BA/9-1%20The%20Use%20of%20Knowledge%20in%20Society.html" data-live="1" data-q="9-1 083 分散知识 the use of knowledge in society hayek 1945 电脑一秒就算完了，为什么还排不出今晚的班？ 从知识散落在不同人手中出发，理解价格如何传递局部变化。 多机器人系统里，哪些局部信号足以让各机器人免于上传全部状态？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-1</span>
+    <span class="meta">Hayek · 1945</span>
+    <span class="badge on">在线阅读 · 11.6k字 ↗</span>
+  </div>
+  <h3>电脑一秒就算完了，为什么还排不出今晚的班？</h3>
+  <div class="orig">分散知识 — <em>The Use of Knowledge in Society</em></div>
+  <p class="sum">从知识散落在不同人手中出发，理解价格如何传递局部变化。</p>
+  <p class="think"><b>想一想：</b>多机器人系统里，哪些局部信号足以让各机器人免于上传全部状态？</p>
+</a><div class="card pending" data-live="0" data-q="9-2 084 交易成本 the nature of the firm coase 1937 交易成本 把寻找交易对象、议价和协调的成本纳入组织边界。 为什么有的机器人公司自己做硬件，有的选择外购？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-2</span>
+    <span class="meta">Coase · 1937</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>交易成本</h3>
+  <div class="orig"><a href="https://doi.org/10.1111/j.1468-0335.1937.tb00002.x" target="_blank" rel="noopener"><em>The Nature of the Firm</em> ↗</a></div>
+  <p class="sum">把寻找交易对象、议价和协调的成本纳入组织边界。</p>
+  <p class="think"><b>想一想：</b>为什么有的机器人公司自己做硬件，有的选择外购？</p>
+</div><div class="card pending" data-live="0" data-q="9-3 085 有限理性 a behavioral model of rational choice simon 1955 有限理性 把算力、时间与搜索能力的限制放进决策模型。 在固定控制周期内，达到怎样的解就应该停止搜索？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-3</span>
+    <span class="meta">Simon · 1955</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>有限理性</h3>
+  <div class="orig"><a href="https://doi.org/10.2307/1884852" target="_blank" rel="noopener"><em>A Behavioral Model of Rational Choice</em> ↗</a></div>
+  <p class="sum">把算力、时间与搜索能力的限制放进决策模型。</p>
+  <p class="think"><b>想一想：</b>在固定控制周期内，达到怎样的解就应该停止搜索？</p>
+</div><div class="card pending" data-live="0" data-q="9-4 086 逆向选择 the market for “lemons”: quality uncertainty and the market mechanism akerlof 1970 逆向选择 追踪买卖双方信息不对称如何改变留在市场中的产品质量。 买方只能看到剪辑过的成功视频时，什么验证机制能让好产品脱颖而出？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-4</span>
+    <span class="meta">Akerlof · 1970</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>逆向选择</h3>
+  <div class="orig"><a href="https://doi.org/10.2307/1879431" target="_blank" rel="noopener"><em>The Market for “Lemons”: Quality Uncertainty and the Market Mechanism</em> ↗</a></div>
+  <p class="sum">追踪买卖双方信息不对称如何改变留在市场中的产品质量。</p>
+  <p class="think"><b>想一想：</b>买方只能看到剪辑过的成功视频时，什么验证机制能让好产品脱颖而出？</p>
+</div><div class="card pending" data-live="0" data-q="9-5 087 局部规则 dynamic models of segregation schelling 1971 局部规则 用个体迁移模拟温和偏好怎样累积成强烈的群体分隔。 只看到宏观分布，能否反推出每个人都有强烈偏好？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-5</span>
+    <span class="meta">Schelling · 1971</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>局部规则</h3>
+  <div class="orig"><a href="https://doi.org/10.1080/0022250X.1971.9989794" target="_blank" rel="noopener"><em>Dynamic Models of Segregation</em> ↗</a></div>
+  <p class="sum">用个体迁移模拟温和偏好怎样累积成强烈的群体分隔。</p>
+  <p class="think"><b>想一想：</b>只看到宏观分布，能否反推出每个人都有强烈偏好？</p>
+</div><div class="card pending" data-live="0" data-q="9-6 088 前景理论 prospect theory: an analysis of decision under risk kahneman &amp; tversky 1979 前景理论 用参照点与决策权重解释人面对风险时的选择。 如果反馈者的参照点在变化，学到的奖励函数还能稳定吗？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-6</span>
+    <span class="meta">Kahneman &amp; Tversky · 1979</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>前景理论</h3>
+  <div class="orig"><a href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener"><em>Prospect Theory: An Analysis of Decision under Risk</em> ↗</a></div>
+  <p class="sum">用参照点与决策权重解释人面对风险时的选择。</p>
+  <p class="think"><b>想一想：</b>如果反馈者的参照点在变化，学到的奖励函数还能稳定吗？</p>
+</div><div class="card pending" data-live="0" data-q="9-7 089 网络桥梁 the strength of weak ties granovetter 1973 网络桥梁 把关系强度与跨群体的信息传播联系起来。 如果目标是获取新研究想法，社交网络中哪条边最值得新增？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-7</span>
+    <span class="meta">Granovetter · 1973</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>网络桥梁</h3>
+  <div class="orig"><a href="https://doi.org/10.1086/225469" target="_blank" rel="noopener"><em>The Strength of Weak Ties</em> ↗</a></div>
+  <p class="sum">把关系强度与跨群体的信息传播联系起来。</p>
+  <p class="think"><b>想一想：</b>如果目标是获取新研究想法，社交网络中哪条边最值得新增？</p>
+</div><div class="card pending" data-live="0" data-q="9-8 090 稳定匹配 college admissions and the stability of marriage gale &amp; shapley 1962 稳定匹配 通过延迟接受算法构造稳定匹配，避免出现双方都想抛下现有分配、彼此配对的情况。 交换提议方，稳定性和双方福利会分别发生什么变化？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-8</span>
+    <span class="meta">Gale &amp; Shapley · 1962</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>稳定匹配</h3>
+  <div class="orig"><a href="https://doi.org/10.1080/00029890.1962.11989827" target="_blank" rel="noopener"><em>College Admissions and the Stability of Marriage</em> ↗</a></div>
+  <p class="sum">通过延迟接受算法构造稳定匹配，避免出现双方都想抛下现有分配、彼此配对的情况。</p>
+  <p class="think"><b>想一想：</b>交换提议方，稳定性和双方福利会分别发生什么变化？</p>
+</div><div class="card pending" data-live="0" data-q="9-9 091 公共资源治理 collective action and the evolution of social norms ostrom 2000 公共资源治理 用实验与实地证据讨论互惠、监督和规范如何维持合作。 共享实验设备时，哪些规则能让成员自愿承担维护成本？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-9</span>
+    <span class="meta">Ostrom · 2000</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>公共资源治理</h3>
+  <div class="orig"><a href="https://doi.org/10.1257/jep.14.3.137" target="_blank" rel="noopener"><em>Collective Action and the Evolution of Social Norms</em> ↗</a></div>
+  <p class="sum">用实验与实地证据讨论互惠、监督和规范如何维持合作。</p>
+  <p class="think"><b>想一想：</b>共享实验设备时，哪些规则能让成员自愿承担维护成本？</p>
+</div><div class="card pending" data-live="0" data-q="9-10 092 探索与利用 exploration and exploitation in organizational learning march 1991 探索与利用 用组织学习模型展示快速趋同怎样消耗未来可用的知识差异。 如果课题组只奖励短期涨分，哪类研究会最先消失？" style="--vc:#5b3448">
+  <div class="card-top">
+    <span class="bnum">9-10</span>
+    <span class="meta">March · 1991</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>探索与利用</h3>
+  <div class="orig"><a href="https://doi.org/10.1287/orsc.2.1.71" target="_blank" rel="noopener"><em>Exploration and Exploitation in Organizational Learning</em> ↗</a></div>
+  <p class="sum">用组织学习模型展示快速趋同怎样消耗未来可用的知识差异。</p>
+  <p class="think"><b>想一想：</b>如果课题组只奖励短期涨分，哪类研究会最先消失？</p>
+</div>
+  </div>
+</section><section class="vol" id="vol-10" style="--vc:#34485e">
+  <div class="vol-head">
+    <div>
+      <span class="vol-kicker">第 10 卷 · 已上线 1 / 8 篇</span>
+      <h2>10 · 人机协作与计算系统</h2>
+      <p>从汉明纠错码、利克莱德人机共生、兰波特逻辑时钟、端到端原则到工作现场的生成式 AI：如何设计真正放大人类智力的可靠系统。</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card live" href="./10%20%E4%BA%BA%E6%9C%BA%E5%8D%8F%E4%BD%9C%E4%B8%8E%E8%AE%A1%E7%AE%97%E7%B3%BB%E7%BB%9F/10-1%20Generative%20AI%20at%20Work.html" data-live="1" data-q="10-1 093 ai 与生产率 generative ai at work brynjolfsson、li &amp; raymond 2025 给五千名员工配大语言模型，为什么受益最多的是新手？ 利用客服助手分阶段上线，比较经验不同的员工如何受益。 怎样区分使用工具时做得更快和离开工具后能力也有提高？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-1</span>
+    <span class="meta">Brynjolfsson、Li &amp; Raymond · 2025</span>
+    <span class="badge on">在线阅读 · 10.5k字 ↗</span>
+  </div>
+  <h3>给五千名员工配大语言模型，为什么受益最多的是新手？</h3>
+  <div class="orig">AI 与生产率 — <em>Generative AI at Work</em></div>
+  <p class="sum">利用客服助手分阶段上线，比较经验不同的员工如何受益。</p>
+  <p class="think"><b>想一想：</b>怎样区分使用工具时做得更快和离开工具后能力也有提高？</p>
+</a><div class="card pending" data-live="0" data-q="10-2 094 人机共生 man-computer symbiosis licklider 1960 人机共生 从研究者一天的时间分配出发，重新安排人与计算机的工作。 读论文时，哪些费力步骤恰恰是你想保留的训练？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-2</span>
+    <span class="meta">Licklider · 1960</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>人机共生</h3>
+  <div class="orig"><a href="https://doi.org/10.1109/THFE2.1960.4503259" target="_blank" rel="noopener"><em>Man-Computer Symbiosis</em> ↗</a></div>
+  <p class="sum">从研究者一天的时间分配出发，重新安排人与计算机的工作。</p>
+  <p class="think"><b>想一想：</b>读论文时，哪些费力步骤恰恰是你想保留的训练？</p>
+</div><div class="card pending" data-live="0" data-q="10-3 095 交互设计 sketchpad: a man-machine graphical communication system sutherland 1963 交互设计 让用户表达几何约束，再由计算机维护这些关系。 教机器人装配时，能否只示范必须保持的约束？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-3</span>
+    <span class="meta">Sutherland · 1963</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>交互设计</h3>
+  <div class="orig"><a href="https://doi.org/10.1145/1461551.1461591" target="_blank" rel="noopener"><em>Sketchpad: A Man-Machine Graphical Communication System</em> ↗</a></div>
+  <p class="sum">让用户表达几何约束，再由计算机维护这些关系。</p>
+  <p class="think"><b>想一想：</b>教机器人装配时，能否只示范必须保持的约束？</p>
+</div><div class="card pending" data-live="0" data-q="10-4 096 集体智力 a research center for augmenting human intellect engelbart &amp; english 1968 集体智力 研究团队用自己开发的工具改进协作，再用协作经验改造工具。 如何证明笔记系统改善了团队推理，而不只是加快资料检索？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-4</span>
+    <span class="meta">Engelbart &amp; English · 1968</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>集体智力</h3>
+  <div class="orig"><a href="https://dougengelbart.org/pubs/papers/scanned-original/1968-augment-3954-A-Research-Center-for-Augmenting-Human-Intellect.pdf" target="_blank" rel="noopener"><em>A Research Center for Augmenting Human Intellect</em> ↗</a></div>
+  <p class="sum">研究团队用自己开发的工具改进协作，再用协作经验改造工具。</p>
+  <p class="think"><b>想一想：</b>如何证明笔记系统改善了团队推理，而不只是加快资料检索？</p>
+</div><div class="card pending" data-live="0" data-q="10-5 097 端到端原则 end-to-end arguments in system design saltzer、reed &amp; clark 1984 端到端原则 追问哪个层级掌握了验证任务正确性所需的全部信息。 夹爪报告闭合成功，系统还要怎样确认杯子真的到了桌上？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-5</span>
+    <span class="meta">Saltzer、Reed &amp; Clark · 1984</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>端到端原则</h3>
+  <div class="orig"><a href="https://doi.org/10.1145/357401.357402" target="_blank" rel="noopener"><em>End-to-End Arguments in System Design</em> ↗</a></div>
+  <p class="sum">追问哪个层级掌握了验证任务正确性所需的全部信息。</p>
+  <p class="think"><b>想一想：</b>夹爪报告闭合成功，系统还要怎样确认杯子真的到了桌上？</p>
+</div><div class="card pending" data-live="0" data-q="10-6 098 逻辑时钟 time, clocks, and the ordering of events in a distributed system lamport 1978 逻辑时钟 从消息与局部次序定义事件的先后关系。 两台不同步的机器人各有一份日志，哪些事件先后可以确定？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-6</span>
+    <span class="meta">Lamport · 1978</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>逻辑时钟</h3>
+  <div class="orig"><a href="https://doi.org/10.1145/359545.359563" target="_blank" rel="noopener"><em>Time, Clocks, and the Ordering of Events in a Distributed System</em> ↗</a></div>
+  <p class="sum">从消息与局部次序定义事件的先后关系。</p>
+  <p class="think"><b>想一想：</b>两台不同步的机器人各有一份日志，哪些事件先后可以确定？</p>
+</div><div class="card pending" data-live="0" data-q="10-7 099 搜索引擎 the anatomy of a large-scale hypertextual web search engine brin &amp; page 1998 搜索引擎 利用网页内容之外的链接结构衡量重要性。 当排名本身改变未来的链接分布时，会形成什么反馈？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-7</span>
+    <span class="meta">Brin &amp; Page · 1998</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>搜索引擎</h3>
+  <div class="orig"><a href="https://doi.org/10.1016/S0169-7552%2898%2900110-X" target="_blank" rel="noopener"><em>The Anatomy of a Large-Scale Hypertextual Web Search Engine</em> ↗</a></div>
+  <p class="sum">利用网页内容之外的链接结构衡量重要性。</p>
+  <p class="think"><b>想一想：</b>当排名本身改变未来的链接分布时，会形成什么反馈？</p>
+</div><div class="card pending" data-live="0" data-q="10-8 100 纠错码 error detecting and error correcting codes hamming 1950 纠错码 通过设计合法码字之间的距离，让接收者定位并纠正错误。 如果要同时实现单错纠正、双错检测，合法码字间至少要相隔多远？" style="--vc:#34485e">
+  <div class="card-top">
+    <span class="bnum">10-8</span>
+    <span class="meta">Hamming · 1950</span>
+    <span class="badge">撰稿中</span>
+  </div>
+  <h3>纠错码</h3>
+  <div class="orig"><a href="https://doi.org/10.1002/j.1538-7305.1950.tb00463.x" target="_blank" rel="noopener"><em>Error Detecting and Error Correcting Codes</em> ↗</a></div>
+  <p class="sum">通过设计合法码字之间的距离，让接收者定位并纠正错误。</p>
+  <p class="think"><b>想一想：</b>如果要同时实现单错纠正、双错检测，合法码字间至少要相隔多远？</p>
+</div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div>工科生的第一座思想书架 · 从自动控制、身体计算、强化学习到因果实验与人机系统</div>
+  <div>所有已上线篇章均为零外部依赖的独立 HTML 小书，支持桌面、平板与手机浏览器直接阅读。</div>
+</footer>
+
+<script>
+(() => {
+  const qEl = document.getElementById("q");
+  const btns = [...document.querySelectorAll("#fbtns button")];
+  const vols = [...document.querySelectorAll(".vol")];
+  const emptyEl = document.getElementById("empty");
+  let mode = "all";
+
+  function apply() {
+    const kw = qEl.value.trim().toLowerCase();
+    let totalShown = 0;
+    vols.forEach(sec => {
+      let secShown = 0;
+      sec.querySelectorAll(".card").forEach(c => {
+        const isLive = c.dataset.live === "1";
+        const matchMode = mode === "all" || isLive;
+        const matchKw = !kw || c.dataset.q.includes(kw);
+        const show = matchMode && matchKw;
+        c.style.display = show ? "" : "none";
+        if (show) secShown++;
+      });
+      sec.style.display = secShown > 0 ? "" : "none";
+      totalShown += secShown;
+    });
+    emptyEl.style.display = totalShown === 0 ? "block" : "none";
+  }
+
+  qEl.addEventListener("input", apply);
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    mode = b.dataset.f;
+    apply();
+  }));
+})();
+</script>
+</body>
+</html>

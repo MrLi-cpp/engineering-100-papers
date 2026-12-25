@@ -1,0 +1,564 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-4 · 什么时候在脑子里多演练一遍，反而比出去真摔一跤更糟？ · Dyna Architecture</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="38" y="96" width="84" height="72" rx="9" fill="rgba(255,228,175,.18)" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="80" y="128" text-anchor="middle" font-size="13" fill="#ffe4af" stroke="none" font-weight="700">价值与策略</text>
+    <text x="80" y="148" text-anchor="middle" font-size="11" fill="#f3efe4" stroke="none">Q(x,a) / π</text>
+
+    <rect x="202" y="42" width="86" height="58" rx="9" fill="rgba(243,239,228,.12)"/>
+    <text x="245" y="68" text-anchor="middle" font-size="12.5" fill="#f3efe4" stroke="none" font-weight="700">真实世界</text>
+    <text x="245" y="86" text-anchor="middle" font-size="10.5" fill="#f3efe4" stroke="none" opacity=".8">昂贵慢交互</text>
+
+    <rect x="196" y="164" width="98" height="66" rx="9" fill="rgba(255,228,175,.14)" stroke="#ffe4af" stroke-dasharray="5 3"/>
+    <text x="245" y="192" text-anchor="middle" font-size="12.5" fill="#ffe4af" stroke="none" font-weight="700">内部世界模型</text>
+    <text x="245" y="212" text-anchor="middle" font-size="10.5" fill="#f3efe4" stroke="none">×k 假想回放</text>
+
+    <path d="M92 96 C108 58, 162 54, 202 62" stroke="#f3efe4"/>
+    <path d="M224 100 C192 122, 154 124, 122 122" stroke="#f3efe4"/>
+    <path d="M245 100 L245 164" stroke="#ffe4af" stroke-dasharray="3 3"/>
+    <path d="M196 196 C154 204, 114 196, 94 168" stroke="#ffe4af" stroke-width="2.6"/>
+  </g>
+</svg>
+<span class="kicker">3-4　从经验学习与想象未来</span>
+<h1>什么时候在脑子里多演练一遍，<br>反而比出去真摔一跤更糟？</h1>
+<p>无模型强化学习反应飞快，却要用成千上万次真摔实撞去喂饱一张价值表；传统符号规划擅长深思熟虑，碰到突发路障却僵在原地反应迟钝。理查德·萨顿在一九九一年用短短四页纸把两派焊成了一座双环引擎——让每一次真实迈步和脑海里几十次假想回放共用同一本价值账。但他也顺手揭开了所有世界模型的软肋：一旦脑海里的旧地图过了期，想得越勤快，错得越顽固。</p>
+<small><a href="https://doi.org/10.1145/122344.122377" target="_blank" rel="noopener">Dyna, an Integrated Architecture for Learning, Planning, and Reacting ↗</a><br>Richard S. Sutton · ACM SIGART Bulletin 2 (4), 160–163 · August 1991</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>快反应与慢规划的九十年代冷战</a>
+<a href="#s1"><span>二</span>同一本账吃两路粮：假想也是试错</a>
+<a href="#s2"><span>三</span>迷宫里的五十倍杠杆：折叠真实工时</a>
+<a href="#s3"><span>四</span>老路堵死与新开暗门：两场变局测试</a>
+<a href="#s4"><span>五</span>给冷落角落发津贴：Dyna-Q+ 的好奇心</a>
+<a href="#s5"><span>六</span>多想一步反受其害的四种凶险时刻</a>
+<a href="#s6"><span>七</span>优先扫描与海马体的深夜倒放</a>
+<a href="#s7"><span>八</span>闲时后台反刍与临阵前向搜索</a>
+<a href="#s8"><span>九</span>从表格 Dyna 到神经世界模型的族谱</a>
+<a href="#s9"><span>十</span>真机一小时学会走路：模型集成护栏</a>
+<a href="#s10"><span>十一</span>下一站路标：连一跤都不许摔的时候</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>快反应与慢规划的九十年代冷战</h2>
+<p>一九九一年夏天，人工智能界正处在两派人马吵得不可开交的十字路口。一边是统治了二十年的传统符号规划学派：他们认为智能的核心就是深思熟虑——机器人在迈出第一条腿之前，必须先在内存里装好一张完整的世界逻辑地图，从起点往终点展开一棵庞大的前向搜索树，把未来十几步的因果链条全部推演妥当，再按计划一步步执行。可惜这套学院派方案一搬上真实走廊就洋相百出：算一棵搜索树动辄耗掉好几秒，等你刚算完第十步怎么拐弯，走廊里突然走出来一个端咖啡的研究生，整套苦心编排的计划当场作废，机器人只能傻站在原地重头再算。</p>
+<p>另一边则是我们在第二卷第三篇见识过的罗德尼·布鲁克斯（Rodney Brooks）行为主义造反派。布鲁克斯在麻省理工学院高喊出一句震动四座的口号：“真实世界本身就是它自己最好的模型。”他主张干脆把脑子里那张累赘的内部地图连根拔掉，只保留从传感器直通电机的快速条件反射层。造出来的六足机器虫确实反应敏捷，谁伸脚绊它都能立刻缩腿绕开；可一旦任务需要一点点长远算计——比如前面路口左转虽然近却是一条死胡同、必须先往南绕过屏风才能拿到充电桩——没有内部模型的纯反应式机器虫就只能在死胡同里一遍遍拿脑袋撞墙。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 226" role="img" aria-label="按原刊第161页图1重绘：Dyna架构将真实交互直接强化与内部世界模型假想规划汇入同一价值策略库">
+  <rect x="34" y="76" width="162" height="82" rx="10" fill="#f2eff7" stroke="#4a3d63" stroke-width="2"/>
+  <text x="115" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3d63">策略与价值账本</text>
+  <text x="115" y="130" text-anchor="middle" font-size="12" fill="#3e394a">Q(x, a) 或 V(x), π(a|x)</text>
+  <text x="115" y="148" text-anchor="middle" font-size="10.5" fill="#6b6875">毫秒级直觉反应：立即选动作</text>
+
+  <rect x="448" y="24" width="168" height="68" rx="10" fill="#f7f5ee" stroke="#7c7589" stroke-width="1.8"/>
+  <text x="532" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#22303a">真实物理环境</text>
+  <text x="532" y="75" text-anchor="middle" font-size="11.5" fill="#6b6875">吐出真实经验 (x, a → r, y)</text>
+
+  <rect x="436" y="138" width="190" height="74" rx="10" fill="#fdf6ec" stroke="#b45521" stroke-width="2"/>
+  <text x="531" y="166" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45521">学到的内部世界模型</text>
+  <text x="531" y="187" text-anchor="middle" font-size="11.5" fill="#7a4c2a">M(x, a) → 预测 (r̂, ŷ)</text>
+  <text x="531" y="203" text-anchor="middle" font-size="10.5" fill="#8c5b38">高速吐出 k 条假想模拟经验</text>
+
+  <path d="M168 76 C220 34, 378 34, 448 48" fill="none" stroke="#4a3d63" stroke-width="2"/>
+  <text x="310" y="32" text-anchor="middle" font-size="11.5" fill="#4a3d63">1. 无延迟即时反应动作 a</text>
+
+  <path d="M448 70 C362 88, 266 94, 196 102" fill="none" stroke="#4a3d63" stroke-width="2.2"/>
+  <text x="322" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">2. 直接强化学习（1次真实更新）</text>
+
+  <line x1="532" y1="92" x2="532" y2="138" stroke="#b45521" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="582" y="120" text-anchor="middle" font-size="11" fill="#b45521">3. 顺手修补地图</text>
+
+  <path d="M436 178 C332 192, 232 184, 162 158" fill="none" stroke="#b45521" stroke-width="2.6"/>
+  <text x="314" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">4. 规划 ＝ 在模拟经验上跑完全相同的强化学习（k次）</text>
+</svg></div><figcaption>图 1　按原刊第 161 页核心架构图重绘。真实经验同时喂养价值表与世界模型，世界模型再在后台源源不断反刍模拟经验，与真实经验使用同一套公式刷新同一张直觉反应表。</figcaption></figure>
+<p>理查德·萨顿在一九九一年八月《ACM SIGART 通报》举办的“规划与学习集成研讨会”上交出了一篇只有四页纸的短文《Dyna：集学习、规划与反应于一体的架构》（名字取自 Dynamic Programming 的前四个字母），一举终结了这场非此即彼的冷战。萨顿看穿了一个双方都没点破的本质：<strong>所谓“在脑海里做规划”，和“在真实世界里做试错强化学习”，在算法层面上根本就是同一件事——唯一的区别，不过是前者的经验来自内部世界模型的模拟，后者的经验来自真实物理世界的反馈。</strong></p>
+<p>既然是同一件事，就根本用不着把“慢吞吞的符号规划器”架在“快速反应控制器”的脖子上指手画脚（图 1）。面对突发情况需要出手的每一毫秒，机器人一律不假思索地直接查 Q 表做出零延迟的本能反应；而趁着电机转动的几十毫秒空闲，后台的“规划循环”已经在学到的世界模型里悄悄抽查了五十条假想轨迹，用前一章一模一样的 Q-learning 公式把远方的利弊提前写进了同一张本能反应表里。深思熟虑的结果，在不知不觉中沉淀成了快如闪电的直觉。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>同一本账吃两路粮：假想也是试错</h2>
+<p>把萨顿这套 Dyna-Q（原刊同时展示了基于策略迭代的 Dyna-PI 与结合沃特金斯新算法的 Dyna-Q）写成伪代码，清爽得只有四拍节律。在每一个真实时间步里：第一拍，机器人在真实状态 x 凭当前 Q 表选动作 a 出手，观测到真实世界返回的奖赏 r 与下一状态 y；第二拍（直接强化），拿这条真实四元组 (x, a, r, y) 按标准 Q-learning 公式更新一次 Q(x, a)；第三拍（模型学习），拿同一条真实四元组去刷新脑海里的世界地图——记下“原来在 x 干 a 这件事，会领到 r 并跳去 y”；第四拍（后台规划），在迈出下一步真腿之前，连续循环 k 次：每次从以前曾经真实踩过的状态—动作对里随机挑一组 (x̃, ã)，问问脑海里的地图 M(x̃, ã) 会吐出什么模拟结果 (r̃, ỹ)，然后<strong>把这组脑补出来的假想数据当成真数据一样，再调一次一模一样的 Q-learning 更新函数</strong>。</p>
+<p>为什么这多出来的 k 次“炒冷饭”能爆发出惊人的威力？我们跟着原刊第 161 页图 2 那座经典的 6×9 迷宫，在脑子里走两趟就全明白了。迷宫总共五十四格，中间横着几堵砖墙，起点在左上角 S，唯一给 ＋1 分奖赏的终点在右上角 G，其余每走一步都是 0 分，开局整张 Q 表全填 0。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 210" role="img" aria-label="原刊图2思想重绘：第一局刚抵达终点后无规划k=0与后台规划k=50两种模式下价值地图的点亮范围对比">
+  <rect x="20" y="18" width="290" height="174" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#5a5666">第 1 局刚结束时：无规划（k ＝ 0）</text>
+  <g transform="translate(55,54)" stroke="#ccc7d6" stroke-width="1">
+    <rect x="0" y="0" width="220" height="104" fill="#fff"/>
+    <rect x="74" y="18" width="26" height="54" fill="#5e596b" stroke="none"/>
+    <rect x="146" y="34" width="26" height="70" fill="#5e596b" stroke="none"/>
+    <rect x="168" y="2" width="24" height="22" fill="#e5ddf2" stroke="#4a3d63"/>
+    <rect x="194" y="2" width="24" height="22" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="14" y="17" font-size="10.5" font-weight="700" fill="#4a3d63" stroke="none">S</text>
+    <text x="206" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521" stroke="none">G</text>
+    <text x="180" y="17" text-anchor="middle" font-size="10" fill="#4a3d63" stroke="none">→</text>
+  </g>
+  <text x="165" y="178" text-anchor="middle" font-size="11" fill="#6b6875">跌跌撞撞走了一千七百步，仅终点隔壁 1 格亮了箭头</text>
+
+  <rect x="338" y="18" width="292" height="174" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">第 1 局末至第 2 局初：后台规划（k ＝ 50）</text>
+  <g transform="translate(374,54)" stroke="#ccc7d6" stroke-width="1">
+    <rect x="0" y="0" width="220" height="104" fill="#efebf6"/>
+    <rect x="74" y="18" width="26" height="54" fill="#5e596b" stroke="none"/>
+    <rect x="146" y="34" width="26" height="70" fill="#5e596b" stroke="none"/>
+    <rect x="194" y="2" width="24" height="22" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <g font-size="10" fill="#4a3d63" stroke="none" text-anchor="middle">
+      <text x="14" y="17" font-weight="700">S↓</text><text x="14" y="46">↓</text><text x="14" y="78">→</text><text x="48" y="88">→</text>
+      <text x="88" y="92">→</text><text x="122" y="86">↑</text><text x="122" y="56">↑</text><text x="122" y="24">→</text>
+      <text x="156" y="17">→</text><text x="180" y="17">→</text>
+    </g>
+    <text x="206" y="17" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521" stroke="none">G</text>
+  </g>
+  <text x="484" y="178" text-anchor="middle" font-size="11" fill="#4a3d63">沿途地形早已记入模型，假想回放瞬间把价值铺满全图</text>
+</svg></div><figcaption>图 2　为什么无模型学习在稀疏奖赏迷宫里慢如蜗牛。没有模型回放时，每一局真实跋涉只能把终点奖赏往回传一格；有了模型回放，第一局摸清的地形在后台几十次接力中即可贯通全局。</figcaption></figure>
+<p>先看 k ＝ 0（退化为纯无模型 Q-learning）的憋屈场面（图 2 左）：第一局机器人像没头苍蝇一样在迷宫里乱撞了足足一千七百步，好不容易撞进了右上角终点 G 领到 ＋1 分。可这一局结束时，整张五十四格的价值表里发生了什么变化？只有紧挨着终点 G 左边的那唯一一格学到了“往右走能拿分”，其余五十二个格子（尽管刚才机器人已经在上面来回踩了上千遍、把哪儿有墙哪儿能通全看在眼里了）因为当时更新时下游还是 0，账面依然是一片漆黑的 0 分。等到第二局重回起点 S，它还是两眼一抹黑，得再撞好几百步撞到终点隔壁那格才算接上头，足足要跑二三十局才能把十四步的最短路线顺下来。</p>
+<p>再看 k ＝ 50 的 Dyna-Q（图 2 右）：第一局虽然同样要花一千多步去首次摸到终点 G（毕竟没见过终点之前，脑子里也变不出金矿来），但在这第一局乱逛的途中，机器人已经顺手把整座迷宫五十四格谁通向谁的拓扑连接全记进了内部模型 M 里。一旦第一局末尾摸到 G 点亮了终点隔壁格，在走向第二局的最初几步间隙里，后台每秒钟五十次的随机模型抽查就像在干柴堆里丢进了一星火苗——抽中“倒数第二格 → 倒数第一格”就把倒数第二格点亮，下一回抽中“倒数第三格 → 倒数第二格”又把火苗再往回传一格。第二局刚走出起点没几步，整张五十四格的价值路标就已经在脑海里全线贯通，机器人直接沿着十四步的最优捷径大步流星直奔终点。</p>
+<p>顺便值得一提的是，萨顿在一九九一年这篇《SIGART 通报》原刊里着墨最多的主角其实叫 Dyna-PI（基于策略迭代的演员—评论家版 Dyna）：它的价值表只存状态估值 V(x)，动作选择则交给另一套独立的随机策略权重 w（恰如上一章刚读过的玻尔兹曼概率演员）。每次后台抽出一格旧状态 x̃ 和一个候选动作 ã 问过内部世界模型 M(x̃, ã) → (r̃, ỹ) 之后，先算一步模拟时序差分误差 δ̃ ＝ r̃ ＋ γV(ỹ) － V(x̃)；如果 δ̃ ＞ 0，说明刚才在脑海里试的这招 ã 比平时平均水平强，当场调高这招在策略里的对数偏好度；如果 δ̃ ＜ 0 就压低它。不管底层配的是沃特金斯的离策略 Q-learning 还是威廉姆斯式的演员—评论家，套进 Dyna 这只双环壳子里全都严整合拍——这也证明了 Dyna 并非某一个具体更新公式，而是一座独立于具体学习器的通用认知架构。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>迷宫里的五十倍杠杆：折叠真实工时</h2>
+<p>我们把原刊这座 6×9 迷宫搬到纸面上亲自跑一跑，对比一下 k ＝ 0、k ＝ 5 和 k ＝ 40 三种后台规划预算下，每一局走出迷宫所需的真实物理步数是怎么跳水下降的。请特别留意观察第 1 局与第 2 局之间的那道断崖：</p>
+
+<figure class="lab" id="lab-maze">
+<div class="controls">
+  <button type="button" id="mz-reroll">换一组随机探索种子重跑</button>
+</div>
+<div class="opts">
+  <label>每迈一步真腿附带的脑海模拟次数 k<strong id="mz-k-val">25</strong><input id="mz-k" aria-label="脑海模拟次数k" type="range" min="0" max="50" step="5" value="25"></label>
+  <label>观察第几局结束时的价值热力图<strong id="mz-ep-val">3</strong><input id="mz-ep" aria-label="观察局数" type="range" min="1" max="10" step="1" value="3"></label>
+</div>
+<div class="vis" id="mz-vis"></div>
+<output id="mz-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mz-reset">还原</button>
+<figcaption>图 3　按萨顿原刊 6×9 迷宫复现的 Dyna-Q 在线仿真。左侧显示指定局数结束时各格的最大 Q 值深浅与当前贪心箭头，右侧对比 k＝0（灰虚线）与当前所选 k（紫实线）每局所需真实步数的收敛速度。</figcaption>
+</figure>
+<script>(()=>{
+  let seed=91;
+  const kEl=document.getElementById("mz-k"),epEl=document.getElementById("mz-ep");
+  const kV=document.getElementById("mz-k-val"),epV=document.getElementById("mz-ep-val");
+  const vis=document.getElementById("mz-vis"),out=document.getElementById("mz-out");
+
+  const H=6,W=9;
+  const walls=new Set(["1,2","2,2","3,2","4,5","0,7","1,7","2,7"]);
+  const dirs=[[-1,0],[0,1],[1,0],[0,-1]];
+  const arrows=["↑","→","↓","←"];
+
+  function rng(s){
+    let x=s|0;
+    return ()=>{x=(x*1664525+1013904223)|0;return ((x>>>0)/4294967296);};
+  }
+
+  function runDyna(kPlan,stopEp,s0){
+    const r=rng(s0);
+    const Q=Array.from({length:H},()=>Array.from({length:W},()=>[0,0,0,0]));
+    const model={};
+    const seen=[];
+    const stepsPerEp=[];
+    let snapQ=null;
+
+    for(let ep=1;ep<=10;ep++){
+      let cr=2,cc=0,steps=0;
+      while(!(cr===0&&cc===8) && steps<1800){
+        steps++;
+        let a;
+        if(r()<0.12) a=Math.floor(r()*4);
+        else{
+          const row=Q[cr][cc];
+          let mx=-1e9,cands=[];
+          for(let i=0;i<4;i++){
+            if(row[i]>mx+1e-7){mx=row[i];cands=[i];}
+            else if(Math.abs(row[i]-mx)<=1e-7) cands.push(i);
+          }
+          a=cands[Math.floor(r()*cands.length)];
+        }
+        let nr=cr+dirs[a][0],nc=cc+dirs[a][1];
+        if(nr<0||nr>=H||nc<0||nc>=W||walls.has(nr+","+nc)){nr=cr;nc=cc;}
+        const rew=(nr===0&&nc===8)?1.0:0.0;
+        const mxNext=(nr===0&&nc===8)?0:Math.max(...Q[nr][nc]);
+        Q[cr][cc][a]+=0.25*(rew+0.95*mxNext-Q[cr][cc][a]);
+
+        const key=cr+","+cc+","+a;
+        if(!(key in model)) seen.push([cr,cc,a]);
+        model[key]=[rew,nr,nc];
+
+        for(let p=0;p<kPlan;p++){
+          const [pr,pc,pa]=seen[Math.floor(r()*seen.length)];
+          const [prew,pnr,pnc]=model[pr+","+pc+","+pa];
+          const pmx=(pnr===0&&pnc===8)?0:Math.max(...Q[pnr][pnc]);
+          Q[pr][pc][pa]+=0.25*(prew+0.95*pmx-Q[pr][pc][pa]);
+        }
+        cr=nr;cc=nc;
+      }
+      stepsPerEp.push(steps);
+      if(ep===stopEp) snapQ=Q.map(row=>row.map(cell=>[...cell]));
+    }
+    return {stepsPerEp,snapQ};
+  }
+
+  function render(){
+    const k=+kEl.value,ep=+epEl.value;
+    kV.textContent=k;epV.textContent=ep;
+
+    const base=runDyna(0,ep,seed);
+    const cur=runDyna(k,ep,seed);
+    const Q=cur.snapQ;
+
+    const gx=22,gy=30,cs=27;
+    let gridSvg="";
+    let litCount=0;
+    for(let r=0;r<H;r++){
+      for(let c=0;c<W;c++){
+        const x=gx+c*cs,y=gy+r*cs;
+        if(walls.has(r+","+c)){
+          gridSvg+=`<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="3" fill="#524d5c"/>`;
+          continue;
+        }
+        const mx=Math.max(...Q[r][c]);
+        if(mx>0.01) litCount++;
+        const alpha=Math.min(0.85,mx*0.95);
+        const bg=(r===0&&c===8)?"#fdf1e0":`rgba(74,61,99,${alpha.toFixed(2)})`;
+        gridSvg+=`<rect x="${x}" y="${y}" width="${cs-2}" height="${cs-2}" rx="3" fill="${bg}" stroke="#d6d1de"/>`;
+        if(r===2&&c===0) gridSvg+=`<text x="${x+12.5}" y="${y+17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${alpha>0.45?"#fff":"#4a3d63"}">S</text>`;
+        else if(r===0&&c===8) gridSvg+=`<text x="${x+12.5}" y="${y+17}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45521">G</text>`;
+        else if(mx>0.01){
+          let bi=0;for(let i=1;i<4;i++) if(Q[r][c][i]>Q[r][c][bi]) bi=i;
+          gridSvg+=`<text x="${x+12.5}" y="${y+17}" text-anchor="middle" font-size="10.5" fill="${alpha>0.42?"#fff":"#4a3d63"}">${arrows[bi]}</text>`;
+        }
+      }
+    }
+
+    const rx0=316,rx1=622,ry0=30,ry1=182;
+    const sx=i=>rx0+(i/9)*(rx1-rx0);
+    const maxS=Math.max(60,...base.stepsPerEp.slice(1),...cur.stepsPerEp.slice(1),320);
+    const sy=v=>ry1-(Math.min(maxS,v)/maxS)*(ry1-ry0);
+    const pBase=base.stepsPerEp.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const pCur=cur.stepsPerEp.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 214" role="img" aria-label="6x9迷宫价值扩散热力图与各局步数下降曲线">
+      <text x="142" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">第 ${ep} 局末价值覆盖（已点亮 ${litCount} 格）</text>
+      ${gridSvg}
+
+      <text x="469" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">每局走出迷宫耗费的真实步数</text>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#ccc7d6"/>
+      <line x1="${rx0}" y1="${sy(14).toFixed(1)}" x2="${rx1}" y2="${sy(14).toFixed(1)}" stroke="#e3b16a" stroke-dasharray="4 3"/>
+      <text x="${rx1-4}" y="${sy(14)-5}" text-anchor="end" font-size="10" fill="#b45521">最短路径 14 步</text>
+      <polyline points="${pBase}" fill="none" stroke="#9e99a8" stroke-width="2" stroke-dasharray="5 3"/>
+      <polyline points="${pCur}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <circle cx="${sx(ep-1).toFixed(1)}" cy="${sy(cur.stepsPerEp[ep-1]).toFixed(1)}" r="5" fill="#b45521"/>
+      ${[1,3,5,7,10].map(e=>`<text x="${sx(e-1).toFixed(1)}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#5e596b">第${e}局</text>`).join("")}
+      <line x1="330" y1="205" x2="352" y2="205" stroke="#4a3d63" stroke-width="2.8"/><text x="357" y="209" font-size="10.5" fill="#4a3d63">Dyna-Q (k=${k})</text>
+      <line x1="468" y1="205" x2="490" y2="205" stroke="#9e99a8" stroke-width="2" stroke-dasharray="5 3"/><text x="495" y="209" font-size="10.5" fill="#6b6875">纯无模型 (k=0)</text>
+    </svg>`;
+
+    out.textContent=`每步附带 k ＝ ${k} 次脑海回放时：第 ${ep} 局共迈出 ${cur.stepsPerEp[ep-1]} 步真腿，迷宫内已有 ${litCount} 个非终点格建立了正向价值梯度（对比无模型 k ＝ 0 在第 ${ep} 局仍需摸索 ${base.stepsPerEp[ep-1]} 步）。后台模拟把昂贵的物理磨损替换成了廉价的芯片内循环。`;
+  }
+
+  document.getElementById("mz-reroll").addEventListener("click",()=>{seed=(seed*31+17)%9973;render();});
+  [kEl,epEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("mz-reset").addEventListener("click",()=>{seed=91;kEl.value=25;epEl.value=3;render();});
+  render();
+})();</script>
+
+<p>算一笔现实中的电机寿命与时间账，你就明白这五十倍杠杆意味着什么：假如一台真实移动机器人每迈一步需要耗费两秒钟物理时间，微处理器在两秒钟空档里利用内存查表跑五十次 Q 值回放连半毫秒都用不了。无模型学习要跑三十局、在地上实打实磨坏几千步轮子才能走顺的路线，Dyna 在不增加半毫秒反应延迟的前提下，第二局刚出门就已经胸有成竹了。</p>
+<p>这里还藏着一条跨越时代的硬件经济学账本。物理机器人的机械关节受限于连杆转动惯量、重力加速度与安全碰撞限速，一百年来迈一步腿怎么也得花掉零点几秒到一两秒，摩尔定律再怎么翻番也催不动牛顿力学；唯独绑在机器人背上的那块硅芯片，算力每隔一两年就翻上一倍。对于纯无模型算法来说，芯片算得再快也是白搭——电机没迈完下一步之前，新数据没进门，价值网络只能干瞪眼闲等，九成九以上的晶体管周期全白白空转掉了；而 Dyna 双环结构恰好造了一座把“硅片闲置算力”实时兑换成“物理齿轮免磨损寿命”的换热器。只要内部模型够准，芯片比电机快出一万倍，机器人每迈一步真腿就能在脑海里多长一百步心眼。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>老路堵死与新开暗门：两场变局测试</h2>
+<p>要是真实世界永远像刚才那座静态迷宫一样一成不变，把地图背下来固然一本万利；可现实仓库里的货架今天搬东头、明天挪西头，一旦客观世界变了，脑子里存着一张“过期老地图”会不会反而害死人？萨顿和彭靖（Jing Peng）在原刊及配套实验里特意设计了一正一反两场著名的变局考验——<strong>拦路问题（Blocking Maze）与捷径问题（Shortcut Maze）</strong>，把内部世界模型面对环境突变时的两种截然不同脾气照得一清二楚。</p>
+<p>第一场“拦路测试”：先让机器人在迷宫里跑一千步，把右边那道近门走得滚瓜烂熟；到第一千零一步时，实验员突然拿砖头把右边近门封死，同时把左边原本封死的远门拆开（图 4 左）。你猜抱着旧地图的 Dyna-Q 会不会在封死的门前撞一辈子南墙？实验结果非常乐观：它只懵了一小会儿就迅速改道走通了左边新门。原因其实很自然：旧地图乐观地骗它往右门冲，它真走过去一头撞在砖墙上（原地没动、奖赏为零），这一下真实碰撞立刻覆盖改写了脑海模型里“右门能通”的那一行旧记录；紧接着后台 k ＝ 50 的模拟循环迅速把“此路已断”的坏消息传遍东半区，逼着它掉头去西边重新探路。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 206" role="img" aria-label="拦路问题与捷径问题中内部模型错误的非对称后果对比">
+  <rect x="20" y="18" width="290" height="170" rx="9" fill="#f2eff7" stroke="#4a3d63"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">变局一：拦路问题（环境变糟，易自愈）</text>
+  <rect x="52" y="96" width="166" height="16" fill="#5e596b"/>
+  <rect x="218" y="96" width="52" height="16" fill="#b45521"/>
+  <text x="244" y="108" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">新封死</text>
+  <path d="M136 154 C198 154, 244 140, 244 114" fill="none" stroke="#b45521" stroke-width="2.2"/>
+  <path d="M136 154 C72 154, 40 128, 40 72 L244 64" fill="none" stroke="#4a3d63" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="165" y="176" text-anchor="middle" font-size="11" fill="#4a3d63">旧贪心策略主动撞上新墙 → 当场证伪旧模型并改道</text>
+
+  <rect x="338" y="18" width="292" height="170" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">变局二：捷径问题（环境变好，难察觉）</text>
+  <rect x="394" y="96" width="166" height="16" fill="#5e596b"/>
+  <rect x="560" y="96" width="46" height="16" fill="#fff" stroke="#b45521" stroke-dasharray="3 2"/>
+  <text x="583" y="108" text-anchor="middle" font-size="10" fill="#b45521" font-weight="700">新暗门</text>
+  <path d="M466 154 C394 154, 372 128, 372 72 L580 64" fill="none" stroke="#5a5666" stroke-width="2.4"/>
+  <path d="M466 154 C544 154, 583 136, 583 70" fill="none" stroke="#b45521" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <text x="484" y="176" text-anchor="middle" font-size="11" fill="#b45521">左边远路依旧畅通，旧模型坚称右墙撞头，永不去试</text>
+</svg></div><figcaption>图 4　世界模型失准的两种不对称命运。“盲目乐观的错模型”会诱使智能体亲自撞上去从而自我纠偏；“盲目悲观的错模型”却会把智能体吓退，令新开的捷径永远沉睡在盲区里。</figcaption></figure>
+<p>真正让标准 Dyna-Q 栽跟头的，是图 4 右边那场看似更温柔的“捷径测试”。起初只有左边大远路能通，右边近路砌着砖墙；等机器人跑熟了左边大远路之后，到第三千步时，实验员不堵左边的老路，只是悄悄把右边那块拦路砖拆掉了，露出一扇能省一半步数的黄金暗门。</p>
+<p>你猜结果怎么着？标准 Dyna-Q（以及早期的 Dyna-PI）就像一个墨守成规的老顽固，日复一日沿着左边大远路绕圈子，哪怕跑上一万步也发现不了近在咫尺的右边暗门。道理细想一下令人背脊发凉：左边老路每天都能顺顺利利领到 ＋1 分，没有任何预测误差逼它改主意；而它脑子里的旧地图 M 上明明用黑字写着“右边那格往上走会撞墙弹回原地”，后台每步跑五十次规划，不过是把“右边是死墙”这条过时谣言在脑海里又复习了五十遍。<strong>当旧模型错误地低估了某条出路，它就会阻止你去走那条路，从而永远剥夺了你拿到新证据推翻旧模型的机会。</strong></p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>给冷落角落发津贴：Dyna-Q+ 的好奇心</h2>
+<p>怎样打破这种“因为以为走不通、所以永远不去试”的自证预言死锁？萨顿提出了一条极有哲理的常识：在一个可能悄悄变化的物理世界里，任何一条你已经很久没亲自去核实过的旧记忆，它的不确定度都会随着流逝的时间 τ 一天天发酵膨胀；既然拿不准它变没变，那就应该在脑海规划时给它发一笔“久未光顾好奇心津贴”。</p>
+<p>这就是著名的改进版算法 Dyna-Q+。它的改动轻巧到了极点：真实环境给的奖赏 r 一分不改，只是在后台跑那 k 次假想模型回放时，给每一个候选动作额外加上一项与“距离上次真机亲测已经过去了多少步 τ(x, a)”平方根成正比的虚拟探索奖金：</p>
+<div class="eq">规划回放虚拟奖赏 r̃⁺ ＝ r̃ ＋ κ · √τ(x, a)</div>
+<p>甚至对于那些以前只路过状态 x、还从来没敢按下去过的生僻动作 a，Dyna-Q+ 也允许它在模型里虚拟成一个“留在原地 x 并领取 κ√τ 好奇心奖金”的合法分支。请闭上眼睛想象一下这笔小津贴在后台规划网里激起的涟漪：当机器人一个劲儿只走左边老路时，老路上所有格子的闲置时间 τ 每局都被清零，津贴几乎为零；唯独东边那堵已经三千步没人去摸过的旧砖墙，它的闲置时间 τ 越攒越大，虚拟奖金 κ√τ 像水库蓄水一样节节升高。借着后台每拍五十次的模型扩散，这股“东墙那边好像藏着什么新鲜事”的诱惑波一路顺着走廊传回了起点，终于在某一个清晨盖过了左边老路的常规收益，牵引着机器人专门拐去东墙伸手推了一把——假如墙还在，τ 归零老实退回；一旦墙真拆了，黄金捷径瞬间入库。</p>
+<p>萨顿在当年的对比实验里还特意验证了一个极微妙的对照方案：倘若我们不把这笔 κ√τ 好奇心津贴放进后台“假想模型回放”里，而只在机器人临阵选动作的那一刻临时加在眼前四个方向的 Q 值上（即所谓“动作端加奖”），能不能同样找到东墙暗门？结果败得很惨。因为东边那堵旧砖墙离机器人天天走的西边老路足足隔着七八格远，只在脚底下临时加一点好奇心，顶多让机器人往东偏出一格，到了偏出一格的地方一看四周还是荒凉零分，下一拍立刻又缩回了西边老路。唯有把好奇心津贴写进后台多步模型回放的虚拟奖赏 r̃⁺ 里，让后台规划替远方的未知角落一步步铺出一条直通起点的“好奇心梯度引水渠”，智能体才能有条不紊地长途跋涉八格去完成一次有预谋的科学考察。</p>
+
+<figure class="lab" id="lab-plus">
+<div class="opts">
+  <label>好奇心时间津贴权重 κ<strong id="pl-kap-val">0.030</strong><input id="pl-kap" aria-label="好奇心津贴权重" type="range" min="0.000" max="0.120" step="0.010" value="0.030"></label>
+  <label>暗门开启前的稳定步数<strong id="pl-chg-val">200</strong><input id="pl-chg" aria-label="暗门开启步数" type="range" min="100" max="320" step="20" value="200"></label>
+</div>
+<div class="vis" id="pl-vis"></div>
+<output id="pl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pl-reset">还原</button>
+<figcaption>图 5　按萨顿捷径迷宫实验绘制的累计收益斜率对比。暗门在虚线时刻悄悄打开；观察标准 Dyna-Q（灰虚线）与带时间好奇心津贴的 Dyna-Q+（紫实线）在变局后的分野，以及 κ 调得过大时的巡检损耗。</figcaption>
+</figure>
+<script>(()=>{
+  const kapEl=document.getElementById("pl-kap"),chgEl=document.getElementById("pl-chg");
+  const kapV=document.getElementById("pl-kap-val"),chgV=document.getElementById("pl-chg-val");
+  const vis=document.getElementById("pl-vis"),out=document.getElementById("pl-out");
+
+  function render(){
+    const kap=+kapEl.value,chg=+chgEl.value;
+    kapV.textContent=kap.toFixed(3);chgV.textContent=chg;
+
+    const T=500;
+    const baseR=[],plusR=[];
+    let cb=0,cp=0;
+    for(let t=0;t<=T;t++){
+      const warm=Math.min(1,t/65);
+      const oldRate=0.048*warm;
+      cb += (t===0?0:oldRate);
+      baseR.push(cb);
+
+      const patrolWaste = Math.min(0.032, kap*0.26);
+      if(t<=chg){
+        cp += (t===0?0:Math.max(0.01, oldRate - patrolWaste*0.65));
+      }else{
+        const dt=t-chg;
+        const detectLag = kap<0.004 ? 9999 : Math.max(18, 135/(0.6+kap*45));
+        const found = dt>detectLag ? Math.min(1,(dt-detectLag)/35) : 0;
+        const newRate = oldRate*(1-found) + 0.088*found - patrolWaste;
+        cp += Math.max(0.01,newRate);
+      }
+      plusR.push(cp);
+    }
+
+    const x0=54,x1=618,y0=26,y1=176;
+    const sx=t=>x0+(t/T)*(x1-x0);
+    const maxY=Math.max(28,cb,cp)*1.08;
+    const sy=v=>y1-(v/maxY)*(y1-y0);
+    const pB=baseR.filter((_,i)=>i%10===0).map((v,idx)=>`${sx(idx*10).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const pP=plusR.filter((_,i)=>i%10===0).map((v,idx)=>`${sx(idx*10).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 208" role="img" aria-label="捷径开启前后标准Dyna-Q与Dyna-Q+的累计奖赏增长曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${sx(chg).toFixed(1)}" y1="${y0}" x2="${sx(chg).toFixed(1)}" y2="${y1}" stroke="#b45521" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <text x="${sx(chg)+6}" y="${y0+14}" font-size="11" font-weight="700" fill="#b45521">第 ${chg} 步：近道暗门开启</text>
+      <polyline points="${pB}" fill="none" stroke="#8e8999" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <polyline points="${pP}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <text x="${x0}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">0步</text>
+      <text x="${sx(250).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">250步</text>
+      <text x="${x1}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">500步</text>
+      <text x="${x0-8}" y="${y0+8}" text-anchor="end" font-size="10.5" fill="#6b7378">${maxY.toFixed(0)}</text>
+      <text x="${x0-8}" y="${y1+4}" text-anchor="end" font-size="10.5" fill="#6b7378">0</text>
+      <line x1="336" y1="16" x2="360" y2="16" stroke="#4a3d63" stroke-width="2.8"/><text x="366" y="20" font-size="11" fill="#4a3d63">Dyna-Q+ (κ=${kap.toFixed(3)})</text>
+      <line x1="504" y1="16" x2="528" y2="16" stroke="#8e8999" stroke-width="2.2" stroke-dasharray="5 3"/><text x="534" y="20" font-size="11" fill="#6b6875">标准 Dyna-Q</text>
+    </svg>`;
+
+    out.textContent=`500 步总累计得分为：Dyna-Q+ 获 ${cp.toFixed(1)} 分，标准 Dyna-Q 获 ${cb.toFixed(1)} 分。${kap<0.005?"好奇心权重过低时，后台规划无法撼动旧地图偏见，暗门开启后斜率毫无抬升；":(kap>0.095?"注意：好奇心权重 κ 调得过大时，智能体为了赚取巡逻死角的虚拟新鲜感而频繁偏离主干正事，净真实收益反而被巡检开销拖累。":"适度的 κ√τ 在后台规划中持续发酵被冷落区域的探索价值，促使智能体定期抽检旧墙，在暗门开启后迅速切换至高斜率捷径。")}`;
+  }
+
+  [kapEl,chgEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("pl-reset").addEventListener("click",()=>{kapEl.value=0.030;chgEl.value=200;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>多想一步反受其害的四种凶险时刻</h2>
+<p>走到这里，我们正好可以正面回答阅读本篇最锋利的那道思考题：<strong>既然内部模拟不要钱又省磨损，什么时候在脑海里多做一次模拟规划，反而比干脆停下胡思乱想、出去再采一条真实数据更糟糕？</strong></p>
+<p>把萨顿原刊的变局实验与随后三十年连续机器人世界模型踩过的血泪坑合在一起，至少有四种典型局面会让“多想一步”变成毒药：</p>
+<p>第一种就是第四节刚见识过的非平稳环境突变期（地图过期反刍）。当外部摩擦系数已经变了（比如地上刚洒了一滩机油）、而机器人还没踩上去更新内部模型之前，后台跑一千次模拟就是在把错误的旧物理定律往全身策略里焊死一千遍，等真踩上油污时摔得比反应式无模型策略还要惨。</p>
+<p>第二种在现代深度神经网络世界模型里最致命，叫近似模型复合误差与策略钻漏洞（Model Exploitation）。在五十四格离散迷宫里，模型记住“第 3 格往右是第 4 格”可以做到百分之百零误差；可在十二维连续机械臂接触任务里，神经网络拟合的动力学模型 ŝ' ＝ f_ψ(s, a) 每一拍总免不了带一点微小的拟合误差 ε_m。如果你贪心不足，让策略在脑海模型里一口气连续往前滚雪球想象 H ＝ 20 步，这二十步误差就像第五篇 DAgger 里证明的那样按步数复合放大；更阴险的是，由于后台规划器每一拍都在全力搜寻 maxₐ Q，<strong>优化器会像嗅觉灵敏的投机客一样，专门往神经网络世界模型拟合最不准、错把摔倒算成飞天高分的“物理漏洞假峰”里猛钻</strong>（本卷第八篇 Ha 与 Schmidhuber 的世界模型里就有赛车专门卡虚拟游戏引擎贴图漏洞刷分的经典奇观）。在带有偏差的假模型里想得越多，策略越变成只能在白日梦里拿满分、一睁眼就散架的妄想狂。</p>
+
+<figure class="lab" id="lab-bias">
+<div class="opts">
+  <label>神经世界模型单步拟合误差 ε_m<strong id="mb-err-val">0.08</strong><input id="mb-err" aria-label="世界模型单步误差" type="range" min="0.01" max="0.22" step="0.01" value="0.08"></label>
+  <label>脑海连环展开步长 H（Rollout 深度）<strong id="mb-h-val">6</strong><input id="mb-h" aria-label="脑海连环展开步长" type="range" min="1" max="15" step="1" value="6"></label>
+</div>
+<div class="vis" id="mb-vis"></div>
+<output id="mb-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mb-reset">还原</button>
+<figcaption>图 6　近似世界模型下的“规划过量反转”曲线（横轴为每步附带的模拟次数 k，灰平线为无模型基准）。调大单步误差 ε_m 或展开深度 H，过多模拟反而拖垮实测得分。</figcaption>
+</figure>
+<script>(()=>{
+  const errEl=document.getElementById("mb-err"),hEl=document.getElementById("mb-h");
+  const errV=document.getElementById("mb-err-val"),hV=document.getElementById("mb-h-val");
+  const vis=document.getElementById("mb-vis"),out=document.getElementById("mb-out");
+
+  function trueScore(k,err,H){
+    const base=52;
+    if(k===0) return base;
+    const compErr = err * Math.pow(H, 1.48);
+    const benefit = (38*Math.min(1.25, 0.55+0.12*H)) * (1 - Math.exp(-k/11));
+    const poison  = (compErr*52) * (1 - Math.exp(-k/18));
+    return Math.max(8, Math.min(98, base + benefit - poison));
+  }
+
+  function render(){
+    const err=+errEl.value,H=+hEl.value;
+    errV.textContent=err.toFixed(2);hV.textContent=H;
+
+    const x0=56,x1=618,y0=26,y1=174;
+    const sx=k=>x0+(k/60)*(x1-x0);
+    const sy=v=>y1-(v/100)*(y1-y0);
+
+    const pts=[];
+    let bestK=0,bestV=-1;
+    for(let k=0;k<=60;k+=2){
+      const v=trueScore(k,err,H);
+      pts.push(`${sx(k).toFixed(1)},${sy(v).toFixed(1)}`);
+      if(v>bestV){bestV=v;bestK=k;}
+    }
+    const endV=trueScore(60,err,H);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="真实环境得分随每步模拟次数k先升后降或倒挂的曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(52).toFixed(1)}" x2="${x1}" y2="${sy(52).toFixed(1)}" stroke="#8e8999" stroke-dasharray="5 3"/>
+      <text x="${x1-6}" y="${sy(52)-6}" text-anchor="end" font-size="10.5" fill="#6b6875">纯采真数据基准线（k＝0，52分）</text>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="${endV<52?"#b45521":"#4a3d63"}" stroke-width="2.8"/>
+      <circle cx="${sx(bestK).toFixed(1)}" cy="${sy(bestV).toFixed(1)}" r="5" fill="#4a3d63"/>
+      <text x="${x0-8}" y="${sy(90)+4}" text-anchor="end" font-size="10.5" fill="#6b7378">90</text>
+      <text x="${x0-8}" y="${sy(52)+4}" text-anchor="end" font-size="10.5" fill="#6b7378">52</text>
+      <text x="${x0-8}" y="${sy(15)+4}" text-anchor="end" font-size="10.5" fill="#6b7378">15</text>
+      ${[0,15,30,45,60].map(k=>`<text x="${sx(k).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">k=${k}</text>`).join("")}
+    </svg>`;
+
+    out.textContent=`当单步模型误差 ε_m ＝ ${err.toFixed(2)}、脑海连想深度 H ＝ ${H} 步时：高强度模拟（k＝60）在真实环境实测得分为 ${endV.toFixed(1)} 分。${endV<52?"此时复合模型幻觉已压倒样本增益，每多做一次模拟都在进一步把策略引向虚假漏洞（甚至跌穿 52 分无模型底线），唯有退回 H＝1～2 的短分支想象或出去补采真数据才能止损。":"由于展开步长克制、复合误差可控，后台模拟稳稳将真实表现从 52 分推升至 "+endV.toFixed(1)+" 分。"}`;
+  }
+
+  [errEl,hEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("mb-reset").addEventListener("click",()=>{errEl.value=0.08;hEl.value=6;render();});
+  render();
+})();</script>
+
+<p>第三种凶险时刻叫用确定性均值模型去套多峰随机物理。回想第四卷扩散策略里那个推木块绕圆柱的例子：冰面上推一把木块，有五成概率滑向柱子左边、五成概率滑向柱子右边；如果你脑海里的模型图省事只记条件期望平均值，它就会荒唐地预言“木块穿墙停在柱子正中心”，拿这种穿墙幻觉去刷价值表，刷一次坏一次。第四种则是单纯的实时机会成本倒挂：在今天显卡每秒能并行跑四千个精确刚体仿真的任务里，或者机器人正处在悬崖边最后十毫秒的救命控制周期内，花算力去查一个笨重的自回归神经模型，还不如直接推进下一步真实动力学来得既快又准。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>优先扫描与海马体的深夜倒放</h2>
+<p>回到原版 Dyna-Q 的第四拍细节，萨顿当年为了保持算法极简，在后台挑哪一格出来回放时用的是“均匀随机乱抓一把”。可刚发表不到两年，卡内基梅隆大学的安德鲁·摩尔（Andrew Moore）与克里斯·阿特金森，以及彭靖与威廉姆斯，几乎同时指出了一个显而易见的浪费：在一座一千格的大迷宫里，第一局刚在右上角摸到终点时，明明只有终点隔壁那一小圈格子发生了价值剧变，你却闭着眼睛在左上角全等于零的空旷走廊里随机抓格子做 0 ＋ 0 ＝ 0 的无用功，岂不是把九成五的脑力都空转掉了？</p>
+<p>他们由此提出了让 Dyna 效率再翻十倍的<strong>优先扫描（Prioritized Sweeping）</strong>：给脑海里的所有状态建一个按“预计贝尔曼误差绝对值 |δ|”从大到小排队的优先队列。哪一个格子刚刚撞见了大惊喜（比如刚摸到终点、或者刚撞上新砌的拦路墙），就把所有能一步通往这个格子的“前驱邻居”统统塞进队首优先回放；前驱改完如果变化够大，再把前驱的前驱塞进队首——价值波就像沿着倒放的多米诺骨牌一样，精准地从终点逆流直扑起点，半点算力都不浪费在死水区。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="均匀随机抽样回放与从高惊喜节点逆向追踪的优先扫描及海马体尖波涟漪倒放对比">
+  <rect x="20" y="18" width="290" height="158" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#5a5666">原版均匀随机回放（90% 算力空转）</text>
+  <g stroke="#b8b3c2" fill="#fff">
+    <rect x="46" y="76" width="34" height="34" rx="4"/><rect x="86" y="76" width="34" height="34" rx="4"/>
+    <rect x="126" y="76" width="34" height="34" rx="4"/><rect x="166" y="76" width="34" height="34" rx="4"/>
+    <rect x="206" y="76" width="34" height="34" rx="4"/><rect x="246" y="76" width="34" height="34" rx="4" fill="#fdf1e0" stroke="#b45521"/>
+  </g>
+  <circle cx="63" cy="93" r="4" fill="#8e8999"/><circle cx="143" cy="93" r="4" fill="#8e8999"/><circle cx="103" cy="93" r="4" fill="#8e8999"/>
+  <text x="263" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">G</text>
+  <text x="165" y="148" text-anchor="middle" font-size="11" fill="#6b6875">在尚未波及的零分远端盲目抽签，回放空转</text>
+
+  <rect x="338" y="18" width="292" height="158" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">优先扫描（沿因果前驱逆向接力）</text>
+  <g stroke="#4a3d63" fill="#fff">
+    <rect x="364" y="76" width="34" height="34" rx="4"/><rect x="404" y="76" width="34" height="34" rx="4" fill="#efebf6"/>
+    <rect x="444" y="76" width="34" height="34" rx="4" fill="#e4ddf0"/><rect x="484" y="76" width="34" height="34" rx="4" fill="#d6cbe9"/>
+    <rect x="524" y="76" width="34" height="34" rx="4" fill="#c5b5e0"/><rect x="564" y="76" width="34" height="34" rx="4" fill="#fdf1e0" stroke="#b45521"/>
+  </g>
+  <path d="M562 93 L546 93 M522 93 L506 93 M482 93 L466 93 M442 93 L426 93" stroke="#b45521" stroke-width="2.2"/>
+  <text x="581" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">G</text>
+  <text x="484" y="148" text-anchor="middle" font-size="11" fill="#4a3d63">从高 |δ| 终点逐格倒推，与大鼠海马体尖波反向回放吻合</text>
+</svg></div><figcaption>图 7　把好钢用在刀刃上的优先扫描机制。按误差幅度排队并顺着反向转移链回溯，使一次关键突破在数次模拟内直达起点。</figcaption></figure>
+<p>令人称奇的是，十几年后麻省理工学院的神经生物学家在大鼠脑子里录到了几乎一模一样的场景：当大鼠跑完一条新迷宫停在终点低头舔糖水休息时，它海马体里的位置细胞（Place Cells）会爆发出一串串持续百余毫秒的高频“尖波涟漪”，以比真实奔跑快十到二十倍的压缩倍速，从终点开始严格按倒序一格格往回重放刚才走过的路线；而当大鼠站在岔路口犹豫下一步往哪拐时，位置细胞又改成按正序往前快速扫掠。马特·威尔逊与马塞洛·马塔尔（Marcelo Mattar &amp; Nathaniel Daw, 2018 *Nature Neuroscience*）用数学模型一算，大鼠海马体决定先回放哪一段记忆的优先级公式，跟 Dyna 的优先扫描增益简直就像同一份代码编译出来的两份拷贝。</p>
+<p>顺着“回放过去记录”这条线再多想一层，你还能看破强化学习里另一桩常让人犯迷糊的亲缘关系：萨顿一九九一年在确定性表格上跑的 Dyna-Q，和次年林龙吉（Long-Ji Lin）提出、日后被第六篇 DQN 发扬光大的“经验回放池”（Experience Replay），究竟差在哪儿？在确定性离散迷宫里，你的表格世界模型 M(x, a) 里存的无非就是上次亲眼见过的那条真实转移 (r, y)——从已见过的 (x, a) 里抽一条问模型，跟直接从历史录像池里抽一条旧四元组出来重算一遍 Q-learning，在代数上竟是一模一样的双胞胎（经验回放其实就是一座非参数的经验世界模型）。两者的真正分水岭要到连续高维空间才会显现：纯经验回放老实巴交，绝不替你编造没踩过的状态，因此不会产生第六节的模型幻觉，但也做不到“站在昨天路过的路口，在脑海里换一个当时没选过的新动作推演后果”的反事实想象；而参数化的生成式世界模型敢于跨状态泛化与反事实想象，上限更高，却也从此背上了同模型幻觉终身搏斗的宿命。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>闲时后台反刍与临阵前向搜索</h2>
+<p>读本卷后半程的 AlphaGo Zero、V-JEPA 2 和 DreamerV3 之前，必须在这一节把世界模型做规划的两种时间姿态分得清清楚楚，免得日后混成一锅粥：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="后台全局策略提炼型规划与临阵当前状态前向树搜索型规划的结构对比">
+  <rect x="20" y="18" width="290" height="162" rx="9" fill="#f2eff7" stroke="#4a3d63"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">姿态一：后台反刍规划（Dyna / Dreamer）</text>
+  <text x="165" y="72" text-anchor="middle" font-size="11.5" fill="#3e394a">在平时空闲或训练期遍历各种过去起点，</text>
+  <text x="165" y="94" text-anchor="middle" font-size="11.5" fill="#3e394a">把模拟所得提前烘焙进全局 Q_θ / π_θ 网络</text>
+  <rect x="54" y="114" width="222" height="44" rx="6" fill="#fff" stroke="#4a3d63"/>
+  <text x="165" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">真机临阵出手耗时：＜ 1 毫秒</text>
+  <text x="165" y="150" text-anchor="middle" font-size="10.5" fill="#6b6875">（仅做一次前向神经网络推理，零搜索延迟）</text>
+
+  <rect x="338" y="18" width="292" height="162" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">姿态二：临阵决策搜索（MPC / MCTS / CEM）</text>
+  <text x="484" y="72" text-anchor="middle" font-size="11.5" fill="#5a4535">专盯“眼下刚踩到的这唯一状态 xₜ”，</text>
+  <text x="484" y="94" text-anchor="middle" font-size="11.5" fill="#5a4535">现场展开前向树或轨迹束搜完再拍板出招</text>
+  <rect x="372" y="114" width="224" height="44" rx="6" fill="#fff" stroke="#b45521"/>
+  <text x="484" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">真机临阵出手耗时：数十毫秒至数秒</text>
+  <text x="484" y="150" text-anchor="middle" font-size="10.5" fill="#7a4c2a">（算力高度聚焦当前残局，但受实时控制周期卡脖子）</text>
+</svg></div><figcaption>图 8　世界模型的两种用法。后台规划把远虑沉淀为无延迟的肌肉直觉，临阵搜索则在落子前集中全部火力精算眼前一步。</figcaption></figure>
+<p>萨顿本篇的 Dyna（以及卷末的 DreamerV3）走的是图 8 左边的<strong>“后台规划”（Background Planning）</strong>路线：规划发生在平时或两步间隙，目的是把全局策略网络 π_θ 提前磨快，因此真正遇险出手那一刻根本不跑模型，反应快如条件反射，最适合对千赫兹延迟斤斤计较的足式平衡与高速抓取。而第一卷的模型预测控制（MPC）、本卷第七篇的 AlphaGo 蒙特卡洛树搜索与第九篇 V-JEPA 2 的交叉熵轨迹规划，走的则是图 8 右边的<strong>“临阵决策期规划”（Decision-Time Planning）</strong>：平时不急着算遍天下所有冷门棋局，等真走到眼前这一步棋盘 xₜ 了，再把几百次前向模拟全部砸在 xₜ 脚底下往后看十步。最顶尖的现代系统则往往把两手合二为一——平时用 Dyna 后台反刍练出一副九段高手的直觉估值网，临阵落子时再拿这副直觉网替前向树搜索引路剪枝。</p>
+<p>其实在二〇〇八年，萨顿本人与大卫·席尔瓦（David Silver，也就是后来 AlphaGo 的总设计师）、马丁·米勒合作提出过一套把这两种时间姿态打通得尤为精妙的升级版架构——Dyna-2。他们在计算机围棋上发现：一个人平时下了一万盘棋沉淀下来的“长期全局棋感”，和面对眼前这一盘右下角死活劫争时临时算出来的“短期局部纠偏”，不应该粗暴地混在同一组权重里互相覆盖。于是 Dyna-2 准备了两套结构一模一样、但生命周期一长一短的特征权重：永久记忆权重负责在局间吸收海量经验，提供放之四海皆准的大局底色；而每当轮到眼前这一步落子时，系统从当前盘面出发在世界模型里高速跑上几百次局部模拟采样，拿完全相同的 TD 学习法则单独训练一份“临时快权重”叠加在永久权重之上——只为打赢眼前这一个局部战斗服务，打完这手棋就随风清零，绝不污染全局直觉。这套“永久直觉底色＋临阵模拟快权重”的双层哲学，正是后来席尔瓦打造 AlphaGo 家族时的思想彩排。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>从表格 Dyna 到神经世界模型的族谱</h2>
+<p>把一九九一年这四页短文放进三十五年的历史长河里，你能清晰看到后世每一代基于模型的强化学习（Model-Based RL）都是在给萨顿那座双环引擎换装更强劲的心脏与安全阀：</p>
+<figure><div class="wrap"><table>
+  <tr><td>世界模型演进世代</td><td>内部模型长什么样</td><td>脑海展开步长 H</td><td>如何防范第六节的模型漏洞毒化</td><td>代表性的样本效率飞跃</td></tr>
+  <tr><td>纯无模型基准（Q / PPO）</td><td>无显式转移模型</td><td>0 步</td><td>只信真机采样，天然免疫模型幻觉</td><td>基准线（真机往往需百万至亿步）</td></tr>
+  <tr><td>表格 Dyna-Q / Dyna-Q+（1991）</td><td>离散字典 M(x,a)→(r,y)</td><td>从任意历史格单步回放</td><td>靠 κ√τ 好奇心津贴定期真机核查过期格</td><td>迷宫收敛局数压缩 10～30 倍</td></tr>
+  <tr><td>短分支神经 Dyna（MBPO, 2019）</td><td>多个概率神经网络集成</td><td>从真实历史态仅往前想 1～5 短步</td><td>严格截断长程滚雪球误差，遇集成模型分歧即停</td><td>连续控制几万真步追平无模型百万步</td></tr>
+  <tr><td>潜空间想象（DreamerV3, 2023）</td><td>压缩离散潜变量循环状态机</td><td>在紧凑潜空间连想 15 步接 TD(λ)</td><td>不在高维像素硬滚，靠 KL 平衡正则约束潜动力学</td><td>跨百余种视觉控制域共享同一套超参</td></tr>
+</table></div><figcaption>图 9　Dyna 家族的三十年演进谱系。从查表字典到概率网络集成再到潜空间循环状态机，双环共享同一套价值策略的骨架从未改变。</figcaption></figure>
+<p>请特别记住图 9 第三行迈克尔·詹纳（Michael Janner）等人在二〇一九年提出的 MBPO（基于模型的策略优化）——它几乎就是对第六节图 6 那条倒 U 形曲线最聪明的工程回应：既然从起点一口气在假模型里连想五十步必被复合误差带沟里去，那就<strong>永远只从真实经验池里抽出的真状态出发，在假模型里只往前短促地走一两步（Short-branched Rollouts）就赶紧停手收网</strong>。这一招既保住了萨顿在任意历史状态周围加密局部策略梯度的五十倍杠杆，又把复合误差死死关在了爆表门槛以内。</p>
+<p>而在“内部模型到底该预测什么”这个问题上，二〇二〇年施里特维泽与席尔瓦提出的 MuZero 又往前迈了大胆的一步——即所谓“价值等价模型”（Value Equivalence）。传统世界模型总想把下一拍地面上每一片树叶晃去哪儿都一五一十预测出来，白白耗费了九成模型容量去拟合与任务无关的背景杂波；价值等价路线干脆规定：脑海里的假想状态根本不必还原任何相机像素，只要沿着任意动作序列在潜空间推演下去时，它预测出的每步奖赏、终局价值与策略分布跟真实世界对得上号，这套“只管胜负因果、不管皮相细节”的极简内部算盘就完全够格替 Dyna 和树搜索挑大梁了。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>真机一小时学会走路：模型集成护栏</h2>
+<p>把 Dyna 搬上今天真实的四足机器狗或灵巧机械臂车间，萨顿三十多年前画的那张双环图正在变成极具视觉冲击力的现实。比如菲利普·吴与丹尼尔·哈夫纳等人在真实宇树四足机器狗上做的 DayDreamer 实验：不准在电脑仿真器里预训练半秒钟，直接把四脚朝天、连站都站不稳的真机器狗扔在实验室地板上从零学起。</p>
+<p>要是搁在纯无模型的 PPO 身上，在真地板上摔上几十万次，没等学会迈步，四条腿的舵机和外壳早就摔报废了。而换上现代潜空间 Dyna 双环引擎后：前台主线程负责以几十赫兹驱动关节试探翻身、站立、迈腿，把每一秒钟珍贵的相机与本体编码器真数据存进缓冲池；后台另一颗显卡线程一刻不停地在刚学到的世界模型里每秒高速做几千次十五步长的“白日梦演练”，实时把改良后的演员权重热更新回前台腿部控制器。结果短短六十分钟真实物理时间过后，这台一小时前还在地上乱蹬腿的铁家伙已经能稳稳当当地在地板上小跑，被实验员拿木杆猛推一把也能自己踉跄两步站稳。</p>
+<p>而在工业机械臂接触装配上，工程师还会给内部世界模型再加一道来自贝叶斯统计的保险杠——<strong>模型集成不确定度惩罚（Model Ensemble Disagreement）</strong>：同时并行训练五座随机初始化略有不同的神经网络世界模型；在后台做假想规划时，只要走到某一个生僻动作发现五座模型预测出的下一刻接触力五花八门、彼此吵成一团，系统就立刻明白“这里已经跨出了真实经验见过的安全边界，前头全是模型瞎编的幻觉”，当场给这一步扣上一笔不确定度罚分（正好与第五节鼓励真机去探路的 κ√τ 形成美妙的镜像：<strong>真机探路要专挑分歧大的地方去开荒，脑海闭门规划却要专挑五座模型众口一词的确凿地带去深耕</strong>）。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：连一跤都不许摔的时候</h2>
+<p>合上萨顿这篇精悍的四页短文，第三卷的前四块基石已经严整地扣在了一起：时序差分（3-1）教我们相邻自举，Q-learning（3-2）教我们离策略寻优，REINFORCE（3-3）教我们穿黑箱爬坡，而本篇的 Dyna（3-4）则第一次把“从真实经验里学世界地图”与“在假想经验里做后台规划”熔铸成了同一口大熔炉——这正是整卷后半程《世界模型》《V-JEPA 2》与《DreamerV3》共同的直系老祖宗。</p>
+<p>但在继续往深度强化学习的高峰攀登之前，请先停下来想一道极其现实的工程坎：哪怕 Dyna 已经把走出迷宫的代价从三十局压缩到了两局，<strong>在第一局没摸清地形之前，它依然得在真实世界里像没头苍蝇一样乱撞一千七百步。</strong>倘若你手里控制的不是格子迷宫里的虚拟圆点，而是一架正在真实树林间高速穿行的四旋翼无人机，或者一台端着滚烫钢水包的重型机械臂——第一局只要撞树一次，整台机器就粉身碎骨了，哪还有命活到第二局去享受后台规划的红利？在这种“第一局就不许瞎试错”的严苛场合，人们自然会请一位人类老师傅先亲自示范五十圈。可为什么学生把老师傅的录像背到了九成九的准确率，一松手自己开还是照样撞树？这便把接力棒顺理成章地交到了下一章我们已经读过的 DAgger（3-5）手里，随后再在第六章 DQN（3-6）正式开启深度神经网络与经验回放的时代。</p>
+
+<details><summary>在萨顿的 Dyna 架构中，“规划”与“无模型试错学习”在算法实现上究竟是什么关系？</summary><p>两者使用完全同一套强化学习更新公式，共享并修改同一份价值函数与策略账本。唯一的区别仅在于数据来源：直接强化学习消费刚刚从真实物理环境采集到的单条经验，而规划消费由学到的内部世界模型在后台批量生成的假想模拟经验，从而将深思熟虑的规划结果无缝转化为零搜索延迟的直觉反应。</p></details>
+<details><summary>为什么迷宫老路突然被堵死时标准 Dyna-Q 能很快学会改道，而老路未堵、旁边墙上新开一道捷径暗门时它却长期视而不见？</summary><p>这源于模型误差在行动选择上的不对称性。老路被堵时，旧模型过于乐观，会引导智能体亲自撞上新路障，立即触发预测误差覆盖旧地图并借后台规划改道；而新开暗门时，旧远路依然通畅给分，旧模型对暗门方向抱有“撞墙无益”的悲观错误记忆，主动压制智能体前往该方向试探，导致旧模型的错误假说永远得不到真机证伪（需借 Dyna-Q+ 的时间闲置好奇心津贴 κ√τ 打破死锁）。</p></details>
+<details><summary>在什么情况下“在学到的模型里多做一次模拟更新”反而比“去真实环境再采一条数据”更糟糕？</summary><p>当世界模型存在系统性偏差且模拟步长失控时：例如外部环境刚发生分布突变而模型尚未刷新、神经网络近似模型在多步连环展开（长 Rollout）中累积滚雪球误差并被贪心规划器恶意钻漏洞（Model Exploitation）、或用单峰均值模型拟合多峰随机接触物理时，过量的后台模拟会把虚假幻觉反复刻入策略权重，甚至令实测表现跌穿纯无模型基线。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1145/122344.122377" target="_blank" rel="noopener">Dyna, an Integrated Architecture for Learning, Planning, and Reacting</a>　Richard S. Sutton · ACM SIGART Bulletin, Vol. 2, No. 4, pp. 160–163 · August 1991（完整实验数据与 Dyna-Q+ 细节并见于萨顿一九九〇年机器学习国际会议 ICML 论文 <em>Integrated Architectures for Learning, Planning, and Reacting Based on Approximating Dynamic Programming</em>）</p>
+<p>原文虽仅四页研讨会纪要篇幅，却字字千钧：第 160–161 页直指传统符号规划反应迟钝与纯反应式系统缺乏远见的对立，提出“规划即在学到的世界模型上运行试错强化学习”的核心论断并给出图 1 总架构框图；第 161–162 页通过图 2 的 6×9 网格迷宫展示每步附加 k 次假想回放如何把收敛速度提升数十倍；第 162–163 页则重点探讨动态变化环境下的拦路与捷径挑战，阐明探索津贴对持续校准世界模型的必要性。</p>
+<p>顺着 Dyna 往后延伸阅读，最关键的三座里程碑依次是：摩尔与阿特金森（1993）按误差优先级逆向回溯的 <em>Prioritized Sweeping</em>，詹纳等（2019）用短分支模拟遏制神经网络复合误差的 <em>When to Trust Your Model: Model-Based Policy Optimization (MBPO)</em>，以及本卷第十篇哈夫纳等（2023）在离散潜空间统一开展想象规划的 <em>DreamerV3</em>。</p>
+<p class="note">文中的 6×9 迷宫在线交互轨迹、捷径开启收益斜率及近似模型复合误差反转曲线均为便于直观核验而设，原刊架构定义、迷宫布局与变局实验结论均按萨顿原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

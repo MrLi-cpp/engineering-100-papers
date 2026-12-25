@@ -1,0 +1,365 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2-8 · 关掉灯伸手，大脑凭什么猜大拇指在哪儿？ · Sensorimotor Internal Model</title><style>
+:root{--c:#35573f;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true"><rect x="14" y="18" width="292" height="234" rx="16" fill="#1e2f45" stroke="#5b7594" stroke-width="2"/><line x1="38" y1="192" x2="282" y2="192" stroke="#6f89a8" stroke-width="4"/><rect x="40" y="178" width="28" height="28" rx="4" fill="none" stroke="#ffe4af" stroke-width="2.5"/><circle cx="198" cy="192" r="9" fill="#82cfc5"/><circle cx="242" cy="192" r="9" fill="none" stroke="#ffbe73" stroke-width="3" stroke-dasharray="4 3"/><path d="M238 176 Q218 158 204 176" fill="none" stroke="#ffbe73" stroke-width="2.5"/><path d="M46 138 Q114 42 156 58 T274 96" fill="none" stroke="#ffbe73" stroke-width="4"/><path d="M46 138 Q130 88 274 34" fill="none" stroke="#6f89a8" stroke-width="2" stroke-dasharray="5 5"/><circle cx="136" cy="56" r="6" fill="#eead4e"/></svg>
+<span class="kicker">2-8　身体如何参与计算</span>
+<h1>关掉灯伸手，<br>大脑凭什么猜大拇指在哪儿？</h1>
+<p>前一秒越猜越偏，一秒后反而慢慢变准；顺风推一把更爱高估，波动范围却纹丝不动。跟着八名受试者在暗室里伸手三百次，看卡尔曼滤波怎样抓到大脑里的模拟器。</p>
+<small><a href="https://doi.org/10.1126/science.7569931" target="_blank" rel="noopener">An Internal Model for Sensorimotor Integration ↗</a><br>Daniel M. Wolpert · Zoubin Ghahramani · Michael I. Jordan · Science 269 (5232), 1880–1882 · 29 September 1995</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b><a href="#s0"><span>一</span>关灯之后再挪手，你的手指其实比你想的慢半拍</a><a href="#s1"><span>二</span>三种猜位置的办法，怎样在暗室里设下圈套</a><a href="#s2"><span>三</span>八名新手、三百次摸黑横移与一只轨迹球</a><a href="#s3"><span>四</span>怪异的一秒钟拐点：为什么越走反而没一直越错</a><a href="#s4"><span>五</span>把手臂装进卡尔曼滤波器：两股声音怎样抢话语权</a><a href="#s5"><span>六</span>为什么前一秒偏听内部模型，一秒后改信肌肉感觉</a><a href="#s6"><span>七</span>顺风推一把为什么更高估，而方差却毫发无损</a><a href="#s7"><span>八</span>为什么你挠不痒自己？一份感觉预测误差的三份差事</a><a href="#s8"><span>九</span>大脑坏了哪一块？论文留给神经科的两道预言</a><a href="#s9"><span>十</span>怎样做实验，把“感觉延迟”和“模型算错”彻底分开？</a><a href="#s10"><span>十一</span>翻开尾注挑挑刺：恒力近似、信号相关噪声与替代假说</a><a href="#s11"><span>十二</span>从暗室大拇指到具身机器人：看不见手的那两秒</a></nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>关灯之后再挪手，你的手指其实比你想的慢半拍</h2>
+<p>你现在就可以在书桌前做一个三秒钟的小实验。盯着桌上的鼠标看两秒，闭上眼，伸出右手把鼠标往右推二十厘米，停住。先别睁眼，用左手食指隔空点一下你认为右手大拇指此刻停着的位置，再睁开眼核对。多半差不了两厘米，而且你十有八九觉得手比实际走得更远一点。</p>
+<p>闭上眼睛以后，大脑并没有变成瞎子。肌肉里有肌梭汇报拉伸长度和速度，肌腱里有高尔基腱器官汇报张力，关节囊和皮肤也在源源不断地往脊髓和大脑皮层发脉冲——生理学把这套不靠眼睛也能感知肢体姿态的通道统称为<strong>本体感觉（proprioception）</strong>。既然全身上下装满了现成的生物传感器，大脑想知道手在哪儿，直接读传感器不就够了吗？</p>
+<p>做过快速运动控制的人一算时间账，就会替大脑捏一把汗。生物神经不是光纤：信号从肌肉感受器传回中枢、经过突触处理、再把修正指令发回肌肉产生新力矩，一趟回路动辄要花掉大几十到一百多毫秒。如果你挥拍接一颗高速网球，或者快速伸手去抓桌边快要滑落的玻璃杯，全等慢吞吞的感觉反馈送达才决定下一刻怎么发力，手臂早就冲过头、在目标两侧来回画龙振荡了（回头想想 麦克斯韦调速器与奈奎斯特稳定性里时延惹出的祸）。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 262" role="img" aria-label="前向模型与逆模型的因果方向对比：前向模型由当前状态与动作指令副本预测下一状态，逆模型由期望状态变化反推所需动作指令"><rect width="620" height="262" rx="12" fill="#f2f4f8"/><g transform="translate(14,14)"><rect width="288" height="234" rx="10" fill="#fff" stroke="#d4dce4"/><text x="144" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#2d435e">前向模型（Forward Model）</text><text x="144" y="52" font-size="13.5" text-anchor="middle" fill="#566778">顺着物理因果：给指令，猜后果</text><rect x="20" y="76" width="106" height="44" rx="7" fill="#e8eef5"/><text x="73" y="96" font-size="14" text-anchor="middle" fill="#2d435e">当前状态</text><text x="73" y="113" font-size="12.5" text-anchor="middle" fill="#566778">位置 x · 速度 ẋ</text><rect x="20" y="134" width="106" height="44" rx="7" fill="#fbe9df"/><text x="73" y="154" font-size="14" text-anchor="middle" fill="#b45521">动作指令副本</text><text x="73" y="171" font-size="12.5" text-anchor="middle" fill="#8f4822">传出副本 u</text><path d="M126 98 H152 V120 H164 M126 156 H152 V134 H164" fill="none" stroke="#2d435e" stroke-width="2.2"/><rect x="164" y="98" width="104" height="58" rx="8" fill="#2d435e"/><text x="216" y="124" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#fff">前向模拟器</text><text x="216" y="143" font-size="12.5" text-anchor="middle" fill="#d9e5f2">预测下一状态 x̂</text><text x="144" y="212" font-size="13.5" text-anchor="middle" fill="#2d435e">用途：克服延迟 · 抵消自生感觉 · 状态估计</text></g><g transform="translate(318,14)"><rect width="288" height="234" rx="10" fill="#fff" stroke="#d4dce4"/><text x="144" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#2d435e">逆模型（Inverse Model）</text><text x="144" y="52" font-size="13.5" text-anchor="middle" fill="#566778">倒推物理因果：给目标，算指令</text><rect x="20" y="102" width="108" height="54" rx="7" fill="#e8eef5"/><text x="74" y="125" font-size="14" text-anchor="middle" fill="#2d435e">期望状态变化</text><text x="74" y="143" font-size="12.5" text-anchor="middle" fill="#566778">想从哪儿去哪儿</text><path d="M128 129 H162" fill="none" stroke="#b45521" stroke-width="2.5"/><rect x="162" y="100" width="106" height="58" rx="8" fill="#b45521"/><text x="215" y="125" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#fff">逆动力学求解</text><text x="215" y="144" font-size="12.5" text-anchor="middle" fill="#ffe7d8">推算所需指令 u</text><text x="144" y="212" font-size="13.5" text-anchor="middle" fill="#8f4822">用途：直接生成前馈肌肉控制命令</text></g></svg></div><figcaption>图 1　计算运动控制里的两类内部模型。本文主角是左侧的“前向模型”：它不替你决定去哪儿，却能在真实感觉信号赶回来之前，先算出“照刚才那股劲，手现在应该到哪儿了”。</figcaption></figure>
+<p>于是计算神经科学家提出了一个诱人的猜想：中枢神经系统里大概养着一台内部前向模型（internal forward model）。每当运动皮层往下发出一道肌肉指令，都会顺手抄送一份传出副本（efference copy）给这台内部模拟器。原文开篇一口气列出了前向模型能帮大脑干的四件大事：在慢悠悠的感觉反馈到达前先做超前内部反馈；提前算出并扣掉自己动作引起的感觉变化；不出手先在脑海里“空挥演练”或把感觉误差折算成运动学习信号；以及第四件——把内部推演和迟到带噪的感觉信号揉在一起，估计手臂此刻究竟在哪儿。</p>
+<blockquote>Although shown to be of theoretical use, the existence of an internal forward model in the central nervous system (CNS) is still a topic of debate.<small>原刊第 1880 页第一栏末尾。尽管前向模型在理论上用途众多，中枢神经系统里到底有没有这样一台模型，当时仍是悬而未决的争论。</small></blockquote>
+<p>这句话点出了整篇《Science》短文的使命。在白板上画一个“大脑内置物理引擎”的方框谁都会，难的是：你不能撬开健康人的颅骨去量哪个神经元存了手臂质量，受试者一动胳膊，肌肉指令和本体感觉又总是同时发生。一九九五年，当时还在麻省理工学院脑与认知科学系的丹尼尔·沃尔珀特（Daniel M. Wolpert）、祖宾·加拉马尼（Zoubin Ghahramani）和迈克尔·乔丹（Michael I. Jordan）设计了一场极干净的暗室实验——不测单个神经元，只盯住人猜手位置时的“猜偏了多少”和“每次猜得有多散”，就逼出了那台内部模拟器留下的独特脚印。</p></section><section id="s1"><div class="index">第二节</div><h2>三种猜位置的办法，怎样在暗室里设下圈套</h2>
+<p>先把考题摆清楚。假设把灯关掉，不准看手，让你慢速把胳膊横着挪一段路再停下。中枢神经系统手里其实握着两份原料：一份是往下发给肌肉的<strong>运动流出信号（motor outflow，即指令副本）</strong>，另一份是从肌肉关节传回来的感觉流入信号（sensory inflow，即本体感觉）。围绕用不用这两份原料，立刻能列出三种彼此竞争的候选方案。</p>
+<p>方案甲：纯靠感觉流入。管它刚才发了什么指令，停下来以后直接读肌梭和关节角度传感器报上来的数就行。方案乙：纯靠运动流出做“航位推算”（dead reckoning）。原文尾注 11 特意交代了这个航海词的来历：大雾天看不见灯塔时，老船长只凭出发港坐标、舵角帆位、推算船速和流逝的时间在海图上描点。放到手臂上，就是从关灯前的精确位置出发，单靠对动作指令做积分来推算新位置。方案丙：前向模型与感觉校正融合。既让前向模型吃进指令副本往前推演，又拿本体感觉回传的读数不断修正推演偏差。</p>
+<figure><div class="wrap"><table><tr><td>竞争假说</td><td>依赖哪路信息</td><td>工程上的对应物</td><td>随着暗中运动时间拉长，误差该怎么变？</td></tr><tr><td>甲 · 纯感觉流入</td><td>只读肌梭与关节本体感觉</td><td>无模型的直接传感器直读</td><td>方差由传感器噪声决定；外加顺风或逆风力场不该系统改变静态位置读数</td></tr><tr><td>乙 · 纯指令航位推算</td><td>只对动作指令副本做内部积分</td><td>闭眼开环里程计／船长海图推算</td><td>没有外部校对，系统偏差与随机方差都会随运动时间<strong>一路单调暴涨</strong></td></tr><tr><td>丙 · 前向模型＋感觉融合</td><td>指令前向推演 ＋ 感觉误差加权校正</td><td>卡尔曼状态观测器</td><td>刚关灯时信模型（偏差快速积累），随后不确定度升高改信感觉（<strong>偏差冲顶回落，方差封顶</strong>）</td></tr></table></div><figcaption>图 2　三种方案在完美无噪时都会报出正确答案；一旦系统带有微小的模型偏差和噪声，它们随时间演化的误差曲线就会分道扬镳。</figcaption></figure>
+<p>请仔细品味图 2 最后一列的设计思路。如果大脑的前向模型毫厘不差、传感器也毫无噪声，甲、乙、丙三种方案算出来的手部位置全都等于真实位置，实验做一万次也分不出谁是谁。恰恰是错误本身，成了分辨内部机制的显影液。</p>
+<p>我们需要同时追踪两个统计量：一个是偏差（Bias），也就是受试者猜的位置平均比真实位置多算了还是少算了多少厘米（系统性高估记为正，低估记为负）；另一个是方差（Variance），也就是同样时长的动作重复许多次，猜出来的误差围绕平均值上下散开多大一片（单位是平方厘米）。只要把暗中移动的持续时间从半秒一路拉长到两秒半，再偷偷给手加上顺风或逆风的外力，三种方案就不得不交出截然不同的预测曲线。</p></section><section id="s2"><div class="index">第三节</div><h2>八名新手、三百次摸黑横移与一只轨迹球</h2>
+<p>翻到原刊第 1882 页的尾注 8，你会看到这套实验装置为了堵死各种作弊漏洞，细节抠到了什么地步。八名事先不知情、未受过专门训练的男性受试者，每人要老老实实做满<strong>三百次</strong>伸手测试。</p>
+<p>受试者坐在桌前，右手握住一台由两台力矩电机驱动的平面二自由度机械操纵杆手柄，大拇指正好按在手柄顶端。操纵杆通过控制约束在胸前一条横向直线上左右滑动——既能精确测量大拇指的真实位置，又能按程序悄无声息地给手施加恒定的外部推力或阻力。手柄上方架着一块半透半反的虚拟视觉投影屏，电脑可以把光标或方块精准地投射在大拇指所在的水平面上，让人感觉光点就浮在自己指尖上。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 266" role="img" aria-label="暗室实验三步流程：第一步开灯两秒看清手臂校准起点，第二步关灯摸黑横移并随机施加零力或正负一牛外力直到听见提示音停手，第三步用左手轨迹球移动投影光标指出右手大拇指位置"><rect width="620" height="266" rx="12" fill="#f2f4f8"/><g transform="translate(12,14)"><rect width="190" height="238" rx="9" fill="#fff" stroke="#d4dce4"/><text x="95" y="28" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d435e">① 开灯校准（2 秒）</text><rect x="20" y="48" width="150" height="114" rx="7" fill="#fff9e6" stroke="#e5c878"/><line x1="34" y1="108" x2="156" y2="108" stroke="#9aa8b5" stroke-width="4"/><rect x="52" y="96" width="24" height="24" rx="3" fill="none" stroke="#2d435e" stroke-width="2.5"/><circle cx="64" cy="108" r="7" fill="#b45521"/><path d="M84 108 H122 l-8 -6 m8 6 l-8 6" stroke="#2d435e" stroke-width="2.5" fill="none"/><text x="95" y="186" font-size="13.5" text-anchor="middle" fill="#2d435e">全臂可见，拇指对准起点框</text><text x="95" y="208" font-size="13" text-anchor="middle" fill="#566778">初始偏差＝0 · 初始方差＝0</text></g><g transform="translate(215,14)"><rect width="190" height="238" rx="9" fill="#fff" stroke="#d4dce4"/><text x="95" y="28" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d435e">② 关灯横移（听音即停）</text><rect x="20" y="48" width="150" height="114" rx="7" fill="#1e2936"/><line x1="34" y1="108" x2="156" y2="108" stroke="#46586e" stroke-width="4"/><circle cx="64" cy="108" r="6" fill="none" stroke="#6c7f96" stroke-dasharray="3 2"/><circle cx="132" cy="108" r="7" fill="#eead4e"/><path d="M72 86 H124" stroke="#7ec4bc" stroke-width="2.5" stroke-dasharray="5 3"/><text x="98" y="76" font-size="12.5" text-anchor="middle" fill="#7ec4bc">随机外力：0 或 ±1 N</text><text x="98" y="144" font-size="12.5" text-anchor="middle" fill="#f3d49b">♪ 提示音控制行程 0–30 cm</text><text x="95" y="186" font-size="13.5" text-anchor="middle" fill="#2d435e">彻底漆黑，慢速向左或向右</text><text x="95" y="208" font-size="13" text-anchor="middle" fill="#566778">随机顺风助力／零力／逆风阻力</text></g><g transform="translate(418,14)"><rect width="190" height="238" rx="9" fill="#fff" stroke="#d4dce4"/><text x="95" y="28" font-size="16" font-weight="bold" text-anchor="middle" fill="#2d435e">③ 左手轨迹球报位置</text><rect x="20" y="48" width="150" height="114" rx="7" fill="#253242"/><line x1="34" y1="108" x2="156" y2="108" stroke="#4d6078" stroke-width="4"/><circle cx="118" cy="108" r="6.5" fill="#7ec4bc" opacity="0.8"/><circle cx="140" cy="108" r="6" fill="none" stroke="#ff9d5c" stroke-width="2.5"/><path d="M118 92 H140" stroke="#ff9d5c" stroke-width="2"/><text x="129" y="82" font-size="12.5" text-anchor="middle" fill="#ff9d5c">定位偏差</text><text x="95" y="186" font-size="13.5" text-anchor="middle" fill="#2d435e">右手不动，左手滚球对准光标</text><text x="95" y="208" font-size="13" text-anchor="middle" fill="#566778">直接读出内部估计值 x̂</text></g></svg></div><figcaption>图 3　把“你觉得手在哪儿”单独拎出来的三步协议。注意第一步的 2 秒开灯绝非闲笔——它把每次出发时的状态不确定度清零，为第六章的权重切换埋下了伏笔。</figcaption></figure>
+<p>每一轮测试严格按图 3 走三步。第一步，开灯两秒钟：右手大拇指先对准导轨上随机投出的起点方块，整条手臂被灯光照亮整整两秒。这意味着在 t ＝ 0 关灯那一刻，视觉已经替大脑把初始位置校准得清清楚楚，初始偏差和初始方差都可以记为零。第二步，关灯摸黑移动：灯光连同起点框一起熄灭，受试者按刚才箭头指示的方向（向左或向右）在漆黑中慢速横移手柄，直到听见一声提示音立刻停手。实验程序悄悄调节发声时机，让移动距离均匀覆盖 0 到 30 厘米，运动时长分布在 0.5 秒到 2.5 秒之间；同时电机随机从三种力场里抽一个施加在手上：零力场（0 牛）、顺向助力场（＋1 牛，顺着运动方向推你），或者逆向阻力场（−1 牛，顶着运动方向拦你）。第三步，静止汇报：右手稳稳停在终点不准动，受试者用左手滚动一只轨迹球，把屏幕上重新亮起的一颗小光标挪到自己认为右手大拇指所在的位置。</p>
+<p>数据处理上还有一道极其讲究的工序。哪怕你的手根本没动，隔着镜面把大脑里的手臂关节角换算成屏幕上的视觉坐标（机器人学叫正运动学映射），在桌子左边、中间和右边本来就会带一点固定的视觉几何畸变。作者没有让这点静态畸变混进时间曲线里，而是用广义可加模型（GAM）先把“纯粹取决于终点落在桌面上哪个坐标”的静态误差剥离干净，专门提取出随运动持续时间和外力场演化的动态估计误差。</p>
+<details><summary>为什么非要让受试者用“另一只手的轨迹球”挪光标，不干脆让他把右手闭眼挪回起点来测误差？</summary><p>如果你让他把右手闭眼挪回起点，测出来的终点偏差里就混进了两笔糊涂账：第一程结束时“脑子里以为手在哪儿”的状态估计误差，以及回程路上“肌肉发力没控准”的运动执行误差。右手停住不动、改用左手眼睛看着光标去对齐记忆中的大拇指位置，就把待测对象的内部位置估计单独隔离了出来。</p></details></section><section id="s3"><div class="index">第四节</div><h2>怪异的一秒钟拐点：为什么越走反而没一直越错</h2>
+<p>两千四百次摸黑伸手的数据汇总成原刊图 1 时，屏幕上跳出了三条让人一眼难忘的实验规律。</p>
+<p><strong>第一条规律：人们普遍高估了自己伸手的距离，而且这份高估在 1 秒左右冲上峰值后居然掉头回落。</strong>把偏差画在纵轴上（正数代表“以为走得比实际更远”），在运动刚开始的 0.5 秒到 1.0 秒之间，偏差一路往上蹿，到 1 秒附近达到约 0.9 厘米的顶峰；可当运动时间继续拉长到 1.5 秒、2.0 秒、2.5 秒时，偏差非但没有继续扩大，反而拐过一道清晰的山峰，平缓地往下回落。</p>
+<p>第二条规律：估计的方差也在前 1 秒快速爬升，随后稳稳停在约 2 平方厘米的平台上。也就是说，走两秒半的猜测离散程度，并不比走一秒半更发散（位置标准差封顶在 1.4 厘米左右）。</p>
+<p>第三条规律最刁钻：外加 ±1 牛力场把偏差劈开了，却没动方差一根毫毛。顺着推你的助力场（＋1 牛）让高估偏差显著变大（p ＜ 0.05），顶着拦你的阻力场（−1 牛）让高估偏差显著变小；可再去查两者的方差差值曲线，在整段 2.5 秒里几乎紧贴着零线走，统计上毫无差别。</p>
+<figure class="lab" id="rivalLab">
+<div class="controls">
+<button type="button" data-h="kalman" class="on">丙 · 前向模型＋卡尔曼融合</button>
+<button type="button" data-h="dead">乙 · 纯指令航位推算（无感觉校正）</button>
+<button type="button" data-h="sense">甲 · 纯本体感觉直读（无前向预测）</button>
+<button type="button" data-h="reset" class="reset">还原</button>
+</div>
+<div class="opts">
+<label>内部前向力增益倍率 B̂÷B　<strong>1.40</strong><input aria-label="内部前向力增益倍率" type="range" min="1.00" max="1.65" step="0.05" value="1.40"></label>
+<label>本体感觉位置噪声标准差（厘米）　<strong>1.0</strong><input aria-label="本体感觉位置噪声" type="range" min="0.4" max="2.0" step="0.2" value="1.0"></label>
+</div>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 4　按原刊尾注 9 参数（m＝4 kg，β＝3.9 N·s/m，零力场等效驱动力 1.6 N，运动结束减速停稳）推演。左图对标原刊图 1B／2B 位置偏差（厘米），右图对标原刊图 1C／2C 位置方差（平方厘米），灰虚线标出 1 秒附近的实验特征区。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('rivalLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output'),btns=[...box.querySelectorAll('[data-h]')];let mode='kalman';
+function sim(T,gain,sigPos,kind){
+  const m=4.0,b=3.9,dt=0.01,steps=Math.round(T/dt);
+  const a11=-b/m, q0=3.2e-4, q1=8.5e-4, r0=6.5e-5*sigPos*sigPos, r1=2.2e-3;
+  if(kind==='sense'){
+    return {biasCm: -0.08*(1-Math.exp(-T/0.4)), varCm2: Math.min(3.8, 1.95*sigPos*sigPos*(1-0.35*Math.exp(-T/0.25)))};
+  }
+  // Find exact force-reversal step sw so hand decelerates to rest right at duration T (Footnote 9)
+  let sw=steps;
+  for(let s=steps;s>0;s--){
+    let v=0;
+    for(let k=0;k<steps;k++) v+=dt*(a11*v+(k<s?1.6:-1.6)/m);
+    if(v<=0){sw=s;break;}
+  }
+  let p00=0,p01=0,p11=0, e0=0,e1=0;
+  for(let k=0;k<steps;k++){
+    let u = (k<sw) ? 1.6 : -1.6;
+    let k00=0,k01=0,k10=0,k11=0;
+    if(kind==='kalman'){
+      k00=p00/r0; k01=p01/r1; k10=p01/r0; k11=p11/r1;
+    }
+    let de0 = e1 - k00*e0 - k01*e1;
+    let de1 = a11*e1 - k10*e0 - k11*e1 + ((gain-1)/m)*u;
+    e0 += dt*de0; e1 += dt*de1;
+    let dp00 = 2*p01 + q0 - (kind==='kalman' ? (p00*p00/r0 + p01*p01/r1) : 0);
+    let dp01 = p11 + a11*p01 - (kind==='kalman' ? (p00*p01/r0 + p01*p11/r1) : 0);
+    let dp11 = 2*a11*p11 + q1 - (kind==='kalman' ? (p01*p01/r0 + p11*p11/r1) : 0);
+    p00=Math.max(0,p00+dt*dp00); p01+=dt*dp01; p11=Math.max(0,p11+dt*dp11);
+  }
+  return {biasCm: e0*100, varCm2: p00*10000};
+}
+function run(){
+  let [gain,sig]=rs.map((r,i)=>{r.previousElementSibling.textContent=(+r.value).toFixed(i===0?2:1);return +r.value});
+  let ts=[],bs=[],vs=[];
+  for(let T=0.5;T<=2.501;T+=0.1){
+    let r=sim(T,gain,sig,mode);
+    ts.push(T); bs.push(r.biasCm); vs.push(r.varCm2);
+  }
+  let peakB=Math.max(...bs), endB=bs[bs.length-1], endV=vs[vs.length-1];
+  let bHi=Math.max(1.4, Math.min(4.2, peakB*1.15)), bLo=-0.3;
+  let vHi=Math.max(2.8, Math.min(8.5, endV*1.15)), vLo=0;
+  let X1=t=>48+(t-0.5)*102, Y1=b=>204-156*(Math.max(bLo,Math.min(bHi,b))-bLo)/(bHi-bLo);
+  let X2=t=>336+(t-0.5)*102, Y2=v=>204-156*(Math.max(vLo,Math.min(vHi,v))-vLo)/(vHi-vLo);
+  let p1=ts.map((t,i)=>X1(t).toFixed(1)+','+Y1(bs[i]).toFixed(1)).join(' ');
+  let p2=ts.map((t,i)=>X2(t).toFixed(1)+','+Y2(vs[i]).toFixed(1)).join(' ');
+  let xlab=[0.5,1.0,1.5,2.0,2.5].map(t=>'<text x="'+X1(t)+'" y="225" font-size="12.5" text-anchor="middle" fill="#4f6070">'+t.toFixed(1)+'</text><text x="'+X2(t)+'" y="225" font-size="12.5" text-anchor="middle" fill="#4f6070">'+t.toFixed(1)+'</text>').join('');
+  let tiles='<div class="tiles"><div>1.0 秒附近偏差<br><b>'+bs[5].toFixed(2)+' cm</b></div><div>2.5 秒末端偏差<br><b>'+endB.toFixed(2)+' cm</b></div><div>1.0 秒估计方差<br><b>'+vs[5].toFixed(2)+' cm²</b></div><div>2.5 秒末端方差<br><b>'+endV.toFixed(2)+' cm²</b></div></div>';
+  let svg='<svg viewBox="0 0 576 248" role="img" aria-label="位置偏差与方差随运动持续时间的演化对比"><rect width="576" height="248" rx="10" fill="#f3f5f8"/><rect x="10" y="12" width="272" height="224" rx="9" fill="#fff" stroke="#d4dce4"/><rect x="294" y="12" width="272" height="224" rx="9" fill="#fff" stroke="#d4dce4"/><text x="146" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2d435e">位置估计偏差 Bias（厘米）</text><text x="430" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2d435e">位置估计方差 Variance（cm²）</text><line x1="44" y1="'+Y1(0)+'" x2="262" y2="'+Y1(0)+'" stroke="#96a6b5" stroke-width="1.5"/><line x1="'+X1(1.0)+'" y1="46" x2="'+X1(1.0)+'" y2="206" stroke="#d2dbe3" stroke-dasharray="4 4"/><line x1="'+X2(1.0)+'" y1="46" x2="'+X2(1.0)+'" y2="206" stroke="#d2dbe3" stroke-dasharray="4 4"/><text x="38" y="'+(Y1(0)+4)+'" font-size="12" text-anchor="end" fill="#4f6070">0</text><text x="38" y="'+(Y1(1.0)+4)+'" font-size="12" text-anchor="end" fill="#4f6070">1.0</text><text x="328" y="'+(Y2(0)+4)+'" font-size="12" text-anchor="end" fill="#4f6070">0</text><text x="328" y="'+(Y2(2.0)+4)+'" font-size="12" text-anchor="end" fill="#4f6070">2.0</text><polyline points="'+p1+'" fill="none" stroke="#b45521" stroke-width="3.4"/><polyline points="'+p2+'" fill="none" stroke="#2d435e" stroke-width="3.4"/>'+xlab+'<text x="146" y="241" font-size="12" text-anchor="middle" fill="#566778">运动持续时间（秒）</text><text x="430" y="241" font-size="12" text-anchor="middle" fill="#566778">运动持续时间（秒）</text></svg>';
+  vis.innerHTML=tiles+svg;
+  out.textContent=mode==='dead'?'纯航位推算（乙）：切掉感觉校正后，内部模型每一步的高估与过程噪声永远没人纠偏，偏差与方差随时间一路向上单调发散，完全无法解释 1 秒后的拐头与方差平台。':(mode==='sense'?'纯本体感觉直读（甲）：没有前向模型对推力的乐观推演，既长不出 1 秒处约 +0.9 cm 的高估山峰，也解释不了后面顺风／逆风外力为什么会改变静态偏差。':'前向模型＋卡尔曼融合（丙）：前 1 秒主要信任内部推演，高估迅速爬升至 ~'+bs[5].toFixed(2)+' cm；1 秒后内部不确定度涨满，无偏的本体感觉接管话语权，把偏差慢慢拉回，同时把方差锁在平台区。');
+}
+btns.forEach(b=>b.onclick=()=>{
+  let h=b.dataset.h;
+  if(h==='reset'){mode='kalman';rs.forEach(r=>r.value=r.defaultValue);}
+  else{mode=h;}
+  btns.forEach(x=>{if(x.dataset.h!=='reset')x.classList.toggle('on',x.dataset.h===mode)});
+  run();
+});
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>把图 4 里的三条曲线放在一起看，就能看出那道“一秒山峰”为什么像指纹一样清晰可辨。如果大脑只做航位推算（乙），走得越久，高估越严重、方差越刹不住车，两条线都得一直往右上角冲，绝不会在 1 秒后往回掉；反过来，如果大脑只读本体感觉（甲），既没有理由在刚出发那一秒钟里冒出一个先升后降的 0.9 厘米高估峰，更没法解释顺风推你一把为什么会改变停稳后的手位判断。只有两股力量在 1 秒钟前后发生了一次漂亮的“交班”，才能把山峰和平台同时画出来。下一章，我们就把这台负责交班的卡尔曼观测器拆开看个究竟。</p></section><section id="s4"><div class="index">第五节</div><h2>把手臂装进卡尔曼滤波器：两股声音怎样抢话语权</h2>
+<p>如果你已经读过卡尔曼那篇《线性滤波与预测新方法》，翻开这篇《Science》第 1881 页的图 2A 时，一定会像撞见老熟人一样会心一笑。沃尔珀特、加拉马尼和乔丹没有发明一套神秘的“神经专用黑箱”，而是直接把控制工程里最经典的状态观测器——<strong>连续时间卡尔曼—布西滤波器（Kalman-Bucy Filter）</strong>——搬进了运动神经科学。</p>
+<p>先按原文尾注 9 把横向移动的手臂写成最简洁的物理账本。整条手臂在胸前导轨上左右平动，近似看作一个带黏性阻尼的质量块：等效质量 m ＝ 4 千克，阻尼系数 β ＝ 3.9 牛·秒／米。系统此刻的真实状态只有两个数：手的位置 x 和速度 ẋ。当总驱动力 u 推着手臂走时，运动过程混入一点不可控的肌肉执行涨落（过程白噪声 w，协方差记为 Q）；与此同时，没有视觉帮忙的本体感觉系统不断传回位置和速度的带噪读数 y（测量白噪声 v，位置标准差约 1.0 厘米，速度标准差约 1.8 厘米／秒，协方差记为 R）。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 264" role="img" aria-label="重绘原刊图2A卡尔曼感觉运动整合框图：上支路用当前状态估计和动作指令经手臂动力学前向模型预测下一状态；下支路用感觉输出模型预测本体感觉，与真实本体感觉相减得到感觉误差，乘以卡尔曼增益后修正状态估计"><rect width="620" height="264" rx="12" fill="#f2f4f8"/><rect x="14" y="12" width="592" height="240" rx="10" fill="#fff" stroke="#d4dce4"/><rect x="30" y="34" width="112" height="38" rx="6" fill="#fbe9df"/><text x="86" y="58" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#b45521">运动指令 u(t)</text><rect x="30" y="96" width="112" height="44" rx="6" fill="#e8eef5"/><text x="86" y="123" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#2d435e">当前状态估计 x̂</text><rect x="186" y="48" width="144" height="54" rx="8" fill="#2d435e"/><text x="258" y="72" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">手臂动力学前向模型</text><text x="258" y="91" font-size="12" text-anchor="middle" fill="#d7e3f2">内部模拟 Âx̂ ＋ B̂u</text><rect x="186" y="138" width="144" height="46" rx="8" fill="#516b8a"/><text x="258" y="160" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#fff">感觉输出模型 Ĉx̂</text><text x="258" y="176" font-size="11.5" text-anchor="middle" fill="#e3ecf7">预期本体感觉信号</text><rect x="186" y="202" width="144" height="36" rx="6" fill="#e7f3f0" stroke="#26786e"/><text x="258" y="225" font-size="13" font-weight="bold" text-anchor="middle" fill="#1b635a">真实本体感觉流入 y(t)</text><circle cx="384" cy="182" r="16" fill="#fff6e9" stroke="#b45521" stroke-width="2"/><text x="384" y="187" font-size="15" font-weight="bold" text-anchor="middle" fill="#b45521">−</text><rect x="428" y="162" width="82" height="40" rx="7" fill="#b45521"/><text x="469" y="180" font-size="13" font-weight="bold" text-anchor="middle" fill="#fff">卡尔曼增益</text><text x="469" y="195" font-size="12" text-anchor="middle" fill="#ffe6d6">K(t)</text><circle cx="546" cy="75" r="16" fill="#e8eef5" stroke="#2d435e" stroke-width="2"/><text x="546" y="81" font-size="17" font-weight="bold" text-anchor="middle" fill="#2d435e">＋</text><path d="M142 53 H186 M142 114 H164 V82 H186 M164 114 V161 H186 M330 75 H530 M330 161 H384 V166 M330 220 H384 V198 M400 182 H428 M510 182 H546 V91" fill="none" stroke="#2d435e" stroke-width="2.2"/><text x="432" y="64" font-size="12.5" fill="#2d435e" text-anchor="middle">内部预测推演</text><text x="546" y="38" font-size="13" font-weight="bold" fill="#2d435e" text-anchor="middle">更新后状态 x̂</text></svg></div><figcaption>图 5　重绘原刊图 2A 的两条并行支路。上半层是纯粹活在脑海里的前向模拟器；下半层拿“预期会收到的肌肉感觉”去比对“实际收到的肌肉感觉”，只把两者的差额送去纠偏。</figcaption></figure>
+<p>对照图 5 看大脑每一瞬间干的两件事，写成一行公式清晰得像白话：</p>
+<div class="eq">状态估计变化率 ẋ̂(t) ＝〔Â x̂(t) ＋ B̂ u(t)〕<sub>前向模型推演</sub> ＋ K(t)〔y(t) − Ĉ x̂(t)〕<sub>感觉误差校正</sub></div>
+<p>那么，受试者普遍把移动距离高估了一小截，又是从哪个零件里钻出来的？作者检查了模型里的三个内部矩阵 Â、B̂、Ĉ：阻尼惯性演化矩阵 Â 和感觉映射矩阵 Ĉ 都设为跟真实手臂一致，唯独把前向模型里“力转换成加速度的耦合增益 B̂”设成了真实值 1/m 的 1.4 倍（B̂ ＝ 1.4 ÷ m）。</p>
+<p>这个 1.4 倍并不是为了凑曲线凭空拍脑袋编的。原文尾注 12 专门引了 Soechting 与 Flanders（1989）一项独立的盲指实验：当人闭着眼伸手去指桌面目标时，往往还没够到目标就提前停手（欠伸）。为什么会提前停？正因为在他的内部模拟器里，每一牛顿推力能推动手臂走出的路程被高估了四成——手才走了 15 厘米，脑子里的前向模型已经兴冲冲地汇报“够到 20 厘米啦，停”。两项看似无关的心理物理实验，在 B̂ ＞ B 这一个参数上丝毫不差地对上了号。</p></section><section id="s5"><div class="index">第六节</div><h2>为什么前一秒偏听内部模型，一秒后改信肌肉感觉</h2>
+<p>有了 B̂ ＝ 1.4 B，前向模型每往前推一步都在往高估方向添油加醋。可新的疑问马上来了：既然前向模型一直在高估，为什么偏差只在头 1 秒钟往上爬，过了 1 秒反而被一股力量拽了回来？</p>
+<p>秘密全藏在第三章那个很容易被读者略过去的实验细节里：<strong>每次关灯出发前，灯光都先把整条手臂照亮了整整两秒钟。</strong></p>
+<p>视觉定位比闭眼肌肉感觉准得多。因此在 t ＝ 0 熄灯那一刻，大脑对手臂起点的把握极高，内部状态估计的不确定度协方差 P(0) 几乎是 0。你想想卡尔曼增益 K(t) 是干什么的？它是裁判员，专门比较“内部推演积攒了多少不确定度 P(t)”和“外部肌肉传感器自带多少噪声 R”，按两者的比值决定听谁的：</p>
+<div class="eq">卡尔曼增益 K(t) ＝ 内部估计协方差 P(t) × Ĉ<sup>T</sup> × 感觉噪声协方差逆 R<sup>−1</sup></div>
+<p>刚关灯的头半秒钟里，P(t) 才刚从零起步，数值比本体感觉固有的测量噪声 R 小得多，所以 K(t) 接近于零。这时候如果本体感觉抖抖索索地报来一个偏后的读数，观测器会毫不犹豫地摆摆手：“别吵，两秒前我亲眼看着大拇指从哪儿出发的，我信自己的前向模型。”结果就是，前向模型那 40% 的推力高估畅通无阻地攒进位置估计里，偏差曲线一路陡峭爬坡。</p>
+<p>可好景不长。每在黑暗里多走十分之一秒，肌肉发力的随机涨落（过程噪声 Q）就往内部账本里灌进一勺不确定度，P(t) 越滚越大。大约走到 1 秒钟时，内部积攒的不确定度涨到了接近 2 平方厘米，跟本体感觉噪声旗鼓相当，卡尔曼增益 K(t) 随之升到稳态高位。裁判当场改判：内部模拟器走了这么久已经拿不准了，从现在起提高真实本体感觉的权重。而本体感觉虽然带噪（R ＞ 0），却是无偏的（Ĉ ＝ C）。尤其当运动接近尾声、发力收住停稳时，已经拥有高话语权的本体感觉便一寸一寸把先前攒下的 0.9 厘米虚高泡沫挤掉，同时把估计方差死死钉在约 2 平方厘米的天花板下。</p>
+<figure class="lab" id="kalmanLab">
+<div class="opts">
+<label>关灯前初始位置方差 P₀（cm²）　<strong>0.0</strong><input aria-label="初始位置方差" type="range" min="0.0" max="2.5" step="0.5" value="0.0"></label>
+<label>内部过程噪声强度倍率　<strong>1.0</strong><input aria-label="过程噪声倍率" type="range" min="0.2" max="2.6" step="0.2" value="1.0"></label>
+<label>感觉位置噪声标准差（厘米）　<strong>1.0</strong><input aria-label="感觉位置噪声" type="range" min="0.4" max="2.0" step="0.2" value="1.0"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 6　固定 B̂÷B＝1.40，零力场 u＝1.6 N。两条曲线分别展示位置卡尔曼增益 K<sub>xx</sub>(t) 从零爬升到稳态平台的过程，以及对应的终点位置偏差山峰；若将初始方差 P₀ 调高到 2.0 cm²（相当于出发前未开灯看手），山峰便显著变矮。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('kalmanLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+function run(){
+  let [pInitCm2,qScale,sig]=rs.map((r,i)=>{r.previousElementSibling.textContent=(+r.value).toFixed(1);return +r.value});
+  const m=4.0,b=3.9,dt=0.01,a11=-b/m,q0=3.2e-4*qScale,q1=8.5e-4*qScale,r0=6.5e-5*sig*sig,r1=2.2e-3;
+  // Left chart: time trace of K_xx(t) during a 2.5s movement
+  let p00=pInitCm2*1e-4,p01=0,p11=pInitCm2*2e-4, kt=[], tsTrace=[];
+  for(let k=0;k<=250;k++){
+    let t=k*dt, k00=p00/r0;
+    if(k%10===0){tsTrace.push(t); kt.push(k00);}
+    let dp00=2*p01+q0-(p00*p00/r0+p01*p01/r1);
+    let dp01=p11+a11*p01-(p00*p01/r0+p01*p11/r1);
+    let dp11=2*a11*p11+q1-(p01*p01/r0+p11*p11/r1);
+    p00=Math.max(0,p00+dt*dp00); p01+=dt*dp01; p11=Math.max(0,p11+dt*dp11);
+  }
+  // Right chart: endpoint bias vs movement duration T in [0.5, 2.5]
+  let dur=[], bias=[];
+  for(let T=0.5;T<=2.501;T+=0.1){
+    let steps=Math.round(T/dt), sw=steps;
+    for(let s=steps;s>0;s--){
+      let v=0;
+      for(let k=0;k<steps;k++) v+=dt*(a11*v+(k<s?1.6:-1.6)/m);
+      if(v<=0){sw=s;break;}
+    }
+    let P00=pInitCm2*1e-4,P01=0,P11=pInitCm2*2e-4,e0=0,e1=0;
+    for(let k=0;k<steps;k++){
+      let u=(k<sw)?1.6:-1.6;
+      let k00=P00/r0,k01=P01/r1,k10=P01/r0,k11=P11/r1;
+      let de0=e1-k00*e0-k01*e1, de1=a11*e1-k10*e0-k11*e1+(0.4/m)*u;
+      e0+=dt*de0; e1+=dt*de1;
+      let dp00=2*P01+q0-(P00*P00/r0+P01*P01/r1);
+      let dp01=P11+a11*P01-(P00*P01/r0+P01*P11/r1);
+      let dp11=2*a11*P11+q1-(P01*P01/r0+P11*P11/r1);
+      P00=Math.max(0,P00+dt*dp00); P01+=dt*dp01; P11=Math.max(0,P11+dt*dp11);
+    }
+    dur.push(T); bias.push(e0*100);
+  }
+  let kHi=Math.max(12,...kt)*1.12, bHi=Math.max(1.2,...bias)*1.15;
+  let X1=t=>48+t*84, Y1=v=>204-154*Math.min(kHi,v)/kHi;
+  let X2=t=>336+(t-0.5)*102, Y2=v=>204-154*Math.max(0,Math.min(bHi,v))/bHi;
+  let pK=tsTrace.map((t,i)=>X1(t).toFixed(1)+','+Y1(kt[i]).toFixed(1)).join(' ');
+  let pB=dur.map((t,i)=>X2(t).toFixed(1)+','+Y2(bias[i]).toFixed(1)).join(' ');
+  let peakVal=Math.max(...bias), peakT=dur[bias.indexOf(peakVal)];
+  let tiles='<div class="tiles"><div>0.1 秒感觉增益<br><b>'+kt[1].toFixed(1)+' s⁻¹</b></div><div>2.0 秒稳态增益<br><b>'+kt[20].toFixed(1)+' s⁻¹</b></div><div>偏差峰值时刻<br><b>'+peakT.toFixed(1)+' s</b></div><div>偏差最高峰<br><b>'+peakVal.toFixed(2)+' cm</b></div></div>';
+  let svg='<svg viewBox="0 0 576 246" role="img" aria-label="卡尔曼增益随时间上升与对应的位置估计偏差山峰"><rect width="576" height="246" rx="10" fill="#f3f5f8"/><rect x="10" y="12" width="272" height="222" rx="9" fill="#fff" stroke="#d4dce4"/><rect x="294" y="12" width="272" height="222" rx="9" fill="#fff" stroke="#d4dce4"/><text x="146" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2d435e">感觉纠偏权重 K_xx(t)</text><text x="430" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2d435e">终点高估偏差 Bias（厘米）</text><line x1="44" y1="204" x2="262" y2="204" stroke="#96a6b5"/><line x1="332" y1="204" x2="550" y2="204" stroke="#96a6b5"/><polyline points="'+pK+'" fill="none" stroke="#1d746b" stroke-width="3.4"/><polyline points="'+pB+'" fill="none" stroke="#b45521" stroke-width="3.4"/>'+[0,1,2].map(t=>'<text x="'+X1(t)+'" y="224" font-size="12.5" text-anchor="middle" fill="#4f6070">'+t+'s</text>').join('')+[0.5,1.0,1.5,2.0,2.5].map(t=>'<text x="'+X2(t)+'" y="224" font-size="12.5" text-anchor="middle" fill="#4f6070">'+t.toFixed(1)+'</text>').join('')+'</svg>';
+  vis.innerHTML=tiles+svg;
+  out.textContent=pInitCm2>1.2?'出发前没看清手（P₀＝'+pInitCm2.toFixed(1)+' cm²）：一上来内部就不自信，K(t) 从第 0 秒就处于高位，本体感觉立刻压制前向模型，1 秒高估峰大幅缩水至 '+peakVal.toFixed(2)+' cm！':'开灯校准使 P₀≈0：前 1 秒 K(t) 从 '+kt[1].toFixed(1)+' 爬向 '+kt[10].toFixed(1)+'，先放纵前向模型攒出 '+peakVal.toFixed(2)+' cm 高峰（约 '+peakT.toFixed(1)+' s），随后由高增益感觉反馈逐步拉回。';
+}
+box.querySelector('button').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>把图 6 里的初始位置方差 P₀ 调大，就能看清一件平时读论文极易错过的妙事：假如实验员省掉了每轮开头的“开灯看手两秒钟”，受试者一开始就处于摸黑找不准起点的高不确定状态，卡尔曼增益 K(t) 从起跑那一刻起就已经顶在高位，那座最漂亮的一秒山峰便会塌掉大半。正是从“视觉看清的笃定”跌入“摸黑前行的逐渐拿不准”，才逼出了内部预测向外部感觉移交权力的完整过程。</p></section><section id="s6"><div class="index">第七节</div><h2>顺风推一把为什么更高估，而方差却毫发无损</h2>
+<p>现在来解第四章留下的第三道谜题——原刊图 1D、1E 里那组极其精妙的力场对照：为什么操纵杆顺着运动方向推你 1 牛顿（助力场），你会把移动距离<strong>高估得更厉害</strong>；顶着你拦 1 牛顿（阻力场），高估反而减轻；而不管顺风还是逆风，猜测的方差却纹丝不动？</p>
+<blockquote>Whereas the bias was increased by the assistive force and decreased by the resistive force, the variance was unaffected.<small>原刊第 1880 页第三栏。助力场增大了定位高估偏差，阻力场减小了该偏差，而估计方差则完全不受外力场影响。</small></blockquote>
+<p>很多第一次读到这里的人会在心里咯噔一下：“慢着。如果电机偷偷顺着推了我一把，我的真手应该比我自己预计的滑得更远才对，那我猜的位置岂不是该落真手后面（低估），怎么反而更高估了？”</p>
+<p>这正是必须翻开原文第 1882 页尾注 9 逐字核对的地方。在这场实验里，提示语只要求受试者“慢速移动”，并没有用节拍器逼他在三种力场下保持一模一样的速度。实测下来，当逆向阻力拦着时，平均移动速度降到了 10.8 厘米／秒；零力场下是 12.8 厘米／秒；而顺向助力推着走时，平均速度升到了 16.6 厘米／秒。</p>
+<p>作者据此在模型里把作用在手臂上的净驱动力 u ＝ u<sub>内部</sub> ＋ u<sub>外部</sub> 按实测速度标定为三档：阻力场 1.3 牛、零力场 1.6 牛、助力场 1.9 牛，并且让内部前向模型吃进这股总驱动力（通过肌腱张力感受和指令共同感知总推力水平）。一旦前向模型按 B̂ ＝ 1.4 B 去放大总驱动力，每单位时间灌进系统的高估源头 (B̂ − B) u ＝ (0.4 ÷ m) u 就跟总力 u 成正比：1.9 牛顺风推得急，前向模型里的虚高里程表也转得更快，高估峰自然水涨船高；1.3 牛逆风走得缓，虚高累积就跟着缩水。</p>
+<figure class="lab" id="forceLab">
+<div class="opts">
+<label>外加力场造成的速度／总力跨度 Δu（牛）　<strong>0.30</strong><input aria-label="总驱动力跨度" type="range" min="0.00" max="0.60" step="0.05" value="0.30"></label>
+<label>内部前向力增益倍率 B̂÷B　<strong>1.40</strong><input aria-label="前向增益倍率" type="range" min="1.00" max="1.65" step="0.05" value="1.40"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 7　复现原刊图 2B–E 的三力场同台模拟（基准零力场总力 1.60 N，助力场 1.60＋Δu，阻力场 1.60−Δu；原刊标定 Δu＝0.30 N）。左图三条偏差曲线清晰劈开；右图三条方差曲线完全重合为一根线。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('forceLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+function simForce(uVal,gain){
+  const m=4.0,b=3.9,dt=0.01,a11=-b/m,q0=3.2e-4,q1=8.5e-4,r0=6.5e-5,r1=2.2e-3;
+  let ts=[],bs=[],vs=[];
+  for(let T=0.5;T<=2.501;T+=0.1){
+    let steps=Math.round(T/dt), sw=steps;
+    for(let s=steps;s>0;s--){
+      let v=0;
+      for(let k=0;k<steps;k++) v+=dt*(a11*v+(k<s?uVal:-uVal)/m);
+      if(v<=0){sw=s;break;}
+    }
+    let p00=0,p01=0,p11=0,e0=0,e1=0;
+    for(let k=0;k<steps;k++){
+      let u=(k<sw)?uVal:-uVal;
+      let k00=p00/r0,k01=p01/r1,k10=p01/r0,k11=p11/r1;
+      e0+=dt*(e1-k00*e0-k01*e1);
+      e1+=dt*(a11*e1-k10*e0-k11*e1+((gain-1)/m)*u);
+      let dp00=2*p01+q0-(p00*p00/r0+p01*p01/r1);
+      let dp01=p11+a11*p01-(p00*p01/r0+p01*p11/r1);
+      let dp11=2*a11*p11+q1-(p01*p01/r0+p11*p11/r1);
+      p00=Math.max(0,p00+dt*dp00); p01+=dt*dp01; p11=Math.max(0,p11+dt*dp11);
+    }
+    ts.push(T); bs.push(e0*100); vs.push(p00*10000);
+  }
+  return {ts,bs,vs};
+}
+function run(){
+  let [du,gain]=rs.map(r=>{r.previousElementSibling.textContent=(+r.value).toFixed(2);return +r.value});
+  let rRes=simForce(1.6-du,gain), rNul=simForce(1.6,gain), rAss=simForce(1.6+du,gain);
+  let bHi=Math.max(1.3,...rAss.bs)*1.15;
+  let X1=t=>48+(t-0.5)*102, Y1=b=>204-154*Math.max(0,Math.min(bHi,b))/bHi;
+  let X2=t=>336+(t-0.5)*102, Y2=v=>204-154*Math.max(0,Math.min(2.6,v))/2.6;
+  let line=(ts,arr,X,Y,col,dash)=>'<polyline points="'+ts.map((t,i)=>X(t).toFixed(1)+','+Y(arr[i]).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="3" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+  let diff1s = rAss.bs[5]-rNul.bs[5];
+  let tiles='<div class="tiles"><div>助力场 1s 偏差<br><b>'+rAss.bs[5].toFixed(2)+' cm</b></div><div>零力场 1s 偏差<br><b>'+rNul.bs[5].toFixed(2)+' cm</b></div><div>阻力场 1s 偏差<br><b>'+rRes.bs[5].toFixed(2)+' cm</b></div><div>三场方差最大差<br><b>0.00 cm²</b></div></div>';
+  let svg='<svg viewBox="0 0 576 246" role="img" aria-label="助力场、零力场与阻力场下的偏差分裂与方差重合"><rect width="576" height="246" rx="10" fill="#f3f5f8"/><rect x="10" y="12" width="272" height="222" rx="9" fill="#fff" stroke="#d4dce4"/><rect x="294" y="12" width="272" height="222" rx="9" fill="#fff" stroke="#d4dce4"/><text x="146" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2d435e">三力场偏差（橙虚助力 · 蓝实阻力）</text><text x="430" y="34" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2d435e">三力场方差（三条线丝毫不差）</text><line x1="44" y1="204" x2="262" y2="204" stroke="#96a6b5"/><line x1="332" y1="204" x2="550" y2="204" stroke="#96a6b5"/>'+line(rRes.ts,rRes.bs,X1,Y1,'#1d746b','')+line(rNul.ts,rNul.bs,X1,Y1,'#2d435e','6 4')+line(rAss.ts,rAss.bs,X1,Y1,'#b45521','3 3')+line(rRes.ts,rRes.vs,X2,Y2,'#1d746b','')+line(rNul.ts,rNul.vs,X2,Y2,'#b45521','5 4')+[0.5,1.0,1.5,2.0,2.5].map(t=>'<text x="'+X1(t)+'" y="224" font-size="12.5" text-anchor="middle" fill="#4f6070">'+t.toFixed(1)+'</text><text x="'+X2(t)+'" y="224" font-size="12.5" text-anchor="middle" fill="#4f6070">'+t.toFixed(1)+'</text>').join('')+'</svg>';
+  vis.innerHTML=tiles+svg;
+  out.textContent=gain===1?'当 B̂÷B＝1.00（前向模型无高估）时，无论外力多大，三条偏差线全部贴回零线。':'助力场（橙点线）在 1 秒处比零力场多高估 +'+diff1s.toFixed(2)+' cm，阻力场（青绿实线）少高估 '+diff1s.toFixed(2)+' cm；而由于线性卡尔曼协方差方程不含输入 u，右图三条方差曲线完全重叠。';
+}
+box.querySelector('button').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>再看图 7 右半边那根纹丝不动的方差线，这正是线性卡尔曼滤波最经典的一条结构性质（在卡尔曼滤波里已经见过）：协方差演化方程 dP/dt 里只有系统矩阵 A、过程噪声 Q 和测量噪声 R，压根儿没有输入力 u 的位置。只要 ±1 牛的温和外力没有大幅改写噪声本身的强弱，不管手被推得快一点还是慢一点，观测器账本上的不确定度 P(t) 都按同一张时间表增长并封顶。偏差分叉而方差重合，恰好同时验证了“前向模型参与驱动均值”与“卡尔曼增益独立管理不确定度”两件事。</p></section><section id="s7"><div class="index">第八节</div><h2>为什么你挠不痒自己？一份感觉预测误差的三份差事</h2>
+<p>把视线重新拉回图 5 右下角那个小小的减号节点：真实本体感觉 y(t)，减去前向模型预期的感觉输出 Ĉ x̂(t)，得到<strong>感觉误差（sensory error）</strong>。在 1995 年这篇论文里，它乘上 K(t) 被拿去修正手的位置估计；但如果你顺着原刊第 1880 页开篇列出的四项功能往下走一步，就会发现这个减号节点其实是整个感觉运动系统的枢纽站。</p>
+<p>最著名的日常证据，就是人很难把自己挠痒。三年后，沃尔珀特与 Blakemore、Frith（1998）专门造了一台“挠痒机器人”来验证图 5 里的这个减号：当你用自己的右手去拨动机械杆挠左手手心时，前向模型早就根据右手发出的传出副本，精准算出了左手掌皮肤将在哪一毫秒受到多大的触碰（即再传入信号 reafference）。真实触觉一传上来，当场被这个减号节点扣掉大半，大脑觉得平淡无奇。可一旦实验员在机械杆中间悄悄插进 100 到 200 毫秒的人工延迟，真实触觉来晚了，跟预期信号错开了拍子，减号节点算出一大截非零残差——受试者立刻觉得奇痒无比，就像被别人偷袭了一样。</p>
+<figure><div class="flow"><div><b>感觉预测误差</b><br>e<sub>y</sub> ＝ 真实感觉 y − 预期 Ĉx̂</div><b>→</b><div><b>差事一 · 在线状态纠偏</b><br>乘卡尔曼增益 K(t)<br>实时拉回手部位置估计</div><b>→</b><div><b>差事二 · 区分己动与外扰</b><br>残差近零则衰减自生感觉<br>残差突跳则报警外部接触</div><b>→</b><div><b>差事三 · 校准内部模型</b><br>残差持续偏向同一侧时<br>慢速更新内部参数 Â、B̂</div></div><figcaption>图 8　一次减法，三路分流。前向模型算出的预期感觉 Ĉx̂ 既是滤波器里的纠偏基准，也是身体区分“我自己干的”与“外界撞我的”的分界线。</figcaption></figure>
+<p>把这三份差事放到前几篇读过的生物感知论文旁边看，脉络一下就通了。在 Lettvin 等人的青蛙视网膜研究和 吉布森的生态知觉里，动物面对的核心难题之一都是：视野里一片图样在滑移，到底是我自己转了眼、迈了步，还是外头真有东西朝我扑过来？图 8 给出了最干净的工程实现——只要把你亲手发出的动作放进前向模型先算一遍预期感觉，凡是减得掉的都归自己，减不掉的残差才是外部世界递来的新消息。</p></section><section id="s8"><div class="index">第九节</div><h2>大脑坏了哪一块？论文留给神经科的两道预言</h2>
+<p>一个真正硬气的科学模型，不仅要能把已有的实验点连成漂亮的曲线，还得敢在没做的新实验面前把脖子伸出去——提前预言“如果把电路里某根线剪断，画面一定会变成什么样”。原刊第 1882 页最后一段，作者顺着图 5 的两条支路各剪了一刀，直接给临床神经科开出了两份可证伪的检验单。</p>
+<p><strong>第一刀，剪断下支路的本体感觉传入线 y(t)。</strong>临床上有一类罕见的大纤维感觉神经病变患者（sensory neuropathy），他们的运动神经完好无损，能照常发力挥动手臂，但来自肌梭和关节的本体感觉传入信号几乎彻底中断。放进卡尔曼观测器里，相当于测量噪声 R 趋于无穷大、增益 K(t) 恒等于零。模型当场预言：这类病人做暗室伸手测试时，1 秒钟的拐头山峰和 2 平方厘米的方差平台会双双消失，偏差和方差都会像脱缰野马一样随运动时间一路单调上升。</p>
+<p>第二刀，拿掉上支路的前向动力学模拟器。那么大脑里的前向模型最可能住在哪儿？伊藤正男（Ito，1984）与 Miall、Wolpert 等人（1993）早先都把目光投向了小脑（cerebellum）——那里密集接收来自大脑皮层运动区的传出副本，又汇聚了全身的本体感觉回传，天生就是做内部推演与误差比对的硬件架构。如果一位小脑损伤患者失去了前向模型的超前推演，只剩滞后或带滤波的本体感觉在工作，会发生什么？</p>
+<figure><div class="pic"><svg viewBox="0 0 620 252" role="img" aria-label="原刊临床预言对比：健康对照组偏差先过冲达峰再回落、方差封顶；感觉神经病变患者失去传入校正后偏差与方差单调上升；小脑损伤患者失去前向模型后不再过冲高估，反而表现为滞后欠估"><rect width="620" height="252" rx="12" fill="#f2f4f8"/><g transform="translate(14,14)"><rect width="288" height="224" rx="9" fill="#fff" stroke="#d4dce4"/><text x="144" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#2d435e">预言一 · 位置估计偏差 Bias(t)</text><line x1="42" y1="146" x2="266" y2="146" stroke="#8a9bab" stroke-width="1.5"/><text x="34" y="150" font-size="12" text-anchor="end" fill="#4f6070">0</text><path d="M48 140 Q108 58 134 72 T260 106" fill="none" stroke="#2d435e" stroke-width="3.2"/><path d="M48 136 Q128 84 260 36" fill="none" stroke="#b45521" stroke-width="3" stroke-dasharray="6 4"/><path d="M48 152 Q112 188 260 166" fill="none" stroke="#1d746b" stroke-width="3" stroke-dasharray="3 3"/><text x="206" y="48" font-size="12.5" fill="#b45521">感觉神经病变（单调爬升）</text><text x="202" y="96" font-size="12.5" fill="#2d435e">健康人（过冲后回落）</text><text x="188" y="198" font-size="12.5" fill="#1d746b">小脑损伤（由过冲变欠估）</text></g><g transform="translate(318,14)"><rect width="288" height="224" rx="9" fill="#fff" stroke="#d4dce4"/><text x="144" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#2d435e">预言二 · 位置估计方差 Var(t)</text><line x1="42" y1="190" x2="266" y2="190" stroke="#8a9bab" stroke-width="1.5"/><text x="34" y="194" font-size="12" text-anchor="end" fill="#4f6070">0</text><path d="M48 188 Q104 118 148 114 L260 112" fill="none" stroke="#2d435e" stroke-width="3.2"/><path d="M48 186 Q136 124 260 38" fill="none" stroke="#b45521" stroke-width="3" stroke-dasharray="6 4"/><text x="196" y="54" font-size="12.5" fill="#b45521">感觉神经病变（持续发散）</text><text x="190" y="134" font-size="12.5" fill="#2d435e">健康人（约 1s 后封顶）</text><text x="144" y="212" font-size="12" text-anchor="middle" fill="#566778">随暗中运动持续时间演化示意</text></g></svg></div><figcaption>图 9　原刊末段给出的双向病理预言（示意曲线）。注意左图最锋利的判别点：拿掉感觉传入是“过冲不回头”，拿掉前向模型则是“连过冲都消失，直接掉到零线以下变欠估”。</figcaption></figure>
+<p>看图 9 左边那条青绿色虚线，原文用了一个极精准的词：undershoot rather than overshoot（变成欠估，而非过冲高估）。没有了那台带 1.4 倍增益的前向模拟器在前面领跑，滞后的感觉信号总是报出几十毫秒前的旧位置，病人自然觉得手还没走那么远。同一套装置，不换一颗螺丝，就能把“传感器断线”和“内部模拟器停摆”分得清清楚楚。</p></section><section id="s9"><div class="index">第十节</div><h2>怎样做实验，把“感觉延迟”和“模型算错”彻底分开？</h2>
+<p>顺着刚才小脑病人的线索，我们正面迎战本篇一个常被混淆的问题：<strong>当你发现一个人或一台机器人在运动中报不准自己的手位时，怎样设计一个最小实验，把“感觉信号迟到了（感觉延迟 τ<sub>s</sub>）”和“内部前向模型算错了（模型预测误差 ΔB̂）”彻底拆开？</strong></p>
+<p>为什么这两件事平时容易混在一起？设想前向模型这一回不是高估，而是低估了推力效果（比如手里偷偷握了一块没建模的铅块，B̂ ＜ B），那么在手向右匀速移动的途中，内部模型算出来的手位会落在真手后面（负偏差）；与此同时，如果根本没有模型误差，纯粹是本体感觉传输慢了 τ<sub>s</sub> ＝ 120 毫秒，传感器报上来的也是 120 毫秒前的旧位置 x(t − τ<sub>s</sub>) ≈ x(t) − v τ<sub>s</sub>，同样落在真手后面（负偏差）。单看匀速运动中途的一张快照，两边都在“欠估”，谁也说服不了谁。</p>
+<p>要让这两个嫌疑人当场翻脸，只需要拧动两把正交的实验扳手：</p>
+<p>第一把扳手：急停之后立刻按秒表，看误差花多久消散。纯粹的感觉传输延迟 τ<sub>s</sub> 只跟此刻之前的 τ<sub>s</sub> 毫秒内手有没有动有关——一旦手臂在 t ＝ 1.0 秒彻底刹停，只要再干等 0.12 秒，最后那班迟到的神经脉冲就已经全部到站，纯延迟造成的定位误差必定在 τ<sub>s</sub> 瞬间归零。反观前向模型算错攒下的内部状态偏差呢？哪怕手已经停死、不再产生新偏差，旧偏差的消退也必须等卡尔曼滤波器凭带噪感觉一点点修正，消退时间常数由 1 ÷ K<sub>xx</sub> 决定（在原文参数下长达一秒以上）。这其实已经顺便解释了为什么 1995 年实验里“停稳后再滚轨迹球”还能抓到 0.9 厘米偏差：纯神经传导延迟早就在抓起轨迹球那几百毫秒里清零了。</p>
+<p>第二把扳手更狠：录下主动伸手的速度曲线，再让电机拖着完全放松的手臂走一遍一模一样的轨迹（主动 vs 同速被动牵引）。在被动牵引组里，受试者肌肉彻底放松，主动传出副本 u<sub>内部</sub> ＝ 0，前向模型里的力增益算得再歪也乘了个零；可手臂走过的物理轨迹 x(t) 和速度 v(t) 跟主动组丝毫不差，肌梭和传输神经经历的感觉延迟 τ<sub>s</sub> 百分之百照旧。拿主动组误差减去同速被动组误差，纯感觉延迟当场对消，剩下的全归前向模型。</p>
+<figure class="lab" id="sepLab">
+<div class="controls">
+<button type="button" data-m="active" class="on">实验 A · 主动发力伸手（1.0s 急停静候）</button>
+<button type="button" data-m="passive">实验 B · 电机同轨迹被动牵引（u_内部＝0）</button>
+<button type="button" data-m="reset" class="reset">还原</button>
+</div>
+<div class="opts">
+<label>感觉通道纯延迟 τ<sub>s</sub>（毫秒）　<strong>140</strong><input aria-label="感觉通道延迟" type="range" min="0" max="240" step="20" value="140"></label>
+<label>前向模型力增益误差 (B̂−B)÷B（%）　<strong>-35</strong><input aria-label="前向模型增益误差百分比" type="range" min="-45" max="45" step="5" value="-35"></label>
+</div>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 10　特意先把模型误差设为 −35%（与感觉延迟同为负欠估，最难肉眼分辨。）。手臂在 0–1.0 秒以约 18 cm/s 横移，1.0 秒处停稳静置至 2.0 秒。对比橙线（纯延迟分量）、青绿线（模型预测误差分量）与深蓝实线（观测总误差）在“1.0 秒停手后”与“切换被动牵引”时的判别差异。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('sepLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output'),btns=[...box.querySelectorAll('[data-m]')];let passive=false;
+function run(){
+  let [tauMs,errPct]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+  let tau=tauMs/1000, dGain=errPct/100, dt=0.01, N=200;
+  // Smooth bell/trapezoid active movement 0..1.0s reaching ~18cm, completely stopped for t in [1.0, 2.0]
+  let xTrue=[], vTrue=[];
+  for(let k=0;k<=N;k++){
+    let t=k*dt;
+    let v = t<1.0 ? 0.18*(1 - Math.cos(2*Math.PI*t)) : 0; // smooth 0 at t=0 and t=1.0, avg 18 cm/s
+    vTrue.push(v);
+    xTrue.push(k===0 ? 0 : xTrue[k-1]+v*dt);
+  }
+  // Component 1: pure uncompensated sensory delay error x(t - tau) - x(t)
+  let eDelay=[], eModel=[], eTot=[], kGain=2.2; // ~0.45s-0.8s post-stop relaxation rate
+  let em=0;
+  for(let k=0;k<=N;k++){
+    let idxLag=Math.max(0, k - Math.round(tau/dt));
+    let ed=(xTrue[idxLag]-xTrue[k])*100; // cm
+    let uAct = (!passive && k<100) ? vTrue[k]*9.0 : 0; // active command proportional to drive
+    em += dt*(-kGain*em + dGain*uAct*3.2);
+    eDelay.push(ed);
+    eModel.push(em);
+    eTot.push(ed*0.55 + em);
+  }
+  let X=k=>54+(k/N)*486, Y=v=>114-v*16.5;
+  let clampY=v=>Math.max(40,Math.min(206,Y(v)));
+  let poly=arr=>arr.map((v,k)=>X(k).toFixed(1)+','+clampY(v).toFixed(1)).join(' ');
+  let tStopX=X(100), tLagEndX=X(Math.min(N,100+Math.round(tau/dt)));
+  let tiles='<div class="tiles"><div>0.6s 运动中总偏差<br><b>'+eTot[60].toFixed(2)+' cm</b></div><div>1.05s 刚停手偏差<br><b>'+eTot[105].toFixed(2)+' cm</b></div><div>1.35s 延迟已到站<br><b>'+eTot[135].toFixed(2)+' cm</b></div><div>当前主动指令副本<br><b>'+(passive?'0（已切断）':'开启')+'</b></div></div>';
+  let svg='<svg viewBox="0 0 576 244" role="img" aria-label="急停消散测试与主动被动切换分离感觉延迟与模型预测误差"><rect width="576" height="244" rx="10" fill="#f3f5f8"/><rect x="14" y="12" width="548" height="220" rx="9" fill="#fff" stroke="#d4dce4"/><rect x="'+tStopX+'" y="36" width="'+(540-tStopX)+'" height="172" fill="#f6f8fa"/><line x1="50" y1="114" x2="542" y2="114" stroke="#8a9bab" stroke-width="1.5"/><line x1="'+tStopX+'" y1="36" x2="'+tStopX+'" y2="208" stroke="#2d435e" stroke-dasharray="5 4"/><line x1="'+tLagEndX+'" y1="36" x2="'+tLagEndX+'" y2="208" stroke="#b45521" stroke-dasharray="3 3"/><polyline points="'+poly(eDelay)+'" fill="none" stroke="#b45521" stroke-width="2.4" stroke-dasharray="5 3"/><polyline points="'+poly(eModel)+'" fill="none" stroke="#1d746b" stroke-width="2.6" stroke-dasharray="3 2"/><polyline points="'+poly(eTot)+'" fill="none" stroke="#2d435e" stroke-width="3.6"/><text x="175" y="30" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#2d435e">0–1.0s 横移运动期</text><text x="415" y="30" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#2d435e">1.0–2.0s 停稳静候期</text><text x="332" y="56" font-size="12" fill="#b45521">橙虚：纯延迟（停后 '+tauMs+'ms 归零）</text><text x="332" y="74" font-size="12" fill="#1d746b">绿点：模型误差（仅主动有，慢消退）</text><text x="332" y="92" font-size="12" font-weight="bold" fill="#2d435e">深蓝：观测总定位偏差（厘米）</text>'+[0,0.5,1.0,1.5,2.0].map(t=>'<text x="'+X(t*100)+'" y="224" font-size="12" text-anchor="middle" fill="#4f6070">'+t.toFixed(1)+'s</text>').join('')+'</svg>';
+  vis.innerHTML=tiles+svg;
+  out.textContent=passive?'被动牵引模式（u_内部＝0）：青绿色的前向模型误差整条归零。如果此时仍测到 0.6s 处的负偏差并在停手 '+tauMs+' ms 后迅速消失，罪魁祸首 100% 是感觉延迟。':'主动伸手模式：在 0.6s 运动途中，延迟（橙）与模型低估（绿）叠成同一方向的负偏差；但 1.0s 停手后，橙线在 1.'+String(Math.round(tauMs/10)).padStart(2,'0')+'s 准时归零，而 1.35s 仍残留的 '+eTot[135].toFixed(2)+' cm 全是内部模型算错留下的尾巴。';
+}
+btns.forEach(b=>b.onclick=()=>{
+  let m=b.dataset.m;
+  if(m==='reset'){passive=false;rs.forEach(r=>r.value=r.defaultValue);}
+  else{passive=(m==='passive');}
+  btns.forEach(x=>{if(x.dataset.m!=='reset')x.classList.toggle('on',(x.dataset.m==='passive')===passive)});
+  run();
+});
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>除了“停手看尾巴”和“主动比被动”，工程和行为实验里还有第三招：单次突袭负载（catch trial）加多轮适应。在完全不改动任何传感器线路和传导延迟的前提下，冷不丁在某一轮把操纵杆的虚拟质量翻倍。神经延迟一微秒也没变，第一轮前半秒骤然跳出来的偏差纯粹来自旧模型 B̂<sub>旧</sub> 与新负载 B<sub>新</sub> 的失配；随着受试者练上三十轮把新质量学会，这部分偏差逐渐消退，而属于硬件线路的感觉延迟则始终留在原地。</p></section><section id="s10"><div class="index">第十一节</div><h2>翻开尾注挑挑刺：恒力近似、信号相关噪声与替代假说</h2>
+<p>按照精读习惯，越是经典的短文，我们越要把“原文铁证”“建模简化”和“替代解释”摆到台面上逐条对质。翻回第 1882 页那段密密麻麻的小字尾注 9，作者其实非常坦诚地交了底。</p>
+<p>首先，<strong>原文模拟用了极度简化的恒力方波</strong>：整个横移过程只用一个与平均速度成正比的恒定净推力 u（1.3、1.6、1.9 牛），快停下时再把力反向刹停。真实人类伸手的速度曲线是两头慢、中间快的钟形曲线，肌肉肌电也是加速—制动交替的三相脉冲。作者特意指出，只要前向模型高估了推力增益、且不确定度从零涨向感觉噪声天花板，山峰和平台的定性形状对具体参数并不娇气。</p>
+<p>其次，为什么方差在三种力场下真的一点不变？在 1995 年的线性卡尔曼模型里，过程噪声协方差 Q 被写成了固定常数，跟肌肉使多大劲无关。仅仅三年后，Harris 与 Wolpert（1998，《Nature》）以及 Todorov 与 Jordan（2002，最优反馈控制）就修正了这一条：生物运动噪声其实是信号相关的（signal-dependent noise）——肌肉发力越大，涨落标准差也跟着水涨船高。那为什么 1995 年没测出方差差异？因为在每秒十几厘米的慢速动作里，±1 牛的温和扰动只让总力在 1.3 到 1.9 牛之间微调，相比原本就占大头的本体感觉背景噪声，这点过程噪声增幅还没来得及在统计检验里露头。要是把阻力加大到 ±12 牛，方差就未必还能稳坐钓鱼台了。</p>
+<figure><div class="wrap"><table><tr><td>审视维度</td><td>具体内容</td><td>如何用实验进一步甄别</td></tr><tr><td>最强支撑证据</td><td>偏差在 1s 达峰后回落 ＋ 方差在 1s 后封顶 ＋ 外力分裂偏差却不改方差，三组特征由同一观测器同时复现</td><td>单独挑任何一条都好凑，三条时间曲线联合约束排除了纯感觉直读与纯开环积分</td></tr><tr><td>尾注 9 的关键简化</td><td>令前向模型直接读取总力 u＝u<sub>内</sub>＋u<sub>外</sub>，且设过程噪声 Q 与发力大小无关</td><td>改做快速瞬态脉冲力突袭（来不及感知外力），或施加 ±10 N 大力场检验信号相关噪声</td></tr><tr><td>竞争性替代假说</td><td>不设前向模型，改设肌梭初级传入（Ia 纤维）对运动速度过度敏感，停手后发放率慢速弛豫造成虚假高估</td><td>用第十章“同轨迹电机被动牵引”或肌腱高频振动干扰肌梭：纯肌梭机制在被动牵引下照样高估，传出副本机制则消失</td></tr></table></div><figcaption>图 11　按精读四问梳理原文边界：分清哪部分已被 2400 次实验钉死，哪部分留给了后续十年的运动控制研究。</figcaption></figure>
+<details><summary>尾注 8 提到“移动距离与运动时长存在相关性（r²＝0.35）”，会不会走得久只是因为走得远，才让偏差变了样？</summary><p>作者专门做过这项排查。他们在广义可加模型（GAM）里把“实际移动距离”作为额外自变量强行加进去做联合拟合，结果发现距离项对偏差和方差的随时间演化曲线影响微乎其微——那座 1 秒钟山峰确实是时间上的信息融合交班，而不是尺子刻度拉长造成的错觉。</p></details></section><section id="s11"><div class="index">第十二节</div><h2>从暗室大拇指到具身机器人：看不见手的那两秒</h2>
+<p>合上这篇 1995 年的三页论文，抬头看看三十年后今天的具身智能实验室，你会发现每台灵巧操作机器人每天都在重演那场暗室伸手实验。</p>
+<p>当机械臂伸进杂乱的橱柜深处去掏一只调味瓶，或者灵巧手握着马克杯转到杯身背面时，腕部和头部的摄像头视线被遮挡了整整两秒钟——<strong>灯光熄灭了。</strong>在遮挡发生前的最后一帧，视觉定位刚刚把夹爪位置的不确定度 P(0) 压到极低；进入遮挡后的头半秒里，关节编码器受传动柔性和接触打滑干扰，触觉读数又充满高频毛刺，此时依靠动作指令推演的学习型世界模型／前向动力学模型（如 V-JEPA 2、World Models 与 DreamZero）正是撑住高精度盲操的主心骨；而一旦盲探时间拉长，内部模拟器的累积漂移涨上来，系统就必须像卡尔曼增益 K(t) 那样及时把信任权重切向触觉与力矩回传，否则就会把预测幻觉当成真实坐标一路错下去。</p>
+<figure><div class="wrap"><table><tr><td>代表工作</td><td>年代与核心角色</td><td>怎么回答“看不见的状态该怎样表示与更新”</td></tr><tr><td>卡尔曼滤波</td><td>1960 · 工程状态估计基石</td><td>用预测协方差 P(t) 与测量噪声 R 的比值动态分配新观测的话语权</td></tr><tr><td>感觉运动内部模型</td><td>1995 · 生物前向模型实证</td><td>借暗室伸手的偏差山峰与方差平台，证明人脑用传出副本＋卡尔曼校正融合状态</td></tr><tr><td>最优反馈控制</td><td>2002 · 估计与控制闭环合一</td><td>把卡尔曼状态估计与最小干预控制接成闭环，并纳入信号相关运动噪声</td></tr><tr><td>031 · V-JEPA 2 与 DreamZero</td><td>2025–2026 · 高维潜在世界模型</td><td>从视频与动作轨迹自监督学习高维潜在前向模型，在表征空间预测干预后果</td></tr></table></div><figcaption>图 12　从低维状态估计到高维世界模型的脉络：从低维物理状态观测器到大脑神经回路，再到今天的高维视觉—动作世界模型。</figcaption></figure>
+<p>最后，不妨用这篇论文的眼光去答一下一道很值得琢磨的设计题：桌上有两只外形一模一样、一轻一重的不透明杯子，单靠看图永远分不出谁重谁轻，该给机器人设计一个什么动作来区分它们？</p>
+<p>现在答案就在图 5 的那个减号节点上。让夹爪抓住杯柄，发出一道完全相同的、按“轻杯子质量”标定好的温和上提力指令 u(t)。在最初的一百多毫秒里，前向模型按轻杯子增益 B̂ 算出杯子“理应已经升起 3 厘米”；与此同时，手腕力觉与编码器传回真实感觉 y(t)。如果抓到的是轻杯，感觉预测误差 y − Ĉx̂ 贴近零噪声带；如果抓到的是装满水的那只重杯，减号节点会立刻爆出一串持续向下的强负残差——看不见的重量，就这样被一次主动发力与前向预测之间的“落差”照得一清二楚。下次当你评估任何号称拥有“物理世界模型”的具身智能体时，别只看它顺风顺水抓对了几次，去关掉它的主相机一秒半，再偷偷给物体加一牛顿外力，看看它的内部位置估计会不会交出一条诚实的误差曲线。</p></section>
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1126/science.7569931" target="_blank" rel="noopener">An Internal Model for Sensorimotor Integration</a>　Daniel M. Wolpert · Zoubin Ghahramani · Michael I. Jordan · Science, Vol. 269, No. 5232, pp. 1880–1882 · 29 September 1995（作者剑桥公开存档：<a href="http://mlg.eng.cam.ac.uk/zoubin/papers/WolGhaJor95.pdf" target="_blank" rel="noopener">WolGhaJor95.pdf</a>）</p><p>按原刊页码对照：第 1880 页梳理前向模型与逆模型的概念区分及前向模型的四项计算功能，提出三种状态估计竞争机制与暗室实验总体结果；第 1881 页图 1 展示八名受试者原始散点及广义可加模型（GAM）提取的偏差、方差与外力场差分曲线，图 2 展示连续卡尔曼滤波器框图与仿真复现；第 1882 页给出感觉神经病变与小脑损伤两项临床预言，尾注 8 详述平面力矩操纵杆、虚拟投影与轨迹球实验协议，尾注 9 给出完整的二阶阻尼质点方程与噪声协方差参数。</p><p>第八章挠痒延迟延伸实验参阅 Blakemore, Wolpert &amp; Frith（1998, <em>Nature Neuroscience</em>）；第十一章关于信号相关运动噪声的后续修正参阅 Harris &amp; Wolpert（1998, <em>Nature</em>）及Todorov &amp; Jordan（2002）。</p><p>文中前三处可调算例按原刊尾注 9 的二阶阻尼质量块参数（m＝4 kg，β＝3.9 N·s/m）推演偏差与方差的变化；第四处为对照感觉延迟与模型偏差而设的简化算例。中文讲解与图形均为重绘。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

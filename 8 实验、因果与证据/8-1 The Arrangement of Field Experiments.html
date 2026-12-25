@@ -1,0 +1,581 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8-1 · 土地肥瘦不均，怎样证明多收的一成麦子真是化肥的功劳？ · The Arrangement of Field Experiments</title><style>
+:root{--c:#45484f;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round">
+    <rect x="64" y="42" width="184" height="184" rx="8" stroke="#ffe4af" stroke-width="2.2"/>
+    <line x1="110" y1="42" x2="110" y2="226"/><line x1="156" y1="42" x2="156" y2="226"/><line x1="202" y1="42" x2="202" y2="226"/>
+    <line x1="64" y1="88" x2="248" y2="88"/><line x1="64" y1="134" x2="248" y2="134"/><line x1="64" y1="180" x2="248" y2="180"/>
+    <g font-family="Georgia,serif" font-size="16" font-weight="700" text-anchor="middle" stroke="none">
+      <text x="87" y="71" fill="#ffe4af">B</text><text x="133" y="71" fill="#f3efe4">D</text><text x="179" y="71" fill="#f3efe4">A</text><text x="225" y="71" fill="#f3efe4">C</text>
+      <text x="87" y="117" fill="#f3efe4">C</text><text x="133" y="117" fill="#ffe4af">A</text><text x="179" y="117" fill="#f3efe4">D</text><text x="225" y="117" fill="#f3efe4">B</text>
+      <text x="87" y="163" fill="#f3efe4">A</text><text x="133" y="163" fill="#f3efe4">C</text><text x="179" y="163" fill="#ffe4af">B</text><text x="225" y="163" fill="#f3efe4">D</text>
+      <text x="87" y="209" fill="#f3efe4">D</text><text x="133" y="209" fill="#f3efe4">B</text><text x="179" y="209" fill="#f3efe4">C</text><text x="225" y="209" fill="#ffe4af">A</text>
+    </g>
+    <path d="M268 52 L268 216" stroke="#ffe4af" stroke-dasharray="4 4"/>
+    <polygon points="268,222 263,212 273,212" fill="#ffe4af" stroke="none"/>
+  </g>
+</svg>
+<span class="kicker">8-1　实验、因果与证据</span>
+<h1>土地肥瘦不均，<br>怎样证明多收的一成麦子真是化肥的功劳？</h1>
+<p>把麦田一劈两半，东半边撒新化肥，西半边不撒，秋收时东边多打了百分之十的粮食——农夫不敢信，统计学家更不敢信，因为就算两边撒一模一样的种子，东边原本的暗沟水肥也可能让它白捡一成收成。一九二六年，罗纳德·费希尔在短短十一页农学通讯里立下了现代实验设计的三条铁律，今天每一篇机器人真机评测与临床双盲试验，依然活在他画出的方格里。</p>
+<small><a href="https://digital.library.adelaide.edu.au/items/218bf1e2-9ed8-418e-a2b8-f8c41aadda46" target="_blank" rel="noopener">The Arrangement of Field Experiments ↗</a><br>Ronald A. Fisher · Journal of the Ministry of Agriculture of Great Britain 33, 503–513 · September 1926</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>多收一成麦子，为什么谁也不敢信</a>
+<a href="#s1"><span>二</span>二十分之一的赌注：实验得自备量尺</a>
+<a href="#s2"><span>三</span>整齐划一的棋盘，为什么反而是陷阱</a>
+<a href="#s3"><span>四</span>把抽签请进泥巴地：随机区组的妙算</a>
+<a href="#s4"><span>五</span>方差分析账本：把地形噪声单独剥出去</a>
+<a href="#s5"><span>六</span>横竖都在飘怎么办：拉丁方的双向正交</a>
+<a href="#s6"><span>七</span>电量在掉、手在变熟：真机评测怎么排班</a>
+<a href="#s7"><span>八</span>推翻“一次只改一个变量”的旧教条</a>
+<a href="#s8"><span>九</span>四种实验布局的得失与适用边界</a>
+<a href="#s9"><span>十</span>不靠正态分布神话：随机化自带的底气</a>
+<a href="#s10"><span>十一</span>第八卷开篇路标：从农田方格到因果科学</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>多收一成麦子，为什么谁也不敢信</h2>
+<p>一九一九年，二十九岁的剑桥数学毕业生罗纳德·费希尔（Ronald A. Fisher）放弃了伦敦金融城的精算师职位，拎着箱子住进了英国赫特福德郡乡下的洛桑农业实验站（Rothamsted Experimental Station）。那座实验站从一八四三年起就开始往麦田和芜菁地里撒不同配方的化肥，柜子里堆满了七十多年的收成账本。按当时农学家最朴素的想法，测一种新钾肥管不管用再简单不过了：挑一块看起来平平整整的两英亩麦田，中间拉一根绳子，左边一英亩撒钾肥，右边一英亩当对照，秋后过秤比一下斤两不就水落石出了吗？</p>
+<p>费希尔翻开前人留下的“空白匀地试验”（Uniformity Trials）档案一看，立刻明白了为什么农学家吵了几十年也定不下哪种化肥更好。早在费希尔到任前八年，实验站的两位农艺师默瑟（Mercer）和霍尔（Hall）干过一件极其耐心又极其残酷的事：他们挑了一块肉眼看上去再均匀不过的一英亩小麦田，整块地施完全相同的底肥、播完全相同的麦种、在同一天收割，只是收割时用木桩把它切成五百小格逐格单独过秤。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 218" role="img" aria-label="洛桑实验站空白匀地试验示意：外观平坦的同一块麦田内部隐藏着显著的天然肥力梯度与条带">
+  <rect x="20" y="18" width="286" height="182" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="163" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#45484f">传统两分法（左施新肥 A，右留空白 B）</text>
+  <rect x="44" y="58" width="114" height="106" rx="4" fill="#d9cbb0" stroke="#45484f" stroke-width="1.6"/>
+  <rect x="168" y="58" width="114" height="106" rx="4" fill="#ece5d5" stroke="#45484f" stroke-width="1.6"/>
+  <text x="101" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#22303a">新肥区 A</text>
+  <text x="101" y="128" text-anchor="middle" font-size="12.5" fill="#b45521">实收 110 蒲式耳</text>
+  <text x="225" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#22303a">空白区 B</text>
+  <text x="225" y="128" text-anchor="middle" font-size="12.5" fill="#5a6268">实收 100 蒲式耳</text>
+  <text x="163" y="186" text-anchor="middle" font-size="11.5" fill="#5a6268">多出的 10% 究竟归功于化肥，还是西高东低的水脉？</text>
+
+  <rect x="334" y="18" width="296" height="182" rx="9" fill="#f2f3f4" stroke="#45484f" stroke-width="1.4"/>
+  <text x="482" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#45484f">默瑟—霍尔空白匀地测绘揭开的地下真相</text>
+  <g stroke="#fff" stroke-width="1">
+    <rect x="360" y="58" width="48" height="34" fill="#8b6b3e"/><rect x="408" y="58" width="48" height="34" fill="#a28050"/><rect x="456" y="58" width="48" height="34" fill="#bda071"/><rect x="504" y="58" width="48" height="34" fill="#d3bd96"/><rect x="552" y="58" width="48" height="34" fill="#e5d7bc"/>
+    <rect x="360" y="92" width="48" height="34" fill="#7d5f35"/><rect x="408" y="92" width="48" height="34" fill="#987646"/><rect x="456" y="92" width="48" height="34" fill="#b49667"/><rect x="504" y="92" width="48" height="34" fill="#cbb38a"/><rect x="552" y="92" width="48" height="34" fill="#dfd0b3"/>
+    <rect x="360" y="126" width="48" height="34" fill="#957446"/><rect x="408" y="126" width="48" height="34" fill="#ad8c5c"/><rect x="456" y="126" width="48" height="34" fill="#c5aa7c"/><rect x="504" y="126" width="48" height="34" fill="#dac6a1"/><rect x="552" y="126" width="48" height="34" fill="#ebe0c8"/>
+  </g>
+  <line x1="480" y1="53" x2="480" y2="166" stroke="#b45521" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <text x="482" y="186" text-anchor="middle" font-size="11.5" fill="#45484f">不施任何差异处理，左右两半天然收成即可相差 10% 以上</text>
+</svg></div><figcaption>图 1　两块相邻田地的混淆死结。地下黏土层厚薄、暗水走向与往年耕作痕迹构成的底色差异，足以淹没甚至伪造常规农艺改良的真实幅度。</figcaption></figure>
+<p>过秤结果给所有人浇了一盆冷水：哪怕种子和肥料分毫不差，仅仅因为地下三尺处有一道看不见的黏土潜流、前一年羊群在西头多歇了两晚、或者中世纪犁地留下的老排水垄沟还在悄悄聚水，紧挨着的两大片地块天然收成随随便便就能差出百分之十甚至百分之十五。这就意味着，在图 1 左边那种“一块地施 A、一块地施 B”的单一对比里，<strong>处理效应（化肥管不管用）与位置底色（东边原本肥不肥）牢牢纠缠在了同一个差值里</strong>。你既没法证明多收的一成是化肥立的功，甚至在化肥其实毫无作用时，单靠挑地运气也有一半把握撞见“增产佳绩”。</p>
+<p>把“麦田”换成今天具身智能实验室里的“真机评测桌面”，你会发现我们面对的是同一块泥巴地：上午阳光斜射进窗户改变相机白平衡、机械臂连续抓握半小时后电机绕组发热导致摩擦扭矩漂移、软夹爪硅胶垫越抓越粘灰、遥操作员越练手越顺——在底色无时无刻不在漂移的真实世界里，怎样布置实验，才能让审稿人和你自己心服口服地相信“成功率高出八个百分点真是新算法的功劳”？一九二六年九月，费希尔在英国农业部月刊上用一篇不写一个偏导数符号、人人都能读懂的十一页短文《田间实验的布置》，把这道难题一劳永逸地解开了。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>二十分之一的赌注：实验得自备量尺</h2>
+<p>文章一开篇（第 503–505 页），费希尔没有急着画田埂，而是先立下了一节小标题：“什么时候才算结果显著？”（When is a Result Significant?）。正是这短短两页纸，把今天全世界科研论文里无处不在的“百分之五显著性水平”（p ＝ 0.05）第一次用家常话讲成了常识。</p>
+<p>费希尔说，既然大自然的地力起伏永远不可能抹成绝对的零，任何实验家都不可能靠一季庄稼给出百分之百的演绎证明；科学实验能做的，是把“纯属碰巧撞上肥地”的冤枉概率压到足够低。压到多低才算够用？他说，不妨定在二十分之一（即百分之五）——就像你连续抛五次硬币全都正面朝上的概率是三十二分之一，一旦某种差异在“假设化肥完全无效、纯粹靠地块自然起伏碰运气”的前提下出现的机会还不到二十分之一，谨慎的研究者就有理由觉得“这里头多半真有东西”；如果还不放心，那就把门槛收紧到一百分之一。</p>
+<blockquote>An experiment, therefore, must be so arranged as to supply a valid estimate of the error to which its results are liable.<small>顺着原刊第 505–506 页核心论旨归纳。一场合格的实验，必须在给出处理均值高低的同时，从自身内部生出一把合法、无偏的尺子，亲自量出这组结果可能承受多大的随机误差。</small></blockquote>
+<p>要算出“碰巧发生的机会是不是小于二十分之一”，前提是你手里得先知道：在这片具体的土地、这一年的雨水底下，两块同样处理的田块之间天然误差的标准差 σ 到底有多大？你不能拿十年前剑桥郡另一块沙土地的误差表来顶数，更不能拍脑袋猜一个 σ。<strong>唯一可靠的办法，是让正在做的这场实验自己测量自己的误差。</strong></p>
+<p>这就引出了实验设计的第一根支柱——重复（Replication）。如果每种化肥只种唯一一块地，A 收了 110、B 收了 100，组内连第二个数字都没有，自由度是零，神仙也算不出天然起伏有多大。只有把 A 拆成四小块、把 B 也拆成四小块种进田里，重复才同时干成了两件大事：第一件是靠取平均把均值本身的标准误按 √n 的比例压小；第二件更根本——四块同施 A 肥的小田彼此之间的收成参差，以及四块同施 B 肥的小田彼此之间的收成参差，第一次替我们把脚下这片土地的“天然噪声底色”如实量了出来。</p>
+<p>费希尔在原刊第 504–505 页（“精度的度量”）紧接着替农业部官员算了一笔极有分量的经济账。因为平均值标准误的缩减跟重复次数 n 的平方根成反比，反过来讲，一份实验的“信息价值”或“等效精度”就是跟单次误差标准差 σ 的平方成反比（即与方差成反比）。这意味着什么呢？假设甲实验员粗枝大叶地布置田块，单次对比的标准误高达百分之十；乙实验员靠精巧的局部区组布局把单次对比的标准误压到了百分之二——表面上看精度只是提高了五倍，可甲要想单靠“多种几块地、多耗几年光阴”硬堆出跟乙完全相等的判断把握，他必须把那套粗糙实验整整重复五的平方、也就是二十五遍。省下二十四季庄稼和二十四倍土地经费，靠的不是多买化肥，纯粹是动脑筋把试验田的方格排对位置。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>整齐划一的棋盘，为什么反而是陷阱</h2>
+<p>听懂了“必须重复好几块”，二十世纪初的农学家马上拍胸脯说：“这还不简单，为了公平起见，我们别让四块 A 挤在一头，干脆按 A—B—A—B—A—B 的次序整整齐齐交替排成一排，或者像国际象棋马走日那样排成绝对均匀的棋盘格，岂不是既重复了次数、又把肥瘦均匀摊平了吗？”
+
+原刊第 506–509 页最精彩的一场交锋就发生在这里。当时几乎所有老农艺师都迷信“人为均匀排布”（Systematic Arrangement），觉得要是抽签决定谁种哪儿，万一四块 A 碰巧有两块挨在一起，看起来多不匀称。费希尔却像一位冷峻的外科医生，一刀剖开了“人为匀称”底下藏着的统计悖论。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 228" role="img" aria-label="系统交替排布与对称排布在单调肥力坡度和周期垄沟下的两种统计失真">
+  <rect x="20" y="18" width="292" height="192" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45521">陷阱一：固定交替（A B A B A B）</text>
+  <line x1="42" y1="72" x2="286" y2="112" stroke="#8b6b3e" stroke-width="2.2"/>
+  <text x="166" y="68" text-anchor="middle" font-size="11" fill="#7a5f38">西高东低的天然肥力斜坡 →</text>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="42" y="122" width="38" height="32" rx="4" fill="#d9e0d7" stroke="#45484f"/><text x="61" y="143" fill="#22303a">A</text>
+    <rect x="83" y="122" width="38" height="32" rx="4" fill="#f4e6d4" stroke="#b45521"/><text x="102" y="143" fill="#b45521">B</text>
+    <rect x="124" y="122" width="38" height="32" rx="4" fill="#d9e0d7" stroke="#45484f"/><text x="143" y="143" fill="#22303a">A</text>
+    <rect x="165" y="122" width="38" height="32" rx="4" fill="#f4e6d4" stroke="#b45521"/><text x="184" y="143" fill="#b45521">B</text>
+    <rect x="206" y="122" width="38" height="32" rx="4" fill="#d9e0d7" stroke="#45484f"/><text x="225" y="143" fill="#22303a">A</text>
+    <rect x="247" y="122" width="38" height="32" rx="4" fill="#f4e6d4" stroke="#b45521"/><text x="266" y="143" fill="#b45521">B</text>
+  </g>
+  <text x="166" y="176" text-anchor="middle" font-size="11.5" fill="#22303a">每一对里 A 永远偏西半格，系统吃进固定偏倚；</text>
+  <text x="166" y="194" text-anchor="middle" font-size="11.5" fill="#b45521">若撞上等间距老排水垄沟，更会把地形波全算成肥效</text>
+
+  <rect x="338" y="18" width="292" height="192" rx="9" fill="#f2f3f4" stroke="#45484f" stroke-width="1.4"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#45484f">陷阱二：人为镜像对称（A B B A）</text>
+  <line x1="366" y1="72" x2="602" y2="112" stroke="#8b6b3e" stroke-width="2.2"/>
+  <text x="484" y="68" text-anchor="middle" font-size="11" fill="#7a5f38">真实均值虽对消了线性斜坡，但误差尺子坏了</text>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="372" y="122" width="52" height="32" rx="4" fill="#d9e0d7" stroke="#45484f"/><text x="398" y="143" fill="#22303a">A₁(肥)</text>
+    <rect x="428" y="122" width="52" height="32" rx="4" fill="#f4e6d4" stroke="#b45521"/><text x="454" y="143" fill="#b45521">B₁(中)</text>
+    <rect x="484" y="122" width="52" height="32" rx="4" fill="#f4e6d4" stroke="#b45521"/><text x="510" y="143" fill="#b45521">B₂(中)</text>
+    <rect x="540" y="122" width="52" height="32" rx="4" fill="#d9e0d7" stroke="#45484f"/><text x="566" y="143" fill="#22303a">A₂(瘦)</text>
+  </g>
+  <text x="484" y="176" text-anchor="middle" font-size="11.5" fill="#22303a">A₁ 与 A₂ 分跨最肥最瘦两端，组内方差被人为撑大；</text>
+  <text x="484" y="194" text-anchor="middle" font-size="11.5" fill="#45484f">用这把虚胖的误差尺去检验，真肥效也被冤枉判成不显著</text>
+</svg></div><figcaption>图 2　人为系统排布的两难死结。无论固定交替还是镜像对称，只要排除了随机抽签，实验内部算出的估计误差就与均值真实的抽样误差脱了钩。</figcaption></figure>
+<p>我们跟着图 2 心算两笔小账，就能看穿这个悖论有多深刻。先看左边那排“A—B—A—B—A—B”：假如地势从西往东肥力一路递减（比如依次值 12、11、10、9、8、7），哪怕 A 和 B 两种化肥半点差别也没有，三块 A 拿到的平均地力是 (12＋10＋8)/3 ＝ 10，三块 B 拿到的平均地力却是 (11＋9＋7)/3 ＝ 9——A 平白无故永远比 B 高出一截；更糟的是，英国乡下到处是往年犁地留下的周期性排水垄沟，一旦垄沟波长碰巧接近两块小田的宽度，所有 A 都骑在肥沃的垄背上，所有 B 都掉在贫瘠的沟底里，算出来的组内方差小得要命，统计检验会以百分之九十九点九的虚假自信宣布“A 肥创造了奇迹”。</p>
+<p>有人说：“那我改成图 2 右边那种 A—B—B—A 镜像夹心排法总行了吧？你看 A 拿了 12 和 7（均值 9.5），B 拿了 10.3 和 8.7（均值也是 9.5），线性斜坡被抵消得干干净净。”费希尔毫不留情地指出：没错，你把真实均值的误差压小了，<strong>但你同时把量误差的那把尺子弄坏了。</strong>因为为了让均值对称，你故意把两块 A 扔到了相隔最远的一东一西两极（12 和 7 差了整整 5 分），当你拿组内平方和去估算标准误时，公式以为随机误差大得不得了，结果真有价值的农艺改良反而被这把虚胖的尺子压在显著性门槛底下出不了头。费希尔在文中留下了那句著名的论断：人为系统排布要是在减少真实误差上成功了，它在估算误差上就必然失败——两者不可能在确定性棋盘里同时算准。</p>
+<p>公道地讲，这场笔仗在当年可不是一边倒的独角戏，连发明 t 检验的健力士酒厂酿酒师戈塞特（笔名“学生” Student）起初都站出来替 A—B—B—A 半钻条带辩护过。戈塞特站在大麦育种商的角度想：既然夹心对称排法在绝大多数单调坡地上确实能让真实均值差更准，牺牲一点误差棒的理论纯粹性有什么打紧？费希尔没有退让半步，他看的是整个科学共同体验证证据的底线：假如允许实验员凭个人肉眼判断“我觉得这块地是线性斜坡，所以我用夹心阵并自己手工折算一个误差折扣”，那么同一份收成报表落到乐观者和怀疑者手里，就会算出两个截然相反的显著性结论；更何况自然界的地下暗沟、虫害斑块与机器人的传感器漂移从来不签“保证线性单调”的契约。唯有把人为排阵的聪明劲儿严格关进“如何划分紧凑区组”这一步，而在区组内部无条件交出控制权、听凭物理随机抽签发落，算出来的那把误差尺子才具备谁也赖不掉的客观公信力。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>把抽签请进泥巴地：随机区组的妙算</h2>
+<p>怎样既吃掉“相邻地块底色接近”的精度红利，又不弄坏测量误差的那把统计尺子？费希尔端出了实验设计史上最优雅的合体方案：<strong>局部控制（分区组，Local Control / Blocking）＋ 区组内物理随机化（Randomisation）</strong>。</p>
+<p>假设我们要比试 A、B、C、D 四种施肥方案，手里有一块总共切成十六小格的坡地。假如不分青红皂白把十六张签混在一个帽子里全田乱抽（完全随机化设计），运气背的时候四块 A 可能全抽到了西头肥地，四块 D 全抽到了东头瘦地——虽然长期期望无偏，但单次实验的误差噪声还是太大了。费希尔的做法分两步走：第一步先搞“局部控制”，顺着地形把十六小格划成四个紧凑的“区组”（Block I 到 Block IV），每个区组里只包四块紧挨着的小田，这样同一个区组内部的地力就非常接近；第二步在每个区组内部真正拿骰子或纸牌独立抽签，决定这四小格里谁种 A、谁种 B、谁种 C、谁种 D。</p>
+
+<figure class="lab" id="lab-field">
+<div class="controls" id="fd-layout">
+  <button type="button" data-l="sys">系统固定条带（顺坡按行排 A/B/C/D）</button>
+  <button type="button" data-l="crd">全田完全随机化</button>
+  <button type="button" data-l="rcbd" class="on">费希尔随机区组（横切等高区组抽签）</button>
+  <button type="button" id="fd-draw">重新抽签</button>
+</div>
+<div class="opts">
+  <label>北高南低主肥力坡度（斤/行）<strong id="fd-grad-val">8.0</strong><input id="fd-grad" aria-label="北高南低主肥力坡度" type="range" min="0" max="14" step="1" value="8"></label>
+  <label>局部土壤起伏噪声<strong id="fd-noise-val">2.0</strong><input id="fd-noise" aria-label="局部土壤起伏噪声" type="range" min="0.5" max="5.0" step="0.5" value="2.0"></label>
+</div>
+<div class="vis" id="fd-vis"></div>
+<output id="fd-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fd-reset">还原</button>
+<figcaption>图 3　十六格农田上的三种布置对比（设定真实肥效：A 比基准 D 增产 +6.0 斤，B +3.0 斤，C +1.0 斤）。切换布局或重抽随机签，观察右侧残差均方（误差尺刻度）与效应估计偏差的变化。</figcaption>
+</figure>
+<script>(()=>{
+  let layout="rcbd",seed=42;
+  const grEl=document.getElementById("fd-grad"),nsEl=document.getElementById("fd-noise");
+  const grV=document.getElementById("fd-grad-val"),nsV=document.getElementById("fd-noise-val");
+  const vis=document.getElementById("fd-vis"),out=document.getElementById("fd-out");
+  const lBtns=[...document.querySelectorAll("#fd-layout button[data-l]")];
+
+  function rng(s){
+    let x=s|0;
+    return ()=>{x=(x*1664525+1013904223)|0;return ((x>>>0)/4294967296);};
+  }
+
+  function shuf(arr,r){
+    const a=[...arr];
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  }
+
+  function render(){
+    const grad=+grEl.value,ns=+nsEl.value;
+    grV.textContent=grad.toFixed(1);nsV.textContent=ns.toFixed(1);
+    const r=rng(seed);
+    const rNoise=rng(917);
+
+    const eff={A:6.0,B:3.0,C:1.0,D:0.0};
+    const cols={A:"#45484f",B:"#6b7680",C:"#9aa1a6",D:"#cbc7bd"};
+    const grid=[];
+    if(layout==="sys"){
+      const ts=["A","B","C","D"];
+      for(let b=0;b<4;b++) grid.push([ts[b],ts[b],ts[b],ts[b]]);
+    }else if(layout==="crd"){
+      const pool=shuf(["A","A","A","A","B","B","B","B","C","C","C","C","D","D","D","D"],r);
+      for(let b=0;b<4;b++) grid.push(pool.slice(b*4,b*4+4));
+    }else{
+      for(let b=0;b<4;b++) grid.push(shuf(["A","B","C","D"],r));
+    }
+
+    const yields=[];
+    const byT={A:[],B:[],C:[],D:[]};
+    let grand=0;
+    for(let b=0;b<4;b++){
+      yields.push([]);
+      for(let c=0;c<4;c++){
+        const t=grid[b][c];
+        const soil=80+(1.5-b)*grad+(1.5-c)*(grad*0.18)+(rNoise()-0.5)*2*ns;
+        const y=soil+eff[t];
+        yields[b].push({t,y,soil});
+        byT[t].push(y);
+        grand+=y;
+      }
+    }
+    grand/=16;
+    const tMean={};
+    ["A","B","C","D"].forEach(k=>tMean[k]=byT[k].reduce((a,v)=>a+v,0)/4);
+    const bMean=yields.map(row=>row.reduce((a,d)=>a+d.y,0)/4);
+
+    let ssTot=0,ssTr=0,ssBl=0;
+    for(let b=0;b<4;b++) for(let c=0;c<4;c++) ssTot+=(yields[b][c].y-grand)**2;
+    ["A","B","C","D"].forEach(k=>ssTr+=4*(tMean[k]-grand)**2);
+    bMean.forEach(bm=>ssBl+=4*(bm-grand)**2);
+
+    const ssErr=(layout==="rcbd")?Math.max(0.2,ssTot-ssTr-ssBl):Math.max(0.2,ssTot-ssTr);
+    const dfErr=(layout==="rcbd")?9:12;
+    const mse=ssErr/dfErr;
+    const seDiff=Math.sqrt(2*mse/4);
+    const estAD=tMean.A-tMean.D;
+
+    let cells="";
+    for(let b=0;b<4;b++){
+      if(layout==="rcbd"){
+        cells+=`<rect x="20" y="${34+b*43}" width="246" height="39" rx="5" fill="none" stroke="#b45521" stroke-width="1.4" stroke-dasharray="4 2"/>`;
+        cells+=`<text x="274" y="${58+b*43}" font-size="10.5" fill="#b45521">区组${b+1}</text>`;
+      }
+      for(let c=0;c<4;c++){
+        const d=yields[b][c];
+        const x=24+c*60,y=36+b*43;
+        const shade=Math.max(0,Math.min(1,(d.soil-60)/44));
+        const bg=`rgb(${Math.round(244-shade*36)},${Math.round(239-shade*38)},${Math.round(226-shade*46)})`;
+        cells+=`<rect x="${x}" y="${y}" width="56" height="35" rx="4" fill="${bg}" stroke="#8b887e"/>`;
+        cells+=`<text x="${x+14}" y="${y+22}" font-size="13" font-weight="700" fill="${d.t==="A"?"#b45521":"#22303a"}">${d.t}</text>`;
+        cells+=`<text x="${x+51}" y="${y+22}" text-anchor="end" font-size="10.5" fill="#4f565c">${d.y.toFixed(0)}</text>`;
+      }
+    }
+
+    const x0=344,bw=266;
+    const tot=Math.max(1,ssTot);
+    const wTr=(ssTr/tot)*bw,wBl=(layout==="rcbd"?(ssBl/tot)*bw:0),wEr=(ssErr/tot)*bw;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 220" role="img" aria-label="16格田间布局与总变异平方和拆解对比">
+      <text x="143" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#45484f">田间 16 小格收成（北肥 → 南瘦）</text>
+      ${cells}
+
+      <text x="477" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="#45484f">总平方和 SS 拆解（总计 ${ssTot.toFixed(0)}）</text>
+      <rect x="${x0}" y="52" width="${wTr.toFixed(1)}" height="28" fill="#45484f"/>
+      <rect x="${(x0+wTr).toFixed(1)}" y="52" width="${wBl.toFixed(1)}" height="28" fill="#e3b16a"/>
+      <rect x="${(x0+wTr+wBl).toFixed(1)}" y="52" width="${wEr.toFixed(1)}" height="28" fill="#c96432"/>
+      <text x="${x0}" y="98" font-size="11.5" fill="#45484f">■ 肥效项 SS：${ssTr.toFixed(1)}</text>
+      <text x="${x0}" y="118" font-size="11.5" fill="#9a6b1f">■ 剥离的区组地形项：${layout==="rcbd"?ssBl.toFixed(1):"0.0（未剥离，混入残差）"}</text>
+      <text x="${x0}" y="138" font-size="11.5" font-weight="600" fill="#b45521">■ 残差误差均方 MSE：${mse.toFixed(2)}（标准误 ±${seDiff.toFixed(2)}）</text>
+      <rect x="${x0}" y="154" width="268" height="44" rx="6" fill="#f4f2ec" stroke="#dad6cc"/>
+      <text x="${x0+134}" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#22303a">A 相对 D 增产估计：${estAD>=0?"+":""}${estAD.toFixed(2)} 斤（真值 +6.00）</text>
+      <text x="${x0+134}" y="191" text-anchor="middle" font-size="11" fill="#5a6268">t 比值 ＝ ${(estAD/Math.max(0.01,seDiff)).toFixed(2)}</text>
+    </svg>`;
+
+    if(layout==="sys"){
+      out.textContent=`系统分排下：A 占满北头首行肥地、D 落入南头末行瘦地，A 相对 D 的估计值飙至 +${estAD.toFixed(2)} 斤（混入 +${(estAD-6).toFixed(1)} 斤纯南北坡度偏差），因果归因严重失真。`;
+    }else if(layout==="crd"){
+      out.textContent=`完全随机化下：虽在期望上消除了系统偏倚（本次抽签估计 ${estAD>=0?"+":""}${estAD.toFixed(2)} 斤），但各区组间的地力落差全部留在残差项里，误差均方高达 ${mse.toFixed(2)}，小幅真肥效极易被大噪声淹没。`;
+    }else{
+      out.textContent=`费希尔随机区组下：区内随机抽签保证了无偏性（本次估计 +${estAD.toFixed(2)} 斤），同时方差分析将区组间大块地形差异（SS ＝ ${ssBl.toFixed(1)}）从残差中干净扣除，误差标准误收窄至 ±${seDiff.toFixed(2)} 斤。`;
+    }
+  }
+
+  lBtns.forEach(b=>b.addEventListener("click",()=>{lBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");layout=b.dataset.l;render();}));
+  document.getElementById("fd-draw").addEventListener("click",()=>{seed=(seed*17+31)%9973;render();});
+  [grEl,nsEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("fd-reset").addEventListener("click",()=>{layout="rcbd";seed=42;lBtns.forEach(x=>x.classList.toggle("on",x.dataset.l==="rcbd"));grEl.value=8;nsEl.value=2.0;render();});
+  render();
+})();</script>
+
+<p>看清图 3 里那截被单独拎出来的暖黄色条带了吗？在随机区组设计里，区组 I 和区组 IV 之间哪怕差出二十斤肥力，也半点伤害不到 A、B、C、D 之间的公平比试——因为每一个区组内部都整整齐齐地各有一块 A、一块 B、一块 C 和一块 D，区组整体的肥瘦抬升在四种化肥的均值差里严格相等抵消，随后又在方差账本里被整块扣除出去，根本不进分母的误差尺子。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>方差分析账本：把地形噪声单独剥出去</h2>
+<p>在原刊第 509–510 页，费希尔用极通俗的自由度记账法，向农艺师展示了他刚刚发明不久的方差分析（Analysis of Variance, ANOVA）究竟是怎么在账面上动手术的。假设我们在五个区组里对比四种化肥，总共二十块小田（4 × 5 ＝ 20）。去掉一个总平均数之后，二十个收成数字里一共包含 19 个独立的差异自由度。</p>
+<p>按照勾股定理在十九维空间里的推广，这 19 份总变异平方和可以被不重不漏地劈成正交的三块：第一块是四种化肥均值之间的差异，占去 4 － 1 ＝ 3 个自由度；第二块是五个区组整体肥瘦之间的差异，占去 5 － 1 ＝ 4 个自由度；剩下的 19 － 3 － 4 ＝ 12 个自由度，就是扣掉了化肥作用、也扣掉了区组地形大落差之后，纯粹由区组内部微小土壤不均引起的“干净残差”。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="20块小田（5区组×4处理）的方差分析自由度与平方和正交分解图">
+  <rect x="30" y="22" width="590" height="44" rx="7" fill="#45484f"/>
+  <text x="325" y="49" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">总变异平方和 SS_Total（20 块田 － 1 ＝ 19 个总自由度）</text>
+
+  <path d="M160 66 L112 104 M325 66 L325 104 M490 66 L538 104" stroke="#45484f" stroke-width="2"/>
+
+  <rect x="26" y="104" width="176" height="68" rx="8" fill="#eef0f2" stroke="#45484f" stroke-width="1.6"/>
+  <text x="114" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#45484f">处理项（化肥差异）</text>
+  <text x="114" y="153" text-anchor="middle" font-size="12" fill="#525a61">4 － 1 ＝ 3 自由度</text>
+
+  <rect x="226" y="104" width="198" height="68" rx="8" fill="#fdf6ea" stroke="#b45521" stroke-width="1.6"/>
+  <text x="325" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">区组项（大片地形差）</text>
+  <text x="325" y="153" text-anchor="middle" font-size="12" fill="#705a49">5 － 1 ＝ 4 自由度（剥离出局）</text>
+
+  <rect x="448" y="104" width="176" height="68" rx="8" fill="#f7f5ee" stroke="#6c7278" stroke-width="1.6"/>
+  <text x="536" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#22303a">纯误差项（组内起伏）</text>
+  <text x="536" y="153" text-anchor="middle" font-size="12" fill="#525a61">3 × 4 ＝ 12 自由度（做分母尺）</text>
+</svg></div><figcaption>图 4　原刊第 510 页五区组四处理实验的自由度正交拆解。区组间肥瘦差距越大，中间暖黄盒吸走的背景噪声越多，右侧误差分母尺就越精细。</figcaption></figure>
+<p>这里有一个初学者最该记住的工程直觉：划分完区组之后，你越是把底色天差地别的大片土地成功关进了不同的区组（比如第一区组在河滩淤泥地、第五区组在山坡碎石地），中间那个 4 自由度的区组盒吸走的方差就越大，留给最右边 12 自由度误差盒的底噪就越低，你的显著性检验 F 比值（处理均方除以误差均方）也就越敏锐。唯一要注意的成本是自由度别切得太碎——如果只有两种化肥只设两个区组，误差自由度就只剩 (2－1)×(2－1) ＝ 1，单凭 1 个自由度估出来的尺子自己都在剧烈摇晃；费希尔在文中经验性地叮嘱读者，留给纯误差项的自由度最好攒够十个以上，那把误差量尺才算稳当。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>横竖都在飘怎么办：拉丁方的双向正交</h2>
+<p>一维斜坡靠条状区组挡住了，可真实的麦田是二维平面：常常既有一道从北向南倾斜的日照坡度，同时又叠加了一道从西向东渗水的湿度梯度。你横着切区组就漏掉了东西湿度差，竖着切区组又漏掉了南北日照差。遇到两股正交混杂噪声同时捣乱，该怎么排阵？</p>
+<p>费希尔在原刊第 510–512 页请出了欧拉研究过的组合数学珍宝——<strong>拉丁方（Latin Square）</strong>。如果有五种施肥处理 A、B、C、D、E，就把试验田横竖各切五刀，划成 5×5 共二十五块方格；排布的规矩只有一句话：让每一种处理在每一横行里恰好出现一次，在每一竖列里也恰好出现一次。（页眉右上角那枚四阶方格纹章，便是一座标准的四阶拉丁方。）</p>
+<figure><div class="pic"><svg viewBox="0 0 650 214" role="img" aria-label="五阶随机拉丁方同时剥离南北行梯度与东西列梯度的正交记账原理">
+  <g transform="translate(36,24)">
+    <text x="95" y="12" text-anchor="middle" font-size="12.5" font-weight="700" fill="#45484f">5×5 随机拉丁方田间排布</text>
+    <g font-size="12.5" font-weight="700" text-anchor="middle">
+      <rect x="20" y="24" width="30" height="30" fill="#eceae2" stroke="#45484f"/><text x="35" y="44" fill="#b45521">A</text>
+      <rect x="50" y="24" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="65" y="44" fill="#22303a">B</text>
+      <rect x="80" y="24" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="95" y="44" fill="#22303a">C</text>
+      <rect x="110" y="24" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="125" y="44" fill="#22303a">D</text>
+      <rect x="140" y="24" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="155" y="44" fill="#22303a">E</text>
+
+      <rect x="20" y="54" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="35" y="74" fill="#22303a">D</text>
+      <rect x="50" y="54" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="65" y="74" fill="#22303a">E</text>
+      <rect x="80" y="54" width="30" height="30" fill="#eceae2" stroke="#45484f"/><text x="95" y="74" fill="#b45521">A</text>
+      <rect x="110" y="54" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="125" y="74" fill="#22303a">B</text>
+      <rect x="140" y="54" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="155" y="74" fill="#22303a">C</text>
+
+      <rect x="20" y="84" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="35" y="104" fill="#22303a">B</text>
+      <rect x="50" y="84" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="65" y="104" fill="#22303a">C</text>
+      <rect x="80" y="84" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="95" y="104" fill="#22303a">D</text>
+      <rect x="110" y="84" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="125" y="104" fill="#22303a">E</text>
+      <rect x="140" y="84" width="30" height="30" fill="#eceae2" stroke="#45484f"/><text x="155" y="104" fill="#b45521">A</text>
+
+      <rect x="20" y="114" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="35" y="134" fill="#22303a">E</text>
+      <rect x="50" y="114" width="30" height="30" fill="#eceae2" stroke="#45484f"/><text x="65" y="134" fill="#b45521">A</text>
+      <rect x="80" y="114" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="95" y="134" fill="#22303a">B</text>
+      <rect x="110" y="114" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="125" y="134" fill="#22303a">C</text>
+      <rect x="140" y="114" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="155" y="134" fill="#22303a">D</text>
+
+      <rect x="20" y="144" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="35" y="164" fill="#22303a">C</text>
+      <rect x="50" y="144" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="65" y="164" fill="#22303a">D</text>
+      <rect x="80" y="144" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="95" y="164" fill="#22303a">E</text>
+      <rect x="110" y="144" width="30" height="30" fill="#eceae2" stroke="#45484f"/><text x="125" y="164" fill="#b45521">A</text>
+      <rect x="140" y="144" width="30" height="30" fill="#f7f5ee" stroke="#45484f"/><text x="155" y="164" fill="#22303a">B</text>
+    </g>
+  </g>
+
+  <rect x="268" y="28" width="352" height="160" rx="10" fill="#f4f3ef" stroke="#dedbd2"/>
+  <text x="444" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#45484f">25 格拉丁方的 24 个自由度去向（原刊第 511 页）</text>
+  <text x="292" y="84" font-size="12.5" fill="#705a49">● 南北 5 横行地力差：5 － 1 ＝ 4 自由度（已剔除）</text>
+  <text x="292" y="110" font-size="12.5" fill="#705a49">● 东西 5 竖列地力差：5 － 1 ＝ 4 自由度（已剔除）</text>
+  <text x="292" y="136" font-size="12.5" font-weight="700" fill="#45484f">● A–E 五种处理主效应：5 － 1 ＝ 4 自由度（待检主角）</text>
+  <text x="292" y="162" font-size="12.5" font-weight="700" fill="#b45521">● 剩余双向正交纯误差：24 － 12 ＝ 12 自由度（合法误差尺）</text>
+</svg></div><figcaption>图 5　五阶随机拉丁方的双向降噪账本。每一处理不偏不倚横跨全部五行与五列，使两股正交空间趋势同时从 12 自由度误差项中剥离。</figcaption></figure>
+<p>这里费希尔特别强调了一个常被后人疏忽的细节：拉丁方绝不是随便写一张循环移位表就完事（比如老农艺师很喜欢用的“马走日”克努特·维克方阵，它把处理沿着对角线固定锁死，一旦遇上斜向四十五度的地下暗沟就会全盘算错误差）。真正合法的做法，是先列出所有满足拉丁方定义的合法方阵（四阶共有 576 种，五阶共有 161,280 种），再从整个合法家族里等概率随机抽出一张下田施工。早在洛桑实验站还没通上电子计算机的一九二六年，费希尔就已经亲手把五阶、六阶拉丁方的分类枚举表算得清清楚楚，专门设卡替全英国的农学实验员免费抽签发卡。</p>
+<p>拉丁方为什么能同时砍掉横竖两股干扰而半点不伤待测效应？心算一下就清楚了：假如第一横行靠北特别肥沃，整行五块田每格都白捡了 ＋10 斤麦子；因为 A、B、C、D、E 在第一横行里各占一格，这白捡的 ＋10 斤被五种化肥一人一份平分了，算任意两种化肥的总平均差时（10÷5 － 10÷5 ＝ 0）相互抵消得不留一丝痕迹；同理，西边第一竖列哪怕被大树遮阴每格少收 －8 斤，五种化肥在第一竖列里也各占一格，又在均值差里平分抵消。倘若实验室里还冒出了第三股独立干扰——比如除了四位操作员（四横行）和四档电池电压（四竖列）之外，手里还有四只磨损程度不一的平行夹爪，数学家还能往四阶拉丁字母方阵上再叠印一套希腊字母 α、β、γ、δ，使每个拉丁字母与每个希腊字母在全盘恰好配对一次（正交拉丁方，即 Graeco-Latin Square）。原本按笨办法要把 4×4×4×4 ＝ 256 种组合全跑一遍的大工程，只花区区十六次试验就把操作员、电量、夹爪三路混杂噪声齐刷刷剥了出去。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>电量在掉、手在变熟：真机评测怎么排班</h2>
+<p>读懂了随机区组和拉丁方，现在不妨离开一百年前的英国麦田，走进你今天下午正在忙活的具身机器人实验室，现场解答一道每天都在坑害无数顶会论文的真问题：<strong>你要在真机上公平对比旧基准策略 A 和新改进策略 B（真实水平 B 只比 A 高出 5 个百分点），可机器人的电池电压和关节发热会随着连续运行一路恶化，同时负责摆放杂物或遥操作配合的实验员手法却会随着时间越练越熟——这两种算法到底该按什么顺序上机测试？</strong></p>
+<p>看看平时大家最容易顺手干出来的两种错法。第一种叫“整块先后测”：上午满电刚开机时一口气连跑二十把旧策略 A，下午吃过饭接着跑二十把新策略 B。要是电池发热掉扭占了上风，新策略 B 平白无故背了下午关节发软的黑锅，真本事被埋没；反过来要是下午桌面光照变匀、或者操作员放物体的手法越来越顺手占了上风，就算 B 其实比 A 还烂，账面上也能凭空多出十几个百分点的“SOTA 突破”。第二种看似聪明的做法叫“A—B—A—B 死板交替测”：结果实验站规定每跑四把换一块满电电池，或者环境里恰好有个固定节拍的后台进程，奇数把永远吃满电头筹、偶数把永远赶上跌压，系统偏差照样阴魂不散。</p>
+
+<figure class="lab" id="lab-robot">
+<div class="controls" id="rb-plan">
+  <button type="button" data-p="seq">顺序分块（前12把测A，后12把测B）</button>
+  <button type="button" data-p="alt">机械交替（A-B-A-B，撞上双把温升周期）</button>
+  <button type="button" data-p="blk" class="on">费希尔配对区组随机＋交叉平衡</button>
+</div>
+<div class="opts">
+  <label>电机温升与电量衰减幅度<strong id="rb-bat-val">14</strong><input id="rb-bat" aria-label="电量衰减幅度" type="range" min="0" max="24" step="2" value="14"></label>
+  <label>操作员与环境熟化漂移<strong id="rb-op-val">6</strong><input id="rb-op" aria-label="操作员熟化漂移" type="range" min="0" max="24" step="2" value="6"></label>
+</div>
+<div class="vis" id="rb-vis"></div>
+<output id="rb-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rb-reset">还原</button>
+<figcaption>图 6　二十四轮真机抓取测试排班模拟（设定真实因果效应：新策略 B 始终比旧策略 A 真正高出 +5.0 分）。调节两股随时间演化的混杂漂移，观察排班顺序如何颠倒胜负判决。</figcaption>
+</figure>
+<script>(()=>{
+  let plan="blk";
+  const batEl=document.getElementById("rb-bat"),opEl=document.getElementById("rb-op");
+  const batV=document.getElementById("rb-bat-val"),opV=document.getElementById("rb-op-val");
+  const vis=document.getElementById("rb-vis"),out=document.getElementById("rb-out");
+  const btns=[...document.querySelectorAll("#rb-plan button")];
+
+  const blkOrder=["A","B", "B","A", "B","A", "A","B", "A","B", "B","A", "B","A", "A","B", "A","B", "B","A", "A","B", "B","A"];
+  const jit=[0.8,-1.1,0.5,-0.6,1.2,-0.9,-0.4,1.0,-0.7,0.6,0.9,-1.2,-0.5,0.7,1.1,-0.8,0.4,-0.6,-1.0,0.9,0.5,-0.7,0.8,-0.5];
+
+  function render(){
+    const bat=+batEl.value,op=+opEl.value;
+    batV.textContent=bat;opV.textContent=op;
+
+    const seq=[];
+    for(let i=0;i<24;i++){
+      if(plan==="seq") seq.push(i<12?"A":"B");
+      else if(plan==="alt") seq.push(i%2===0?"A":"B");
+      else seq.push(blkOrder[i]);
+    }
+
+    const pts=[];
+    let sumA=0,sumB=0;
+    for(let i=0;i<24;i++){
+      const tProg=i/23;
+      const cycleDrop=(plan==="alt")?((i%2)*bat*0.52):(tProg*bat);
+      const opGain=Math.sqrt(tProg)*op;
+      const base=72 - cycleDrop + opGain + jit[i]*1.3;
+      const y=base + (seq[i]==="B"?5.0:0.0);
+      pts.push({i,alg:seq[i],y});
+      if(seq[i]==="A") sumA+=y; else sumB+=y;
+    }
+    const meanA=sumA/12,meanB=sumB/12,diff=meanB-meanA;
+
+    const x0=52,x1=618,y0=28,y1=174;
+    const sx=i=>x0+(i/23)*(x1-x0);
+    const sy=v=>y1-((v-45)/50)*(y1-y0);
+
+    let grid="",dots="";
+    [50,65,80,95].forEach(v=>{
+      const y=sy(v).toFixed(1);
+      grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#ebe8df"/>`;
+      grid+=`<text x="${x0-8}" y="${+y+4}" text-anchor="end" font-size="10.5" fill="#6b7378">${v}</text>`;
+    });
+
+    pts.forEach(d=>{
+      const x=sx(d.i).toFixed(1),y=sy(d.y).toFixed(1);
+      if(plan==="blk"&&d.i%2===0){
+        const x2=sx(d.i+1);
+        grid+=`<rect x="${+x-6}" y="${y0}" width="${(x2-x+12).toFixed(1)}" height="${y1-y0}" fill="${(d.i/2)%2===0?"rgba(69,72,79,.05)":"transparent"}"/>`;
+      }
+      dots+=`<circle cx="${x}" cy="${y}" r="4.6" fill="${d.alg==="B"?"#b45521":"#45484f"}"/>`;
+      dots+=`<text x="${x}" y="${y1+16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${d.alg==="B"?"#b45521":"#45484f"}">${d.alg}</text>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="24轮真机测试序列得分与策略均值差对比">
+      ${grid}
+      ${dots}
+      <circle cx="290" cy="15" r="4.5" fill="#45484f"/><text x="299" y="19" font-size="11.5" fill="#45484f">旧策略 A（均分 ${meanA.toFixed(1)}）</text>
+      <circle cx="445" cy="15" r="4.5" fill="#b45521"/><text x="454" y="19" font-size="11.5" fill="#b45521">新策略 B（均分 ${meanB.toFixed(1)}）</text>
+    </svg>`;
+
+    const err=(diff-5.0);
+    out.textContent=`实测 B － A 差值为 ${diff>=0?"+":""}${diff.toFixed(2)} 分（真实净效应为 +5.00 分，测量偏倚 ${err>=0?"+":""}${err.toFixed(2)} 分）。${Math.abs(err)>2.0?"时间漂移与测试顺序严重混淆，甚至足以将真赢家判成输家；":"把相邻两把捆成时间紧凑的随机配对区组（并以 AB/BA 平衡先后次序），两股时间趋势在区内自动对消，准确还原真实算法增益。"}`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");plan=b.dataset.p;render();}));
+  [batEl,opEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("rb-reset").addEventListener("click",()=>{plan="blk";btns.forEach(x=>x.classList.toggle("on",x.dataset.p==="blk"));batEl.value=14;opEl.value=6;render();});
+  render();
+})();</script>
+
+<p>把费希尔的处方翻译成机器人评测规程，其实只用立下三条铁律：第一，把紧密相连的两把测试（比如同一块电池电压区间、前后相隔不到三分钟）划作一个“时间微区组”，每组内部抛硬币随机决定先跑 A 还是先跑 B，测完立刻求该组内的配对差 Bᵢ － Aᵢ，这样整一下午慢悠悠飘移的室温、熟练度与机身发热就在每一对减法里被当场减掉了；第二，如果有多位操作员（横行）与多档电池电量段（竖列）两重显式干扰，直接排一张四阶或两阶交叉拉丁方，让每种算法在每位操作员手里、每个电量档位上各跑同样次数；第三，但凡条件允许，别告诉现场负责摆物体和记成败的操作员此刻机器肚子里跑的是 A 还是 B（单盲／双盲掩蔽），免得人手在摆放测试物时不知不觉替自己心仪的新模型多留了半厘米好抓的角度。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>推翻“一次只改一个变量”的旧教条</h2>
+<p>读到原刊最后两页（第 512–513 页，“复杂实验”），费希尔顺手把十九世纪以来中学理化课本奉若神明的另一条金科玉律也给掀翻了。直到今天，许多老师指导学生做消融实验时还会耳提面命：“记住控制变量法——每次只准改动唯一一个因素，把其余所有条件死死钉在基准值上，测完一个再去测下一个。”</p>
+<p>费希尔在文末用一句振聋发聩的话回答了这条旧教条：“大自然面对一张综合问卷时，远比面对一连串孤立的单问题更容易吐露真情。”（Nature, he suggests, responds best to a logical and carefully thought out questionnaire.）我们来拿十六次真机实验预算算一笔硬碰硬的效率账，看看为什么“一次只改一个变量”（OFAT）在带有噪声的真实世界里既浪费钱、又会漏掉最关键的协同效应。</p>
+<p>假设你想搞清楚两项改动对机器人插销装配成功率的影响：一是把普通相机换成高帧率腕部视觉（V₀ → V₁），二是把刚性位置控制换成霍根式的柔顺力控（F₀ → F₁）。手头总共只有十六次宝贵的真机试验配额：</p>
+<p>如果你死守“一次只改一变量”：你得先花 6 次测基准（V₀, F₀），再花 5 次单改视觉（V₁, F₀），最后花 5 次单改力控（V₀, F₁）。算算看，测视觉主效应时你只用上了 6＋5 ＝ 11 次数据（浪费了那 5 次力控数据）；测力控主效应时你也只用上了 11 次数据；更要命的是，<strong>（V₁, F₁）“新视觉＋柔顺力控同时开启”那个格子你一次都没测过。</strong>万一高帧率腕部视觉只有在配合柔顺力控接触微调时才能大显身手（即存在正交互作用），单变量法会把两项绝配的技术双双冤枉成“各自提升平平”而扔进废纸篓。</p>
+
+<figure class="lab" id="lab-fact">
+<div class="opts">
+  <label>视觉与力控的协同交互增益（分）<strong id="fc-syn-val">16</strong><input id="fc-syn" aria-label="协同交互增益" type="range" min="0" max="24" step="2" value="16"></label>
+  <label>单次试验随机噪声标准差 σ<strong id="fc-sig-val">6.0</strong><input id="fc-sig" aria-label="单次试验噪声标准差" type="range" min="2.0" max="12.0" step="1.0" value="6.0"></label>
+</div>
+<div class="vis" id="fc-vis"></div>
+<output id="fc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fc-reset">还原</button>
+<figcaption>图 7　同样消耗 16 次试验配额，“一次只改一变量”与费希尔 2×2 正交析因设计的收益对比（设定单开视觉 +3 分、单开力控 +4 分，两者同开额外激发协同增益）。</figcaption>
+</figure>
+<script>(()=>{
+  const synEl=document.getElementById("fc-syn"),sigEl=document.getElementById("fc-sig");
+  const synV=document.getElementById("fc-syn-val"),sigV=document.getElementById("fc-sig-val");
+  const vis=document.getElementById("fc-vis"),out=document.getElementById("fc-out");
+
+  function render(){
+    const syn=+synEl.value,sig=+sigEl.value;
+    synV.textContent=syn;sigV.textContent=sig.toFixed(1);
+
+    const m00=60, m10=63, m01=64, m11=60+3+4+syn;
+    const seOfat=sig*Math.sqrt(1/6+1/5);
+    const seFact=sig*Math.sqrt(1/8+1/8);
+    const mainV_fact=((m10+m11)/2)-((m00+m01)/2);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 216" role="img" aria-label="单变量法三格残缺设计与2x2全析因四格正交设计对比">
+      <rect x="18" y="16" width="292" height="184" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="164" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#5a6268">一次只改一变量（共 16 次，漏掉右上角）</text>
+      <rect x="58" y="114" width="96" height="58" rx="6" fill="#fff" stroke="#7a8288"/><text x="106" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">V₀, F₀（6次）</text><text x="106" y="158" text-anchor="middle" font-size="11.5" fill="#5a6268">均值 ${m00} 分</text>
+      <rect x="172" y="114" width="96" height="58" rx="6" fill="#fff" stroke="#7a8288"/><text x="220" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">V₁, F₀（5次）</text><text x="220" y="158" text-anchor="middle" font-size="11.5" fill="#5a6268">均值 ${m10} 分</text>
+      <rect x="58" y="48" width="96" height="58" rx="6" fill="#fff" stroke="#7a8288"/><text x="106" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">V₀, F₁（5次）</text><text x="106" y="92" text-anchor="middle" font-size="11.5" fill="#5a6268">均值 ${m01} 分</text>
+      <rect x="172" y="48" width="96" height="58" rx="6" fill="#efeae0" stroke="#b45521" stroke-dasharray="4 3"/><text x="220" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">V₁, F₁（0次）</text><text x="220" y="92" text-anchor="middle" font-size="11" fill="#b45521">协同盲区：未测</text>
+      <text x="164" y="190" text-anchor="middle" font-size="11" fill="#6b7378">主效应标准误 ±${seOfat.toFixed(2)} · 预期最高得分仅 ${Math.max(m10,m01)} 分</text>
+
+      <rect x="338" y="16" width="294" height="184" rx="9" fill="#f1f3f4" stroke="#45484f" stroke-width="1.5"/>
+      <text x="485" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#45484f">费希尔 2×2 正交析因（每格 4 次，共 16 次）</text>
+      <rect x="378" y="114" width="98" height="58" rx="6" fill="#fff" stroke="#45484f"/><text x="427" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">V₀, F₀（4次）</text><text x="427" y="158" text-anchor="middle" font-size="11.5" fill="#5a6268">均值 ${m00} 分</text>
+      <rect x="494" y="114" width="98" height="58" rx="6" fill="#fff" stroke="#45484f"/><text x="543" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">V₁, F₀（4次）</text><text x="543" y="158" text-anchor="middle" font-size="11.5" fill="#5a6268">均值 ${m10} 分</text>
+      <rect x="378" y="48" width="98" height="58" rx="6" fill="#fff" stroke="#45484f"/><text x="427" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">V₀, F₁（4次）</text><text x="427" y="92" text-anchor="middle" font-size="11.5" fill="#5a6268">均值 ${m01} 分</text>
+      <rect x="494" y="48" width="98" height="58" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="2"/><text x="543" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">V₁, F₁（4次）</text><text x="543" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">均值 ${m11} 分</text>
+      <text x="485" y="190" text-anchor="middle" font-size="11" fill="#45484f">主效应标准误缩至 ±${seFact.toFixed(2)} · 捕获协同项 +${syn} 分</text>
+    </svg>`;
+
+    out.textContent=`同样做 16 次试验：2×2 析因设计在测视觉效应时把上下两行各 8 次对撞（全部 16 次数据一滴不漏参与计算），标准误从单变量法的 ±${seOfat.toFixed(2)} 压缩至 ±${seFact.toFixed(2)}；更关键的是直接测出协同交互项 ((V₁F₁ − V₁F₀) − (V₀F₁ − V₀F₀)) ＝ +${syn.toFixed(0)} 分，找到了 ${m11} 分的真正最优组合。`;
+  }
+
+  [synEl,sigEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("fc-reset").addEventListener("click",()=>{synEl.value=16;sigEl.value=6.0;render();});
+  render();
+})();</script>
+
+<p>再看右边费希尔的 2×2 正交析因布局：把十六次试验平分成四格，每格各跑四次——（V₀, F₀）、（V₁, F₀）、（V₀, F₁）、（V₁, F₁）。奇迹就出在记账的时候：当你算“新视觉好不好”时，右边两格共 8 次全是 V₁，左边两格共 8 次全是 V₀，两边力控开与关的比例严格对等，全部十六次试验一分不少地替视觉主效应出了力；当你转身算“柔顺力控好不好”时，上面两格共 8 次全是 F₁，下面两格共 8 次全是 F₀，同一批十六次试验又原封不动地替力控主效应出了全力；顺手拿对角线两格一减，连两项技术擦出的协同火花（交互作用项）也免费量得明明白白。一块钱预算掰成三份花，这就是正交设计在工程研发里经久不衰的威力。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四种实验布局的得失与适用边界</h2>
+<p>把原刊十页纸里依次登场的四种设计方案摆到同一张桌面上，我们可以清楚地看出每多加一层“局部控制”得到了什么、又必须提防哪一道暗礁：</p>
+<figure><div class="wrap"><table>
+  <tr><td>实验布局方案</td><td>能剥离的背景干扰</td><td>误差自由度（设 k 处理）</td><td>机器人与 AI 评测对应场景</td><td>潜藏的失效边界</td></tr>
+  <tr><td>完全随机化（CRD）</td><td>不主动剥离；靠抽签把一切未知干扰均摊进误差项</td><td>k(r － 1)（r 为重复数）</td><td>高度同质的仿真器随机种子对比</td><td>真实物理环境底色起伏大时，残差虚高、检验迟钝</td></tr>
+  <tr><td>随机区组（RCBD）</td><td>一维宏观异质性（如批次、日期、不同桌面场景）</td><td>(k － 1)(b － 1)（b 为区组数）</td><td>把相邻时段或同一杂物摆放捆成配对区组</td><td>单个区组容量过大时，区内同质性下降</td></tr>
+  <tr><td>随机拉丁方（Latin Square）</td><td>两股相互正交的趋势（如电量档位 × 操作员个体）</td><td>(k － 1)(k － 2)</td><td>多操作员、多机身或多时段的交叉平衡排班</td><td>处理数 k 过少（如 3×3 仅剩 2 自由度）时需重复多张方阵；怕前把残留效应</td></tr>
+  <tr><td>多因子正交析因（Factorial）</td><td>可嵌套进区组内；专门检出多模块协同或互斥交互项</td><td>随因子阶数与重复区组倍增</td><td>视觉、策略架构、物理柔顺度等多模块联合消融</td><td>因子过多（如 7 个以上）时组合格子指数膨胀，需改用部分析因</td></tr>
+</table></div><figcaption>图 8　费希尔四大实验布局的工程选型对照。越精密的局部控制剥离掉的已知干扰越多，但越要留意误差自由度余量与跨轮残留污染。</figcaption></figure>
+<p>将农业田间实验迁移到今天的机器人与人机交互实验时，最需要格外留神的是图 8 第三行末尾提到的“残留效应”（Carry-over Effect）。在麦田里，东头第一格施了钾肥，只要留好窄田埂，钾肥不会长腿跑到隔壁第二格去；可在同一台机器人或同一个人类受试者身上做序列交叉测试时，上一把跑激进策略把电机绕组烧热了十五度，或者人类操作员在上一把用过辅助工具后脑子里已经记住了窍门，这种跨轮次的“物理与记忆余温”不会在下一把归零。遇到强残留污染时，必须在两把之间插入足够的冷却恢复间隔，或者专门采用平衡一阶残留的威廉姆斯交叉拉丁方（Williams Design）。</p>
+<p>另一桩从农田一路延续到今天机器学习论文里的常见病叫“伪重复”（Pseudoreplication）。当年要是哪个偷懒的农艺师只在东头圈一块大麦田撒上新化肥、西头圈一块大麦田不撒肥，秋收时却把东头麦田切成五十小捆分别过秤，然后在报表上填“重复样本量 n ＝ 50，自由度 98，p ＜ 0.0001”，费希尔一眼就会把报表退回去——因为真正独立接受“抽签施肥”这一动作的实验单元只有两块大田，自由度其实是零，你在同一块大田内部切五百捆也只是在反复测量同一片地下黏土的底色。今天做具身机器人或强化学习评测时，很多人在同一张固定摆放的桌面上、对着同一只马克杯连抓五十次，或者只跑两颗训练随机种子却在每颗种子底下采样一千条测试轨迹，然后拿“总计两千次抓取”去算二项分布置信区间，犯的正是同一种把“子采样次数”冒充成“独立实验单元重复数”的伪重复错误。认准哪一级单元真正经历了独立随机分配，才是算对误差棒的第一步。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>不靠正态分布神话：随机化自带的底气</h2>
+<p>很多学过数理统计课的同学心里常有一桩隐忧：“课本上推 t 检验和方差分析 F 检验的时候，第一行总是假设误差服从独立同分布的高斯正态分布；可万一麦田里的蚯蚓洞或者机器人抓取成败根本不是正态分布，费希尔这套显著性检验岂不是地基塌了一半？”</p>
+<p>恰恰在这一点上，费希尔一九二六年力排众议坚持“真刀真枪做物理随机抽签”，展现出了远超时代的高明眼界。物理随机化最硬核的底牌在于：<strong>哪怕大自然的土壤起伏长成奇形怪状的偏态分布，实验员亲手摇出的那枚骰子本身，就已经在数学上精确构造出了一套无需正态假设的“随机化置换分布”（Randomisation Distribution）。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="费希尔物理随机化自带的置换检验基准原理">
+  <rect x="20" y="20" width="186" height="158" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="113" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#45484f">1. 任意真实底色</text>
+  <text x="113" y="74" text-anchor="middle" font-size="11.5" fill="#525a61">假设新旧处理毫无差别，</text>
+  <text x="113" y="94" text-anchor="middle" font-size="11.5" fill="#525a61">每块田的收成早已由</text>
+  <text x="113" y="114" text-anchor="middle" font-size="11.5" fill="#525a61">地下泥土固定写死</text>
+  <text x="113" y="148" text-anchor="middle" font-size="11" fill="#7a8288">（无需假设土壤服从正态分布）</text>
+
+  <rect x="232" y="20" width="186" height="158" rx="9" fill="#fdf6ea" stroke="#b45521" stroke-width="1.6"/>
+  <text x="325" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">2. 实验员亲手抽签</text>
+  <text x="325" y="74" text-anchor="middle" font-size="11.5" fill="#5a4535">8 个配对区组各有 2 种排法</text>
+  <text x="325" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">共 2⁸ ＝ 256 种等概率贴签</text>
+  <text x="325" y="120" text-anchor="middle" font-size="11.5" fill="#5a4535">概率完全由人工抽签机制保证</text>
+  <text x="325" y="148" text-anchor="middle" font-size="11" fill="#855834">（大自然无法篡改硬币正反概率）</text>
+
+  <rect x="444" y="20" width="186" height="158" rx="9" fill="#f1f3f4" stroke="#45484f" stroke-width="1.6"/>
+  <text x="537" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#45484f">3. 精确置换 p 值</text>
+  <text x="537" y="74" text-anchor="middle" font-size="11.5" fill="#3b4147">枚举全部 256 种贴签差值，</text>
+  <text x="537" y="94" text-anchor="middle" font-size="11.5" fill="#3b4147">数出 ≥ 实测差值的比例</text>
+  <text x="537" y="118" text-anchor="middle" font-size="11.5" fill="#3b4147">t 与 F 分布仅是它的高速近似</text>
+  <text x="537" y="148" text-anchor="middle" font-size="11" fill="#525a61">（有随机化才有合法 p 值）</text>
+
+  <line x1="206" y1="99" x2="232" y2="99" stroke="#45484f" stroke-width="2"/>
+  <line x1="418" y1="99" x2="444" y2="99" stroke="#45484f" stroke-width="2"/>
+</svg></div><figcaption>图 9　物理随机化为何是统计推断的真正地基。概率分布不必向未知的土壤祈求，它直接来自实验员自己引入的等概率随机分配动作。</figcaption></figure>
+<p>用八个配对区组心算一下就全明白了（图 9）：假设新策略 B 跟旧策略 A 半点差别都没有，那么每一把能拿多少分纯粹是那一刻机器电量和桌面摩擦早就注定好的常数。由于你在八个区组里各抛了一次硬币决定谁贴 A 标签、谁贴 B 标签，世上一共存在 2⁸ ＝ 256 种概率严格相等（各占 1/256）的贴签结果。实验做完后，你甚至根本不用查正态或 t 分布表，直接拿电脑把八对实测数字的正负号翻来覆去穷举完这 256 种情况，数一数里面有几种能凑出比今天实测还要悬殊的均值差——要是只有 5 种，那精确 p 值就是 5/256 ≈ 0.0195，铁板钉钉小于二十分之一。当年费希尔之所以推导出 F 分布表，无非是因为一九二六年没有电脑去穷举几十万种置换，而正态理论算出来的 F 检验恰好是对这套精确随机化置换分布极好的数学近似。没有亲手抽签这一下物理动作，那 256 种等概率分母从根上就不存在，后面算出来的一切 p 值和误差棒就全成了空中楼阁。</p>
+<p>这套“拿组合分母倒推实验规模”的手艺，还能帮你在开机做第一把试验之前就先算准至少要测多少轮。九年后费希尔在专著《实验设计》开篇讲了那个著名的“女士品茶”故事：洛桑实验站下午茶歇时，藻类学家穆丽尔·布里斯托尔博士声称自己一尝就能分辨奶茶是“先把牛奶倒进杯子再冲茶”还是“先倒茶再兑牛奶”。你要备几杯茶考她，才能既不冤枉真本事、又不让瞎蒙过关？假如你只备六杯（三杯先奶、三杯先茶）混匀端上去，从六杯里挑出三杯的总组合数只有 C(6,3) ＝ 20 种——哪怕她真有本事六杯全猜对，瞎蒙撞上的概率也正好卡在 1/20 ＝ 0.05 临界线上，一旦她中途走神喝错一杯，概率立刻掉到 10/20 ＝ 0.50，整场实验白忙活。而只要再多备两杯凑成八杯（四杯先奶、四杯先茶），总组合数立刻跃升至 C(8,4) ＝ 70 种，八杯全对的瞎蒙概率压低到了 1/70 ≈ 0.014，就算失手错掉一对也能留有统计回旋余地。今天你在机器人真机评测里只跑三把成功两把就急着写进表格时，不妨先默算一下这笔七十分之一的茶杯分母账。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>第八卷开篇路标：从农田方格到因果科学</h2>
+<p>把费希尔一九二六年这篇田间小文放在第八卷《实验、因果与证据》的卷首，整卷十篇关于科学方法论的名作就立起了最坚实的第一根标杆。在一切工程与科学探索里，“我改了一行代码，分数涨了”只是故事的开头，距离“我证明了这行代码是涨分的原因”还隔着一整片布满混杂陷阱的沼泽地。费希尔教会我们，只要条件允许你亲手干预世界，就务必握紧重复、随机化与局部控制（区组／拉丁方／正交析因）这三件法宝，在数据采集之前先把因果识别的护城河挖好。</p>
+<p>顺着洛桑实验站的田埂往下走，本卷后九篇论文将带你去闯更凶险的深水区：鲁宾（Rubin）会把费希尔在随机试验里隐含的“同一块地要是换种另一种肥会收多少”正式提炼为潜在结果框架，并追问当没法抛硬币随机分配时该怎么修补对照；朱迪亚·珀尔（Pearl）用有向无环因果图告诉你，什么时候控制错了中间或碰撞变量反而会凭空捏造出假相关；安格里斯特与卡德两篇经济学经典展示了怎样在大自然与政策留下的偶然规则里寻找“准实验”（工具变量与双重差分）；坎贝尔与菲斯克追问三个共用同一仿真器的机器人基准到底算不算独立证据；而本卷末尾的本雅明尼—霍赫伯格多重检验、约阿尼迪斯、西蒙斯与布雷曼四篇警世名篇，则会把镜头直接对准科研人员自己——当一个课题组同时试了一百颗随机种子、挑最好看的那条曲线写进论文时，二十分之一的显著性防线是如何不知不觉全线失守的。</p>
+
+<details><summary>既然人为排成“A-B-B-A”对称夹心阵已经能抵消线性肥力斜坡对均值的影响，费希尔为什么仍坚持必须在区组内随机抽签？</summary><p>人为对称排布虽然压小了处理均值之间真实的线性坡度偏差，但为了实现对称，同种处理（如两块 A）被迫分置在相隔最远的一肥一瘦两极，导致按常规公式算出的组内误差方差被人为撑大（若遇周期性垄沟又可能反向低估误差）。只有物理随机抽签才能保证实验中估算出的误差尺子与处理均值真实的抽样误差严格匹配，使显著性概率合法有效。</p></details>
+<details><summary>做机器人算法对比时，电池电压随时间下降、操作员熟练度随时间上升，应当如何安排测试次序？</summary><p>切忌“先测完所有 A 再测所有 B”或可能与换电周期共振的死板固定交替。应采用紧凑的时间配对随机区组（将紧邻的两把划为一区组，区内抛硬币随机决定 AB 或 BA 次序，用组内差值抵消慢漂移）；若涉及多位操作员与多个电量分段两重干扰，则应采用随机拉丁方交叉排班，确保每种算法在每位操作员与每档电量下均衡出现。</p></details>
+<details><summary>同样做 16 次试验考察两个模块的改进，“2×2 正交析因设计”比“一次只改一个变量”多赢在哪里？</summary><p>单变量法每次只用上一部分试验数据估算单个模块效应，且漏测“两模块同时开启”的组合格；而 2×2 正交析因让全部 16 次试验同时参与第一个模块主效应（8 对 8）与第二个模块主效应（8 对 8）的计算，在缩小标准误的同时还能独立测出两模块之间是否存在相辅相成或相互拆台的交互作用。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://digital.library.adelaide.edu.au/items/218bf1e2-9ed8-418e-a2b8-f8c41aadda46" target="_blank" rel="noopener">The Arrangement of Field Experiments</a>　Ronald A. Fisher · Journal of the Ministry of Agriculture of Great Britain, Vol. 33, pp. 503–513 · September 1926</p>
+<p>原文不设繁复公式，按七个简短明快的小节层层推进：第 503–505 页（<em>When is a Result Significant?</em> 与 <em>Measurement of Accuracy</em>）引入 5%（二十分之一）显著性惯例与标准误换算；第 505–509 页剖析重复的双重职责及人为系统棋盘排布为何令误差估计失效，确立物理随机化原则；第 509–512 页先后给出随机区组与随机拉丁方的自由度方差拆解实例；第 512–513 页（<em>Complex Experiments</em>）则吹响了多因子正交联试取代单变量逐一试验的号角。</p>
+<p>读完这篇十一页的纲领性短文后，可进一步翻阅费希尔一九三五年出版的经典专著 <em>The Design of Experiments</em>（著名的“女士品茶”思想实验即出自该书开篇），并与本卷下一篇鲁宾（1974）的潜在结果因果模型对照阅读。</p>
+<p class="note">文中的十六格田间收成、二十四轮真机测试排班与 2×2 析因协同算例均为便于直观核验而设，原刊五区组与五阶拉丁方自由度账本及方法论论点均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

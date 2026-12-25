@@ -1,0 +1,557 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-3 · 物理环境根本求不了导，神经网络怎么顺着梯度往上爬？ · REINFORCE</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="36" y1="204" x2="286" y2="204" opacity=".55"/>
+    <path d="M44 204 C82 202, 102 108, 134 108 C166 108, 186 202, 224 204" stroke="rgba(243,239,228,.55)" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M84 204 C122 202, 148 76, 182 76 C216 76, 240 202, 276 204" stroke="#ffe4af" stroke-width="3"/>
+    <path d="M138 96 L174 82" stroke="#ffe4af" stroke-width="2.2"/>
+    <polygon points="177,81 167,80 170,89" fill="#ffe4af" stroke="none"/>
+    <circle cx="198" cy="204" r="5" fill="#ffe4af" stroke="none"/>
+    <line x1="198" y1="204" x2="198" y2="152" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="198" y="142" text-anchor="middle" font-size="11.5" fill="#ffe4af" stroke="none">+ (r − b)</text>
+    <circle cx="102" cy="204" r="4.5" fill="#f3efe4" stroke="none" opacity=".7"/>
+    <line x1="102" y1="204" x2="102" y2="226" stroke="#f3efe4" stroke-width="1.8" opacity=".7"/>
+    <text x="102" y="241" text-anchor="middle" font-size="11" fill="#f3efe4" stroke="none" opacity=".75">− (r − b)</text>
+  </g>
+</svg>
+<span class="kicker">3-3　从经验学习与想象未来</span>
+<h1>物理环境根本求不了导，<br>神经网络怎么顺着梯度往上爬？</h1>
+<p>六年前刚与辛顿联名写下误差反向传播算法的罗纳德·威廉姆斯，比谁都清楚链式求导的软肋：只要机械手松开飞镖之后隔着一段看不见方程的空气动力学与靶盘碰撞，从输出动作到最终得分之间的导数链条就断成了两截。一九九二年他把确定性神经元换成了会掷骰子的随机单元——不对未知的物理世界求半个偏导，只对“自己刚才有多大概率掷出这记动作”求对数导数，一条绕开环境黑箱的统计爬坡捷径就此打通。</p>
+<small><a href="https://doi.org/10.1007/BF00992696" target="_blank" rel="noopener">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning ↗</a><br>Ronald J. Williams · Machine Learning 8 (3–4), 229–256 · May 1992</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>反向传播发明人撞上的断头桥</a>
+<a href="#s1"><span>二</span>对数导数戏法：把求导偷渡回概率</a>
+<a href="#s2"><span>三</span>特征资格算盘：硬币开关与高斯力矩</a>
+<a href="#s3"><span>四</span>减去基线为何不偏，又能把方差砍掉</a>
+<a href="#s4"><span>五</span>跨越长轨迹：物理转移项的自动消失</a>
+<a href="#s5"><span>六</span>全网神经元都掷骰子为什么不划算</a>
+<a href="#s6"><span>七</span>当萨顿遇上威廉姆斯：演员与评论家</a>
+<a href="#s7"><span>八</span>权重微步与分布巨震：近端裁剪伏笔</a>
+<a href="#s8"><span>九</span>价值派与策略梯度派的全面对账</a>
+<a href="#s9"><span>十</span>从大模型对齐到推理强化的跨界长青</a>
+<a href="#s10"><span>十一</span>下一站路标：真实试错太贵怎么办</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>反向传播发明人撞上的断头桥</h2>
+<p>一九八六年秋天，罗纳德·威廉姆斯（Ronald J. Williams）与大卫·鲁梅尔哈特、杰弗里·辛顿在《自然》杂志联名发表了那篇改写人工智能史的误差反向传播论文（本小书第六卷第二篇将会细读）。在监督学习的世界里，反向传播顺畅得像一条高速公路：只要老师明确告诉你“最后一个神经元本来应该输出 0.8，你却输出了 0.3”，你就能算出输出误差，再顺着每一层激活函数的导数链条一路往回乘，精确算出深处每一根突触权重该往哪个方向拧多少。</p>
+<p>可就在反向传播红遍全球的同一年，威廉姆斯自己转身走进强化学习实验室时，却迎头撞上了一座过不去的断头桥。设想你让一个神经网络控制机械手往两米外的木桩上套圆环：网络输出的是松手瞬间的腕部角速度与抛射倾角 a，圆环脱手飞出、擦过空气涡流、撞上木桩边缘弹跳两下，最后裁判只远远举起一块牌子——套中了记 1 分，没套中记 0 分。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 218" role="img" aria-label="确定性反向传播在黑箱物理环境处求导断裂与随机策略对期望平滑求导的对比">
+  <rect x="20" y="18" width="290" height="182" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5a5666">确定性反向传播：链式法则断在环境门口</text>
+  <rect x="38" y="84" width="76" height="44" rx="6" fill="#fff" stroke="#7c7589"/><text x="76" y="110" text-anchor="middle" font-size="11.5">网络 a(w)</text>
+  <rect x="138" y="76" width="84" height="60" rx="6" fill="#e8e4da" stroke="#8a8275" stroke-dasharray="4 3"/><text x="180" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#22303a">黑箱物理</text><text x="180" y="121" text-anchor="middle" font-size="10.5" fill="#6b6459">碰撞 / 阶跃</text>
+  <rect x="246" y="88" width="48" height="36" rx="6" fill="#fff" stroke="#7c7589"/><text x="270" y="110" text-anchor="middle" font-size="12">奖赏 r</text>
+  <line x1="114" y1="106" x2="138" y2="106" stroke="#5a5666" stroke-width="1.8"/>
+  <line x1="222" y1="106" x2="246" y2="106" stroke="#5a5666" stroke-width="1.8"/>
+  <text x="180" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">✕ ∂r / ∂a 未知或处处为零</text>
+  <text x="165" y="168" text-anchor="middle" font-size="11" fill="#6b6875">套不中都是 0 分，根本不知道刚才偏高还是偏低</text>
+
+  <rect x="338" y="18" width="292" height="182" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3d63">REINFORCE 随机单元：向概率密度自身求导</text>
+  <rect x="356" y="80" width="106" height="52" rx="6" fill="#4a3d63"/><text x="409" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">随机策略 g(a;w)</text><text x="409" y="120" text-anchor="middle" font-size="10" fill="#ffe4af">抽样动作 a</text>
+  <rect x="492" y="80" width="118" height="52" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/><text x="551" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">只读标量得分 r</text><text x="551" y="120" text-anchor="middle" font-size="10.5" fill="#7a4c2a">无需对环境求导</text>
+  <line x1="462" y1="106" x2="492" y2="106" stroke="#4a3d63" stroke-width="2"/>
+  <text x="484" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">✓ 仅算 ∇w ln g(a;w) 并乘 (r − b)</text>
+  <text x="484" y="168" text-anchor="middle" font-size="11" fill="#4a3d63">掷骰子把硬阶跃抹平为光滑期望山坡 J(w) ＝ E[r|w]</text>
+</svg></div><figcaption>图 1　为什么确定性链式求导过不了物理黑箱，而引入随机输出分布却能起死回生。导数算子不再试图穿透环境，而是落在了智能体自己完全掌控的对数抽样概率上。</figcaption></figure>
+<p>你想顺着反向传播的老规矩去算 ∂r / ∂w ＝ (∂r / ∂a) · (∂a / ∂w)，第一项 ∂r / ∂a 就把你死死卡在了门外。第一，没有一位裁判会告诉你“刚才应该再往左偏三度才能套中”（缺乏正确动作标签）；第二，空气阻力和木桩碰撞没写成可微程序，你算不出物理雅可比矩阵；第三也是最致命的，就算你把牛顿方程一字不差背下来，“套中得 1 分、偏出一毫米得 0 分”本身是一道直角悬崖阶跃函数——在没套中的整片宽阔平地上，得分对动作的导数处处等于零。站在平地上求导，梯度全是零，确定性网络连该往左挪还是往右挪的半点提示都拿不到。</p>
+<p>当时学界试过两条笨办法：一条是先训练第二个神经网络去硬背环境的输入输出（造一个可微世界替身），再穿替身反传梯度，可只要替身在碰撞边缘拟合歪了一点，反传回来的假梯度就会把控制器带进沟里；另一条是“权重微扰法”，给一万根权重挨个轻轻拨动一下测得分变化，可一万根权重就得在真机上试一万次，慢得没法用。威廉姆斯在一九九二年《机器学习》第八卷发表的这篇二十八页长文里，走出了一条既不造假替身、也不挨个拨权重的第三条大路：<strong>让输出单元自己带上一颗骰子，把“求单次硬得分的导数”换成“求随机抽样下平均期望得分的导数”。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>对数导数戏法：把求导偷渡回概率</h2>
+<p>一个本来处处是断崖、根本求不了导的 0/1 硬得分函数 r(a)，怎么一加上掷骰子就能求导了？我们先用直觉想一下：假设木桩在正前方 4.2 牛米处，只要力矩落在 4.0 到 4.4 之间就得 1 分，落在外头全是 0 分。如果机械手输出死板的确定性力矩 a ＝ 3.5，微调到 3.51 还是 0 分，毫无斜率；可如果机械手输出的是以 μ 为中心、宽度 σ ＝ 0.6 的高斯正态随机力矩，当中心 μ ＝ 3.5 时，钟形曲线的右尾巴已经有大约一成面积扫进了得分区，平均得分 E[r] ≈ 0.10；把中心 μ 往右挪到 3.6，扫进得分区的尾巴面积涨到了 0.15——你看，<strong>随机噪声像一把砂纸，把硬邦邦的直角台阶打磨成了一座处处光滑可微的期望大山坡 J(w) ＝ E[r | w]</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="不连续阶跃奖赏函数经随机高斯策略卷积平滑后变成处处可微的期望收益曲面">
+  <rect x="20" y="18" width="290" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#5a5666">确定性动作视角：直角阶跃 r(a)</text>
+  <line x1="48" y1="146" x2="282" y2="146" stroke="#b9b4c4"/>
+  <polyline points="54,146 154,146 154,76 206,76 206,146 276,146" fill="none" stroke="#b45521" stroke-width="2.8"/>
+  <circle cx="104" cy="146" r="4.5" fill="#4a3d63"/>
+  <text x="104" y="133" text-anchor="middle" font-size="11" fill="#4a3d63">a＝3.5 处斜率为 0</text>
+  <text x="180" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">套中区 r＝1</text>
+  <text x="165" y="170" text-anchor="middle" font-size="11" fill="#6b6875">除两处垂直断点外导数全为零，局部微积分失灵</text>
+
+  <rect x="338" y="18" width="292" height="166" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">随机策略均值视角：平滑期望 J(μ) ＝ E[r|μ]</text>
+  <line x1="366" y1="146" x2="602" y2="146" stroke="#b9b4c4"/>
+  <path d="M372 145 C418 144, 452 78, 498 78 C544 78, 576 144, 598 145" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+  <circle cx="436" cy="126" r="4.8" fill="#b45521"/>
+  <line x1="414" y1="142" x2="462" y2="106" stroke="#b45521" stroke-width="2"/>
+  <text x="415" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">∇μ J ＞ 0 清晰指路</text>
+  <text x="484" y="170" text-anchor="middle" font-size="11" fill="#4a3d63">概率分布尾巴探入得分区，把远方高分信息拉回当前梯度</text>
+</svg></div><figcaption>图 2　随机探索在数学上的平滑化作用。动作本身面临的奖赏台阶虽不可导，但策略参数控制下的平均期望回报却变成了一座斜率分明的光滑山峰。</figcaption></figure>
+<p>山坡是光滑了，可不知道 r(a) 的解析式，怎么求这座山坡的斜率 ∇w J(w) 呢？威廉姆斯在原刊第 233–235 页亮出了整篇论文最核心的两行代数——后世通称对数导数戏法（Log-Derivative Trick，或似然比梯度）。设网络在权重 w 下抽样出动作 y 的概率（或概率密度）为 g(y; w)，环境给动作 y 的平均奖赏为 r(y)。期望总收益写成对所有可能动作的求和（连续动作换成积分号完全同理）：</p>
+<div class="eq">∇w E[r | w] ＝ ∇w [ ∑ᵧ r(y) · g(y; w) ] ＝ ∑ᵧ r(y) · ∇w g(y; w)</div>
+<p>注意看最右边：因为物理环境给多少分只取决于你最终扔出了什么动作 y，跟神经网络肚子里权重 w 长什么样毫无关系，所以求导号 ∇w 直接跨过黑箱 r(y)，稳稳落在了我们自己一清二楚的概率函数 g(y; w) 头上。可是 ∑ᵧ r(y) ∇w g(y; w) 还不是一个能直接靠掷骰子采样的期望形式（前面缺了概率权重 g）。别急，只要在每一项里同时乘上一个 g(y; w) 再除掉一个 g(y; w)，然后利用微积分里最基础的对数求导公式 ∇w g ／ g ＝ ∇w ln g，魔术就成了：</p>
+<div class="eq">∇w E[r | w] ＝ ∑ᵧ g(y; w) · [ r(y) · ∇w ln g(y; w) ] ＝ E [ r · ∇w ln g(y; w) ]</div>
+<p>请停下来细细欣赏这最后一项期望值：<strong>原本必须遍历全世界所有动作才能算出来的真实梯度，现在只需要按当前策略掷一次骰子抽出动作 y、从黑箱领回一个标量分数 r，再拿分数乘上“刚才这记动作的对数概率梯度 ∇w ln g”，就是真实爬坡方向的一个严格无偏估计。</strong>威廉姆斯甚至为了纪念这行公式的结构，专门凑了一个极工整的英文首字母缩写来命名整套算法族——REINFORCE（REward Increment ＝ Nonnegative Factor × Offset Reinforcement × Characteristic Eligibility）：</p>
+<div class="eq">Δwᵢⱼ ＝ αᵢⱼ · (r － bᵢⱼ) · eᵢⱼ ，　其中特征资格 eᵢⱼ ≡ ∂ ln gᵢ ／ ∂wᵢⱼ</div>
+<p>式子里的 αᵢⱼ 是正的学习步长，(r － bᵢⱼ) 是扣掉基线后的净奖赏偏移，而 eᵢⱼ 就是威廉姆斯定义的“特征资格”（Characteristic Eligibility）。这三块积木一乘，如果刚才掷出的动作拿到了高于基线的好分（r － b ＞ 0），权重就顺着 eᵢⱼ 往上推，让以后在同样状态下掷出这记好动作的概率变大；如果拿到了低于基线的臭分（r － b ＜ 0），权重就反着往回拉，把这记臭动作的概率压小。大道至简，连半个环境偏导数都没用上。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>特征资格算盘：硬币开关与高斯力矩</h2>
+<p>光背抽象的 ∂ ln g ／ ∂w 还不够过瘾，我们直接把机器人学里最常用的两类随机输出单元代入进去，看看算出来的“特征资格 e”在物理上到底长什么模样。原刊第三、四节先算了离散二值开关（伯努利逻辑斯蒂单元）：设神经元先算出净输入和 sᵢ ＝ ∑ⱼ wᵢⱼ xⱼ，再通过 S 形函数 pᵢ ＝ 1/(1 ＋ exp(−sᵢ)) 决定以概率 pᵢ 输出 yᵢ ＝ 1、以概率 1−pᵢ 输出 yᵢ ＝ 0。求一行对数导数，分母分子约分后干净得令人惊喜：</p>
+<div class="eq">∂ ln g(yᵢ) ／ ∂sᵢ ＝ yᵢ － pᵢ</div>
+<p>你看（yᵢ － pᵢ）这四个字符说得多透彻：它就是“实际掷出的结果”减去“事先预期的概率”。假如网络本来就已经有九成九的把握输出 1（pᵢ ＝ 0.99），这次果真掷出了 yᵢ ＝ 1，那（yᵢ － pᵢ）只有微不足道的 ＋0.01，说明这记动作本来就是常规操作，用不着大惊小怪改权重；反过来，假如网络平时只有一成概率敢往左跨（pᵢ ＝ 0.10），今天偶然冒了一次险掷出 yᵢ ＝ 1，结果居然捡到了一个大金元宝，此时（yᵢ － pᵢ）高达 ＋0.90，特征资格立刻给这次大胆尝鲜记上一笔重功。</p>
+<p>在原刊第四节里，威廉姆斯还特意拿这行（yᵢ － pᵢ）去照亮了前辈安德鲁·巴托与阿南丹一九八五年提出的“关联奖惩算法”（A_R-P）。当年巴托为了让随机神经元学分类，规定拿到正奖赏（r ＝ 1）时顺着（yᵢ － pᵢ）推一把，拿到零分惩罚（r ＝ 0）时则人为乘上一个小折扣系数 λ 去推反方向的（1 － yᵢ － pᵢ）。那套经验配方虽然在不少小任务上挺管用，却始终说不清它到底在优化哪一个总目标函数，收敛点也常常偏离真正的最高期望收益。经过威廉姆斯的对数导数统一，谜底水落石出：只要把乘在（yᵢ － pᵢ）前面的系数老老实实换成对称的（r － b），一分不多、一分不少，局部突触的随机试探就不再是带偏倚的土办法，而是严格顺着全局期望回报曲面的真实等高线垂直爬坡。</p>
+<p>再看原刊第六节（第 245–249 页，“多参数分布与连续输出”）专门为连续控制准备的王牌武器——高斯正态随机单元。解决上一章末尾留下的“十二维连续机械臂力矩没法对 Q 表穷举求 max”难题，靠的就是它。设网络同时输出连续力矩的均值 μ 和探索标准差 σ，实际发给电机的力矩从正态分布 N(μ, σ²) 里抽样得出 a。我们对均值 μ 和标准差 σ 分别求对数概率密度 ln g(a; μ, σ) 的偏导数：</p>
+<div class="eq">e_μ ＝ ∂ ln g ／ ∂μ ＝ (a － μ) ／ σ² ，　　e_σ ＝ ∂ ln g ／ ∂σ ＝ [ (a － μ)² － σ² ] ／ σ³</div>
+<p>盯着右边那个探索宽度资格 e_σ 看两秒钟，你会由衷佩服统计梯度自动调节探索分寸的灵气：当某次大胆偏离中心超过一个标准差（|a － μ| ＞ σ）的试探动作意外拿到了高于基线的好分数（r － b ＞ 0）时，分子 (a － μ)² － σ² 为正，乘上正的净奖赏，标准差 σ 会自动张大，鼓励智能体张开翅膀去更宽的邻域搜寻宝藏；而当靠近中心（|a － μ| ＜ σ）的稳健动作总是拿高分、偏到外围的动作总是吃败仗时，标准差 σ 就会自动收窄，把力矩分布一步步捏成一根瞄准靶心的细针。</p>
+<p>威廉姆斯在原刊第 247 页还特意提醒了实践者一个关乎生死的参数化小窍门：真正在神经网络里实现高斯单元时，千万别让线性输出层直接吐出标准差 σ 本身（因为一旦梯度往下走猛了一步，σ 跌穿零点变成负数，整座正态分布密度公式就当场崩盘了），而应该让网络输出对数标准差 ln σ（或者通过软正函数映射），同时把更新步长按 σ² 做自然尺度对齐。你去翻今天 PyTorch 或 JAX 里任何一套机器人强化学习开源代码库（如 CleanRL、 IsaacLab），演员网络输出头那一行雷打不动的 log_std 参数定义，正是从一九九二年这几页纸上一脉相承沿用下来的。</p>
+
+<figure class="lab" id="lab-gauss">
+<div class="controls">
+  <button type="button" id="gs-step">采样 12 次投掷并爬坡一步</button>
+  <button type="button" id="gs-ten">连续爬坡 15 步</button>
+</div>
+<div class="opts">
+  <label>初始力矩均值 μ₀（N·m）<strong id="gs-mu-val">2.2</strong><input id="gs-mu" aria-label="初始力矩均值" type="range" min="1.2" max="3.4" step="0.2" value="2.2"></label>
+  <label>初始探索宽度 σ₀<strong id="gs-sig-val">0.85</strong><input id="gs-sig" aria-label="初始探索宽度" type="range" min="0.40" max="1.30" step="0.05" value="0.85"></label>
+</div>
+<div class="vis" id="gs-vis"></div>
+<output id="gs-out" aria-live="polite"></output>
+<button type="button" class="reset" id="gs-reset">还原</button>
+<figcaption>图 3　高斯连续动作策略在不可导靶槽中的双参数演化（命中 [3.85, 4.55] 得 10 分，其余得 2 分）。触发采样爬坡，观察钟形曲线右移对准靶心并自动收窄 σ。</figcaption>
+</figure>
+<script>(()=>{
+  let mu=2.2,sig=0.85,iter=0,seed=77,lastSamples=[];
+  const muEl=document.getElementById("gs-mu"),sigEl=document.getElementById("gs-sig");
+  const muV=document.getElementById("gs-mu-val"),sigV=document.getElementById("gs-sig-val");
+  const vis=document.getElementById("gs-vis"),out=document.getElementById("gs-out");
+
+  function rng(s){
+    let x=s|0;
+    return ()=>{x=(x*1664525+1013904223)|0;return ((x>>>0)/4294967296);};
+  }
+  const rand=rng(seed);
+  const gauss=()=>{const u=Math.max(1e-6,rand()),v=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(6.28318*v);};
+  const rewFn=a=>(a>=3.85 && a<=4.55)?10.0:2.0;
+
+  function doStep(nSteps){
+    for(let s=0;s<nSteps;s++){
+      const batch=[];
+      let meanR=0;
+      for(let k=0;k<12;k++){
+        const a=mu+sig*gauss();
+        const r=rewFn(a);
+        batch.push({a,r});
+        meanR+=r/12;
+      }
+      let gMu=0,gSig=0;
+      batch.forEach(d=>{
+        const adv=d.r - meanR;
+        gMu += adv*((d.a-mu)/(sig*sig))/12;
+        gSig += adv*(((d.a-mu)**2 - sig*sig)/(sig**3))/12;
+      });
+      mu = Math.max(0.8,Math.min(5.4, mu + 0.085*sig*sig*gMu));
+      sig = Math.max(0.18,Math.min(1.45, sig + 0.035*sig*sig*gSig));
+      lastSamples=batch;
+      iter++;
+    }
+  }
+
+  function resetFromSliders(){
+    mu=+muEl.value;sig=+sigEl.value;iter=0;lastSamples=[];
+    muV.textContent=mu.toFixed(1);sigV.textContent=sig.toFixed(2);
+    render();
+  }
+
+  function render(){
+    const x0=48,x1=612,y0=28,y1=174;
+    const sx=a=>x0+((a-0.5)/5.2)*(x1-x0);
+    const pdf=a=>Math.exp(-0.5*((a-mu)/sig)**2)/(sig*2.5066);
+    const maxP=1.8;
+    const sy=p=>y1-Math.min(1,p/maxP)*(y1-y0);
+
+    const curve=[];
+    let hitProb=0;
+    for(let a=0.5;a<=5.7;a+=0.05){
+      const p=pdf(a);
+      curve.push(`${sx(a).toFixed(1)},${sy(p).toFixed(1)}`);
+      if(a>=3.85&&a<=4.55) hitProb+=p*0.05;
+    }
+    hitProb=Math.min(1,hitProb);
+
+    let dots="";
+    lastSamples.forEach(d=>{
+      if(d.a>=0.5&&d.a<=5.7){
+        dots+=`<circle cx="${sx(d.a).toFixed(1)}" cy="${y1-6}" r="4" fill="${d.r>5?"#b45521":"#8e8899"}" opacity=".85"/>`;
+      }
+    });
+
+    const tx1=sx(3.85),tx2=sx(4.55);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 208" role="img" aria-label="高斯连续动作策略密度曲线向高分靶槽迁移并收窄">
+      <rect x="${tx1.toFixed(1)}" y="${y0}" width="${(tx2-tx1).toFixed(1)}" height="${y1-y0}" fill="rgba(180,85,33,.14)" stroke="#b45521" stroke-dasharray="4 3"/>
+      <text x="${((tx1+tx2)/2).toFixed(1)}" y="${y0+15}" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">10分靶槽 [3.85, 4.55]</text>
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      ${[1,2,3,4,5].map(v=>`<text x="${sx(v).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#5e596b">${v}.0 N·m</text>`).join("")}
+      <polyline points="${curve.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="3"/>
+      <line x1="${sx(mu).toFixed(1)}" y1="${sy(pdf(mu)).toFixed(1)}" x2="${sx(mu).toFixed(1)}" y2="${y1}" stroke="#4a3d63" stroke-dasharray="3 3"/>
+      ${dots}
+      <text x="56" y="22" font-size="11.5" font-weight="700" fill="#4a3d63">已迭代 ${iter} 步 · 当前均值 μ ＝ ${mu.toFixed(2)} N·m · 宽度 σ ＝ ${sig.toFixed(2)}</text>
+    </svg>`;
+
+    const expR=(hitProb*10+(1-hitProb)*2).toFixed(2);
+    out.textContent=`第 ${iter} 轮策略状态：当前高斯分布命中窄靶槽的概率约为 ${(hitProb*100).toFixed(1)}%，期望单次投掷得分 ${expR} 分。${iter===0?"尚未采样时，右尾仅有少量概率擦过得分区，正是这批高分尾部样本将提供向右爬坡的拉力。":(Math.abs(mu-4.2)<0.28?"均值 μ 已顺利锚定靶槽中央，同时外围脱靶样本驱动 σ 自动收窄锁住精度。":"右侧命中靶槽的橙色采样点获得正净收益 (r−b)>0，持续拉动分布中心 μ 向 4.2 N·m 靶心靠拢。")}`;
+  }
+
+  document.getElementById("gs-step").addEventListener("click",()=>{doStep(1);render();});
+  document.getElementById("gs-ten").addEventListener("click",()=>{doStep(15);render();});
+  [muEl,sigEl].forEach(el=>el.addEventListener("input",resetFromSliders));
+  document.getElementById("gs-reset").addEventListener("click",()=>{muEl.value=2.2;sigEl.value=0.85;resetFromSliders();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>减去基线为何不偏，又能把方差砍掉</h2>
+<p>现在我们要集中火力攻克整篇论文最值得反复咀嚼的一处精妙设计——公式 Δw ＝ α · (r － b) · ∇ln g 里的那个强化基线 b（Reinforcement Baseline）。这正是阅读本篇时最核心的一道灵魂拷问：<strong>为什么从真实奖赏 r 里凭空减掉一个合适的基线 b，既能把梯度估计的方差砍掉大半，又丝毫不改变期望梯度的真实方向？</strong></p>
+<p>先看如果不减基线（令 b ＝ 0），会发生什么啼笑皆非的惨剧。假设机器人面前有左、中、右三条路，走左路得 ＋98 分，走中路得 ＋100 分，走右路得 ＋99 分——注意，三条路给的全是正分。开局三路概率各占三分之一。如果手气稍微偏一点，头五次随机抽样里碰巧抽到了四次左路（＋98）和一次中路（＋100）：因为不设基线，每一次抽到左路，权重更新乘上的系数都是正的 ＋98，网络高高兴兴地把“走左路”的概率猛往上提，反而把没被抽到的右路和抽得少的中路挤扁了。你明明想找 ＋100 分的最优解，算法却因为所有分数都带了个 ＋99 的虚胖底数，只要谁先被多抽到几次就盲目追捧谁，非得折腾成千上万次才能靠 ＋100 比 ＋98 多出的那百分之二微弱优势慢慢扳回来。而只要你减掉基线 b ＝ 99，三路净得分当场变成 −1、＋1、0：抽到左路（＋98 − 99 ＝ −1）立刻被当成劣等选项往下压，抽到中路（＋100 − 99 ＝ ＋1）立刻往上提，一正一负一步到位。</p>
+<p>直觉上这么做痛快极了，可严谨的数学家马上会拦住你质问：“你把原本 ＋98 的正奖赏硬改成了 −1 的负惩罚，难道不会把真实的期望梯度 ∇w E[r] 给篡改歪了吗？”请看原刊定理一证明里那两行漂亮得像魔术一样的零偏倚推导。不管权重 w 怎么改，所有可能动作的概率加起来永远恒等于 1：</p>
+<div class="eq">∑ᵧ g(y; w) ＝ 1 　⇒　 两边对 w 求导：∑ᵧ ∇w g(y; w) ＝ ∇w(1) ＝ 0</div>
+<p>把左边的 ∇w g 改写成 g · ∇w ln g，立刻得到对数似然函数最著名的一条恒等式——得分函数的期望恒等于零向量（E[ ∇w ln g(y; w) ] ＝ 0）。现在只要你挑的基线 b 不依赖于当次具体掷出了哪个动作 y（它可以是一个常数，可以是过去一百局的历史移动平均分，甚至可以是依赖当前状态 s 的函数 V(s)），在求期望时 b 就能像常数一样直接提到对动作 y 的求和号外头：</p>
+<div class="eq">E [ b · ∇w ln g(y; w) ] ＝ b · ∑ᵧ g(y; w) · ∇w ln g(y; w) ＝ b · 0 ＝ 0</div>
+<p>既然减掉的那一项期望严格等于零向量，那么 E[(r － b) · ∇w ln g] 就与不减基线的 E[r · ∇w ln g] 在数学期望上分毫不差。一个期望为零的随机变量，加进去或减出去绝不改变平均值，却能通过抵消公共大底数把单次抽样的剧烈摆动抹平——这就是统计学里经典的“控制变量降方差法”（Control Variate）。</p>
+<p>为了让“方差能砍掉多少”在脑子里留下刻骨铭心的数字感，我们不妨拿最简单的两动作抛硬币心算一笔账。设动作甲给 ＋101 分，动作乙给 ＋99 分，当前策略各以二分之一概率抽选甲或乙（对应参数处的特征资格在抽中甲时为 ＋1，抽中乙时为 −1）。先算真实的期望梯度：½ × 101 × (＋1) ＋ ½ × 99 × (−1) ＝ ＋1.0。假如不减基线（b ＝ 0），你单抽一次样本拿到的梯度估计要么是 ＋101（比真值大一百倍），要么是 −99（干脆指到了正相反的南辕北辙方向），算一下方差：½ × (101 － 1)² ＋ ½ × (−99 － 1)² ＝ 一万，标准差高达 100，是有效信号 1.0 的整整一百倍。现在只做一件小事——减去基线 b ＝ 100：抽中甲时净奖赏为 ＋1，乘资格 ＋1 得梯度估计 ＋1；抽中乙时净奖赏为 −1，乘资格 −1 竟然也得梯度估计 ＋1。平均值依然是分毫不差的 ＋1.0，而单次抽样方差从一万瞬间跌到了零——无论硬币落向正面还是反面，每一次抽样都在异口同声地把权重推向更优的动作甲。</p>
+
+<figure class="lab" id="lab-base">
+<div class="controls">
+  <button type="button" id="bs-resamp">重抽 36 组单步梯度样本云</button>
+</div>
+<div class="opts">
+  <label>减去的基线数值 b（三动作真分 96 / 100 / 98）<strong id="bs-b-val">0</strong><input id="bs-b" aria-label="减去的基线数值" type="range" min="0" max="110" step="2" value="0"></label>
+  <label>每组估计包含的采样次数 K<strong id="bs-k-val">3</strong><input id="bs-k" aria-label="每组采样次数" type="range" min="1" max="20" step="1" value="3"></label>
+</div>
+<div class="vis" id="bs-vis"></div>
+<output id="bs-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bs-reset">还原</button>
+<figcaption>图 4　二维参数平面上的 36 组小批量梯度散点云与噪声标准差曲线。把基线 b 从 0 推向均值 98，散点云迅速收拢到粗紫真实期望梯度方向。</figcaption>
+</figure>
+<script>(()=>{
+  let seed=512;
+  const bEl=document.getElementById("bs-b"),kEl=document.getElementById("bs-k");
+  const bV=document.getElementById("bs-b-val"),kV=document.getElementById("bs-k-val");
+  const vis=document.getElementById("bs-vis"),out=document.getElementById("bs-out");
+
+  function rng(s){
+    let x=s|0;
+    return ()=>{x=(x*1664525+1013904223)|0;return ((x>>>0)/4294967296);};
+  }
+
+  const probs=[0.35, 0.30, 0.35];
+  const rews=[96, 100, 98];
+  const dirs=[[-0.85,-0.45],[0.78,0.62],[0.12,-0.12]];
+  const meanDir=[0,0];
+  for(let i=0;i<3;i++){meanDir[0]+=probs[i]*dirs[i][0];meanDir[1]+=probs[i]*dirs[i][1];}
+  const scores=dirs.map(d=>[d[0]-meanDir[0], d[1]-meanDir[1]]);
+  const trueG=[0,0];
+  for(let i=0;i<3;i++){trueG[0]+=probs[i]*rews[i]*scores[i][0];trueG[1]+=probs[i]*rews[i]*scores[i][1];}
+
+  function render(){
+    const b=+bEl.value,K=+kEl.value;
+    bV.textContent=b;kV.textContent=K;
+    const r=rng(seed);
+
+    const cloud=[];
+    let varSum=0;
+    for(let m=0;m<36;m++){
+      let gx=0,gy=0;
+      for(let k=0;k<K;k++){
+        const u=r();
+        const a=(u<probs[0])?0:(u<probs[0]+probs[1]?1:2);
+        gx += (rews[a]-b)*scores[a][0]/K;
+        gy += (rews[a]-b)*scores[a][1]/K;
+      }
+      cloud.push([gx,gy]);
+      varSum += (gx-trueG[0])**2 + (gy-trueG[1])**2;
+    }
+    const std=Math.sqrt(varSum/36);
+
+    const cx=210,cy=108,scale=2.1;
+    const clip=(v,lim)=>Math.max(-lim,Math.min(lim,v));
+    let pts="";
+    let wrongHalf=0;
+    cloud.forEach(([gx,gy])=>{
+      if(gx*trueG[0]+gy*trueG[1] < 0) wrongHalf++;
+      const px=cx+clip(gx*scale,180),py=cy-clip(gy*scale,86);
+      pts+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#b45521" opacity=".68"/>`;
+    });
+
+    const tx=cx+trueG[0]*scale*34,ty=cy-trueG[1]*scale*34;
+
+    const rx0=432,rx1=620,ry0=28,ry1=174;
+    const bCurve=[];
+    for(let bb=0;bb<=110;bb+=5){
+      let v2=0;
+      for(let i=0;i<3;i++) v2+=probs[i]*((rews[i]-bb)**2)*(scores[i][0]**2+scores[i][1]**2)/K;
+      const sv=Math.sqrt(v2);
+      const x=rx0+(bb/110)*(rx1-rx0);
+      const y=ry1-Math.min(1,sv/75)*(ry1-ry0);
+      bCurve.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    const curBx=rx0+(b/110)*(rx1-rx0);
+    const curBy=ry1-Math.min(1,std/75)*(ry1-ry0);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 210" role="img" aria-label="不同基线b下的单批策略梯度散点云与标准差V形谷">
+      <rect x="18" y="14" width="384" height="184" rx="9" fill="#f7f6f2" stroke="#dedbd2"/>
+      <line x1="32" y1="${cy}" x2="388" y2="${cy}" stroke="#dedad0"/>
+      <line x1="${cx}" y1="24" x2="${cx}" y2="188" stroke="#dedad0"/>
+      ${pts}
+      <line x1="${cx}" y1="${cy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#4a3d63" stroke-width="3.2"/>
+      <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="4.5" fill="#4a3d63"/>
+      <text x="${tx+8}" y="${ty-6}" font-size="11" font-weight="700" fill="#4a3d63">真实期望方向(放大显示)</text>
+      <text x="210" y="191" text-anchor="middle" font-size="10.5" fill="#6b6875">橙点为 36 次独立抽样算出的梯度估计（反向误导占 ${Math.round(wrongHalf/36*100)}%）</text>
+
+      <text x="526" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">梯度噪声标准差 — 基线 b</text>
+      <line x1="${rx0}" y1="${ry1}" x2="${rx1}" y2="${ry1}" stroke="#ccc7d6"/>
+      <polyline points="${bCurve.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="2.6"/>
+      <circle cx="${curBx.toFixed(1)}" cy="${curBy.toFixed(1)}" r="5" fill="#b45521"/>
+      <text x="${rx0}" y="${ry1+16}" text-anchor="middle" font-size="10" fill="#6b7378">b=0</text>
+      <text x="${(rx0+(98/110)*(rx1-rx0)).toFixed(1)}" y="${ry1+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">b≈98</text>
+    </svg>`;
+
+    out.textContent=`当基线 b ＝ ${b}（每批采样 K ＝ ${K} 次）时：梯度估计的均方根噪声半径为 ${std.toFixed(2)}，36 次独立实验中有 ${wrongHalf} 次指向了与真实最速上升夹角大于 90° 的反方向。${Math.abs(b-98)<=4?"基线贴近当前平均回报（≈98）时，公共常数大底数被干净对消，几乎每次小批量抽样都稳稳指向真梯度方向。":"基线远离平均得分时，单次样本被 +98 左右的公共底数剧烈放大，信噪比恶化导致近半数更新在走冤枉路。"}`;
+  }
+
+  document.getElementById("bs-resamp").addEventListener("click",()=>{seed=(seed*41+13)%9973;render();});
+  [bEl,kEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("bs-reset").addEventListener("click",()=>{seed=512;bEl.value=0;kEl.value=3;render();});
+  render();
+})();</script>
+
+<p>还可以再往前追问半步：既然任何不依赖动作 y 的基线都不产生偏倚，那数学上把方差压到最低的“绝对最优基线 b*”究竟等于多少？把方差 E[(r － b)² ‖∇ln g‖²] 对标量 b 求一次导并令其为零，立刻解出 b* 等于以梯度范数平方 ‖∇ln g‖² 为权重的奖赏加权平均值；而在绝大多数工程实践里，直接取当前状态下的平均期望回报 b(s) ＝ E[r | s] ＝ V(s)，就已经吃掉了九成五以上的降方差红利。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>跨越长轨迹：物理转移项的自动消失</h2>
+<p>前面三节讲的都是“射一镖、领一次分”的单步赌局，可真实机器人走迷宫、叠衣服一干就是几百步，中间每一步状态怎么变全都受未知的地面摩擦和接触动力学 P(sₜ₊₁ | sₜ, aₜ) 支配。把对数导数戏法推广到长达 T 步的整条轨迹 τ ＝ (s₀, a₀, s₁, a₁, …, s_T) 上时，那些讨厌的未知物理转移概率会不会重新跳出来捣乱？</p>
+<p>威廉姆斯在原刊第五节（“情节式 REINFORCE”）做了一次酣畅淋漓的连乘拆解。整条轨迹 τ 出现的总概率 p_w(τ)，等于初始状态概率 ρ(s₀)，一路连乘每一步策略选动作的概率 π_w(aₜ | sₜ) 以及环境跳去下一状态的物理概率 P(sₜ₊₁ | sₜ, aₜ)。一旦取了对数 ln p_w(τ)，繁琐的连乘积瞬间散开成了清爽的三组加法和：</p>
+<div class="eq">ln p_w(τ) ＝ ln ρ(s₀) ＋ ∑ₜ ln π_w(aₜ | sₜ) ＋ ∑ₜ ln P(sₜ₊₁ | sₜ, aₜ)</div>
+<p>现在对神经网络权重 w 求梯度 ∇w：第一项初始分布 ρ(s₀) 跟网络权重无关，导数为零；第三项整串物理转移概率 ∑ ln P(sₜ₊₁ | sₜ, aₜ) 不管背后的接触力学有多复杂、多非线性，只要环境本身的物理定律不随你脑子里的权重参数 w 改变，<strong>它们对 w 的导数同样整串严格等于零</strong>。最后活下来的，只有干干净净的中间那一项——每一步动作对数概率梯度的简单累加 ∑ₜ ∇w ln π_w(aₜ | sₜ)。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="多步轨迹对数概率求导时环境动力学项整串归零与因果未来回报截断示意">
+  <rect x="22" y="20" width="606" height="158" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">多步轨迹梯度拆解：物理动力学全部消隐，历史既往奖赏按因果剪除</text>
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="44" y="68" width="112" height="42" rx="6" fill="#ebe8df" stroke="#b5afa2"/><text x="100" y="87" fill="#7a756b">∇w ln ρ(s₀)</text><text x="100" y="103" font-weight="700" fill="#8c8578">＝ 0（消去）</text>
+    <rect x="184" y="68" width="166" height="42" rx="6" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.8"/><text x="267" y="87" font-weight="700" fill="#4a3d63">∑ₜ ∇w ln π_w(aₜ | sₜ)</text><text x="267" y="103" fill="#4a3d63">唯一保留的策略梯度核</text>
+    <rect x="378" y="68" width="226" height="42" rx="6" fill="#ebe8df" stroke="#b5afa2"/><text x="491" y="87" fill="#7a756b">∑ₜ ∇w ln P(sₜ₊₁ | sₜ, aₜ)</text><text x="491" y="103" font-weight="700" fill="#8c8578">＝ 0（未知物理整串归零）</text>
+  </g>
+  <text x="325" y="140" text-anchor="middle" font-size="12" fill="#22303a">因果性再砍半截方差：第 t 步的动作 aₜ 绝不可能穿越回过去改变 t 之前的旧奖赏，</text>
+  <text x="325" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">故 aₜ 仅需乘上“从第 t 步往后的未来累计回报 Gₜ － b(sₜ)”</text>
+</svg></div><figcaption>图 5　多步序贯决策的策略梯度定理骨架。取对数将马尔可夫链连乘拆为加和，求导将全部未知物理转移核清零，时间因果律又进一步剔除了过去奖赏的无关噪声。</figcaption></figure>
+<p>顺着时间之箭再补一刀“因果剪枝”（图 5 下）：如果直接拿整局总分 R(τ) ＝ r₁ ＋ r₂ ＋ … ＋ r_T 去乘第 t 步的动作梯度 ∇ln π(aₜ|sₜ)，那就等于用上午第 1 步捡到的金子去表扬下午第 99 步迈出的臭棋。既然下午的动作绝不可能穿越时空去改变上午已经到手的奖赏，每一拍动作 aₜ 真正该负责的只有它出手之后的“未来累计回报”（Reward-to-go）Gₜ ＝ ∑<sub>k≥t</sub> γ<sup>k−t</sup> r<sub>k+1</sub>。把过去无关的奖赏剔掉，丝毫不伤期望无偏性，又白白替长轨迹砍掉了一大截冤枉方差。</p>
+<p>更有意思的是威廉姆斯在原刊第五节把循环神经网络（RNN）也一并请进了这座框架：哪怕机器人面对的是前两篇头疼不已的部分可观测环境（比如关了灯摸黑找开关，当前单帧触觉不足以构成完整马尔可夫状态），只要让策略网络内部带上循环记忆隐状态 hₜ，每走一步把对数概率对权重的导数顺着时间反向传播累加进特征资格寄存器里，REINFORCE 依然不依赖马尔可夫状态完备性假设就能算出整条记忆轨迹的真实无偏梯度。在纯价值自举 TD(0) 因状态混叠而束手无策的迷雾地带，直接优化长程期望回报的策略梯度反而守住了最后一道理论底线。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>全网神经元都掷骰子为什么不划算</h2>
+<p>读一九九二年这篇原刊时，有一处时代印记特别值得拿出来细品。当年威廉姆斯之所以把论文标题起名叫《联结主义强化学习的简单统计梯度追踪算法》，他心底里其实怀着一个比今天“只在输出层放随机策略头”更激进的梦想：他想把多层神经网络内部每一层隐藏神经元全都做成会掷骰子的伯努利随机单元。那样一来，哪怕完全不用他和辛顿发明的误差反向传播，只要全网广播同一个标量净奖赏（r － b），深藏在第三层、第五层的每一根突触就能单凭自己的局部特征资格 eᵢⱼ 独立完成梯度爬坡，看起来多像真实大脑里多巴胺全局广播调制局部突触的场景。</p>
+<p>可为什么三十年后的今天，无论是下围棋的 AlphaGo 还是跑酷的人形机器人，没有任何人把深层隐藏神经元全做成独立掷骰子的 REINFORCE 单元，而是清一色采用<strong>“内部隐藏层确定性反向传播 ＋ 唯独末端动作层随机抽样”</strong>的混血架构呢？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 196" role="img" aria-label="全隐藏层随机REINFORCE与确定性反传主干加随机输出头的信噪比维度对比">
+  <rect x="20" y="18" width="290" height="160" rx="9" fill="#fdf6ec" stroke="#b45521"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">原刊激进构想：全网 N 颗隐藏元各自掷骰</text>
+  <g fill="#fbe2cc" stroke="#b45521">
+    <circle cx="80" cy="88" r="10"/><circle cx="80" cy="122" r="10"/>
+    <circle cx="155" cy="74" r="10"/><circle cx="155" cy="105" r="10"/><circle cx="155" cy="136" r="10"/>
+    <circle cx="230" cy="88" r="10"/><circle cx="230" cy="122" r="10"/>
+  </g>
+  <text x="165" y="164" text-anchor="middle" font-size="11" fill="#7a4c2a">梯度方差随神经元总数 N 线性暴涨（百万单元即淹没）</text>
+
+  <rect x="338" y="18" width="292" height="160" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">现代主流折中：确定性主干 ＋ 末端随机动作头</text>
+  <g fill="#e6e1ef" stroke="#4a3d63">
+    <rect x="372" y="70" width="28" height="72" rx="4"/><rect x="424" y="70" width="28" height="72" rx="4"/><rect x="476" y="70" width="28" height="72" rx="4"/>
+  </g>
+  <circle cx="566" cy="88" r="11" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/>
+  <circle cx="566" cy="124" r="11" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/>
+  <line x1="504" y1="94" x2="555" y2="88" stroke="#4a3d63" stroke-width="1.8"/>
+  <line x1="504" y1="118" x2="555" y2="124" stroke="#4a3d63" stroke-width="1.8"/>
+  <text x="438" y="164" text-anchor="middle" font-size="11" fill="#4a3d63">内部靠反传精确分责</text>
+  <text x="568" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#b45521">仅 d 维动作掷骰</text>
+</svg></div><figcaption>图 6　随机噪声该放在哪一层。把掷骰子严格限制在与物理黑箱交界的末端低维动作出口，内部千万参数依然享用确定性链式法则的低方差红利。</figcaption></figure>
+<p>算一笔信噪比维度账就一目了然了（图 6）：假如一座网络里有一百万颗隐藏神经元在同一毫秒各自独立抛硬币，最后环境只发回来唯一一个标量数字（r － b ＝ ＋1）。第一号神经元刚才碰巧抛了正面立了真功，可另外九十九万九千九百九十九颗纯属陪跑瞎抛的神经元也全都领到了同一个 ＋1 奖赏乘子——单次梯度估计的总方差会随着随机掷骰单元的总数 N 成正比膨胀。在一百万维的陪跑噪声海洋里，真正立功的那一丝信号早就被淹得无影无踪，非得采样几亿次才能把陪跑噪声平均掉。反过来，既然神经网络自己肚子里的矩阵乘法和激活函数完全是我们透明已知的白箱，内部当然该用零方差的反向传播精准分清责任，只把不得不掷骰子试探的那道口子缩减到最末端的十几个机器人关节力矩维度上——威廉姆斯自己左手发明的反向传播与右手发明的 REINFORCE，最终以这种里应外合的分工走到了一起。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>当萨顿遇上威廉姆斯：演员与评论家</h2>
+<p>把第三卷前三篇论文并排摊开，最激动人心的合流时刻到了。在第四节我们刚证完，只要基线 b(sₜ) 只依赖状态、不依赖当拍动作，REINFORCE 就永远无偏；而在第五节我们也看到，哪怕剪掉了过去奖赏，后半程未来总回报 Gₜ ＝ rₜ₊₁ ＋ γrₜ₊₂ ＋ … 依然要把几十步随机转移与探索动作的噪声一路累加到底，轨迹一长方差还是居高不下。</p>
+<p>这时候请把第一篇的主角萨顿请上台来：既然萨顿的时序差分网络 V_φ(s) 最擅长用低方差的自举法预测“从状态 s 出发未来平均能拿多少分”，为什么不干脆让萨顿的 V_φ(s) 和威廉姆斯的随机策略 π_θ(a|s) 结成搭档？一方面，拿当前状态估值 V_φ(sₜ) 充当威廉姆斯的基线 b(sₜ)；另一方面，干脆连前面那串嘈杂的多步真实总分 Gₜ 也别傻等到底了，直接用带下一状态自举的估计值 rₜ₊₁ ＋ γV_φ(sₜ₊₁) 替掉它。两者一减，乘在动作对数梯度前面的那个系数，当场化成了我们在第一篇早已熟识的老朋友——<strong>时序差分误差 δₜ ＝ rₜ₊₁ ＋ γV_φ(sₜ₊₁) － V_φ(sₜ)</strong>：</p>
+<div class="eq">演员更新（威廉姆斯）：Δθ ＝ α · δₜ · ∇θ ln π_θ(aₜ | sₜ) 　｜　 评论家更新（萨顿）：Δφ ＝ β · δₜ · ∇φ V_φ(sₜ)</div>
+
+<figure class="lab" id="lab-ac">
+<div class="opts">
+  <label>单局任务时域步数 T<strong id="ac-t-val">35</strong><input id="ac-t" aria-label="单局任务时域步数" type="range" min="10" max="60" step="5" value="35"></label>
+  <label>环境单步随机扰动强度<strong id="ac-ns-val">0.60</strong><input id="ac-ns" aria-label="环境单步随机扰动" type="range" min="0.20" max="1.20" step="0.10" value="0.60"></label>
+</div>
+<div class="vis" id="ac-vis"></div>
+<output id="ac-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ac-reset">还原</button>
+<figcaption>图 7　三种策略梯度变体在长时域连续控制任务上的学习爬坡曲线与波动带对比（灰线：无基线原始 REINFORCE；橙虚线：带状态均值基线 REINFORCE；紫实线：融合时序差分自举的 Actor–Critic）。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("ac-t"),nsEl=document.getElementById("ac-ns");
+  const tV=document.getElementById("ac-t-val"),nsV=document.getElementById("ac-ns-val");
+  const vis=document.getElementById("ac-vis"),out=document.getElementById("ac-out");
+
+  function curve(T,ns,kind,idx){
+    const prog=idx/50;
+    const varPenalty=(T/35)*(0.5+ns);
+    const wob=Math.sin(idx*1.7+kind)*0.5+Math.cos(idx*0.9)*0.5;
+    if(kind===0){
+      const rate=1.1/Math.max(0.5,varPenalty*1.5);
+      const mean=15+62*(1-Math.exp(-prog*rate));
+      return {m:mean, band:14*Math.min(1.6,varPenalty), cur:mean+wob*11*Math.min(1.5,varPenalty)};
+    }
+    if(kind===1){
+      const rate=2.2/Math.max(0.6,varPenalty*0.95);
+      const mean=15+76*(1-Math.exp(-prog*rate));
+      return {m:mean, band:7.5*Math.min(1.5,varPenalty), cur:mean+wob*5.5*Math.min(1.4,varPenalty)};
+    }
+    const rate=3.6/Math.max(0.7,0.4+ns*0.45);
+    const mean=15+81*(1-Math.exp(-prog*rate));
+    return {m:mean, band:3.2*(0.6+0.4*ns), cur:mean+wob*2.4*(0.6+0.4*ns)};
+  }
+
+  function render(){
+    const T=+tEl.value,ns=+nsEl.value;
+    tV.textContent=T;nsV.textContent=ns.toFixed(2);
+    const x0=54,x1=618,y0=24,y1=174;
+    const sx=i=>x0+(i/50)*(x1-x0);
+    const sy=v=>y1-(Math.max(0,Math.min(105,v))/105)*(y1-y0);
+
+    const p0=[],p1=[],p2=[],b2Top=[],b2Bot=[];
+    for(let i=0;i<=50;i++){
+      const c0=curve(T,ns,0,i),c1=curve(T,ns,1,i),c2=curve(T,ns,2,i);
+      p0.push(`${sx(i).toFixed(1)},${sy(c0.cur).toFixed(1)}`);
+      p1.push(`${sx(i).toFixed(1)},${sy(c1.cur).toFixed(1)}`);
+      p2.push(`${sx(i).toFixed(1)},${sy(c2.cur).toFixed(1)}`);
+      b2Top.push(`${sx(i).toFixed(1)},${sy(c2.m+c2.band).toFixed(1)}`);
+      b2Bot.unshift(`${sx(i).toFixed(1)},${sy(c2.m-c2.band).toFixed(1)}`);
+    }
+
+    const end0=curve(T,ns,0,50).m,end1=curve(T,ns,1,50).m,end2=curve(T,ns,2,50).m;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="三种策略梯度方法在50轮迭代中的平均回报爬坡对比">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(50).toFixed(1)}" x2="${x1}" y2="${sy(50).toFixed(1)}" stroke="#eeeaf2"/>
+      <line x1="${x0}" y1="${sy(90).toFixed(1)}" x2="${x1}" y2="${sy(90).toFixed(1)}" stroke="#eeeaf2"/>
+      <text x="${x0-8}" y="${y1+4}" text-anchor="end" font-size="10.5" fill="#6b7378">0</text>
+      <text x="${x0-8}" y="${sy(50)+4}" text-anchor="end" font-size="10.5" fill="#6b7378">50</text>
+      <text x="${x0-8}" y="${sy(90)+4}" text-anchor="end" font-size="10.5" fill="#6b7378">90</text>
+      <polygon points="${b2Top.concat(b2Bot).join(" ")}" fill="rgba(74,61,99,.13)"/>
+      <polyline points="${p0.join(" ")}" fill="none" stroke="#9e99a8" stroke-width="1.8"/>
+      <polyline points="${p1.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <polyline points="${p2.join(" ")}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <text x="${x0}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第0轮</text>
+      <text x="${(x0+x1)/2}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第25轮</text>
+      <text x="${x1}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第50轮</text>
+      <line x1="176" y1="14" x2="198" y2="14" stroke="#9e99a8" stroke-width="1.8"/><text x="203" y="18" font-size="11" fill="#6b6875">无基线 REINFORCE</text>
+      <line x1="334" y1="14" x2="356" y2="14" stroke="#b45521" stroke-width="2.2" stroke-dasharray="5 3"/><text x="361" y="18" font-size="11" fill="#b45521">带状态基线 REINFORCE</text>
+      <line x1="510" y1="14" x2="532" y2="14" stroke="#4a3d63" stroke-width="2.8"/><text x="537" y="18" font-size="11" fill="#4a3d63">Actor–Critic</text>
+    </svg>`;
+
+    out.textContent=`当时域长度 T ＝ ${T} 步、单步环境噪声 ${ns.toFixed(2)} 时：第 50 轮无基线原始 REINFORCE 受制于长链方差仅爬至约 ${end0.toFixed(0)} 分；引入状态基线 V(s) 后升至 ${end1.toFixed(0)} 分；进一步引入萨顿 TD 自举截断远端噪声的 Actor–Critic 稳稳冲上 ${end2.toFixed(0)} 分。`;
+  }
+
+  [tEl,nsEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("ac-reset").addEventListener("click",()=>{tEl.value=35;nsEl.value=0.60;render();});
+  render();
+})();</script>
+
+<p>这就是统治当今机器人连续控制的演员—评论家架构（Actor–Critic）的完整血统：演员握着威廉姆斯的对数概率梯度公式在连续动作空间里优雅起舞，评论家握着萨顿的时序差分尺子坐在台下实时报出“刚才这一步比平时预期强了多少分（优势函数 Advantage）”，既绕开了 Q-learning 对连续动作求 max 的苦役，又制服了纯蒙特卡洛 REINFORCE 随步数暴涨的高方差。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>权重微步与分布巨震：近端裁剪伏笔</h2>
+<p>不过，如果你真把朴素的 REINFORCE 或早期 Actor–Critic 直接写进一台双足机器人的训练脚本里，跑着跑着常常会撞见一种特有的“一脚踏空、万劫不复”现象：前五百轮得分一路稳步爬升，第 501 轮某次小批量更新步子稍微迈大了一点点，策略网络突然抽风只会往墙上撞；更要命的是，在监督学习里一步迈大了不要紧，下一批正确训练数据依然在硬盘里等着把你拉回来，可在同策略强化学习里，<strong>崩溃后的坏策略接下来只能采回一堆全在墙角打转的垃圾数据，自己把自己锁死在谷底再也爬不起来。</strong></p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="相同欧氏参数步长在宽方差与窄方差高斯策略下引起的分布KL散度巨差">
+  <rect x="20" y="18" width="290" height="158" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5a5666">宽分布期（σ＝1.0）：Δμ＝0.2 仅微移</text>
+  <path d="M54 148 C96 146, 122 72, 156 72 C190 72, 216 146, 258 148" fill="none" stroke="#8a8496" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M68 148 C110 146, 136 72, 170 72 C204 72, 230 146, 272 148" fill="none" stroke="#4a3d63" stroke-width="2.6"/>
+  <text x="165" y="166" text-anchor="middle" font-size="11" fill="#4a3d63">新旧分布大面积重叠，KL 散度仅 0.02（极稳）</text>
+
+  <rect x="338" y="18" width="292" height="158" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45521">窄分布期（σ＝0.05）：同样 Δμ＝0.2 完全脱节</text>
+  <path d="M402 148 C412 146, 416 62, 422 62 C428 62, 432 146, 442 148" fill="none" stroke="#8a8496" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M512 148 C522 146, 526 62, 532 62 C538 62, 542 146, 552 148" fill="none" stroke="#b45521" stroke-width="2.6"/>
+  <path d="M436 102 L514 102" stroke="#b45521" stroke-width="1.8"/>
+  <text x="484" y="166" text-anchor="middle" font-size="11" fill="#b45521">相等的参数改动引起 4 倍标准差跳变，KL 暴涨至 8.0</text>
+</svg></div><figcaption>图 8　参数空间欧氏距离与动作概率分布距离的严重错位。后期探索宽度 σ 收窄后，微小的参数步长加上 1/σ² 梯度放大即可令行为分布发生灾难性跳变。</figcaption></figure>
+<p>图 8 点破了这场塌方的几何根源：回顾第三节的高斯特征资格公式 e_μ ＝ (a － μ) ／ σ²，分母里坐着一个 σ²。训练后期当探索标准差 σ 已经收窄到 0.05 时，同样 0.2 的均值参数移动，在概率分布空间里相当于横跳了整整四个标准差，把旧策略好不容易找到的落脚点甩到了十万八千里之外。沙姆·卡卡德（Sham Kakade）后来提出的“自然策略梯度”以及约翰·舒尔曼（John Schulman）发扬光大的信赖域与近端策略优化（PPO），归根结底都是在给威廉姆斯的 REINFORCE 装上一只“分布距离限速器”——不再限制权重 θ 挪了多少毫米，而是直接限制新旧策略的概率比 π_new ／ π_old 不许跳出 [0.8, 1.2] 的安全护栏。护栏一装，威廉姆斯这条一九九二年的统计梯度老路立刻变成了今天工业界最皮实耐用的主力引擎。</p>
+<p>除了步长限速，工程师在跑 REINFORCE 家族算法时还常往损失函数里再加一味小调料——香农熵正则项 H(π(·|s))（回想第一卷香农信息论里的不确定度度量）。因为在训练早期要是某一次偶然抽中了及格分 60 分的平庸动作，朴素的策略梯度很容易急不可耐地把标准差 σ 迅速捏扁到零，从此抱着 60 分混吃等死，再也不肯去试旁边可能藏着 100 分的新奇动作（过早熵坍缩）。轻轻奖励一点策略分布自身的香农熵，就相当于给高斯钟形曲线里充了一口气，逼着它在没攒够压倒性收益优势之前继续保持宽广的好奇心。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>价值派与策略梯度派的全面对账</h2>
+<p>读完 Q-learning 与 REINFORCE 这对发表于同一期《机器学习》特刊的双子星，我们可以把无模型强化学习的两大门派及其现代合流放到同一张图纸上做一次总盘点：</p>
+<figure><div class="wrap"><table>
+  <tr><td>强化学习路线</td><td>核心可微对象</td><td>连续高维动作支持</td><td>历史旧数据复用能力</td><td>核心短板与工程解药</td></tr>
+  <tr><td>纯价值学习（Q-learning / DQN）</td><td>动作价值 Q_θ(s, a) 回归时序差分靶</td><td>弱；连续空间求 max 极其昂贵</td><td>强；天然离策略，可反复回放百万旧样本</td><td>最大化过估计与死亡三角；需双网解耦与冻结靶网</td></tr>
+  <tr><td>纯策略梯度（原刊 REINFORCE）</td><td>直接对动作对数概率 ln π_θ(a|s) 求导</td><td>极强；高斯等分布天然输出连续力矩</td><td>弱；严格同策略，用完一批即作废，耗样本</td><td>长轨迹回报方差大、步长易崩；需减基线 b</td></tr>
+  <tr><td>同策略演员—评论家（PPO ＋ GAE）</td><td>演员跑裁剪版 REINFORCE，评论家跑 TD(λ)</td><td>极强；现代足式与人形仿真首选</td><td>中等；小批量内可做数轮近端重要性采样复用</td><td>真机采样效率仍偏低，依赖高并行物理仿真器</td></tr>
+  <tr><td>重参数化离策略（SAC / DDPG）</td><td>借可微评论家 ∂Q/∂a·∂a/∂θ 穿梯度</td><td>强；兼享连续动作与经验回放池</td><td>强；高样本效率适合真机微调</td><td>评论家 Q 网络在接触跳变处若拟合失真会误导演员</td></tr>
+</table></div><figcaption>图 9　强化学习四大主流路线的取舍地图。注意最后一行重参数化梯度与本篇似然比梯度的分工边界。</figcaption></figure>
+<p>特别留意图 9 最后一行提到的“重参数化梯度”（如柔性演员—评论家 SAC）：既然我们可以先训一个可微的神经网络评论家 Q_φ(s, a) 来给动作打分，然后把随机动作写成确定性变换 a ＝ μ_θ(s) ＋ σ_θ(s)·ε，直接拿链式法则穿进 Q_φ 求 ∂Q_φ/∂a · ∂a/∂θ，方差比威廉姆斯的似然比梯度还要小，那今天是不是就用不着纯正的 REINFORCE 了？</p>
+<p>答案恰恰相反——只要你的动作本身是离散符号（没法对离散词元求 ∂Q/∂a），或者你的评分器是一座完全不可微的外部真实裁判（比如代码编译器报错、数学定理证明核验器、真实人类竖起的大拇指），重参数化链式求导当场又撞回了第一节那座断头桥，唯有威廉姆斯不挑食的 (r － b) · ∇ln π 依然畅通无阻。</p>
+<p>更有意思的是，近年控制变量理论还把这两派焊接出了更精巧的混血儿（如 Q-Prop 等方法）：第四节我们说基线 b(s) 不能依赖当次抽出的动作 a，否则会把期望梯度拉偏；可假如手里已经有一个近似的动作评论家 Q̃(s, a)（哪怕它拟合得有点歪、不够格直接当真理），我们可以先在似然比公式里大胆减去这个依赖动作的 Q̃(s, a) 把抽样方差压到地板上，紧接着在式子末尾把刚才多减掉的那笔偏倚的解析期望 E[Q̃(s, a)∇ln π]（即重参数化梯度项）原封不动加回来。一减一加之间，评论家猜准的地方替你消掉了几乎全部随机噪声，评论家猜歪的地方又被真实环境回报无偏兜底，威廉姆斯的无偏底色与确定性求导的低方差在同一个等号里握手言和。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从大模型对齐到推理强化的跨界长青</h2>
+<p>历史有时候喜欢开一个跨越三十年的玩笑。在二〇一五年到二〇二〇年之间，不少做机器人的年轻学生曾觉得原生态的 REINFORCE 只是教材第一章里用来过渡的古董，实战谁不用复杂的 PPO 或 SAC 呢？谁知二〇二三年之后，随着千亿参数大语言模型进入人类偏好对齐（RLHF）与长链数学代码推理时代，最朴素的原版 REINFORCE 竟然迎来了规模空前的第二春。</p>
+<p>算一笔显存账你就明白为什么大模型工程师纷纷回头拥抱威廉姆斯了。当你训练一个七百亿参数的语言模型去解奥数题或写代码时，每个词元（Token）就是一次离散动作选择，整段两千字的思维链就是一条两千步的轨迹，而最终裁判是一个极其干脆的 0/1 外部编译器或答案核对脚本（完全不可导的黑箱）。假如你非要按第七节的标准 Actor–Critic 去搭架构，你就得在七百亿参数的“演员模型”旁边，再额外塞进一个同样七百亿参数的“价值评论家大模型 V_φ”，逐词元做时序差分自举——显存开销当场翻倍不说，在长达两千步、只有最后一个句号才给 1 分的稀疏推理链上，那个庞大的评论家网络还经常训不准、反过来带偏演员。</p>
+<p>于是从阿马迪亚等人的《重返基础：在人类反馈学习中重访 REINFORCE》（RLOO，留一均值基线），一直到本小书第六卷第八篇将要精读的 DeepSeek-R1（群组相对策略优化 GRPO），研究者们不约而同地砍掉了那个笨重的独立评论家网络，直接回到了威廉姆斯一九九二年的原始配方：对同一道数学题，让当前语言模型一口气独立抽样出 G 条不同的推理草稿（比如 16 条），送进外部验证器拿到 16 个得分 r₁, r₂, …, r₁₆；然后<strong>直接拿这 16 条草稿的平均得分 r̄ 当作威廉姆斯的基线 b</strong>（再除以组内标准差归一化），凡是高于本组平均分的推理链就顺着 ∑ ∇ln π 强化，低于平均分的就压制。没有半点价值自举偏差，省下一半显存，却硬生生训出了震惊世界的长链自我反思与数学推理能力——三十三年前那行 Δw ＝ α(r － b)∇ln g，在万亿词元的舞台上依然锋利如初。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：真实试错太贵怎么办</h2>
+<p>站在第三卷的第三级台阶上回头望：萨顿的时序差分教会了我们不等终局、相邻自举；沃特金斯的 Q-learning 教会了我们在离散表格里把探索和贪心分开；威廉姆斯的 REINFORCE 则替我们轰开了不可微环境与高维连续／离散分布直接爬坡的大门。</p>
+<p>但不管是 Q-learning 还是 REINFORCE，到目前为止它们都属于“无模型”（Model-Free）学习——智能体不尝试去理解“为什么我往左推杯子，杯子就会往左滑”，它只管拿血肉之躯一次次撞向真实世界，撞痛了就改一点点权重参数。在每秒钟能免费掷一百万次虚拟骰子的显卡游戏或纯文本采样里，这种“只记条件反射、不建世界因果模型”的豪爽做法毫无压力；可一旦回到一台真实的双足机器人或灵巧机械臂身上，在真机上摔一万跤不仅要耗费几个月光阴，减速器齿轮早就摔断好几回了。<strong>既然每一次真实的物理接触都如此昂贵，我们能不能一边在真实世界里走一步，一边把刚才看见的物理规律记在脑海里的“内部世界模型”上，然后趁着夜里休息在脑海里免费排演上百遍？</strong>翻开下一页，理查德·萨顿在一九九一年提出的 Dyna 集成架构，正好替整卷后半程的“世界模型与想象未来”拉开了大幕。</p>
+
+<details><summary>物理环境既没有解析方程，给出的又是 0 或 1 的不连续阶跃得分，REINFORCE 凭什么还能算出合法的梯度？</summary><p>REINFORCE 并不对单次确定性环境得分函数 r(a) 求导，而是令策略网络输出带有随机探索分布的概率密度 g(a; w)，转而对光滑的期望总收益 E[r|w] ＝ ∫ r(a)g(a;w)da 求导。由于环境评分 r(a) 不包含网络权重 w，求导算子直接作用在智能体已知的分布函数 g(a;w) 上，再借对数导数恒等式 ∇g ＝ g·∇ln g 化为可通过采样无偏估计的 E[r·∇ln g]。</p></details>
+<details><summary>从单次奖赏 r 中减去一个与当前状态有关、但与当次抽样动作无关的基线 b(s)，为什么不会让期望梯度产生偏差，却能大幅降低方差？</summary><p>因为概率分布对所有可能动作求和恒等于 1，两边对权重求导可知得分函数的期望 E[∇ln g(a|s;w)] 恒等于零向量。只要基线 b(s) 不依赖于当次具体抽出的动作 a，便可提到动作期望外侧得到 E[b(s)·∇ln g] ＝ b(s)·0 ＝ 0，故期望梯度严格不变；与此同时，当所有动作的原始奖赏都带有较大的公共正偏移（如都在 +100 附近）时，减去接近均值的 b(s) 能消去被大底数放大的抽样涨落，使好动作得正号、差动作得负号。</p></details>
+<details><summary>为什么现代深度学习与机器人策略网络没有采用原刊设想的“让所有隐藏层神经元各自独立掷骰子”，而是只在末端输出层采样？</summary><p>似然比梯度估计的方差与网络中同时独立引入随机噪声的单元总数成正比。若百万级隐藏神经元全部独立掷骰子，仅凭单一标量奖赏信号无法区分哪颗单元真正贡献了收益、哪颗纯属随机陪跑，信噪比会急剧恶化；而神经网络内部激活函数完全可微已知，由确定性误差反向传播负责内部精准信用分配、仅在直面物理黑箱的低维动作出口保留随机分布采样，才能兼顾黑箱适应力与低方差训练效率。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1007/BF00992696" target="_blank" rel="noopener">Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a>　Ronald J. Williams · Machine Learning, Vol. 8, No. 3–4, pp. 229–256 · May 1992（核心推导最早见于美国东北大学一九八七至一九八八年技术报告）</p>
+<p>原文条理分明、数学推导干净利落：第 1–2 节（第 229–235 页）界定联结主义强化学习面临的无监督梯度困境，正式定义 REINFORCE 更新通式 Δwᵢⱼ ＝ αᵢⱼ(r − bᵢⱼ)eᵢⱼ 并证明定理 1（对任意与输出动作无关的基线 bᵢⱼ，期望更新向量均严格等于期望奖赏的真实梯度）；第 3–4 节（第 236–242 页）推导伯努利逻辑斯蒂等离散随机单元的特征资格 (yᵢ − pᵢ) 及与关联搜索的联系；第 5 节（第 242–245 页）将算法推广至跨越时间步的情节式循环网络任务；第 6 节（第 245–249 页）则给出了均值与方差同步自适应学习的多参数连续高斯随机单元。</p>
+<p>延伸阅读建议结合萨顿、麦克奥尔斯特、辛格与曼苏尔（1999）将函数逼近与评论家结合的策略梯度定理论文，舒尔曼等（2015–2017）的广义优势估计（GAE）与近端策略优化（PPO），以及 DeepSeek-AI（2025）在大语言模型推理强化学习中采用组内均值基线的 GRPO 算法前后印证。</p>
+<p class="note">文中的高斯力矩窄槽投掷、三动作梯度散点云与五十轮收敛方差带模拟均为便于直观观察而设，原刊更新通式、特征资格导数及无偏性证明均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

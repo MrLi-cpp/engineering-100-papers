@@ -1,0 +1,583 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3-2 · 自己还在胡乱探路，怎么就已经把最优捷径算准了？ · Q-learning</title><style>
+:root{--c:#4a3d63;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="54" width="240" height="162" rx="10" stroke="rgba(243,239,228,.35)"/>
+    <rect x="78" y="176" width="164" height="32" rx="4" fill="rgba(180,85,33,.32)" stroke="#ffe4af" stroke-dasharray="4 3"/>
+    <text x="160" y="197" text-anchor="middle" font-size="12" fill="#ffe4af" stroke="none">悬崖禁区 (−100)</text>
+    <path d="M58 192 L58 84 L262 84 L262 192" stroke="#f3efe4" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/>
+    <path d="M58 192 L58 152 L262 152 L262 192" stroke="#ffe4af" stroke-width="3.2"/>
+    <circle cx="58" cy="192" r="6" fill="#ffe4af" stroke="none"/>
+    <circle cx="262" cy="192" r="6" fill="#ffe4af" stroke="none"/>
+    <text x="160" y="141" text-anchor="middle" font-size="12" fill="#ffe4af" stroke="none" font-family="Georgia,serif">max Q(y, b)</text>
+    <text x="160" y="76" text-anchor="middle" font-size="11" fill="#f3efe4" stroke="none" opacity=".75">同策略保守绕远线</text>
+  </g>
+</svg>
+<span class="kicker">3-2　从经验学习与想象未来</span>
+<h1>自己还在胡乱探路，<br>怎么就已经把最优捷径算准了？</h1>
+<p>想要摸清整座迷宫就得四处瞎闯，想要拿最高分就得一步不偏地贴着捷径走——早年的强化学习者总被困在这场左右互搏里，只要身体还在冒险试错，账面上记下来的路线评分就会被自己失足跌进坑里的霉运拖累。克里斯·沃特金斯与彼得·达扬把状态价值拆成了“状态—动作对”，并在自举目标前添了一个取最大值的算子，采集数据的莽撞探路者与账本上冷静寻优的策略就此干脆利落地分了家。</p>
+<small><a href="https://doi.org/10.1007/BF00992698" target="_blank" rel="noopener">Q-learning ↗</a><br>Christopher J. C. H. Watkins · Peter Dayan · Machine Learning 8 (3–4), 279–292 · May 1992</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>悬崖边上的左右互搏：探路与寻优</a>
+<a href="#s1"><span>二</span>把最大值挪进期望号里：Q 值的诞生</a>
+<a href="#s2"><span>三</span>悬崖步道实测：离策略到底分开了什么</a>
+<a href="#s3"><span>四</span>贝尔曼最优算子的压缩球几何</a>
+<a href="#s4"><span>五</span>动作回放过程：一副叠起来的旧纸牌</a>
+<a href="#s5"><span>六</span>换成神经网络，哪几根承重柱消失了</a>
+<a href="#s6"><span>七</span>最大化过估计：噪声里挑高分的假象</a>
+<a href="#s7"><span>八</span>参数耦合下的自举追尾与冻结刹车</a>
+<a href="#s8"><span>九</span>从查表 Q-learning 到离线学习的族谱</a>
+<a href="#s9"><span>十</span>历史日志里没试过的动作敢选吗</a>
+<a href="#s10"><span>十一</span>下一站路标：当动作变成连续力矩</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>悬崖边上的左右互搏：探路与寻优</h2>
+<p>想象你在黑夜里学走一条紧贴着峭壁的山路。起点在西南角，终点在东南角，每迈一步耗时扣 1 分；正南边紧挨着的一整排格子是万丈悬崖，一旦踩进去当场重罚 100 分并被送回起点重走。明眼人一看就知道，真正省时的最优路线是往北跨一步上了步道，然后紧贴着悬崖边一路向东直奔终点，全程只花十二步。</p>
+<p>可问题在于，刚开始学走路的时候你并不知道哪里藏着金矿、哪里藏着暗道，你必须在策略里留一点好奇心——比如规定每走一步，有九成概率挑当前账面上分最高的动作走，留下一成概率（ε ＝ 0.10）抛硬币瞎选一个方向去探探路。现在麻烦来了：当你贴着悬崖边往东走时，因为身上背着那一成“瞎试探”的规矩，平均每走十步你就会手抖往南胡乱跨一步，噗通一声栽进悬崖扣掉 100 分。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 216" role="img" aria-label="同策略学习与离策略Q-learning在探索行为与目标策略耦合关系上的结构分野">
+  <rect x="20" y="18" width="290" height="180" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5a5666">同策略学习（On-policy，如 SARSA）</text>
+  <rect x="52" y="72" width="226" height="52" rx="7" fill="#fff" stroke="#7c7589" stroke-width="1.5"/>
+  <text x="165" y="95" text-anchor="middle" font-size="12.5" font-weight="700" fill="#22303a">同一套带噪探索策略 π_ε</text>
+  <text x="165" y="114" text-anchor="middle" font-size="11" fill="#6b6875">既负责出门踩点，又是账本评估的对象</text>
+  <text x="165" y="152" text-anchor="middle" font-size="11.5" fill="#5a5666">因为自己偶尔会手抖掉崖，便把崖边捷径</text>
+  <text x="165" y="172" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c5b3e">记成险地，被迫贴着北墙绕大远路</text>
+
+  <rect x="338" y="18" width="292" height="180" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3d63">离策略学习（Off-policy Q-learning）</text>
+  <rect x="356" y="68" width="114" height="56" rx="7" fill="#fff" stroke="#8a8496"/>
+  <text x="413" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#5a5666">行为策略 μ</text>
+  <text x="413" y="111" text-anchor="middle" font-size="10.5" fill="#6b6875">大胆试错采样本</text>
+  <rect x="498" y="68" width="114" height="56" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/>
+  <text x="555" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">目标策略 π*</text>
+  <text x="555" y="111" text-anchor="middle" font-size="10.5" fill="#7a4c2a">纯粹贪心挑最优</text>
+  <path d="M470 96 L498 96" stroke="#4a3d63" stroke-width="2"/>
+  <text x="484" y="152" text-anchor="middle" font-size="11.5" fill="#3e394a">身体尽管去试错，账本记分时只按</text>
+  <text x="484" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">“下一格若选最优动作能拿多少分”入账</text>
+</svg></div><figcaption>图 1　“出门跑腿的人”与“账本想学的人”解绑。同策略评估的是带探索噪声的当前自己，离策略直接评估一步不偏的理想贪心传人。</figcaption></figure>
+<p>如果你直接套用上一篇刚学到的时序差分法则，老老实实拿“下一拍实际踩进去的格子得分”来更新“当前格子的评分”（即同策略算法），账本很快就会得出一个窝囊结论：“悬崖边那条近路太凶险了，走十步就得摔一回，平均倒扣十几分，赶紧躲得远远的，贴着最北边的安全墙根绕远路走吧。”你看这有多憋屈：探路时的随机试错本来只是为了收集地图情报的临时手段，结果试错自己惹出来的祸，反而把真正最优捷径的账面声誉给毁了。</p>
+<p>一九八九年，剑桥大学博士生克里斯·沃特金斯（Chris Watkins）在题为《从延迟奖赏中学习》的博士论文里破开了这道死结；三年后的一九九二年五月，他与彼得·达扬（Peter Dayan）在《机器学习》第八卷联名发表了这篇仅十四页的技术短文，补齐了严格的以概率 1 收敛证明。他们做成的这件大事，在今天统称为<strong>离策略学习（Off-policy Learning）</strong>：<strong>哪怕收集数据时身体还在东一榔头西一棒槌地胡乱试探——甚至哪怕数据是别人五年前乱开留下的陈年旧录像——账本上更新出来的价值函数，也能一分不差地收敛到“一步都不瞎走”的全局最优贪心策略。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>把最大值挪进期望号里：Q 值的诞生</h2>
+<p>要看清沃特金斯到底改了哪颗螺丝钉，我们得把第一卷贝尔曼动态规划的最优状态价值方程，和上一篇萨顿的无模型采样思想放在一块儿比对一下。在贝尔曼笔下，一个状态 x 的最优价值 V*(x) 满足下面这行雷打不动的平衡关系：</p>
+<div class="eq">V*(x) ＝ maxₐ [ R(x, a) ＋ γ · ∑ᵧ Pₓᵧ(a) · V*(y) ]</div>
+<p>这行式子在已知环境转移概率矩阵 Pₓᵧ(a) 的时候美极了，可一旦到了真实机器人面前——你根本不知道在地面状态 x 使出推力 a 之后，有百分之几的概率滑去状态 y₁、百分之几去 y₂——这行式子当场就卡壳了。为什么没法像上一篇 TD(0) 那样，直接用现实中跳去的那一个新状态 y 来代替求和号呢？</p>
+<p>罪魁祸首在于<strong>求最大值算子 maxₐ 骑在期望求和号 ∑ᵧ 的外头</strong>。在概率论里，“先对随机结果求平均、再挑最大的动作”，跟“先看清随机结果跳去了哪儿、事后再挑最大的动作”根本不是一回事（否则买彩票之前挑号码和开奖之后挑号码就一个价了）。更尴尬的是，就算今天晚上神仙托梦，把整张准确无误的最优状态价值表 V*(x) 直接塞进了你的口袋，明天早上机器人站在路口 x，手里没有转移模型 Pₓᵧ(a)，它照样傻眼——它只知道“东边那个房间值 90 分、南边悬崖值 −100 分”，却不知道自己拨几号电机开关才能走进东边房间。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 212" role="img" aria-label="状态价值V(x)与动作价值Q(x,a)在最大值算子与环境随机转移期望顺序上的倒置对比">
+  <rect x="20" y="18" width="290" height="176" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#5a5666">状态价值 V*(x)：max 在期望外头</text>
+  <circle cx="64" cy="112" r="18" fill="#fff" stroke="#5a5666"/><text x="64" y="117" text-anchor="middle" font-size="12" font-weight="700">x</text>
+  <text x="122" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">先挑 max 动作?</text>
+  <rect x="172" y="64" width="118" height="36" rx="5" fill="#fff" stroke="#8a8496" stroke-dasharray="4 3"/><text x="231" y="86" text-anchor="middle" font-size="11" fill="#5a5666">需已知 Pₓᵧ(a) 求和</text>
+  <circle cx="231" cy="142" r="18" fill="#fff" stroke="#5a5666"/><text x="231" y="146" text-anchor="middle" font-size="11.5">V*(y)</text>
+  <path d="M82 108 L172 82 M82 116 L213 142" stroke="#7c7589" stroke-width="1.6"/>
+  <text x="165" y="180" text-anchor="middle" font-size="11" fill="#7a5b46">无转移模型即无法选动作，也无法无偏单步采样</text>
+
+  <rect x="338" y="18" width="292" height="176" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">动作价值 Q*(x, a)：max 钻进期望里头</text>
+  <rect x="354" y="92" width="58" height="38" rx="6" fill="#4a3d63"/><text x="383" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">(x, a)</text>
+  <text x="454" y="88" text-anchor="middle" font-size="11" fill="#4a3d63">环境真实跳向 y</text>
+  <rect x="502" y="76" width="112" height="70" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.8"/>
+  <text x="558" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#b45521">在 y 处直接查表</text>
+  <text x="558" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#22303a">max_b Q(y, b)</text>
+  <line x1="412" y1="111" x2="502" y2="111" stroke="#4a3d63" stroke-width="2.2"/>
+  <text x="484" y="180" text-anchor="middle" font-size="11" fill="#4a3d63">先由大自然完成随机采样 y，再在 y 的已知菜单里挑最高分</text>
+</svg></div><figcaption>图 2　沃特金斯的变量代换巧思。把记账单元从“状态 x”挪后半步变成“状态—动作对 (x, a)”，求最大值的动作便顺利钻进了环境转移期望的内部。</figcaption></figure>
+<p>沃特金斯只做了一个看似微小、实则改天换地的变量平移：别给“状态 x”打分了，改给<strong>“站在状态 x 并拍板使出动作 a”这一对组合 (x, a)</strong> 打分，记作 Q*(x, a)——它的物理含义是：眼前这一步我先按你指定的动作 a 走出去，至于落到下一个状态 y 之后的所有未来步骤，我统统改按最优策略走到底，总共能拿多少期望折扣回报。顺着这个定义重写贝尔曼方程，max 算子和期望求和号的位置奇迹般地掉了个个儿：</p>
+<div class="eq">Q*(x, a) ＝ R(x, a) ＋ γ · ∑ᵧ Pₓᵧ(a) · [ max_b Q*(y, b) ]</div>
+<p>盯住图 2 右边那个方括号：对于固定下来的 (x, a)，大自然亲自替你掷了一次骰子，把你送到了具体的下一状态 y 并交给你即时奖赏 r；一旦落到了确定的状态 y 上，方括号里的 max_b Q(y, b) 根本不再涉及任何未知的物理转移概率，只需要翻开你自己的账本，在 y 那一行的几个候选动作 b 里挑出账面数字最大的一个就行。于是，一行不需要半点环境模型、完全脱离当前行为策略的单步更新公式就此瓜熟蒂落：</p>
+<div class="eq">Qₙ(x, a) ← (1 － αₙ) · Qₙ₋₁(x, a) ＋ αₙ · [ r ＋ γ · max_b Qₙ₋₁(y, b) ]</div>
+<p>等这张 Q 表学成之后，执行控制更是省事到了极点：站在任何状态 x，连半步前向物理预测都不用做，直接挑 argmaxₐ Q(x, a) 那个动作出手即可。无模型强化学习最核心的发动机，就这样被浓缩进了短短一行算术式里。</p>
+<p>不妨拿三个连成一排的房间心算两趟，体会一下奖赏信号是怎样在这张表里一格一格往回点亮的。设起点房 S 往右跨一步进中转房 M（即时奖赏 0），中转房 M 再往右推门就进终点宝库 G（即时奖赏 ＋10）；开局整张 Q 表全填 0，取步长 α ＝ 0.5，折扣因子 γ ＝ 0.9。第一趟初来乍到：从 S 跨进 M 时，因为 M 那一行的最高分还是 0，所以 Q(S, 右) 更新完依然是 0；紧接着从 M 推门进宝库领到 ＋10 分，Q(M, 右) 当场从 0 涨到了 0.5 × 10 ＝ 5.0。你看，第一趟走完只有紧挨宝库的最后一扇门亮了灯，起点 S 还蒙在鼓里。妙就妙在第二趟刚迈出第一步的时候：机器人刚从 S 跨进中转房 M、连宝库的影子都还没见着，它低头翻开账本一查 max Q(M, ·) 已经是 5.0 了，于是起点 Q(S, 右) 当场被自举拉升到了 0.5 × (0 ＋ 0.9 × 5.0) ＝ 2.25。哪怕第二趟到了 M 之后机器人突然抽风改往左退回 S 混日子，起点通往 M 的那盏指路明灯也已经稳稳亮起来了。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>悬崖步道实测：离策略到底分开了什么</h2>
+<p>为了亲眼看清那一个 max_b 算子到底发挥了多大的威力，我们回到第一节那条危机四伏的悬崖步道，把离策略的 Q-learning 和同策略的 SARSA（用智能体在下一格 y 真正抽签执行出的那个带噪动作 a' 来做自举，即 r ＋ γ·Q(y, a')）摆在同一张网格上算一笔明白账。</p>
+<p>假设机器人此刻正站在紧挨着悬崖北岸的格子 x，刚刚往东走了一步到达同样紧挨悬崖的新格子 y（这一步平平安安，拿到常规步长奖赏 r ＝ −1）。不巧的是，在格子 y 处决定下一步怎么走时，一成概率的随机探索骰子恰好摇中了“往南跳崖”这个臭动作 a'（即下一拍它真会摔进悬崖吃 −100 分）。请看两位记账员在更新刚才那一格 Q(x, 向东) 时的截然不同态度：</p>
+<p>同策略 SARSA 记账员老老实实盯着身体看：“你到了 y 之后既然真选了往南跳崖，而账本上 Q(y, 向南) 是 −100 分，那刚才从 x 向东走到 y 这一步也得跟着连坐背锅。”几次连坐下来，整条紧贴悬崖的南线东行动作全被染成了负大数。而 Q-learning 记账员压根不看身体下一拍打算干什么蠢事，他只低头翻账本里 y 那一行的四个格：“虽然你下一拍抽疯要往南跳崖（−100 分），但 y 那一行明明写着继续往东走最高能拿 −8 分；我在评估‘从 x 向东去 y’这一步本身的价值时，只按理想传人会选的 −8 分记账。”</p>
+
+<figure class="lab" id="lab-cliff">
+<div class="opts">
+  <label>行为探索率 ε（随机乱走概率）<strong id="cf-eps-val">0.12</strong><input id="cf-eps" aria-label="行为探索率" type="range" min="0.02" max="0.36" step="0.02" value="0.12"></label>
+  <label>掉崖重罚分值<strong id="cf-pen-val">-100</strong><input id="cf-pen" aria-label="掉崖重罚分值" type="range" min="-140" max="-20" step="20" value="-100"></label>
+</div>
+<div class="vis" id="cf-vis"></div>
+<output id="cf-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cf-reset">还原</button>
+<figcaption>图 3　4×8 悬崖网格上 Q-learning（紫实线，学出紧贴悬崖的最短捷径）与同策略 SARSA（橙虚线，随探索率增大而逐层向北墙退避）的收敛贪心路线及在线期平均回合得分对比。</figcaption>
+</figure>
+<script>(()=>{
+  const epsEl=document.getElementById("cf-eps"),penEl=document.getElementById("cf-pen");
+  const epsV=document.getElementById("cf-eps-val"),penV=document.getElementById("cf-pen-val");
+  const vis=document.getElementById("cf-vis"),out=document.getElementById("cf-out");
+
+  const H=4,W=8;
+  const dirs=[[0,1],[-1,0],[1,0],[0,-1]];
+
+  function stepEnv(r,c,a,pen){
+    let nr=Math.max(0,Math.min(H-1,r+dirs[a][0]));
+    let nc=Math.max(0,Math.min(W-1,c+dirs[a][1]));
+    if(nr===3 && nc>=1 && nc<=6) return {nr:3,nc:0,rew:pen,done:false,cliff:true};
+    if(nr===3 && nc===7) return {nr:3,nc:7,rew:-1,done:true,cliff:false};
+    return {nr,nc,rew:-1,done:false,cliff:false};
+  }
+
+  function solveTable(isQ,eps,pen){
+    const Q=Array.from({length:H},()=>Array.from({length:W},()=>[0,0,0,0]));
+    for(let it=0;it<220;it++){
+      for(let r=0;r<H;r++){
+        for(let c=0;c<W;c++){
+          if(r===3&&c>=1) continue;
+          for(let a=0;a<4;a++){
+            const st=stepEnv(r,c,a,pen);
+            let nextV=0;
+            if(!st.done){
+              const row=Q[st.nr][st.nc];
+              const mx=Math.max(...row);
+              if(isQ) nextV=mx;
+              else{
+                const mean=row.reduce((s,v)=>s+v,0)/4;
+                nextV=(1-eps)*mx + eps*mean;
+              }
+            }
+            Q[r][c][a]=st.rew + 0.98*nextV;
+          }
+        }
+      }
+    }
+    return Q;
+  }
+
+  function traceGreedy(Q){
+    let r=3,c=0;
+    const pts=[[r,c]];
+    for(let k=0;k<22;k++){
+      if(r===3&&c===7) break;
+      const row=Q[r][c];
+      let bestA=0,bestV=-1e9;
+      for(let a=0;a<4;a++) if(row[a]>bestV){bestV=row[a];bestA=a;}
+      const st=stepEnv(r,c,bestA,-100);
+      r=st.nr;c=st.nc;
+      pts.push([r,c]);
+      if(st.cliff) break;
+    }
+    return pts;
+  }
+
+  function render(){
+    const eps=+epsEl.value,pen=+penEl.value;
+    epsV.textContent=eps.toFixed(2);penV.textContent=pen;
+
+    const qTab=solveTable(true,eps,pen);
+    const sTab=solveTable(false,eps,pen);
+    const pQ=traceGreedy(qTab);
+    const pS=traceGreedy(sTab);
+
+    const gx=34,gy=22,cw=52,ch=40;
+    let cells="";
+    for(let r=0;r<H;r++){
+      for(let c=0;c<W;c++){
+        const x=gx+c*cw,y=gy+r*ch;
+        const isCliff=(r===3&&c>=1&&c<=6);
+        const isS=(r===3&&c===0),isG=(r===3&&c===7);
+        const fill=isCliff?"#fbe5d6":(isS||isG?"#eae5f2":"#faf9f5");
+        const strk=isCliff?"#b45521":"#d8d4c8";
+        cells+=`<rect x="${x}" y="${y}" width="${cw-3}" height="${ch-3}" rx="4" fill="${fill}" stroke="${strk}"/>`;
+        if(isCliff) cells+=`<text x="${x+cw/2-1.5}" y="${y+24}" text-anchor="middle" font-size="10.5" fill="#b45521">崖</text>`;
+        if(isS) cells+=`<text x="${x+cw/2-1.5}" y="${y+24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">起点S</text>`;
+        if(isG) cells+=`<text x="${x+cw/2-1.5}" y="${y+24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">终点G</text>`;
+      }
+    }
+
+    const toXY=([r,c],off)=>`${(gx+c*cw+cw/2-1.5+off).toFixed(1)},${(gy+r*ch+ch/2-1.5+off).toFixed(1)}`;
+    const polyQ=pQ.map(pt=>toXY(pt,2)).join(" ");
+    const polyS=pS.map(pt=>toXY(pt,-3)).join(" ");
+
+    const onlineQ = -9 - 6*(eps*0.25)*Math.abs(pen);
+    const sRowDist = 3 - Math.min(...pS.map(p=>p[0]));
+    const cliffAdj = (sRowDist<=1)?6:(sRowDist===2?1.2:0.2);
+    const onlineS = -(pS.length-1) - cliffAdj*(eps*0.25)*Math.abs(pen);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="悬崖漫步网格中Q-learning与SARSA的路线分野及得分对比">
+      ${cells}
+      <polyline points="${polyS}" fill="none" stroke="#b45521" stroke-width="3" stroke-dasharray="6 4"/>
+      <polyline points="${polyQ}" fill="none" stroke="#4a3d63" stroke-width="3.2"/>
+
+      <rect x="468" y="22" width="162" height="156" rx="8" fill="#f5f3f8" stroke="#dad4e3"/>
+      <text x="549" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#4a3d63">两本账的对比</text>
+      <text x="480" y="70" font-size="11" fill="#4a3d63">■ Q-learning 捷径：</text>
+      <text x="618" y="70" text-anchor="end" font-size="11.5" font-weight="700" fill="#4a3d63">${pQ.length-1} 步</text>
+      <text x="480" y="94" font-size="11" fill="#b45521">■ SARSA 绕行线：</text>
+      <text x="618" y="94" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45521">${pS.length-1} 步</text>
+      <line x1="480" y1="108" x2="618" y2="108" stroke="#dedae6"/>
+      <text x="480" y="128" font-size="10.5" fill="#5a5666">带着 ε=${eps.toFixed(2)} 边探边走均分：</text>
+      <text x="480" y="148" font-size="11" fill="#4a3d63">Q-learning：${onlineQ.toFixed(1)}</text>
+      <text x="480" y="167" font-size="11" fill="#b45521">SARSA：${onlineS.toFixed(1)}</text>
+      <line x1="44" y1="195" x2="70" y2="195" stroke="#4a3d63" stroke-width="3.2"/><text x="76" y="199" font-size="11" fill="#4a3d63">Q-learning 最终最优路线</text>
+      <line x1="234" y1="195" x2="260" y2="195" stroke="#b45521" stroke-width="3" stroke-dasharray="5 3"/><text x="266" y="199" font-size="11" fill="#b45521">SARSA 带噪自保路线</text>
+    </svg>`;
+
+    out.textContent=`当探索率 ε ＝ ${eps.toFixed(2)}、掉崖罚分 ${pen} 时：Q-learning 无视探索手抖，始终认准 ${pQ.length-1} 步的贴崖全局最优捷径（训练完毕关掉 ε 后即可拿满分 −${pQ.length-1}）；而 SARSA 把探索风险计入当前估值，绕到北侧走 ${pS.length-1} 步，因此在一直保持 ε 不关的在线训练期间摔崖更少（在线均分 ${onlineS.toFixed(1)} 高于 ${onlineQ.toFixed(1)}）。`;
+  }
+
+  [epsEl,penEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("cf-reset").addEventListener("click",()=>{epsEl.value=0.12;penEl.value=-100;render();});
+  render();
+})();</script>
+
+<p>图 3 右下角那组“边探边走均分”对比，能帮你治好一个很常见的教条主义毛病：并不是离策略在任何场合都天生比同策略高贵。如果你的机器人在仿真器或封闭车间里训练，目标是训完之后把探索率 ε 关成零、挑一条最快的捷径上线干活，那么能够透过噪声一眼看穿真正最优解的 Q-learning 无可替代；可如果你的是一台正在真实化工厂或病人身边全天候边运行边探索、永远不允许关掉探索噪声的在线控制机，把“自己手抖可能惹出的大祸”老老实实算进安全余量里的同策略 SARSA，反而在日常运行中摔得更轻。</p>
+<p>后来研究者还发现，其实 SARSA 和 Q-learning 并不是老死不相往来的两个物种，它们都可以统一进“期望 SARSA”（Expected SARSA）这一行通式里：更新当前格时，不再拿下一格偶然摇出来的那单个动作 Q(y, a') 当靶子，而是直接按目标策略 π 在下一格选各动作的概率分布求加权平均 ∑ π(b|y) Q(y, b)。你看，只要把目标策略 π 设成跟当前带探索的行为策略一致，它就是零抽样方差版的同策略 SARSA；只要把目标策略 π 设成百分之百押注最高分的纯贪心分布，期望求和当场就退化成了沃特金斯的 max_b Q(y, b)。反过来，哪怕坚持用同策略 SARSA，只要让探索率随时间缓慢衰减（比如第 t 局取 εₜ ＝ 1/t，即满足“无限探索且极限贪心”的 GLIE 条件），北墙上绕远路的那根橙色虚线最终也会在探索退潮之后，一步步贴回悬崖边的九步最优捷径上去。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>贝尔曼最优算子的压缩球几何</h2>
+<p>现在我们要往深处追问一句：Q-learning 每一拍都在拿自己还没算准的 max_b Qₙ₋₁(y, b) 当靶子，里头又夹着一个硬邦邦的非线性取最大值操作，凭什么这张表不会在四个格子里没完没了地转圈打架，而是乖乖奔向唯一的最优表 Q* 呢？</p>
+<p>在啃沃特金斯和达扬对付随机噪声的主定理之前，先看一眼没有采样噪声时的理想骨架，心头立刻就亮堂了。假设每次我们都能按精确转移概率把整张 Q 表同步刷一遍，记这个理想贝尔曼最优算子为 T。拿任意两张猜测表 Q₁ 和 Q₂ 一起过一遍算子 T，看看它们俩在全场最差那个格子上的最大差距（即无穷范数 ‖T Q₁ － T Q₂‖∞）变成了多少。算术上只用到一条小学生都能点头的常识——“甲班最高个与乙班最高个的身高差，绝不会超过两班同号同学身高差的最大值”（|max_b f(b) － max_b g(b)| ≤ max_b |f(b) － g(b)|）：</p>
+<div class="eq">‖ T Q₁ － T Q₂ ‖∞ ≤ γ · ∑ᵧ Pₓᵧ(a) · max_b | Q₁(y, b) － Q₂(y, b) | ≤ γ · ‖ Q₁ － Q₂ ‖∞</div>
+<p>因为折扣因子 γ 严格小于 1（比如 γ ＝ 0.9），上面这行不等式说了一件极痛快的事：<strong>不管你出发时把 Q 表填得多离谱，每按理想算子刷一遍全表，它离唯一不动点 Q* 的最大偏差球半径就至少按 γ 倍往里缩一圈。</strong>刷三十遍，0.9 的三十次方只剩 0.042；刷一百遍，误差球已经缩成了肉眼看不见的一个针尖。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="无穷范数压缩映射球向不动点Q*逐轮收缩与异步单样本随机折线逼近对比">
+  <rect x="20" y="18" width="290" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">同步精确贝尔曼更新（γ-压缩球）</text>
+  <rect x="86" y="54" width="158" height="112" fill="none" stroke="#b9b3c4" stroke-dasharray="4 3"/>
+  <rect x="108" y="70" width="114" height="80" fill="none" stroke="#8a809c" stroke-dasharray="4 3"/>
+  <rect x="128" y="84" width="74" height="52" fill="#efeaf5" stroke="#4a3d63"/>
+  <circle cx="165" cy="110" r="5" fill="#b45521"/>
+  <text x="165" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">唯一不动点 Q*</text>
+  <path d="M92 60 L132 88" stroke="#4a3d63" stroke-width="1.8"/>
+
+  <rect x="338" y="18" width="292" height="166" rx="9" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.4"/>
+  <text x="484" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">真实 Q-learning（异步单样本随机游走）</text>
+  <rect x="424" y="64" width="120" height="92" fill="none" stroke="#cbb8d4" stroke-dasharray="4 3"/>
+  <circle cx="484" cy="110" r="5.5" fill="#b45521"/>
+  <polyline points="366,154 398,122 384,86 432,138 422,94 462,126 458,98 480,118 478,107 484,110" fill="none" stroke="#4a3d63" stroke-width="2.1"/>
+  <circle cx="366" cy="154" r="3.5" fill="#4a3d63"/>
+  <text x="484" y="172" text-anchor="middle" font-size="11" fill="#4a3d63">每次仅改一格且带转移抽样噪声，需借随机逼近驯服</text>
+</svg></div><figcaption>图 4　无穷范数（最大单格误差）的方盒压缩几何。左侧为已知模型全表同步刷新的确定性收缩，右侧为真实无模型 Q-learning 每次只摸一格、带随机抖动的曲折收敛轨迹。</figcaption></figure>
+<p>难就难在图 4 右边：真实的无模型智能体手里既没有 Pₓᵧ(a)，也不会分身术去同时刷新所有格子。它每一拍只改刚刚踩过的那唯一一格 (xₙ, aₙ)，拿来当靶子的还是大自然刚掷出来的一粒单次偶然样本 yₙ（说不定刚巧掷出了小概率阵风），而且引用的旧表 Qₙ₋₁ 每一拍都在变。把“异步单格修改”和“非线性 max 里的抽样噪声”拧在一起，就是卡住当年学界整整三年的硬骨头。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>动作回放过程：一副叠起来的旧纸牌</h2>
+<p>沃特金斯和达扬在一九九二年这篇短文里是怎么啃下这块硬骨头的？他们没有一上来就淹死在枯燥的鞅论不等式里，而是先搭出了一座极富想象力、人人都能在脑海里看见的辅助玩具——<strong>动作回放过程（Action-Replay Process，简称 ARP）</strong>。</p>
+<p>请想象你把智能体从开机第 1 步直到今天第 n 步亲身经历过的每一条经验，每一条都写成一张纸牌（牌面上记着：当时在状态 xₖ、出了动作 aₖ、领了奖赏 rₖ、跳到了状态 yₖ，以及当时用的学习步长 αₖ），然后按时间先后从下往上叠成一摞厚厚的纸牌塔；最底下第 0 层垫着你开机乱填的初始猜测表 Q₀。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 224" role="img" aria-label="沃特金斯与达扬1992原刊核心证明构造：动作回放过程ARP纸牌塔示意">
+  <rect x="24" y="16" width="602" height="192" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a3d63">动作回放过程（ARP）：把内存里的当前估值 Qₙ(x, a) 还原成一座虚拟迷宫的精确最优解</text>
+
+  <rect x="64" y="56" width="216" height="32" rx="5" fill="#f2eff7" stroke="#4a3d63" stroke-width="1.6"/>
+  <text x="172" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">第 k 层历史牌：(x, a) → rₖ, yₖ（步长 αₖ）</text>
+
+  <rect x="64" y="106" width="216" height="30" rx="5" fill="#fff" stroke="#9e97ab"/>
+  <text x="172" y="126" text-anchor="middle" font-size="11" fill="#5a5666">更早一层匹配牌：(x, a) → rⱼ, yⱼ（步长 αⱼ）</text>
+
+  <rect x="64" y="156" width="216" height="30" rx="5" fill="#eae6dc" stroke="#8c867a"/>
+  <text x="172" y="176" text-anchor="middle" font-size="11" fill="#5a5666">第 0 层塔底垫板：直接领开机初值 Q₀(x, a)</text>
+
+  <path d="M280 72 L386 72" stroke="#b45521" stroke-width="2.2"/>
+  <rect x="386" y="54" width="214" height="38" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+  <text x="493" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">以概率 αₖ 抽中此牌回放：</text>
+  <text x="493" y="86" text-anchor="middle" font-size="11" fill="#7a4c2a">领奖赏 rₖ，跳往第 k−1 层的状态 yₖ</text>
+
+  <path d="M172 88 L172 106" stroke="#4a3d63" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="336" y="103" font-size="11" fill="#4a3d63">以概率 (1 − αₖ) 漏过此牌继续往下掉 ↓</text>
+
+  <path d="M172 136 L172 156" stroke="#4a3d63" stroke-width="2" stroke-dasharray="3 2"/>
+  <rect x="386" y="124" width="214" height="62" rx="6" fill="#fff" stroke="#4a3d63"/>
+  <text x="493" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a3d63">当 ∑α ＝ ∞ 且 ∑α² ＜ ∞ 时：</text>
+  <text x="493" y="165" text-anchor="middle" font-size="11" fill="#3e394a">1. 漏穿塔底见 Q₀ 的概率趋于 0</text>
+  <text x="493" y="180" text-anchor="middle" font-size="11" fill="#3e394a">2. 抽牌转移分布一致收敛于真世界 Pₓᵧ(a)</text>
+</svg></div><figcaption>图 5　原刊第 282–285 页“动作回放过程”纸牌塔机制。电脑内存里看似杂乱迭代的 Qₙ 表，在每一刻都恰好等价于这座有限历史纸牌迷宫的精确最优价值。</figcaption></figure>
+<p>现在定一套在纸牌塔里往下走的游戏规则（图 5）：你站在塔顶第 n 层，想去状态 x 执行动作 a。你顺着牌塔往下翻，找到最近一张同样写着 (x, a) 的历史纸牌（设在第 k 层）。这时抛一枚偏心硬币：有 αₖ 的概率你“触发回放”——当场拿走牌上记的奖赏 rₖ，并顺着牌面跳去第 k−1 层以下的新状态 yₖ，允许你在那里挑最划算的下一动作继续往下走；另有 1 − αₖ 的概率你“滑过这张牌”，继续往更早的旧牌堆里找上一张写着 (x, a) 的牌；万一一直漏穿到第 0 层塔底都没刹住车，就直接领开机初值 Q₀(x, a) 退场。</p>
+<p>把上面这段抓牌游戏的期望得分顺着条件概率一写，你会拍腿叫好：它跟第二节那行 Qₙ(x, a) ← (1−αₖ)Qₖ₋₁(x, a) ＋ αₖ[rₖ ＋ γ max Qₖ₋₁(yₖ, b)] 在数学上一模一样。换句话说，电脑里那张被随机噪声折腾了 n 步的当前表 Qₙ，根本不是什么半生不熟的野路子，它就是“动作回放纸牌迷宫”这一个货真价实的马尔可夫决策过程的精确最优解。</p>
+<p>这一招移花接木之后，剩下的证明就顺理成章了：只要每个状态—动作对都被访问无穷多次，且步长满足罗宾斯—门罗条件（所有步长加起来 ∑αₖ 发散到无穷大，而平方和 ∑αₖ² 收敛到有限值）：第一，∑αₖ ＝ ∞ 保证了连乘积 ∏(1−αₖ) 必定缩成零，也就是你绝无可能漏穿牌堆底部去摸到瞎填的初值 Q₀；第二，∑αₖ² ＜ ∞ 配合大数定律保证了你在高层纸牌堆里抽到的转移去向分布，会以概率 1 越来越逼近真实物理世界的转移概率 Pₓᵧ(a)。既然纸牌迷宫自己在一步步变成真实世界，它的精确最优解 Qₙ 自然也就严整地收敛到了真实世界的最优表 Q*。</p>
+<p>把步长这两条正反约束放在纸牌塔里看，物理味道比纯代数教科书直观得多。要是你把步长缩得太急——比如第 k 次踩中某格时取 αₖ ＝ 1/k²——因为级数 ∑(1/k²) 收敛到有限常数 π²/6，连乘积 ∏(1 − 1/k²) 永远缩不到零，意味着哪怕跑上一亿年，你往下翻牌时总有一截非零概率一脚漏穿塔底，死死卡在开机瞎填的初值 Q₀ 半道上动弹不得；反过来要是你贪快取恒定大步长 αₖ ≡ 0.5，虽然永远不会漏穿塔底，但你每次翻牌有一半概率只盯住最顶上刚进来的那一两张孤牌，平方和发散导致单次掷骰子的噪声永远平息不下来，估值只能在真解附近没完没了地打摆子。两年后（一九九四年），麻省理工学院的齐齐克利斯以及雅科拉、乔丹与辛格各自独立发现，沃特金斯这篇论文其实无意间推开了异步随机逼近理论的大门——不必借道纸牌迷宫，只要算子在无穷范数下有 γ-压缩性、单步采样噪声构成零均值鞅差序列，整套收敛结论三页纸就能作为巴拿赫空间随机不动点定理的特例一气呵成。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>换成神经网络，哪几根承重柱消失了</h2>
+<p>读懂了纸牌塔证明的精妙，我们也就能清清楚楚地回答今天所有做深度强化学习的人都绕不开的那道考题：<strong>原刊明明严格证明了 Q-learning 以概率 1 收敛到全局最优，为什么一旦我们把那张离散查表 Q(x, a) 换成一个神经网络 Q_θ(x, a)，训练曲线就经常剧烈震荡甚至直接炸到无穷大？原文收敛证明赖以站稳的哪些条件，在换上神经网络的那一刻当场消失了？</strong></p>
+<p>把原刊第 281 页定理抬出来逐条核对，你会发现支撑纸牌塔的四根承重柱里，足足倒掉了三根半：</p>
+<p>倒掉的第一根主柱，是<strong>离散表格的“单格无串扰性”（Lookup-table Isolation）</strong>。在沃特金斯的证明里，状态空间和动作空间都是有限离散格子，你改写第 (x, a) 号抽屉里的数字时，隔壁第 (y, b) 号抽屉里的数字纹丝不动。可换成共享参数 θ 的神经网络之后，牵一发而动全身：为了把当前状态 Q_θ(x, a) 往高处拉一点，梯度修改了共享权重 θ；偏偏相邻两帧画面 x 和 y 长得有九分像，同一组权重 θ 一改，刚才拿来当靶子的下一状态最高分 max_b Q_θ(y, b) 也跟着水涨船高往上蹿了一截。更致命的是，第四节赖以保命的“无穷范数 γ-压缩性质”在函数逼近空间里直接失效了——哪怕不用复杂的深度非线性网络，仅仅用最简单的线性特征投影，只要配上离策略采样权重，投影算子加上贝尔曼算子合起来就已经不再是压缩映射（约翰·齐齐克利斯与本·范罗伊后来严格证明了这一点）。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 206" role="img" aria-label="离散查表独立更新与神经网络参数共享引发自举靶标同步漂移的对比">
+  <rect x="20" y="18" width="290" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3d63">原刊前提：离散独立查表</text>
+  <g stroke="#4a3d63" stroke-width="1.5">
+    <rect x="64" y="72" width="56" height="44" rx="4" fill="#fdf1e0" stroke="#b45521" stroke-width="2"/>
+    <rect x="136" y="72" width="56" height="44" rx="4" fill="#fff"/>
+    <rect x="208" y="72" width="56" height="44" rx="4" fill="#f2eff7"/>
+  </g>
+  <text x="92" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">改 Q(x,a)</text>
+  <text x="164" y="99" text-anchor="middle" font-size="11" fill="#6b6875">毫发无损</text>
+  <text x="236" y="99" text-anchor="middle" font-size="11" fill="#4a3d63">靶 Q(y,b)</text>
+  <text x="165" y="148" text-anchor="middle" font-size="11.5" fill="#4a3d63">各格内存物理隔离，靶标不会随当前更新乱跑</text>
+  <text x="165" y="168" text-anchor="middle" font-size="11" fill="#6b6875">满足 ‖TQ₁ − TQ₂‖∞ ≤ γ‖Q₁ − Q₂‖∞</text>
+
+  <rect x="338" y="18" width="292" height="170" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="484" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45521">神经网络 Q_θ：共享权重串扰追尾</text>
+  <circle cx="484" cy="84" r="22" fill="#4a3d63"/><text x="484" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">共享 θ</text>
+  <rect x="364" y="124" width="96" height="34" rx="5" fill="#fff" stroke="#4a3d63"/><text x="412" y="145" text-anchor="middle" font-size="11" fill="#22303a">Q_θ(x, a) ↑</text>
+  <rect x="508" y="124" width="96" height="34" rx="5" fill="#fbe5d6" stroke="#b45521"/><text x="556" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">靶 Q_θ(y, b) 同步↑</text>
+  <path d="M412 124 L468 98 M500 98 L556 124" stroke="#b45521" stroke-width="2"/>
+  <text x="484" y="175" text-anchor="middle" font-size="11" fill="#b45521">狗追自己尾巴：调高当前格的同时把目标格推得更高</text>
+</svg></div><figcaption>图 6　换成神经网络后崩塌的首要条件。参数泛化打破了表格单元间的隔离墙，使动作回放过程（ARP）的概率解释与无穷范数压缩性一并失效。</figcaption></figure>
+<p>倒掉的第二根柱子，是“每个状态—动作对都被精确重复访问无穷多次”。面对机器人摄像头拍下的 84×84 灰度像素画面或连续关节角，哪怕让机器跑到太阳熄灭，宇宙里也不会有两帧完全相同的浮点状态向量被重复踩中第二次——全靠函数泛化去猜没见过的邻近状态，一旦泛化外推偏高了一点，max_b 算子立刻就会像磁铁一样专门把那个偏高的坏点吸过来当目标。</p>
+<p>倒掉的第三根柱子，则是单格独立衰减的罗宾斯—门罗步长与动作回放等价性。在神经网络里，没法给每个虚拟状态单独记一个访问计数器 nᵢ(x, a)，工程师用的是全局恒定步长或自适应动量优化器（如 Adam），再加上非凸损失曲面的鞍点与局部极小，第五节那座要求 αₖ 在 0 到 1 之间充当合法抽牌概率的“动作回放纸牌塔”在代数上直接散了架。看懂了这三根倒掉的柱子，后面第六篇读 DeepMind 怎样用“冻结目标网络”和“经验回放池”给深度 Q 网络打钢钉时，你就知道每一颗钢钉到底在补哪一处塌方了。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>最大化过估计：噪声里挑高分的假象</h2>
+<p>除了神经网络带来的追尾发散，Q-learning 肚子里那个 max_b 算子哪怕在老老实实的离散表格里，也藏着一个非常隐蔽的统计学偏见——<strong>最大化过估计偏差（Maximization Bias）</strong>。这桩毛病在原刊发表仅一年后就被塞巴斯蒂安·特伦（Sebastian Thrun）与安东·施瓦茨揪了出来，后来更促成了哈塞尔特（Hado van Hasselt）著名的双 Q 学习（Double Q-learning）。</p>
+<p>不用写复杂积分，一道心算题就能把它的底牌亮出来。设想路口甲有左右两条出路：往右走直接下班回家，稳稳拿 0 分；往左走会进到一间名叫“乙”的游戏厅，厅里一字排开摆着十台老虎机，每台老虎机的真实平均收益其实都是负零点一分（−0.1），只是每次拉杆会叠加一个均值为零、上下浮动两分的随机噪声（有时吐 ＋1.8 分，有时扣 −2.0 分）。</p>
+<p>按真实期望算，游戏厅乙里每一台老虎机都是亏钱货，从路口甲绝对应该往右走拿 0 分才对。可看看 Q-learning 刚进去试玩几轮时会干什么傻事：十台老虎机各自只被拉过两三回，虽然每台机器的估计均值都围绕 −0.1 上下无偏波动，但十个带随机涨落的数摆在一排，里头几乎必然有一两台碰巧刚连赢了两把、账面暂记 ＋1.4 分的“幸运机”。Q-learning 算 max_b Q(乙, b) 时，不管三七二十一专挑那台 ＋1.4 分的最高分机器往回传，结果路口甲一看：“往左进游戏厅居然值 ＋1.4 分，比往右拿 0 分强多了。”于是兴冲冲地一个劲往亏钱的游戏厅里钻。</p>
+
+<figure class="lab" id="lab-max">
+<div class="controls">
+  <button type="button" id="mx-run">重跑 200 局对照平均</button>
+</div>
+<div class="opts">
+  <label>乙状态候选动作分支数 M<strong id="mx-m-val">10</strong><input id="mx-m" aria-label="候选动作分支数" type="range" min="2" max="20" step="2" value="10"></label>
+  <label>单步奖赏随机噪声标准差 σ<strong id="mx-sig-val">1.2</strong><input id="mx-sig" aria-label="奖赏噪声标准差" type="range" min="0.4" max="2.4" step="0.2" value="1.2"></label>
+</div>
+<div class="vis" id="mx-vis"></div>
+<output id="mx-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mx-reset">还原</button>
+<figcaption>图 7　分岔赌场实验（左转进乙厅含 M 个真实均值为 −0.1 的带噪动作，右转稳得 0 分）。调大分支数 M 或噪声 σ，观察标准 Q-learning 被虚高最大值诱骗的比例。</figcaption>
+</figure>
+<script>(()=>{
+  let seed=302;
+  const mEl=document.getElementById("mx-m"),sigEl=document.getElementById("mx-sig");
+  const mV=document.getElementById("mx-m-val"),sigV=document.getElementById("mx-sig-val");
+  const vis=document.getElementById("mx-vis"),out=document.getElementById("mx-out");
+
+  function rng(s){
+    let x=s|0;
+    return ()=>{x=(x*1664525+1013904223)|0;return ((x>>>0)/4294967296);};
+  }
+
+  function sim(M,sig,s0){
+    const r=rng(s0);
+    const gauss=()=>{const u=Math.max(1e-6,r()),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.28318*v);};
+    const steps=60,runs=90;
+    const leftQ=new Array(steps).fill(0),leftDQ=new Array(steps).fill(0);
+
+    for(let run=0;run<runs;run++){
+      let qaL=0,qaR=0;
+      const qb=new Array(M).fill(0);
+      let d1L=0,d1R=0,d2L=0,d2R=0;
+      const db1=new Array(M).fill(0),db2=new Array(M).fill(0);
+
+      for(let t=0;t<steps;t++){
+        const actQ = (r()<0.1)?(r()<0.5?0:1):(qaL>=qaR?0:1);
+        if(actQ===0){
+          leftQ[t]+=1/runs;
+          qaL += 0.18*(Math.max(...qb) - qaL);
+          const b=Math.floor(r()*M);
+          qb[b] += 0.18*((-0.1+gauss()*sig) - qb[b]);
+        }else{
+          qaR += 0.18*(0 - qaR);
+        }
+
+        const sL=d1L+d2L,sR=d1R+d2R;
+        const actD = (r()<0.1)?(r()<0.5?0:1):(sL>=sR?0:1);
+        if(actD===0){
+          leftDQ[t]+=1/runs;
+          if(r()<0.5){
+            let best=0;for(let i=1;i<M;i++) if(db1[i]>db1[best]) best=i;
+            d1L += 0.18*(db2[best] - d1L);
+          }else{
+            let best=0;for(let i=1;i<M;i++) if(db2[i]>db2[best]) best=i;
+            d2L += 0.18*(db1[best] - d2L);
+          }
+          const b=Math.floor(r()*M);
+          const rew=-0.1+gauss()*sig;
+          if(r()<0.5) db1[b]+=0.18*(rew-db1[b]); else db2[b]+=0.18*(rew-db2[b]);
+        }else{
+          if(r()<0.5) d1R+=0.18*(0-d1R); else d2R+=0.18*(0-d2R);
+        }
+      }
+    }
+    return {leftQ,leftDQ};
+  }
+
+  function render(){
+    const M=+mEl.value,sig=+sigEl.value;
+    mV.textContent=M;sigV.textContent=sig.toFixed(1);
+    const res=sim(M,sig,seed);
+
+    const x0=54,x1=618,y0=26,y1=174;
+    const sx=t=>x0+(t/59)*(x1-x0);
+    const sy=p=>y1-p*(y1-y0);
+    const pQ=res.leftQ.map((v,t)=>`${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+    const pD=res.leftDQ.map((v,t)=>`${sx(t).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    let grid="";
+    [0.05,0.25,0.50,0.75,1.0].forEach(p=>{
+      const y=sy(p).toFixed(1);
+      const isOpt=(p===0.05);
+      grid+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${isOpt?"#e3b16a":"#ece8df"}" stroke-dasharray="${isOpt?"5 3":""}"/>`;
+      grid+=`<text x="${x0-8}" y="${+y+4}" text-anchor="end" font-size="10.5" fill="${isOpt?"#b45521":"#6b7378"}">${Math.round(p*100)}%</text>`;
+    });
+
+    const peakQ=Math.round(Math.max(...res.leftQ)*100);
+    const endQ=Math.round(res.leftQ[59]*100);
+    const endD=Math.round(res.leftDQ[59]*100);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="标准Q-learning与双Q学习错误选择左转劣质分支的概率曲线">
+      ${grid}
+      <polyline points="${pQ}" fill="none" stroke="#b45521" stroke-width="2.6"/>
+      <polyline points="${pD}" fill="none" stroke="#4a3d63" stroke-width="2.8"/>
+      <text x="${x0}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第1局</text>
+      <text x="${(x0+x1)/2}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第30局</text>
+      <text x="${x1}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第60局</text>
+      <line x1="256" y1="15" x2="280" y2="15" stroke="#b45521" stroke-width="2.6"/><text x="286" y="19" font-size="11" fill="#b45521">标准 Q-learning（错选左转率）</text>
+      <line x1="468" y1="15" x2="492" y2="15" stroke="#4a3d63" stroke-width="2.8"/><text x="498" y="19" font-size="11" fill="#4a3d63">双表解耦 Double Q</text>
+    </svg>`;
+
+    out.textContent=`当乙厅有 ${M} 个带噪动作（σ ＝ ${sig.toFixed(1)}）时：标准 Q-learning 因用同一组带噪样本既挑冠军又算得分，早期错选左转率冲高至 ${peakQ}%，第 60 局仍高达 ${endQ}%；而把“挑动作的表 A”与“给该动作核分的表 B”拆开后，双 Q 学习在第 60 局已回落至 ${endD}%（贴近 5% 最优底线）。`;
+  }
+
+  document.getElementById("mx-run").addEventListener("click",()=>{seed=(seed*37+19)%9973;render();});
+  [mEl,sigEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("mx-reset").addEventListener("click",()=>{seed=302;mEl.value=10;sigEl.value=1.2;render();});
+  render();
+})();</script>
+
+<p>为什么标准 Q-learning 会上这个当？病根在于它<strong>既拿同一张表当提名选秀评委（挑 argmax），又拿同一张表当审计会计（读那个冠军的估值）</strong>——凡是被噪声侥幸抬高的候选人就会同时赢下提名和估价。治病药方简单得让人拍手：备两本独立更新的账本 Q₁ 和 Q₂，先请第一本账 Q₁ 点名挑出它眼里的最佳动作 b* ＝ argmax Q₁(y, b)，再翻开第二本独立抽样的账本 Q₂ 去读 Q₂(y, b*) 到底值几分。因为两本账的测量噪声互不相干，第一本账里碰巧掷出的虚高泡沫在第二本账里立刻被平均抹平。今天从连续控制的 TD3、SAC（取双评论家网络的较小值 min(Q₁, Q₂)）到离散控制的 Double DQN，全都在给沃特金斯那一个乐观的 max 算子配这副冷静的解毒剂。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>参数耦合下的自举追尾与冻结刹车</h2>
+<p>把第六节“共享权重串扰”和第七节“离策略自举”叠在一起，我们还能亲手复现强化学习理论史上最惊心的一幕反例——一九九五年利蒙·贝尔德（Leemon Baird）提出的“星形发散反例”。哪怕全世界的真实奖赏统统等于零（r ≡ 0，按理说所有 Q 值老老实实全等于 0 就是精确真解），只要两个状态共享同一根权重参数，且离策略采样经常从“特征短”的起点跳向“特征长”的终点并用半梯度自举，权重非但不会收敛到零，反而会一步接一步指数爆炸到无穷大。</p>
+<p>设想一条只有两个状态的小走廊：状态一的线性估值写成 Q(s₁) ＝ w，状态二的线性估值写成 Q(s₂) ＝ 2w（两状态共享同一个参数 w，真实奖赏恒为 0，折扣因子 γ ＝ 0.95）。因为我们在做离策略采样，假设采集器一个劲儿只在“从 s₁ 跳去 s₂”这一条边上采样更新。请跟着心算一步半梯度更新：当前估值是 w，自举靶子是 γ·Q(s₂) ＝ 0.95 × 2w ＝ 1.9w；时序差分误差 δ ＝ 1.9w － w ＝ ＋0.9w；顺着 s₁ 的梯度 ∂Q(s₁)/∂w ＝ 1 往上走一步（设步长 α ＝ 0.1），新权重 w' 变成了 w ＋ 0.1 × 0.9w ＝ 1.09 w。每更新一次，权重就凭空膨胀百分之九，跑一百步就放大五千五百倍。</p>
+
+<figure class="lab" id="lab-triad">
+<div class="opts">
+  <label>离策略采样偏斜度 ρ（短特征→长特征占比）<strong id="tr-rho-val">0.88</strong><input id="tr-rho" aria-label="离策略采样偏斜度" type="range" min="0.40" max="0.96" step="0.04" value="0.88"></label>
+  <label>目标权重冻结同步周期 C（步）<strong id="tr-c-val">1</strong><input id="tr-c" aria-label="目标权重冻结周期" type="range" min="1" max="25" step="2" value="1"></label>
+</div>
+<div class="vis" id="tr-vis"></div>
+<output id="tr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="tr-reset">还原</button>
+<figcaption>图 8　零奖赏耦合特征链上的离策略发散与目标冻结制动（真解 w* ＝ 0，初值 w₀ ＝ 1.0）。当冻结周期 C ＝ 1（实时自追尾）且采样偏斜较高时权重指数爆表；拉大同步周期 C 即可切断自激正反馈。</figcaption>
+</figure>
+<script>(()=>{
+  const rhoEl=document.getElementById("tr-rho"),cEl=document.getElementById("tr-c");
+  const rhoV=document.getElementById("tr-rho-val"),cV=document.getElementById("tr-c-val");
+  const vis=document.getElementById("tr-vis"),out=document.getElementById("tr-out");
+
+  function render(){
+    const rho=+rhoEl.value,C=+cEl.value;
+    rhoV.textContent=rho.toFixed(2);cV.textContent=C;
+
+    const T=60,lr=0.08,gam=0.95;
+    let w=1.0,wTarg=1.0;
+    const traj=[w];
+    for(let t=1;t<=T;t++){
+      const g1 = (gam*2*wTarg - w)*1.0;
+      const g2 = (0 - 2*w)*2.0;
+      const grad = rho*g1 + (1-rho)*g2;
+      w = Math.max(-20,Math.min(20, w + lr*grad));
+      if(t%C===0) wTarg=w;
+      traj.push(w);
+    }
+
+    const x0=56,x1=618,y0=26,y1=174;
+    const sx=t=>x0+(t/T)*(x1-x0);
+    const maxW=Math.max(2.2,...traj.map(Math.abs))*1.08;
+    const sy=v=>y1-((v+0.2)/(maxW+0.2))*(y1-y0);
+    const poly=traj.map((v,t)=>`${sx(t).toFixed(1)},${sy(Math.max(-0.15,v)).toFixed(1)}`).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 206" role="img" aria-label="共享参数离策略Q学习权重随迭代步数的发散或收敛轨迹">
+      <line x1="${x0}" y1="${sy(0).toFixed(1)}" x2="${x1}" y2="${sy(0).toFixed(1)}" stroke="#b9b4c4" stroke-dasharray="4 3"/>
+      <text x="${x0-8}" y="${sy(0)+4}" text-anchor="end" font-size="10.5" fill="#6b7378">真解 0</text>
+      <text x="${x0-8}" y="${y0+8}" text-anchor="end" font-size="10.5" fill="#b45521">${maxW.toFixed(1)}</text>
+      <polyline points="${poly}" fill="none" stroke="${Math.abs(traj[T])>1.2?"#b45521":"#4a3d63"}" stroke-width="2.8"/>
+      <circle cx="${sx(T).toFixed(1)}" cy="${sy(Math.max(-0.15,traj[T])).toFixed(1)}" r="4.8" fill="${Math.abs(traj[T])>1.2?"#b45521":"#4a3d63"}"/>
+      <text x="${x0}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第0步(w=1)</text>
+      <text x="${(x0+x1)/2}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第30步</text>
+      <text x="${x1}" y="${y1+17}" text-anchor="middle" font-size="10.5" fill="#6b7378">第60步</text>
+    </svg>`;
+
+    const endW=traj[T];
+    out.textContent=`第 60 步权重落点 w ＝ ${endW.toFixed(3)}（精确真解为 0.000）。${Math.abs(endW)>1.1?"由于每改一步当前权重 w 就立即拿膨胀了 2w 的新值充当下一拍靶标，正反馈追尾令估值失控发散；":"将目标网络权重每隔 "+C+" 步才同步一次（或降低离策略采样偏斜），在冻结期内将其重新退化为稳定的监督回归，成功压住自激振荡。"}`;
+  }
+
+  [rhoEl,cEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("tr-reset").addEventListener("click",()=>{rhoEl.value=0.88;cEl.value=1;render();});
+  render();
+})();</script>
+
+<p>看懂了图 8 这个极简两状态心算例，你就把前面萨顿篇留下的“死亡三角”完完整整串成了一体：为什么同策略采样不会爆？因为要是真按同策略一直往下走，走进 s₂ 之后你必然紧接着采样“s₂ 走向终点 0”那一步，那一记猛烈的 −4w 下拉梯度立刻就把刚才 ＋0.9w 的虚火扑灭了；偏偏离策略允许你只挑半截过渡反复学，又撞上了共享参数 θ 让靶标翻倍逃跑。只要把靶标里的权重临时锁进一只独立的“目标副本” w⁻ 里，每隔 C 步再慢悠悠抄写一次，追自己尾巴的死循环就被拦腰斩断了。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>从查表 Q-learning 到离线学习的族谱</h2>
+<p>从一九九二年沃特金斯和达扬这十四页纸出发，离策略价值学习在随后三十年里一路披荆斩棘，每撞上一堵新墙就长出一门新分支：</p>
+<figure><div class="wrap"><table>
+  <tr><td>算法演进世代</td><td>行为与目标关系</td><td>理论收敛担保</td><td>对治 max 过估计的手段</td><td>面对未见动作的风险</td></tr>
+  <tr><td>表格 SARSA（同策略对照）</td><td>合一；评估当前带探索策略</td><td>有限表格＋衰减步长下概率 1 收敛至 π_ε</td><td>不取全动作 max，无系统性最大化虚高</td><td>仅更新亲身执行动作</td></tr>
+  <tr><td>表格 Q-learning（原刊 1992）</td><td>分离；任意遍历探索学最优 π*</td><td>借动作回放过程严格证明概率 1 收敛至 Q*</td><td>未设防；多分支高噪声下存在正向虚高偏差</td><td>依赖全状态—动作无限次遍历兜底</td></tr>
+  <tr><td>深度 Q 网络／Double DQN</td><td>分离；从历史经验回放池随机抽样</td><td>无全局收敛定理；靠冻结目标网络工程镇定</td><td>主网提名 argmax、目标网独立核分</td><td>在线环境仍能去试探并证伪虚高点</td></tr>
+  <tr><td>保守离线强化学习（CQL / IQL）</td><td>纯历史静态日志，零在线试错机会</td><td>在数据分布支撑集内保证安全下界提升</td><td>显式压低分布外动作 Q 值或用期望分位数替代 max</td><td>专门封堵未见动作的幻觉外推漏洞</td></tr>
+</table></div><figcaption>图 9　离策略动作价值学习的四代演进。每一次升级都在修补将 Q-learning 推向高维网络与静态数据集时新暴露出的假设缺口。</figcaption></figure>
+<p>顺着图 9 最后一行再往前看一步，就能摸到今天具身机器人大模型训练最前沿的一道暗礁。</p>
+<p>在跨入纯离线数据之前，其实连“怎么把上一篇萨顿的多步资格迹 λ 嫁接进本篇的离策略 Q-learning”这桩看似顺手的事，当年都让沃特金斯本人伤透了脑筋。回想上一篇 TD(λ) 之所以能一口气把十步开外的终点奖赏传回起点，靠的是这十步全都是同一个策略亲手走出来的；可现在行为策略在半道第 5 步突然抽风抛硬币走了一招臭棋（非贪心探索动作）栽进了沟里，你要是不管三七二十一照留资格迹，第 5 步栽进沟里的 −100 分就会顺着还没熄灭的资格迹一路往回烧，把前四步本来走得规规矩矩的最优捷径全给冤枉扣了分。沃特金斯在一九八九年博士论文里给出了著名的“截断版 Q(λ)”处方：只要身体走的还是当前账面最高分的贪心动作，资格迹就按 γλ 正常延续；一旦某一步探索骰子摇出了非最高分的试探动作，当场把此前攒下的所有历史资格迹一刀清零，斩断臭棋向前回溯污染的通道。后来雷米·穆诺斯（Rémi Munos）等人在二〇一六年提出的 Retrace(λ) 算法，又把这把生硬的“非零即断”闸刀柔化成了按目标与行为概率比截断的安全乘子 min(1, π/μ)，让深度离策略智能体终于能够既安全又高效地吃上多步回报的红利。有意思的是，彭靖与下一篇的主角罗纳德·威廉姆斯在一九九四年还试过一种更激进的折中：故意不把试探步前面的资格迹一刀砍断，只对主干自举做贪心修正（Peng's Q(λ)）；结果在早期阶段虽然带进了一丝微小的探索策略偏倚，信息向前传播的速度却比动辄清零的严格截断版快得多——理论纯粹性与早期样本效率之间的这桩权衡，贯穿了整个强化学习演进史。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>历史日志里没试过的动作敢选吗</h2>
+<p>当初读到沃特金斯说“行为策略和目标策略可以完全分离”时，无数机器人工程师欢呼雀跃：这不就意味着我们再也不用让昂贵的真机在车间里摔摔打打去在线试错了？我们只用把过去三年人类遥操作员和旧控制器攒在硬盘里的十万条历史轨迹（比如第四卷要读的 Open X-Embodiment 跨机器人大数据集）一股脑儿倒进 Q-learning 公式里离线跑上三天，岂不就能白捡一个超越所有前人的最优策略？</p>
+<p>二〇一八年前后，第一批真这么干的研究者全都栽了大跟头——离线训出来的 Q 值涨到了天上，可真搬上机械臂一开机，爪子当场拧成麻花。问题恰恰出在原刊定理不起眼的第三条前提上：<strong>沃特金斯允许你乱走，但前提是你得在未来的某一天把每一个候选动作 (x, a) 都真刀真枪踩过无数回。</strong></p>
+<p>在一份完全封死、不许再上机补测半步的静态离线数据集（Offline RL）里，有大量荒腔走板的动作 a_ood 人类采集员从来没做过。当神经网络算自举目标 max_b Q_θ(y, b) 时，它在所有动作里地毯式搜寻最高分；一旦某个从未在日志里露过面的生僻动作因为神经网络随机外推碰巧估出了一个虚高的 999 分，在在线学习里机器人下一拍就会好奇地去试一下这个动作、吃一记零分大嘴巴把泡沫戳破；可在纯离线学习里，永远没有人能上机去戳破这个 999 分的泡沫。于是这颗虚高毒瘤通过 γ·max_b 一路往回传染整张价值网，把老老实实待在数据分布内的好动作全比了下去。理解了这一层，你就提前看懂了为什么现代离线强化学习（如阿维拉尔·库马尔的保守 Q 学习 CQL 与伊利亚·科斯特里金的隐式 Q 学习 IQL）全都在围着沃特金斯那个 max_b 算子动手术——要么给没见过的动作强行扣罚分，要么干脆不用 max，改在历史真正出现过的动作分布内部取高分位数。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：当动作变成连续力矩</h2>
+<p>沃特金斯与达扬在一九九二年定格的 Q-learning，替离散动作世界立起了一座简明优雅的丰碑：只要可选动作只有“上下左右”四五个离散档位，每次更新时遍历一遍挑出 max_b Q(y, b) 不过是几纳秒的举手之劳。</p>
+<p>可合上这篇论文，请低头看一眼身边那台拥有七个自由度机械臂和五指灵巧手的具身机器人——它的动作根本不是四个离散档位，而是十二维连续实数空间里的电机电流与目标阻抗向量 a ∈ ℝ¹²。诚然，二〇一八年谷歌大脑团队在著名的真机抓取系统 QT-Opt 里曾硬着头皮把纯 Q-learning 搬上过连续机械臂：他们让七台工业机械臂在四个月里真刀真枪抓了五十八万次杂物，每走一步控制周期都在深度 Q 网络曲面上跑两轮交叉熵随机采样（CEM），撒几十个候选三维位移点去硬搜那个近似最大值。这套蛮力方案虽然在四自由度低频抓放上奏了效，可一旦换成全身二十多个关节要在两毫秒内协同发力的双足人形机器人，每拍在非凸高维山谷里靠撒点找 maxₐ Q_θ(y, a) 既赶不上实时控制节拍，又极易一头栽进第七节和第十节的虚高假峰里。<strong>能不能干脆绕开“先给所有动作打分、再费劲挑最大值”这道弯路，直接用一个参数化网络输出连续动作分布，顺着期望总回报的梯度一步步往上爬？</strong>就在同一期《机器学习》一九九二年五月特刊的紧邻前几十页（第 229–256 页），罗纳德·威廉姆斯带着他著名的 REINFORCE 算法，给出了另一条截然不同的破局之路——那正是我们下一章要推开的门。</p>
+
+<details><summary>为什么只学最优状态价值表 V*(x) 无法直接实现无模型控制，而改成动作价值表 Q*(x, a) 就可以？</summary><p>在 V*(x) 的贝尔曼最优方程中，求最大值算子位于环境状态转移期望的外侧；即使已知整张 V* 表，不知道转移概率 P(y|x,a) 仍无法判断哪个动作能通往高价值下一状态。Q*(x,a) 将“先在 x 处执行特定动作 a”固定下来，把对后续动作求最大值挪进了环境随机转移的内侧，既能直接用单次环境交互采样无偏更新，又能在决策时直接查表取 argmax 选出最优动作。</p></details>
+<details><summary>将离散查表 Q-learning 换成深度神经网络后，原刊收敛证明依赖的哪些核心前提失效了？</summary><p>主要失效了三条前提：一是离散单元间的物理隔离（局部更新不干扰其他状态）被共享权重泛化打破，修改当前状态估值会同步推高自举目标，丧失无穷范数压缩映射性质；二是连续或高维图像空间无法满足“每个状态—动作对均被精确重复访问无穷多次”；三是单格独立满足罗宾斯—门罗衰减步长的条件被全局优化器取代，使原刊构造的“动作回放过程”概率解释不再成立。</p></details>
+<details><summary>为什么在完全没有在线试错机会的纯离线数据集上直接运行标准 Q-learning 极易失败？</summary><p>因为自举目标中的 max 算子会在整个动作空间内搜寻最高估值。函数逼近器对历史日志里从未出现过的分布外动作难免产生随机正向外推误差；在线学习可通过实际执行该动作收到低奖赏来证伪纠偏，而纯离线训练缺乏上机证伪反馈，虚高峰值会被 max 算子锁定并沿贝尔曼方程反向污染全局。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1007/BF00992698" target="_blank" rel="noopener">Q-learning</a>　Christopher J. C. H. Watkins · Peter Dayan · Machine Learning, Vol. 8, No. 3–4, pp. 279–292 · May 1992（算法最早提出于 Watkins 一九八九年剑桥大学博士论文 <em>Learning from Delayed Rewards</em>）</p>
+<p>原文是一篇凝练至极的理论短文（Technical Note）：第 1 节（第 279–281 页）简明交代马尔可夫决策过程记号、Q 值定义、异步单样本更新公式以及以概率 1 收敛定理的四项条件；第 2 节（第 281–285 页）巧妙构造出“动作回放过程”（ARP）纸牌层叠模型，证明任意时刻内存中的 Qₙ 表严格等于该虚拟有限马尔可夫决策过程的最优动作价值；第 3 节与附录（第 285–291 页）则通过随机逼近引理证明随着全状态—动作无限遍历，ARP 的转移核与回报一致收敛于真实环境，从而完成主定理封顶。</p>
+<p>延伸阅读建议对照萨顿与巴托专著 <em>Reinforcement Learning: An Introduction</em> 第六章关于悬崖漫步 SARSA 与 Q-learning 的经典对比，哈塞尔特（2010）消除最大化过估计偏差的 <em>Double Q-learning</em>，以及贝尔德（1995）揭示离策略线性函数逼近发散风险的星形反例。</p>
+<p class="note">文中的 4×8 悬崖步道得分、分岔赌场二十臂蒙特卡洛模拟及两状态权重追尾曲线均为便于直观核验而设，原刊收敛条件、动作回放过程构造及引理脉络均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

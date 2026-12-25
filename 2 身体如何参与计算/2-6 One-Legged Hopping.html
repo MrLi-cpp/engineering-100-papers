@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2-6 · 连站都站不住的一条腿，怎么反而跑稳了？ · One-Legged Hopping</title><style>
+:root{--c:#35573f;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 276" aria-hidden="true"><line x1="16" y1="238" x2="304" y2="238" stroke="#85b5be" stroke-width="4"/><path d="M24 176 Q96 42 174 128 Q242 36 298 124" fill="none" stroke="#ffcf86" stroke-width="3" stroke-dasharray="7 6"/><line x1="138" y1="238" x2="210" y2="238" stroke="#ffe4af" stroke-width="7"/><circle cx="174" cy="238" r="7" fill="#eead4e"/><g transform="translate(174,104) rotate(-6)"><rect x="-86" y="-11" width="172" height="20" rx="7" fill="#eaf4f6"/><rect x="-74" y="-18" width="24" height="9" rx="3" fill="#82c4bc"/><rect x="50" y="-18" width="24" height="9" rx="3" fill="#82c4bc"/></g><g transform="translate(174,104) rotate(13)"><rect x="-11" y="6" width="22" height="58" rx="6" fill="#7ec4bc"/><path d="M-7 22 H7 M-7 31 H7 M-7 40 H7 M-7 49 H7" stroke="#183e4b" stroke-width="2.5"/><line x1="0" y1="64" x2="0" y2="128" stroke="#eaf4f6" stroke-width="7"/><circle cx="0" cy="131" r="8" fill="#eead4e"/></g><circle cx="174" cy="104" r="12" fill="#eead4e" stroke="#183e4b" stroke-width="3.5"/></svg>
+<span class="kicker">2-6　身体如何参与计算</span>
+<h1>连站都站不住的一条腿，<br>怎么反而跑稳了？</h1>
+<p>脚尖往后挪四厘米，机身就开始加速；腾空时猛摆大腿，上身却几乎不歪。拆开这台独腿机器，看高度、速度与姿态凭什么能各管各的。</p>
+<small><a href="https://doi.org/10.1115/1.3149668" target="_blank" rel="noopener">Experiments in Balance With a 2D One-Legged Hopping Machine ↗</a><br>Marc H. Raibert · H. Benjamin Brown, Jr. · ASME Journal of Dynamic Systems, Measurement, and Control 106 (1), 75–81 · March 1984</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b><a href="#s0"><span>一</span>为什么研究走路，偏要先锯掉五条腿</a><a href="#s1"><span>二</span>一根系在柱子上的吊杆，替实验省掉了什么</a><a href="#s2"><span>三</span>别跟时钟对齐，去跟弹簧和地面握手</a><a href="#s3"><span>四</span>第一条回路：跳多高，其实是道能量收支题</a><a href="#s4"><span>五</span>腾空时已经改不了抛物线，速度到底在哪儿调</a><a href="#s5"><span>六</span>第二条回路：多跨三厘米刹车，少跨三厘米加速</a><a href="#s6"><span>七</span>第三条回路：为什么不在空中把歪掉的身子扳正</a><a href="#s7"><span>八</span>三套控制器合体，真机在实验室跑出了哪四场戏</a><a href="#s8"><span>九</span>拆开“互不干扰”的假象：惯量比与摩擦锥在暗中撑腰</a><a href="#s9"><span>十</span>中性点真的在正中间吗？不对称推冲留下的偏置</a><a href="#s10"><span>十一</span>从一条腿长出两条腿、四条腿：虚拟腿的妙计</a><a href="#s11"><span>十二</span>给今天的足式强化学习策略出一份检验单</a></nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>为什么研究走路，偏要先锯掉五条腿</h2>
+<p>一九八〇年代初，如果你在机器人实验室接了一个“让机器自己走过走廊”的课题，最稳妥的开局办法，是给它装六条腿。任何时刻都留三条腿踩在地上，像一只不断挪动脚爪的摄影三脚架。只要把机身重心稳稳锁在三个落足点围成的三角形里面，就算有人突然拔掉电源，机器也能原封不动地站在原地。</p>
+<p>这种设计叫静态稳定。它的好处显而易见：你把走路这件充满惯性和冲击的麻烦事，成功降级成了一道慢条斯理的几何题。控制器只需要盯着重心投影有没有越过支撑多边形的边线，越慢越安全，随时按暂停键都不会摔跤。</p>
+<p>可你去操场边录一段人慢跑的视频，或者看袋鼠跳过草地、麻雀在台阶上蹦跳，试着在画面里随便按暂停。你会看到两个让“三脚架思路”彻底失灵的瞬间。第一，腾空那一刻，整副身体没有任何一只脚沾地，支撑多边形连一个点都不剩。第二，哪怕在单脚着地的那零点二秒里，窄窄一只脚掌也兜不住高速前冲的重心——要是真按暂停键把关节全锁死，人下一秒就会像一块硬木板一样往前栽倒。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 268" role="img" aria-label="左侧六足机器重心落在三足支撑三角形内，随时暂停仍可站立；右侧单腿跳跃机只有点状足端与腾空抛物线，静止即倾倒，靠连续周期运动维持动态平衡"><rect width="620" height="268" rx="12" fill="#f2f5f5"/><rect x="16" y="16" width="284" height="236" rx="10" fill="#fff" stroke="#d5dede"/><rect x="320" y="16" width="284" height="236" rx="10" fill="#fff" stroke="#d5dede"/><text x="158" y="44" font-size="19" font-weight="bold" text-anchor="middle" fill="#1f4c5c">静态步行 · 随时可暂停</text><text x="462" y="44" font-size="19" font-weight="bold" text-anchor="middle" fill="#b45521">单腿动态跳跃 · 停下就倒</text><polygon points="74,202 238,202 152,134" fill="#dcecea" stroke="#2c736d" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="74" cy="202" r="7" fill="#1f4c5c"/><circle cx="238" cy="202" r="7" fill="#1f4c5c"/><circle cx="152" cy="134" r="7" fill="#1f4c5c"/><circle cx="104" cy="148" r="5" fill="#fff" stroke="#8aa0a6" stroke-width="2"/><circle cx="212" cy="148" r="5" fill="#fff" stroke="#8aa0a6" stroke-width="2"/><circle cx="158" cy="212" r="5" fill="#fff" stroke="#8aa0a6" stroke-width="2"/><line x1="156" y1="92" x2="156" y2="176" stroke="#b45521" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="108" y="76" width="96" height="24" rx="6" fill="#1f4c5c"/><circle cx="156" cy="176" r="8" fill="#b45521"/><text x="158" y="238" font-size="15" text-anchor="middle" fill="#3a535c">重心落在支撑三角形内</text><line x1="344" y1="208" x2="582" y2="208" stroke="#647980" stroke-width="3"/><path d="M366 136 Q418 66 470 136 Q522 66 568 128" fill="none" stroke="#b45521" stroke-width="2.5" stroke-dasharray="6 4"/><g transform="translate(384,126) rotate(-10)"><rect x="-34" y="-8" width="68" height="14" rx="5" fill="#1f4c5c"/><line x1="0" y1="6" x2="-10" y2="82" stroke="#2c736d" stroke-width="5"/><circle cx="-10" cy="82" r="5.5" fill="#b45521"/></g><g transform="translate(476,94) rotate(4)" opacity="0.88"><rect x="-34" y="-8" width="68" height="14" rx="5" fill="#3e6e7e"/><line x1="0" y1="6" x2="16" y2="74" stroke="#2c736d" stroke-width="5"/><circle cx="16" cy="74" r="5.5" fill="#b45521"/></g><text x="462" y="238" font-size="15" text-anchor="middle" fill="#3a535c">触地只有一个点，腾空一个点也没有</text></svg></div><figcaption>图 1　两种完全不同的“不摔倒”。左边靠任一时刻的几何支撑面；右边放弃瞬时静平衡，靠一步接一步的运动把倾倒势头接住。</figcaption></figure>
+<p>一九八四年，卡内基梅隆大学腿式实验室的马克·雷伯特（Marc H. Raibert）和本杰明·布朗（H. Benjamin Brown, Jr.）做了一个在同行看来近乎自找苦吃的决定。他们没有造四足车，也没有造双足人，而是造了一台<strong>只有一条腿</strong>的跳跃机器。</p>
+<p>多装几条腿难道不是更稳吗？恰恰因为多装几条腿太容易“作弊”，也太容易把两类完全不同的难题搅成一锅粥。在一台四足机器上，只要程序稍微偷懒，它就会退化成慢吞吞挪脚的静态爬行；而一旦你想让它跑起来，你又得立刻回答左前腿和右后腿谁先抬、两条腿同时踩地时力该怎么分、相位差半拍会不会自己绊倒自己。腿越多，协调排班的账本越厚，真正关于“动态平衡”的那根主线反而被遮得严严实实。</p>
+<blockquote>The machine has one leg on which it hops and runs, making balance a prime consideration.<small>原刊第 75 页摘要。这台机器只有一条用来跳跃和奔跑的腿，因此平衡从一开始就是无法回避的首要问题。</small></blockquote>
+<p>锯掉多余的腿，等于把所有退路和障眼法一并清场。没有支撑三角形可躲，因为脚尖只是一个窄小的橡胶垫；也没有步态排班表可写，因为全身上下只有这一条腿，不是踩在地上，就是在半空中。要是连这一条腿都能原地跳稳、按指定速度来回跑、受人推搡不倒、还能越过路上的障碍物，你就抓到了动态平衡最干净的骨架。</p>
+<p>更妙的是，雷伯特和布朗没有列一组庞大耦合的非线性最优控制方程，而是把整件事劈成三条各自算账的小回路：一条管跳多高，一条管跑多快，一条管机身平不平。我们先看这三条朴素的规则怎样把一条站不住的腿驯顺，再去拆解哪些藏在机械结构里的物理条件，暗中替它们挡住了彼此打架的麻烦。</p></section><section id="s1"><div class="index">第二节</div><h2>一根系在柱子上的吊杆，替实验省掉了什么</h2>
+<p>走进当年实验室的测试场地，你第一眼看到的不是一台自由满屋乱蹦的独脚兽，而是一套像圆规一样铺开的机械装置。房间中央立着一根牢牢固定在地板上的枢轴柱，柱子伸出一根长约二点五米的轻质系留吊杆，吊杆另一头挂着咱们今天的主角——二维单腿跳跃机。</p>
+<p>为什么要拴一根吊杆？想象你在立交桥下练独轮车。真正让你摔下车的，既有前后方向的仰俯，也有左右方向的侧倾，还有车把歪斜带来的拧转。如果在第一台样机上同时对付三维空间里的六个自由度，一旦机器摔倒，你甚至分不清是前后速度算错了，还是侧面风管拽偏了一点。吊杆的铰链设计得非常巧：它允许机器沿着大圆周前后奔跑、上下弹跳、也在竖直平面内前后俯仰，却把左右侧倾、航向偏转和横向漂移统统锁死。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 294" role="img" aria-label="二维单腿跳跃机结构示意：中心立柱连接系留吊杆，末端是水平横梁机身、髋部气动执行器与带空气弹簧的伸缩气缸腿"><rect width="620" height="294" rx="12" fill="#f1f5f6"/><ellipse cx="220" cy="242" rx="198" ry="26" fill="none" stroke="#b9c8cc" stroke-width="2.5" stroke-dasharray="7 5"/><rect x="44" y="138" width="22" height="106" rx="4" fill="#4f646d"/><rect x="32" y="238" width="46" height="12" rx="3" fill="#32464f"/><circle cx="55" cy="144" r="9" fill="#1f4c5c"/><line x1="55" y1="144" x2="388" y2="122" stroke="#7d9299" stroke-width="6"/><text x="206" y="118" font-size="15" fill="#3e565f" text-anchor="middle">系留吊杆（约束在近似竖直平面，兼走气管与信号线）</text><g transform="translate(418,120)"><g transform="rotate(-7)"><rect x="-108" y="-12" width="216" height="22" rx="7" fill="#1f4c5c"/><rect x="-98" y="-18" width="28" height="10" rx="3" fill="#8bb9b5"/><rect x="70" y="-18" width="28" height="10" rx="3" fill="#8bb9b5"/><text x="0" y="4" font-size="14" fill="#fff" text-anchor="middle">水平横梁机身（大转动惯量 J）</text></g><g transform="rotate(14)"><rect x="-11" y="6" width="22" height="58" rx="5" fill="#4d7a86"/><line x1="0" y1="64" x2="0" y2="126" stroke="#2c434b" stroke-width="7"/><path d="M-7 22 H7 M-7 30 H7 M-7 38 H7 M-7 46 H7" stroke="#cde4e1" stroke-width="2.5"/><circle cx="0" cy="129" r="8" fill="#b45521"/></g><circle cx="0" cy="0" r="12" fill="#eead4e" stroke="#1f4c5c" stroke-width="3"/><path d="M36 -18 A44 44 0 0 1 44 10" fill="none" stroke="#b45521" stroke-width="2.5"/><text x="86" y="-22" font-size="15" fill="#b45521">俯仰角 φ</text><text x="58" y="68" font-size="15" fill="#1f4c5c">髋角 θ · 腿长 w</text><text x="36" y="136" font-size="15" fill="#b45521">橡胶足端＋触地开关</text></g><text x="55" y="272" font-size="15" fill="#3a535c" text-anchor="middle">中心枢轴测量水平行程 x、高度 z 与俯仰角 φ</text></svg></div><figcaption>图 2　实验室里的“二维世界”。机器绕中心枢轴在大圆周上跑动，展开来看就是一个拥有水平位置 x、竖直高度 z 和机身俯仰角 φ 的竖直平面。</figcaption></figure>
+<p>圆周半径两米半、周长超过十五米，每一步跨出的几十厘米弧线几乎就等同于平直走廊。供气软管和信号线顺着吊杆引过去，省去了背负高压气瓶和计算机的重量；立柱与关节上的传感器则把水平行程 x、高度 z、机身俯仰角 φ、髋角 θ、腿长 w 以及足底触地开关信号一路送进控制机。</p>
+<p>再仔细打量图 2 里那根看起来有点笨拙的<strong>长横梁机身</strong>。整台机器总重大约八点五千克，为什么不把阀门和电路板团成一个紧凑的小圆球，偏要摊在一条长长的水平横杆上？</p>
+<p>在手里拿一根一米长的晾衣杆，握住正中晃手腕，转起来颇费力气；把同样重量的铁块攥在掌心，手腕一抖就转过去了。质量离转轴越远，转动惯量越大。雷伯特和布朗把主要质量铺在长横梁上，同时把下探的气缸腿做得尽量轻巧。上身难转、下腿好摆——先把这八个字记在账本上，等到第七节在半空中挥腿找落点时，就能看出这笔机械设计省掉了多大的麻烦。</p>
+<p>腿本身也是一件把物理用得很巧的作品。它不是一根硬邦邦的电动丝杠，而是一只上下带气门的气缸。当脚底踩上地面、机身往下压时，封在气缸上腔里的气体被迅速压缩，天然就是一根空气弹簧。下落时的动能不用全靠刹车片磨成废热，大半先存进压缩空气里，等下半程回弹时再还给机身；而电磁气阀只在需要补足损耗或加高弹跳的瞬间，往缸里补一口高压气。身体本身已经替控制器接管了最快的缓冲与回弹。</p>
+<aside><b>圆周吊杆并非毫厘不差的平面</b>严格讲，绕半径 R 的立柱高速奔跑时，速度 v 会带来 v²÷R 的向心加速度，吊杆倾角变化也会引入微小的几何耦合。不过在原文每秒约 1.2 米（约 2.6 英里／小时）的最高实验跑速下，向心项不到重力加速度的二十分之一。作者先用这套装置把平面平衡规律摸透，随后才拿掉吊杆造出了真正的三维单腿跳跃机。</aside></section><section id="s2"><div class="index">第三节</div><h2>别跟时钟对齐，去跟弹簧和地面握手</h2>
+<p>硬件齐了，现在请你写第一版控制程序。学过工业机械臂轨迹跟踪的同学，很容易冒出一个念头：我先按每秒跳两次算一条漂亮的参考正弦曲线，规定第 0 毫秒脚触地，第 100 毫秒压到最低点开气阀，第 200 毫秒离地，第 200 到 500 毫秒在空中摆腿，周而复始，让所有关节严格按墙上的秒表走，行不行？</p>
+<p>在仿真里如果地面绝对平坦、没有一丝扰动，也许能跳上两步。可只要有人在地上垫一块两厘米厚的木板，或者趁它在空中轻轻推一把，触地时刻立刻提前了三十五毫秒。这三十五毫秒里，真实脚掌已经死死抵住地板、弹簧正在猛烈压缩，秒表程序却以为机器还在半空中，继续指挥髋关节大力往前甩腿——脚尖往地上一别，机身当场翻车。反过来，如果某一跳稍微高了一点，晚落地四十毫秒，气阀在半空中就已经把高压气白白喷完，落地时反而没了推力。</p>
+<p>读 McGeer 的被动行走时，我们已经见过类似的教训：弹簧、重力和碰撞本来就有自己的固有节拍。跟这套物理节拍抢方向盘，不如让物理事件自己来按控制器的切换开关。原文把每一次跳跃拆成五个首尾相接的阶段，由传感器读数直接触发状态转移，做成一个<strong>五状态有限状态机</strong>。</p>
+<figure><div class="flow"><div><b>① 腾空 Flight</b><br>足底离地<br>排气复位 · 摆腿瞄准</div><b>→</b><div><b>② 加载 Loading</b><br>触地开关刚闭合<br>髋力矩归零防打滑</div><b>→</b><div><b>③ 压缩 Compression</b><br>腿长缩短 ẇ＜0<br>气弹簧蓄能 · 扶正机身</div><b>→</b><div><b>④ 推冲 Thrust</b><br>压到底部 ẇ≥0<br>开阀补能 · 继续扶正</div><b>→</b><div><b>⑤ 卸载 Unloading</b><br>接近全伸长<br>撤掉髋力矩准备离地</div></div><figcaption>图 3　没有墙上秒表的控制循环。从 ① 到 ⑤ 再回到 ①，每一次切换都由足底开关、腿长 w 或腿伸缩速度 ẇ 当场拍板。</figcaption></figure>
+<p>第一次看这张图，大多数人会觉得 ① 腾空、③ 压缩、④ 推冲很好懂：脚离地就去准备下一步的落点；压下去时存能量；压到最低点、速度刚由负转正那一瞬（ẇ ≥ 0）打开进气阀推一把，顺着回弹把能量送进系统，就像荡秋千总在最高点刚往回荡时顺势推一把一样。</p>
+<p>真正透着老练实验手感的，是夹在交界处的② 加载（Loading）和⑤ 卸载（Unloading）两个极短的保护窗。为什么不一踩上地面就立刻发力矩扳正机身，一直扳到脚尖离地为止？</p>
+<p>想想你在结霜的路面上刚把鞋底放下去的那一瞬间。竖直方向的正压力才刚刚建立，最大静摩擦力几乎为零。要是髋关节这时候突然使猛劲去拧机身，反作用在脚底的水平切向力一下就会突破摩擦极限，橡胶脚垫“哧溜”往旁边一滑，整条腿瞬间失去支点。同样，在 ⑤ 卸载阶段，气缸快要伸到头、脚掌即将弹离地面，正压力又一次跌回零附近；此时若不提前撤掉髋部力矩，脚尖在离地前一刻就会自己往侧后方踢出一脚，既踢乱了刚算好的水平速度，又激起机身的额外旋转。</p>
+<details><summary>如果把推冲气阀改成“刚一触地就打开充气”，不是能补进更多能量吗？</summary><p>恰恰相反。在 ③ 压缩阶段，机身正在往下压短气缸（ẇ＜0）。如果你在腿缩短的时候往里猛充高压气，增大的气压是在跟下落运动顶牛——它先把向下的动能早早刹住，甚至把机器硬生生顶回去，冲击既大，做功方向还拧着。等到压缩到底、速度过零转入伸长（ẇ≥0）再开阀，推力方向与腿伸长方向完全一致，每一分气压都在顺势做正功。</p></details></section><section id="s3"><div class="index">第四节</div><h2>第一条回路：跳多高，其实是道能量收支题</h2>
+<p>有了五状态机打拍子，我们先看三部分控制里的第一部分：<strong>跳跃高度控制</strong>。先把水平运动和机身倾斜都按下不表，只让机器在原地直上直下地蹦。怎样让它稳稳跳在离地四十厘米的高度，既不越跳越矮最后趴窝，也不越跳越高撞上吊杆限位？</p>
+<p>如果气缸里的空气弹簧绝对理想、密封圈没有一丝摩擦、脚掌和整条腿也没有任何碰撞损耗，这题根本不用写控制器——你把它抬到四十厘米松手，重力势能变动能，落地变弹性势能，弹起再变回重力势能，它能像永动机一样在四十厘米跳到天荒地老。</p>
+<p>真实实验室里，每一跳都在漏能量，而且主要漏在两个地方。第一处最容易被外行忽略：触地非弹性碰撞。虽然机身挂在空气弹簧上面，但活塞杆下半截和橡胶脚垫本身有质量（记作非簧载质量 m<sub>腿</sub>）。触地前，机身和脚垫一起带着向下的速度冲向水泥地；触地瞬间，脚垫在极短时间内被地面硬生生刹停，它身上携带的那份动能当场化作热和声响散掉，根本来不及存进上面的空气弹簧。腿的下半截越重，这一锤子砸丢的能量占总能量的比例就越高。第二处则是气缸密封圈的滑动摩擦、气流进出阀门的节流损失，以及气体压缩发热带来的热力学损耗。</p>
+<p>把这两笔账合在一起，每一次从最高点 H 落下来再弹回空中，系统都会按比例丢掉一截机械能。高度越高，落地速度越快、气缸行程越长，单跳损耗 ΔE<sub>损</sub> 通常也越大。按简化设定，假设每次跳跃会损掉当前顶点势能 m g H 的 α 倍；而在 ④ 推冲阶段打开高压气阀，能向系统补进一笔机械功 E<sub>补</sub>。那么下一跳能窜多高，只看这一进一出谁更大：</p>
+<div class="eq">下一跳顶点势能 m g H<sub>k+1</sub> ＝ 本跳顶点势能 (1 − α) m g H<sub>k</sub> ＋ 本跳推冲补能 E<sub>补</sub></div>
+<p>你先别急着上复杂的闭环算法，单看上面这行最简单的“每跳固定开阀补同样多能量 E<sub>补</sub>”会发生什么。假如机器现在跳得太矮，顶点势能小，按比例漏掉的 α m g H<sub>k</sub> 比固定补进来的 E<sub>补</sub> 少，净赚一笔，下一跳就会长高一点；反过来，要是有人顺手把它往上托了一把，跳得太高了，那一跳摔得更重、摩擦行程更长，漏掉的能量超过固定补能，下一跳自然回落。只要每次亏损随高度递增，哪怕开环给固定推冲，跳跃高度也会自己收敛到一个收支相抵的平衡高度 H* ＝ E<sub>补</sub> ÷ (α m g)。</p>
+<figure class="lab" id="heightLab">
+<div class="opts">
+<label>初始释放高度 H₀（厘米）　<strong>18</strong><input aria-label="初始释放高度" type="range" min="10" max="65" step="1" value="18"></label>
+<label>单跳能量损耗率 α　<strong>0.25</strong><input aria-label="单跳能量损耗率" type="range" min="0.10" max="0.45" step="0.05" value="0.25"></label>
+<label>目标或基准补能对应高度（厘米）　<strong>40</strong><input aria-label="目标高度" type="range" min="20" max="55" step="5" value="40"></label>
+<label>第 5 跳越障额外加力（焦耳）　<strong>0</strong><input aria-label="第5跳越障额外加力" type="range" min="0" max="25" step="5" value="0"></label>
+</div>
+<div class="controls"><button type="button" data-mode="open" class="on">固定推冲（开环自平衡）</button><button type="button" data-mode="closed">按高度误差调推冲（闭环）</button><button type="button" data-reset="1" class="reset">还原</button></div>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 4　连续十次跳跃的顶点高度（设 m＝8.5 千克）。橙虚线为目标高度；可切换开环固定补能与闭环缺口补能，也可在第 5 跳加注额外能量模拟跃过木箱。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('heightLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output'),btns=[...box.querySelectorAll('[data-mode]')];let closed=false;
+function run(){let [h0,al,hd,boost]=rs.map(r=>{r.previousElementSibling.textContent=r.value;return +r.value});
+const mg=8.5*9.8*0.01; // J per cm
+let baseE=al*mg*hd,H=[h0],Ein=[];
+for(let k=0;k<10;k++){
+  let e = closed ? Math.max(0, Math.min(45, mg*hd - (1-al)*mg*H[k])) : baseE;
+  if(k===4) e += boost;
+  Ein.push(e);
+  H.push(((1-al)*mg*H[k] + e)/mg);
+}
+let hi=Math.max(70,...H)+4,X=i=>58+i*47,Y=v=>216-176*v/hi;
+let grid=[0,20,40,60].map(v=>'<path d="M52 '+Y(v)+'H542" stroke="'+(v===hd?'#b45521':'#dce4e6')+'" stroke-width="'+(v===hd?2:1.2)+'" '+(v===hd?'stroke-dasharray="6 4"':'')+'/><text x="44" y="'+(Y(v)+5)+'" font-size="15" text-anchor="end" fill="#36505a">'+v+'</text>').join('');
+let pts=H.map((v,i)=>X(i)+','+Y(v)).join(' ');
+let dots=H.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===5&&boost>0?7.5:5.5)+'" fill="'+(i===5&&boost>0?'#b45521':'#1f4c5c')+'"/><text x="'+X(i)+'" y="238" font-size="14" text-anchor="middle" fill="#36505a">'+i+'</text>').join('');
+let tiles='<div class="tiles"><div>基准单跳补能<br><b>'+baseE.toFixed(1)+' J</b></div><div>第 1 跳后高度<br><b>'+H[1].toFixed(1)+' cm</b></div><div>第 5 跳顶点<br><b>'+H[5].toFixed(1)+' cm</b></div><div>第 10 跳顶点<br><b>'+H[10].toFixed(1)+' cm</b></div></div>';
+vis.innerHTML=tiles+'<svg viewBox="0 0 568 258" role="img" aria-label="连续十次跳跃的顶点高度变化曲线"><rect width="568" height="258" rx="10" fill="#f4f7f8"/>'+grid+'<polyline points="'+pts+'" fill="none" stroke="#1f4c5c" stroke-width="3.5"/>'+dots+'<text x="300" y="22" font-size="15" text-anchor="middle" fill="#1f4c5c">各跳腾空顶点高度（厘米） · 橙虚线为参考高度 '+hd+' cm</text></svg>';
+out.textContent=(closed?'闭环模式：根据上一跳剩余机械能推算缺口（受气阀单跳最大补能上限约束），一两跳即贴近 '+hd+' cm。':'固定推冲模式：每跳固定注入 '+baseE.toFixed(1)+' J，依靠“跳得越高损得越多”逐步收敛向 '+hd+' cm（损耗率 α 越小，收敛越慢）。')+(boost>0?' 第 5 跳额外注入 '+boost+' J 模拟越障猛推，顶点跃升至 '+H[5].toFixed(1)+' cm，越过障碍后自动回落常驻高度。':'');
+}
+btns.forEach(b=>b.onclick=()=>{closed=b.dataset.mode==='closed';btns.forEach(x=>x.classList.toggle('on',x===b));run()});
+box.querySelector('[data-reset]').onclick=()=>{closed=false;btns.forEach(x=>x.classList.toggle('on',x.dataset.mode==='open'));rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>对照图 4 里开环与闭环两条曲线，差别一目了然。原文两种思路都做过实验：固定阀门开启时间很省事，但损耗率 α 较小时得蹦好几下才能磨到目标高度；闭环控制则在压到底部时盘点剩余弹性势能与重力势能，算出距目标高度还差多少功再去调节供气时长，一两跳就能把高度钉准。</p>
+<p>要是前方横着一只木箱，控制器也不用另写一套跳远程序，只要在起跳前那一轮推冲里临时把目标能量调高一截，机器便高高跃过木箱，落地后又顺畅滑回日常巡航高度。把垂直运动看作能量吞吐而非逐毫秒跟踪腿长，第一条回路就立住了。</p></section><section id="s4"><div class="index">第五节</div><h2>腾空时已经改不了抛物线，速度到底在哪儿调</h2>
+<p>原地蹦稳之后，我们要让这台独腿机器往前跑起来，并且能随时按指令加速、匀速巡航或者停回原地。先问一个听起来像脑筋急转弯的物理题：当机器正以每秒一米的水平速度腾空飞在半空中时，髋关节拼命前后甩腿，能不能让整台机器的总重心飞快一点，或者慢一点？</p>
+<p>一点儿也改不了。只要脚底没沾地、空气阻力又微不足道，水平方向上根本没有外力。不管机器在空中把腿劈成什么姿势，整机总质心的水平速度在离地那一刻是多少，落地前一刻还是多少。<strong>想改水平速度，唯一能借上力的窗口只有脚掌踩在地上的那零点二秒支撑期；而决定这零点二秒是推你一把还是绊你一脚的钥匙，却恰恰握在腾空期——你准备把脚落在机身前面几厘米？</strong></p>
+<p>先别急着猜“想加速该往哪儿迈”，咱们先找那个最特殊的位置：机器正以每秒一米往前飞，假定每一次触地支撑大约持续 T<sub>s</sub> ＝ 0.20 秒。请问，脚掌落在髋关节正下方（前伸 0 厘米），机器这一跳之后会保持每秒一米吗？</p>
+<p>拿支笔在纸上画三帧就明白了。要是落地那一刻脚就已经在髋关节正下方，那么在接下来的整整零点二秒里，机身凭惯性继续往前冲，整条腿从头到尾都处于“脚在后、身在前”的前倾姿态。压缩完了往外顶的气弹簧，全程都在朝前上方推机身。原本每秒一米的车，踩完这一脚出来，速度非但保不住原样，反而像被人从背后踹了一脚似的猛窜出去。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 278" role="img" aria-label="三种落足点对比：落在中性点时前半程后仰减速与后半程前倾加速对称抵消；落在中性点偏后则前倾时间更长净加速；落在中性点偏前则后仰时间更长净减速"><rect width="620" height="278" rx="12" fill="#f2f6f6"/><g transform="translate(10,14)"><rect width="194" height="250" rx="9" fill="#fff" stroke="#d5dede"/><text x="97" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f4c5c">落在中性点 · 净匀速</text><line x1="18" y1="192" x2="176" y2="192" stroke="#5f747b" stroke-width="3"/><path d="M44 104 Q97 122 150 104" fill="none" stroke="#1f4c5c" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="44" y1="104" x2="97" y2="192" stroke="#b45521" stroke-width="3.5"/><line x1="97" y1="114" x2="97" y2="192" stroke="#8aa3a9" stroke-width="2.5" stroke-dasharray="3 3"/><line x1="150" y1="104" x2="97" y2="192" stroke="#237a72" stroke-width="3.5"/><circle cx="97" cy="192" r="6" fill="#1f4c5c"/><circle cx="44" cy="104" r="6" fill="#b45521"/><circle cx="150" cy="104" r="6" fill="#237a72"/><path d="M44 212 H150" stroke="#1f4c5c" stroke-width="2"/><text x="97" y="232" font-size="14" text-anchor="middle" fill="#3a535c">前伸 ½vTₛ · 刹与推抵消</text></g><g transform="translate(213,14)"><rect width="194" height="250" rx="9" fill="#fff" stroke="#d5dede"/><text x="97" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#237a72">偏后落足 · 净加速</text><line x1="18" y1="192" x2="176" y2="192" stroke="#5f747b" stroke-width="3"/><path d="M58 108 Q106 122 166 96" fill="none" stroke="#237a72" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="58" y1="108" x2="80" y2="192" stroke="#b45521" stroke-width="3"/><line x1="166" y1="96" x2="80" y2="192" stroke="#237a72" stroke-width="4"/><circle cx="80" cy="192" r="6" fill="#1f4c5c"/><circle cx="106" cy="192" r="5" fill="none" stroke="#8aa3a9" stroke-width="2"/><circle cx="58" cy="108" r="6" fill="#b45521"/><circle cx="166" cy="96" r="6" fill="#237a72"/><text x="97" y="232" font-size="14" text-anchor="middle" fill="#237a72">少伸一点 · 前倾推冲占优</text></g><g transform="translate(416,14)"><rect width="194" height="250" rx="9" fill="#fff" stroke="#d5dede"/><text x="97" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#b45521">偏前落足 · 净减速</text><line x1="18" y1="192" x2="176" y2="192" stroke="#5f747b" stroke-width="3"/><path d="M30 96 Q88 122 136 108" fill="none" stroke="#b45521" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="30" y1="96" x2="114" y2="192" stroke="#b45521" stroke-width="4"/><line x1="136" y1="108" x2="114" y2="192" stroke="#237a72" stroke-width="3"/><circle cx="114" cy="192" r="6" fill="#1f4c5c"/><circle cx="88" cy="192" r="5" fill="none" stroke="#8aa3a9" stroke-width="2"/><circle cx="30" cy="96" r="6" fill="#b45521"/><circle cx="136" cy="108" r="6" fill="#237a72"/><text x="97" y="232" font-size="14" text-anchor="middle" fill="#b45521">多伸一点 · 后仰制动占优</text></g></svg></div><figcaption>图 5　橙线表示触地时刻（向后上方顶，减速），青绿线表示离地时刻（向前上方推，加速），空心小圈标出假想的中性点位置。</figcaption></figure>
+<p>雷伯特给支撑期里质心在地面上方掠过的那段水平轨迹起了个极形象的名字，叫质心印迹（CG-print）。以每秒 1.0 米的速度踩地 0.20 秒，质心大约在地面上方掠过 20 厘米长的印迹。要想离地速度和触地速度一模一样，你必须在腾空时把脚往前伸到印迹的正中点——也就是髋关节前方 10 厘米处：</p>
+<div class="eq">质心印迹长度 ≈ 水平速度 v × 支撑时间 T<sub>s</sub><br>中性落足点前伸量 x<sub>f0</sub> ＝ ½ × v × T<sub>s</sub></div>
+<p>对照图 5 左边第一格看这 10 厘米的对称美感：触地时脚在机身前 10 厘米，前 0.10 秒里气弹簧一边压缩一边朝后上方顶，让机身微微减速；过中点时髋关节正好移到脚掌正上方，腿呈竖直；后 0.10 秒里髋关节越过脚掌，气弹簧一边回弹一边朝前上方推，直到机身移到脚掌前方 10 厘米处离地。只要前后两半的倾斜角与腿部推力大致镜像对称，前半程刹掉的水平动量，后半程一分不少地推了回来。这个不加不减的神奇落点，原文称为中性点（neutral point）。</p>
+<p>一旦看懂了中性点，加速和刹车甚至不用再背口诀。把脚落在中性点后面一点（少伸几厘米，图 5 中间），前半程刹车变短、后半程前倾推冲变长，这一跳净赚向前的速度；把脚伸到中性点前面一点（多跨几厘米，图 5 右边），腿在前半程大幅后仰撑地，像撑竿跳的竿子迎头顶住来势，后半程还没前倾多少就已经离地，这一跳净表现为刹车。</p></section><section id="s5"><div class="index">第六节</div><h2>第二条回路：多跨三厘米刹车，少跨三厘米加速</h2>
+<p>把刚才的三幅几何图写成一行代码，就是这篇论文流传最广的<strong>水平速度控制律</strong>。记当前水平速度为 v，期望速度为 v<sub>d</sub>，上一跳测得的支撑期时长为 T<sub>s</sub>，再配一个比例反馈系数 k<sub>v</sub>（量纲是秒）。腾空期间，控制器只需算一个目标前伸距离 x<sub>f</sub>：</p>
+<div class="eq">目标落足前伸量 x<sub>f</sub> ＝ ½ v T<sub>s</sub> ＋ k<sub>v</sub> (v − v<sub>d</sub>)</div>
+<p>咱们立刻拿两组数字验一验正负号，看它会不会写反。第一组：机器当前正以 v ＝ 1.0 米／秒往前跑，T<sub>s</sub> ＝ 0.20 秒，所以中性点在机身前方 ＋10 厘米。现在你想让它提速到 v<sub>d</sub> ＝ 1.4 米／秒，取 k<sub>v</sub> ＝ 0.10 秒。速度误差 v − v<sub>d</sub> 是 −0.4 米／秒，乘上 0.10 秒得 −4 厘米。合起来 x<sub>f</sub> ＝ 10 − 4 ＝ ＋6 厘米。注意。脚掌依然落在机身前面，但比中性点少伸了 4 厘米，于是下一跳顺利加速。</p>
+<p>第二组更精彩：机器原本在原地上下蹦（v ＝ 0），中性点是 0 厘米。现在你下令“以 v<sub>d</sub> ＝ ＋0.6 米／秒向前起跑”。代入公式，x<sub>f</sub> ＝ 0 ＋ 0.10 × (0 − 0.6) ＝ −6 厘米。负号意味着什么？为了向前起跑，机器在腾空时反而要把脚往机身后面撤 6 厘米。落地那一刻整条腿直接前倾，气弹簧一蹬地就把机身朝前送了出去。这跟短跑运动员起跑时蹬在身后的起跑器、或者骑自行车想右转得先把车把轻轻往左打一下借出倾角，是同一个物理道理。</p>
+<figure class="lab" id="footLab">
+<div class="opts">
+<label>当前初速 v₀（米／秒）　<strong>0.0</strong><input aria-label="当前初速" type="range" min="-1.0" max="1.4" step="0.2" value="0.0"></label>
+<label>期望跑速 v_d（米／秒）　<strong>0.8</strong><input aria-label="期望跑速" type="range" min="-1.0" max="1.4" step="0.2" value="0.8"></label>
+<label>速度反馈增益 k_v（秒）　<strong>0.12</strong><input aria-label="速度反馈增益" type="range" min="0.00" max="0.26" step="0.02" value="0.12"></label>
+</div>
+<div class="controls"><button type="button" data-p="start">原地起跑 (0 → 0.8)</button><button type="button" data-p="brake">高速急停 (1.2 → 0)</button><button type="button" data-p="rev">折返倒跑 (0.8 → −0.6)</button><button type="button" data-p="reset" class="reset">还原</button></div>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 6　第一步触地落足几何与连续八跳的水平速度收敛过程（取 T<sub>s</sub>＝0.20 秒，等效腿长 0.70 米，最大跨幅 ±28 厘米）。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('footLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+const Ts=0.20, gainPhys=9.8*Ts/0.70; // ~2.8 s^-1 => dv = -2.8 * dx_err
+function run(){let [v0,vd,kv]=rs.map(r=>{r.previousElementSibling.textContent=(+r.value).toFixed(r === rs[2] ? 2 : 1);return +r.value});
+let V=[v0],XF=[],XN=[];
+for(let k=0;k<8;k++){
+  let v=V[k],xn=0.5*v*Ts,xf=Math.max(-0.28,Math.min(0.28,xn+kv*(v-vd)));
+  XN.push(xn);XF.push(xf);
+  let dv=-gainPhys*(xf-xn);
+  V.push(v+dv);
+}
+let xn0=XN[0]*100,xf0=XF[0]*100,dv0=V[1]-V[0];
+let hipX=118,groundY=206,hipY=104,footX=hipX+xf0*2.6,neutX=hipX+xn0*2.6;
+let left='<g><rect x="10" y="12" width="224" height="232" rx="9" fill="#fff" stroke="#d5dede"/><text x="122" y="34" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f4c5c">第 1 跳触地落足几何</text><line x1="22" y1="'+groundY+'" x2="222" y2="'+groundY+'" stroke="#5c7279" stroke-width="3"/><line x1="'+hipX+'" y1="58" x2="'+hipX+'" y2="'+groundY+'" stroke="#c5d2d6" stroke-dasharray="4 4"/><rect x="'+(hipX-42)+'" y="'+(hipY-10)+'" width="84" height="16" rx="5" fill="#1f4c5c"/><line x1="'+hipX+'" y1="'+hipY+'" x2="'+footX+'" y2="'+groundY+'" stroke="'+(dv0>0.01?'#237a72':dv0<-0.01?'#b45521':'#1f4c5c')+'" stroke-width="4.5"/><circle cx="'+neutX+'" cy="'+groundY+'" r="6" fill="#fff" stroke="#1f4c5c" stroke-width="2.5"/><circle cx="'+footX+'" cy="'+groundY+'" r="6.5" fill="#b45521"/><text x="122" y="230" font-size="13" text-anchor="middle" fill="#3a535c">空圈：中性点 ｜ 实点：实际落足</text></g>';
+let lo=-1.4,hi=1.8,X=i=>272+i*35,Y=v=>208-166*(v-lo)/(hi-lo);
+let grid=[-1,0,1].map(v=>'<line x1="264" y1="'+Y(v)+'" x2="558" y2="'+Y(v)+'" stroke="#e0e7e9"/><text x="258" y="'+(Y(v)+5)+'" font-size="13.5" text-anchor="end" fill="#465d66">'+v+'</text>').join('');
+let target='<line x1="264" y1="'+Y(vd)+'" x2="558" y2="'+Y(vd)+'" stroke="#b45521" stroke-width="2" stroke-dasharray="6 4"/>';
+let poly='<polyline fill="none" stroke="#1f4c5c" stroke-width="3.2" points="'+V.map((v,i)=>X(i)+','+Y(Math.max(lo,Math.min(hi,v)))).join(' ')+'"/>'+V.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(Math.max(lo,Math.min(hi,v)))+'" r="4.5" fill="#1f4c5c"/><text x="'+X(i)+'" y="229" font-size="13" text-anchor="middle" fill="#465d66">'+i+'</text>').join('');
+let right='<g><rect x="242" y="12" width="324" height="232" rx="9" fill="#fff" stroke="#d5dede"/><text x="404" y="34" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f4c5c">连续 8 跳水平速度（米／秒）</text>'+grid+target+poly+'</g>';
+let tiles='<div class="tiles"><div>第 1 跳中性点<br><b>'+xn0.toFixed(1)+' cm</b></div><div>第 1 跳落足点<br><b>'+xf0.toFixed(1)+' cm</b></div><div>第 1 跳速度变化<br><b>'+(dv0>=0?'+':'')+dv0.toFixed(2)+' m/s</b></div><div>第 8 跳末速度<br><b>'+V[8].toFixed(2)+' m/s</b></div></div>';
+vis.innerHTML=tiles+'<svg viewBox="0 0 576 254" role="img" aria-label="落足点几何与连续八跳水平速度曲线"><rect width="576" height="254" rx="10" fill="#f3f6f7"/>'+left+right+'</svg>';
+let gainLoop=gainPhys*kv;
+out.textContent=kv===0?'k_v＝0：每次严格踩在当前速度的中性点上，机器只会保持初速 '+v0.toFixed(1)+' m/s，完全不理会目标速度。':(gainLoop>1.95?'增益偏大（单步修正超过误差两倍附近），落足点左右矫枉过正，速度在目标上下剧烈震荡。':gainLoop>1.05?'单步修正略超误差，第一跳冲过目标后再反向微调收敛。':'第 1 跳落足点相对中性点偏移 '+(xf0-xn0>=0?'+':'')+(xf0-xn0).toFixed(1)+' cm，速度平稳逼近 '+vd.toFixed(1)+' m/s。');
+}
+box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  let p=b.dataset.p;
+  if(p==='start'){rs[0].value=0;rs[1].value=0.8;rs[2].value=0.12;}
+  else if(p==='brake'){rs[0].value=1.2;rs[1].value=0;rs[2].value=0.14;}
+  else if(p==='rev'){rs[0].value=0.8;rs[1].value=-0.6;rs[2].value=0.12;}
+  else{rs.forEach(r=>r.value=r.defaultValue);}
+  run();
+});
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>要是把图 6 里的反馈增益 k<sub>v</sub> 调到 0.24 以上，就会看到离散采样反馈里熟悉的一幕：每一步修得太狠，本来只慢了 0.2 米／秒，脚却往后撤了一大截，一跳结束反而超速，下一跳又慌忙往前伸脚急刹，速度便一正一负地左右摇摆。跳跃是一跳采样一次的系统，落点一旦在空中选定，到下一次腾空前都没有改主意的机会。</p>
+<h3>两个小细节：机身歪了怎么算角度，想去指定地点怎么办</h3>
+<p>控制器算出来的是脚尖相对髋关节的水平距离 x<sub>f</sub>，可髋部气缸真正能调的是腿相对机身的夹角 θ。要是此刻横梁机身自己还歪着一个俯仰角 φ，直接按机身坐标系伸腿就会瞄偏。因此原文在几何换算时把机身俯仰角 φ 一并扣掉：腿相对竖直线的期望摆角由 arcsin(x<sub>f</sub> ÷ 腿长 l) 给出，再叠加上当时测到的机身俯仰角 φ，才是髋部位置伺服真正要去追的目标角。</p>
+<p>至于“从实验室东头跑到西头三米处停下”，作者连新控制器都没另起炉灶，只是在速度回路外面套了一层极薄的外环：离目标地点 x<sub>d</sub> 还远时，按距离比例算一个期望跑速 v<sub>d</sub>（并用上限截断，免得离得远就疯跑）；快到终点时 v<sub>d</sub> 平滑归零，里面的落足点回路便自动把脚往前多伸一点，稳稳刹停在目标点上原地蹦跳。</p></section><section id="s6"><div class="index">第七节</div><h2>第三条回路：为什么不在空中把歪掉的身子扳正</h2>
+<p>高度有了，速度也有了，现在只剩最后一块拼图：<strong>机身姿态（俯仰角 φ）控制</strong>。机器在落地冲击、加速前倾或者被人推了一把之后，头顶那根长横梁很容易歪斜。一旦横梁歪得太厉害，髋关节行程就会撞上限位，传感器视角全乱，下一脚干脆摔在地上。</p>
+<p>一个特别自然的直觉是：腾空时间足足有零点三秒，比触地的零点二秒还宽裕，趁机器飞在半空中，让髋关节使劲拧一下，把歪掉的横梁扳回水平，不就完了吗？</p>
+<p>千万使不得。飞在半空中时，整台机器不接触任何外界支撑，关于总质心的角动量守恒。如果一开始整机没有旋转，你在空中让髋关节出力，机身往顺时针转一点，下面那条腿就必定往逆时针甩出去，而且两者转过的角度严格按各自的转动惯量反比分配：</p>
+<div class="eq">腾空期无外力矩：机身转动惯量 J<sub>身</sub> × Δφ ＋ 腿转动惯量 J<sub>腿</sub> × Δθ<sub>绝对</sub> ≈ 0</div>
+<p>把第二节记下的那笔机械账翻出来：长横梁机身特意做成大惯量，气缸腿特意做成轻惯量，假设 J<sub>身</sub> 是 J<sub>腿</sub> 的 10 倍。倘若想在半空中把歪了 6 度的沉重机身扳回水平（Δφ ＝ −6°），下面那条轻腿就得朝反方向狂甩 60 度。这一脚甩出去，第六节刚算到厘米级的目标落足点早就飞到九霄云外，落地瞬间直接劈叉翻车。</p>
+<figure><div class="wrap"><table><tr><td>所处阶段</td><td>谁提供反作用支点</td><td>髋部执行器扮演什么角色</td><td>控制公式与动作目的</td></tr><tr><td>① 腾空 Flight</td><td>无地面支点（靠机身大惯量兜底）</td><td>快速位置伺服</td><td>把轻腿迅速摆到目标落足角，机身仅微晃约十分之一角度</td></tr><tr><td>② 加载 Loading</td><td>足刚触地，正压力尚小</td><td>零力矩保护窗</td><td>暂时撤力，等竖直压力压实橡胶足，防止切向打滑</td></tr><tr><td>③ 压缩 ＋ ④ 推冲</td><td>地面静摩擦力牢牢锁住足端</td><td>姿态力矩伺服（PD）</td><td>τ ＝ −k<sub>p</sub>(φ − φ<sub>d</sub>) − k<sub>d</sub>φ̇，借地面支点把重机身扶回水平</td></tr><tr><td>⑤ 卸载 Unloading</td><td>弹簧快伸完，正压力即将归零</td><td>零力矩保护窗</td><td>提前收力，防止离地瞬间脚尖横扫打滑</td></tr></table></div><figcaption>图 7　同一个髋关节，按状态机分时打两份工。腾空时动腿不动身，触地压实后动身不动脚。</figcaption></figure>
+<p>看懂了角动量守恒，你会恍然大悟：雷伯特和布朗把同一个髋部执行器做成了时分复用的双面手。在 ① 腾空期，正因为 J<sub>身</sub> 远大于 J<sub>腿</sub>，髋关节只管放心大胆地把轻腿摆向目标落足角——腿摆 15 度，大横梁顶多跟着反晃 1.5 度，代价完全付得起。等进到 ③ 压缩和 ④ 推冲期，整台机器的重量加上向下冲击把橡胶脚垫死死按在地板上，地面摩擦力替脚端提供了可靠的锚点；这时髋关节立刻切换成经典的比例—微分（PD）力矩控制器，对着这根插稳的腿发力，把刚才腾空攒下的那点微晃和碰撞歪斜一并扶回水平（φ<sub>d</sub> ＝ 0）。</p>
+<details><summary>既然机身俯仰角在支撑期才修，要是想让机器故意“低着头”跑，也能办到吗？</summary><p>完全可以，只要不撞机械限位。支撑期姿态公式里写的是 φ − φ<sub>d</sub>，同时第六节的落足角换算里已经把实际机身角 φ 补了进去。只要两处都按真实俯仰角协同换算，把参考姿态 φ<sub>d</sub> 设成微倾的几度，它照样能平稳奔跑。</p></details></section><section id="s7"><div class="index">第八节</div><h2>三套控制器合体，真机在实验室跑出了哪四场戏</h2>
+<p>到这里，整台二维单腿跳跃机的控制系统已经全部摊在桌上了。没有全局轨迹优化器，没有在线求解十几维微分方程，甚至连前馈动力学逆模型都没写。原文用一句话总结了这份干净利落的分工：</p>
+<blockquote>Control of the machine's locomotion was decomposed into three separate parts: a vertical height control part, a horizontal velocity part, and an angular attitude control part.<small>原刊第 75 页摘要及第 77 页控制系统总述。整机运动控制被拆解为三个独立部分：竖直高度控制、水平速度控制与机身角姿态控制。</small></blockquote>
+<p>这么简单的三块拼图装进真机、通上高压气源之后，究竟能做到什么程度？原刊第 78 至 80 页用一组干净的实验曲线和频闪照片，交出了四场层层递进的实测答卷。</p>
+<figure><div class="wrap"><table><tr><td>原文实验项目</td><td>给机器下达什么任务</td><td>论文记录到的关键现象</td><td>哪几条回路在暗中接力</td></tr><tr><td>一 · 原地跳与抗推搡</td><td>定点保持 x<sub>d</sub>，实验员伸手猛推机身</td><td>受推后俯仰角与水平速度突跳，随后几跳内先刹住速度、再慢步挪回原位</td><td>支撑期 PD 先稳住翻滚，下一跳腾空立刻把脚伸向中性点前方制动</td></tr><tr><td>二 · 按指令变速与折返</td><td>跟踪阶跃／斜坡速度，最高约 1.2 m/s（约 2.6 mph）</td><td>从静止后撤脚起跑，巡航段速度围绕目标小幅波动，还能减速过零反向倒跑</td><td>落足点公式连续移动中性点，反馈项消化加减速与模型偏差</td></tr><tr><td>三 · 跨区定点走位</td><td>沿圆周轨道从一个坐标移动到数米外另一坐标</td><td>外环自动给出加速—巡航—减速三段速度指令，抵达终点后转入原地稳定跳跃</td><td>外层位置环改写 v<sub>d</sub>，内层三条基本回路一行代码不用改</td></tr><tr><td>四 · 助跑跃过障碍箱</td><td>奔跑途中前方放置实体障碍物</td><td>起跳前单次加大推冲气压，机器拉出高长抛物线越过障碍，落地后恢复常态奔跑</td><td>高度环临时注入大脉冲，落足点与姿态环照常接住高能落地</td></tr></table></div><figcaption>图 8　原刊第 78–80 页四组核心真机实验对照。注意第四项越障实验：底层平衡框架完全复用，只对起跳那一拍的竖直推冲做了临时调制。</figcaption></figure>
+<p>读原文实测曲线时，有一处很值得留心：固定目标速度巡航时，真实水平速度并非一条平直横线，而是每一跳支撑期都走出“先掉一个小坑、再爬回原处”的锯齿波——那正是第五节讲的前半程后仰减速、后半程前倾加速留下的指纹。机身俯仰角 φ 同样不是纹丝不动的零度，而是在每次腾空摆腿时微偏几度，一进支撑期又被髋部力矩按回零线附近。</p>
+<p><strong>动态平衡从来不是消灭一切晃动，而是让每一次晃动都在下一拍有处可去、有人来接。</strong>真正值得追问的是：既然只有一副机身、一个髋关节、一只橡胶脚掌，这三条各自算账的回路，凭什么没有在真机上互相拆台？</p></section><section id="s8"><div class="index">第九节</div><h2>拆开“互不干扰”的假象：惯量比与摩擦锥在暗中撑腰</h2>
+<p>回到论文一个绕不开的疑问：<strong>高度、速度、姿态这三个回路，究竟依赖哪些近似才能分开调节？</strong>如果你今天自己动手拼一台电驱单腿机器人，照抄上面三条公式，却没抄对雷伯特藏在硬件和工况里的前提，三条回路很可能当场扭打成一团。</p>
+<p>先拆前两条最隐蔽的“暗中契约”。第一条契约，叫作悬殊的转动惯量比（J<sub>身</sub> ≫ J<sub>腿</sub>）。假设有位同学觉得气缸太吵，改用大功率电机加减速器驱动膝踝，图省事把沉甸甸的电机直接装在了小腿肚上。结果机身与腿的转动惯量比从 10∶1 一下子跌到了 2∶1。</p>
+<p>灾难在腾空第一拍就来了。为了追赶每秒 1.2 米的跑速，速度回路要求腿在空中从后仰 −15° 快速摆到前伸 ＋15°，总共转过 30°。在 10∶1 的机器上，横梁机身只跟着反仰 3°；而在 2∶1 的重腿机器上，腿往前甩 30°，机身当场往后猛仰 15°。如果摆腿伺服只看编码器里的髋角 θ、没及时跟俯仰陀螺仪联动，脚尖落点直接偏出去十几厘米；就算你实时补上了 φ，每一次触地时姿态回路都要面对高达十几度的初始歪斜，紧接着就会引爆第二条契约。</p>
+<p>第二条契约，是支撑期扶正机身产生的水平切向力既不能突破摩擦锥，也不能反过来把速度回路搅乱。这笔账很多初学者从来没算过：在支撑期，姿态回路发出髋部力矩 τ 去拧正机身，机身凭什么能转回来？因为腿被地面顶住了没跟着转。从腿的受力平衡看，髋关节在顶端给腿施加力矩 τ，地面就必须在脚底给橡胶垫施加一个大小约为 ΔF<sub>x</sub> ≈ τ ÷ l 的水平静摩擦力来平衡它。</p>
+<div class="eq">姿态扶正附带的足底水平切向力 ΔF<sub>x</sub> ≈ 髋部力矩 τ ÷ 腿长 l<br>不打滑条件：|F<sub>x,弹跳</sub> ＋ ΔF<sub>x</sub>| ≤ 摩擦系数 μ × 竖直正压力 F<sub>z</sub></div>
+<p>请盯住这个 ΔF<sub>x</sub> 看三秒钟。牛顿定律可不管这股水平力是“速度回路要的”还是“姿态回路借的”——只要地面给脚底添了一股水平力 ΔF<sub>x</sub>，整机质心的水平速度就会被额外推快或拖慢约 (ΔF<sub>x</sub> × T<sub>s</sub>) ÷ m。换句话说，姿态回路每用力扳一次机身，都在暗中给速度回路塞进一笔计划外的加减速扰动；而要是碰上洒了油的地板（μ 很小），或者你删掉了加载／卸载保护窗（F<sub>z</sub> 很小），|ΔF<sub>x</sub>| 一旦越过 μ F<sub>z</sub>，脚底当场打滑，姿态扶不正，速度也全泡汤。</p>
+<figure class="lab" id="coupleLab">
+<div class="opts">
+<label>机身／腿转动惯量比 J<sub>身</sub>÷J<sub>腿</sub>　<strong>10.0</strong><input aria-label="惯量比" type="range" min="1.5" max="12.0" step="0.5" value="10.0"></label>
+<label>腾空摆腿总跨度 Δθ<sub>腿</sub>（度）　<strong>24</strong><input aria-label="腾空摆腿跨度" type="range" min="6" max="36" step="2" value="24"></label>
+<label>触地需纠正机身歪斜角 φ₀（度）　<strong>5</strong><input aria-label="机身初始歪斜角" type="range" min="0" max="18" step="1" value="5"></label>
+<label>地面静摩擦系数 μ　<strong>0.60</strong><input aria-label="地面静摩擦系数" type="range" min="0.12" max="0.80" step="0.04" value="0.60"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 9　腾空摆腿引起的机身反仰，以及支撑期扶正切向力相对于足底摩擦锥的位置（取 m＝8.5 kg，等效腿长 0.65 m，平均竖直反力约 210 N）。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('coupleLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+function run(){let [ratio,dth,phi0,mu]=rs.map((r,i)=>{r.previousElementSibling.textContent=(+r.value).toFixed(i===0?1:i===3?2:0);return +r.value});
+let recoil = dth / (1 + ratio); // body pitch recoil deg when hip changes relative angle by dth
+let totPhi = phi0 + recoil;
+let tau = 2.4 * totPhi; // N*m peak stance corrective torque
+let dFx = tau / 0.65; // N peak horizontal shear from hip torque
+let Fz = 210, maxFric = mu * Fz;
+let slip = dFx > maxFric;
+let actualFx = Math.min(dFx, maxFric);
+let dvCouple = (0.30 * actualFx * 0.20) / 8.5; // m/s unintended horizontal speed perturbation from decaying torque impulse
+let tiles='<div class="tiles"><div>腾空反冲仰角<br><b>'+recoil.toFixed(1)+'°</b></div><div>支撑总需纠偏<br><b>'+totPhi.toFixed(1)+'°</b></div><div>姿态借用切向力<br><b>'+dFx.toFixed(0)+' / '+maxFric.toFixed(0)+' N</b></div><div>串扰水平速度<br><b>±'+dvCouple.toFixed(2)+' m/s</b></div></div>';
+let left='<g><rect x="10" y="12" width="268" height="218" rx="9" fill="#fff" stroke="#d5dede"/><text x="144" y="34" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f4c5c">① 腾空摆腿 → 机身反冲</text><g transform="translate(144,112)"><line x1="-88" y1="0" x2="88" y2="0" stroke="#cbd6da" stroke-dasharray="4 4"/><g transform="rotate('+(-recoil*2.2)+')"><rect x="-72" y="-9" width="144" height="18" rx="6" fill="#1f4c5c"/></g><g transform="rotate('+(dth*0.9)+')"><line x1="0" y1="0" x2="0" y2="82" stroke="#237a72" stroke-width="5"/><circle cx="0" cy="84" r="6" fill="#b45521"/></g><circle cx="0" cy="0" r="7" fill="#eead4e" stroke="#1f4c5c" stroke-width="2"/></g><text x="144" y="214" font-size="13.5" text-anchor="middle" fill="#3a535c">腿摆 '+dth+'° → 机身反仰 '+recoil.toFixed(1)+'°</text></g>';
+let coneHalf = Math.min(105, mu * 130), fxBar = Math.min(115, (dFx/Fz)*130);
+let right='<g><rect x="290" y="12" width="276" height="218" rx="9" fill="#fff" stroke="#d5dede"/><text x="428" y="34" font-size="15" font-weight="bold" text-anchor="middle" fill="'+(slip?'#b45521':'#1f4c5c')+'">③ 支撑扶正 → 足底摩擦锥</text><line x1="322" y1="184" x2="534" y2="184" stroke="#5c7279" stroke-width="3"/><polygon points="428,184 '+(428-coneHalf)+',68 '+(428+coneHalf)+',68" fill="'+(slip?'#fbe8df':'#dff0ec')+'" stroke="'+(slip?'#b45521':'#237a72')+'" stroke-width="2" stroke-dasharray="5 3"/><line x1="428" y1="184" x2="'+(428+fxBar)+'" y2="74" stroke="'+(slip?'#b45521':'#1f4c5c')+'" stroke-width="4"/><circle cx="428" cy="184" r="6" fill="#1f4c5c"/><text x="428" y="214" font-size="13" text-anchor="middle" fill="'+(slip?'#b45521':'#3a535c')+'">'+(slip?'超出摩擦锥：足底打滑失控。':'锥内不打滑 · 串扰 ±'+dvCouple.toFixed(2)+' m/s')+'</text></g>';
+vis.innerHTML=tiles+'<svg viewBox="0 0 576 242" role="img" aria-label="腾空惯量反冲与支撑摩擦锥耦合检查"><rect width="576" height="242" rx="10" fill="#f3f6f7"/>'+left+right+'</svg>';
+out.textContent=slip?'警告：所需扶正切向力（'+dFx.toFixed(0)+' N）已超过地面最大静摩擦力（'+maxFric.toFixed(0)+' N）。脚底一滑，姿态与速度两条回路同时崩溃。':(ratio<3.5?'腿部太重（惯量比仅 '+ratio.toFixed(1)+'）：每次空中迈腿都把机身晃歪 '+recoil.toFixed(1)+'°，落地后姿态环被迫大力纠偏，又把速度额外推偏 '+dvCouple.toFixed(2)+' m/s，两环明显互相拉扯。':'解耦良好：大惯量横梁把空中反冲压在 '+recoil.toFixed(1)+'°，支撑纠偏力稳稳留在摩擦锥内，串扰速度仅 '+dvCouple.toFixed(2)+' m/s，下一跳落足点微调即可顺手消化。');
+}
+box.querySelector('button').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>一旦惯量比从 10 降到 2、地面摩擦系数降到 0.24，两条防线就会先后失守。这正是雷伯特宁可顶着一根大横梁、把气动元件贴近机身中心，也绝不把重物挂到小腿上的缘故：所谓“控制算法能解耦”，一半功劳是机械设计提前把耦合项做小了，另一半是下一跳的离散反馈能把残余的小串扰顺手抹平。此外机身总质心离髋轴也不能太远，否则机身微歪就会像倒立摆一样滋生额外的重力倾覆力矩。</p></section><section id="s9"><div class="index">第十节</div><h2>中性点真的在正中间吗？不对称推冲留下的偏置</h2>
+<p>刚才抓出了姿态与速度之间的串扰，那高度回路和速度回路之间就真的井水不犯河水吗？不妨重新审查第五节推导“中性点 x<sub>f0</sub> ＝ ½ v T<sub>s</sub>”时暗含的<strong>第三条契约：支撑期前半程与后半程的腿部推力大致对称。</strong></p>
+<p>翻回第三节的状态机（图 3）核对一眼：机器在什么时候打开高压进气阀补能量？不在 ③ 压缩阶段（前半程），而只在 ④ 推冲阶段（后半程）。</p>
+<p>这下有好戏看了。假设机器正以每秒 1.0 米匀速向右跑，支撑时间 0.20 秒，你严格按教科书公式把脚落在几何正中点——髋关节前方 ＋10.0 厘米处。前 0.10 秒里，腿后仰着压缩，只靠气缸里原有的被动空气弹簧朝后上方顶机身，产生一笔刹车冲量；后 0.10 秒里，髋关节越过脚掌，腿变成前倾，这时候高压进气阀啪地打开了。被动弹簧力加上主动推冲气压一起朝前上方猛顶机身。</p>
+<p>两边几何角度虽然镜像对称，后半程的轴向推力却比前半程硬生生大出一截。前半程刹了八分力，后半程推了十分力，踩在几何中点 ＋10.0 厘米上的结果，根本不是匀速，而是每一跳都在悄悄往前多窜一点。</p>
+<figure class="lab" id="asymLab">
+<div class="opts">
+<label>期望巡航速度 v_d（米／秒）　<strong>1.0</strong><input aria-label="期望巡航速度" type="range" min="0.0" max="1.6" step="0.2" value="1.0"></label>
+<label>推冲段相对压缩段力增幅 β（%）　<strong>30</strong><input aria-label="推冲段力增幅百分比" type="range" min="0" max="60" step="5" value="30"></label>
+<label>速度反馈增益 k_v（秒）　<strong>0.10</strong><input aria-label="速度反馈增益" type="range" min="0.02" max="0.22" step="0.02" value="0.10"></label>
+</div>
+<button type="button" class="reset">还原</button>
+<div class="vis"></div><output aria-live="polite"></output>
+<figcaption>图 10　脚踩在几何中点 ½v<sub>d</sub>T<sub>s</sub> 时的前后水平地面反力波形。后半程开阀推冲（增幅 β%）打破对称，使真实零加速落点略微前移。</figcaption></figure>
+<script>(()=>{const box=document.getElementById('asymLab'),rs=[...box.querySelectorAll('input')],vis=box.querySelector('.vis'),out=box.querySelector('output');
+function run(){let [vd,betaPct,kv]=rs.map((r,i)=>{r.previousElementSibling.textContent=(+r.value).toFixed(i===0?1:i===2?2:0);return +r.value});
+let beta=betaPct/100, Ts=0.20;
+// For axial force F(u) = F0*sin(pi*u) * (1 + beta*(u>0.5)), horizontal pos x(u) = -xf + v*Ts*u
+// Net impulse proportional to integral_0^1 F(u)*(-xf + v*Ts*u) du = 0 => xf_true / (v*Ts) = int F(u)*u du / int F(u) du
+let num=0,den=0,N=200;
+for(let i=0;i<N;i++){
+  let u=(i+0.5)/N, f=Math.sin(Math.PI*u)*(u>0.5?1+beta:1);
+  den+=f; num+=f*u;
+}
+let ratioTrue = num/den; // 0.5 when beta=0, >0.5 when beta>0
+// Under controller xf = 0.5*v*Ts + kv*(v - vd), steady state requires xf = ratioTrue * v * Ts
+// => (ratioTrue - 0.5)*v*Ts = kv*(v - vd) => v * (kv - (ratioTrue - 0.5)*Ts) = kv * vd
+let shiftFrac = ratioTrue - 0.5;
+let denom = Math.max(0.005, kv - shiftFrac*Ts);
+let vss = vd * kv / denom;
+let geomCm = 0.5*vd*Ts*100, trueCm = ratioTrue*vd*Ts*100, diffCm = trueCm - geomCm;
+// Plot Fx(t) when foot is placed at geometric midpoint 0.5*vd*Ts
+let pts=[], zeroY=132, X=u=>54+u*468;
+for(let i=0;i<=120;i++){
+  let u=i/120, f=Math.sin(Math.PI*u)*(u>0.5?1+beta:1);
+  let fx = vd * f * (u - 0.5) * 2.2; // normalized display units
+  pts.push(X(u)+','+(zeroY - fx*82));
+}
+let midX=X(0.5);
+let polyNeg='54,'+zeroY+' '+pts.slice(0,61).join(' ')+' '+midX+','+zeroY;
+let polyPos=midX+','+zeroY+' '+pts.slice(60).join(' ')+' '+X(1)+','+zeroY;
+let tiles='<div class="tiles"><div>公式几何中点<br><b>'+geomCm.toFixed(1)+' cm</b></div><div>真实零加速落点<br><b>'+trueCm.toFixed(1)+' cm</b></div><div>中性点前移偏置<br><b>+'+diffCm.toFixed(1)+' cm</b></div><div>闭环实际稳态跑速<br><b>'+vss.toFixed(2)+' m/s</b></div></div>';
+let svg='<svg viewBox="0 0 568 236" role="img" aria-label="支撑期前半程制动与后半程推冲不对称导致的水平力波形"><rect width="568" height="236" rx="10" fill="#f3f6f7"/><rect x="16" y="12" width="536" height="212" rx="9" fill="#fff" stroke="#d5dede"/><text x="284" y="34" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f4c5c">踩在几何中点 ½v_d T_s 时的水平地面反力波形 F_x(t)</text><polygon points="'+polyNeg+'" fill="#fbe6dc" opacity="0.85"/><polygon points="'+polyPos+'" fill="#d9efe9" opacity="0.9"/><line x1="48" y1="'+zeroY+'" x2="528" y2="'+zeroY+'" stroke="#5c7279" stroke-width="2"/><line x1="'+midX+'" y1="48" x2="'+midX+'" y2="202" stroke="#9ab0b6" stroke-dasharray="5 4"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#1f4c5c" stroke-width="3.2"/><text x="168" y="196" font-size="14" text-anchor="middle" fill="#b45521">前半程：仅空气弹簧被动制动</text><text x="404" y="64" font-size="14" text-anchor="middle" fill="#1d6e66">后半程：弹簧＋开阀推冲（力大 '+betaPct+'%）</text><text x="288" y="215" font-size="13" text-anchor="middle" fill="#465d66">触地 0 s ──────── 最低点 0.10 s ──────── 离地 0.20 s</text></svg>';
+vis.innerHTML=tiles+svg;
+out.textContent=vd===0?'原地跳跃（v_d＝0）：腿始终近似竖直，后半程推冲虽大但没有水平倾角分量，真实中性点仍在 0 cm。':(betaPct===0?'理想对称弹簧（β＝0%）：前后半程冲量面积相等，½vT_s 恰好就是毫厘不差的真中性点，稳态无静差。':'推冲不对称把真正的中性点往前推了 '+diffCm.toFixed(1)+' cm。只靠比例反馈 k_v(v−v_d) 补足这段前伸量时，机器会稳定在略快于目标的 '+vss.toFixed(2)+' m/s（k_v 越大，静差越小）。');
+}
+box.querySelector('button').onclick=()=>{rs.forEach(r=>r.value=r.defaultValue);run()};
+rs.forEach(r=>r.oninput=run);run()})();</script>
+<p>高度回路打进气缸的那口高压气，只要遇上奔跑时的腿部倾角，就会顺着斜腿分出一股水平推力，把真正的中性点往机身前方挤出一两厘米。雷伯特没在公式里专门算这笔积分，机器照样跑得稳，靠的是比例反馈项 k<sub>v</sub>(v − v<sub>d</sub>) 兜底：实际跑速 v 只要比目标 v<sub>d</sub> 略快一点，反馈项便自动替落足点补上那两厘米前伸量，代价只是留下一丁点稳态静差。</p>
+<p>除此之外，还有两条暗藏在时间与几何里的近似，合在一起正好凑成五条解耦地基：</p>
+<figure><div class="wrap"><table><tr><td>支撑解耦的近似前提</td><td>它在控制器里省掉了什么</td><td>什么工况下最先露馅</td></tr><tr><td>1. 机身惯量远大于腿（J<sub>身</sub> ≫ J<sub>腿</sub>）</td><td>腾空快速摆腿时不必担心机身跟着大角度翻仰</td><td>把电机减速器装到小腿上，或脚端抓了重物</td></tr><tr><td>2. 支撑髋力矩留在摩擦锥内且质心近髋</td><td>姿态 PD 扶正机身时不打滑，对水平速度串扰极小</td><td>冰面／油面低摩擦、机身重心过高或初始歪斜过大</td></tr><tr><td>3. 前后半程腿力近似对称（损耗与补能温和）</td><td>直接拿几何中点 ½vT<sub>s</sub> 当作零加速中性点</td><td>高阻尼大推冲越障，后半程猛烈喷气推偏水平速度</td></tr><tr><td>4. 相邻两跳支撑时长 T<sub>s</sub> 近似恒定</td><td>直接拿上一跳测到的 T<sub>s</sub> 预测下一跳质心印迹</td><td>大跨步斜向触地或突然改变跳跃高度，弹簧压缩周期突变</td></tr><tr><td>5. 腾空时间足够髋关节摆腿到位</td><td>假设离地到落地的窗口内，腿总能准时抵达目标角 x<sub>f</sub></td><td>跳得太矮同时跑得太快，腿还没摆到前头脚已先撞地</td></tr></table></div><figcaption>图 11　五条支撑分开调节的近似边界。所谓“三回路独立调节”，不是物理方程真的解耦了，而是耦合项恰好被压进了单步反馈能收拾的口袋里。</figcaption></figure>
+<p>再看表里第四和第五条：线性弹簧振子的半周期主要由质量与刚度决定（π√(m/k)），正常跑动时拿上一跳的 T<sub>s</sub> 估下一跳相当划算；可一旦跑速过高、落地倾角过大，水平动能会顺着斜腿把气弹簧压得更深，速度反过来耦合进高度，非线性空气弹簧也会改写 T<sub>s</sub>。若是跳得太低、腾空不足零点一秒，气缸来不及把腿从身后甩到身前，机器便会迎面扑倒。</p></section><section id="s10"><div class="index">第十一节</div><h2>从一条腿长出两条腿、四条腿：虚拟腿的妙计</h2>
+<p>读完一九八四年的这台独腿样机，当年不少人的第一反应是：“玩具很精彩，可自然界没有独腿兽，工厂和野外也不会买一根拴在吊杆上的跳跳杆，这套三部分控制法能搬到正经的双足和四足机器人上吗？”</p>
+<p>仅仅两年后，雷伯特在麻省理工学院出版名著《会平衡的足式机器人》（<em>Legged Robots That Balance</em>，1986），用一套叫作<strong>虚拟腿（Virtual Leg）</strong>的桥梁，证明当初“先锯掉五条腿”是何等划算的战略投资。</p>
+<figure><div class="pic"><svg viewBox="0 0 620 264" role="img" aria-label="从二维单腿到双足交替奔跑再到四足对角小跑的虚拟腿映射：双足每一步就是单腿循环，四足同步着地的对角双腿等效为机身正中的一条虚拟弹簧腿"><rect width="620" height="264" rx="12" fill="#f2f6f6"/><g transform="translate(12,14)"><rect width="186" height="236" rx="9" fill="#fff" stroke="#d5dede"/><text x="93" y="28" font-size="16.5" font-weight="bold" text-anchor="middle" fill="#1f4c5c">① 单腿原型（1984）</text><line x1="20" y1="188" x2="166" y2="188" stroke="#5f747b" stroke-width="3"/><rect x="45" y="76" width="96" height="16" rx="5" fill="#1f4c5c"/><line x1="93" y1="92" x2="109" y2="188" stroke="#237a72" stroke-width="5"/><circle cx="109" cy="188" r="6" fill="#b45521"/><text x="93" y="218" font-size="13.5" text-anchor="middle" fill="#3a535c">推冲 · 中性点 · 支撑扶正</text></g><g transform="translate(217,14)"><rect width="186" height="236" rx="9" fill="#fff" stroke="#d5dede"/><text x="93" y="28" font-size="16.5" font-weight="bold" text-anchor="middle" fill="#1f4c5c">② 双足奔跑（交替单腿）</text><line x1="20" y1="188" x2="166" y2="188" stroke="#5f747b" stroke-width="3"/><rect x="45" y="76" width="96" height="16" rx="5" fill="#1f4c5c"/><line x1="87" y1="92" x2="112" y2="188" stroke="#237a72" stroke-width="5"/><line x1="99" y1="92" x2="64" y2="154" stroke="#9ab2b8" stroke-width="4" stroke-dasharray="5 3"/><circle cx="112" cy="188" r="6" fill="#b45521"/><text x="93" y="218" font-size="13.5" text-anchor="middle" fill="#3a535c">每次仍只有一只脚踩地</text></g><g transform="translate(422,14)"><rect width="186" height="236" rx="9" fill="#fff" stroke="#d5dede"/><text x="93" y="28" font-size="16.5" font-weight="bold" text-anchor="middle" fill="#1f4c5c">③ 四足小跑（虚拟单腿）</text><line x1="16" y1="188" x2="170" y2="188" stroke="#5f747b" stroke-width="3"/><rect x="28" y="76" width="130" height="16" rx="5" fill="#1f4c5c"/><line x1="46" y1="92" x2="60" y2="188" stroke="#7d9aa1" stroke-width="3.5"/><line x1="140" y1="92" x2="154" y2="188" stroke="#7d9aa1" stroke-width="3.5"/><line x1="93" y1="92" x2="107" y2="188" stroke="#b45521" stroke-width="4.5" stroke-dasharray="6 3"/><circle cx="107" cy="188" r="6" fill="#b45521"/><text x="93" y="218" font-size="13.5" text-anchor="middle" fill="#b45521">对角双腿合演一条虚拟腿</text></g></svg></div><figcaption>图 12　一条腿长成一整个家族。双足跑在时间上轮流扮演单腿；四足对角小跑（Trot）、侧向溜步（Pace）与双腿蹦跳（Bound）则在空间上把两条同步起落的物理腿合并成一条虚拟弹簧腿。</figcaption></figure>
+<p>你看这三次跨越有多顺理成章：第一步，撤掉那根二维系留吊杆，造三维单腿跳跃机。平面里的中性点公式原封不动搬过去，只不过前后方向算一个 ½v<sub>x</sub>T<sub>s</sub> 管前进速度，左右方向再算一个 ½v<sub>y</sub>T<sub>s</sub> 管侧移速度，单腿立刻能在屋里走八字了。</p>
+<p>第二步，加一条腿变成双足奔跑机。跑步时从来没有两只脚同时沾地，左脚蹬离、腾空、右脚落地、再腾空——每一拍都是一台单腿跳跃机。就连第九节头疼的“腾空摆腿反冲”也顺带得了好处：右腿往前甩时左腿恰好往后收，两条腿的角动量一正一负抵消大半，上身比独腿更稳，后来甚至做出了空中前空翻。</p>
+<p>第三步，扩成四足奔跑机。当四足动物以对角小跑（Trot）奔跑时，左前腿和右后腿同时触地、同时压缩、同时推冲、同时离地；下一拍换成右前腿和左后腿同步上阵。只要让这一对同步起落的物理腿协调出力，使它们的合力和合力矩等效于机身正中央的一条虚拟单腿，那么跳多高、往哪儿伸脚、支撑期怎么扶平机身，居然还是一九八四年这三条一模一样的控制律。当然，多腿合并会多出横滚角（Roll）、偏航角（Yaw）以及两只着地脚之间如何分配内力的新功课，但最核心的动态平衡骨架，在那根两米半吊杆的圆圈轨道上就已经彻底打通了。</p>
+<aside><b>与相邻几篇放在一起看</b>回头对照 McGeer 的被动行走：McGeer 问的是不装任何电机气阀，单靠斜坡重力和摆腿几何能白捡多少稳定性；Raibert 与 Brown 则在平地与越障任务里保留了空气弹簧的被动蓄能本领，再把主动干预浓缩成“底点补能、腾空选点、触地扶正”三个极简动作。再对照 Brooks 的分层控制与 Hogan 的阻抗控制：它们共同标志着机器人学告别“把身体当僵硬木偶逐毫秒押送”的旧习惯，开始学会顺着物理动力学借力打力。</aside></section><section id="s11"><div class="index">第十二节</div><h2>给今天的足式强化学习策略出一份检验单</h2>
+<p>四十年后的今天，训练一台四足机器狗或人形机器人已经很少有人手调气阀脉宽了。大家通常在仿真器里一口气开四千个并行环境，加上随机地形和质量扰动（域随机化），让神经网络靠强化学习自己摸索出一套从本体感知到关节力矩的策略。演示视频里，机器人不仅能小跑，还能在碎石坡上蹦跳自如。</p>
+<p>可问题在于：<strong>一段漂亮的成功视频，分不清机器是“真学会了动态平衡”，还是“死记了一套只在固定节拍下凑巧不倒的动作口诀”。</strong>读完雷伯特和布朗的一九八四年论文，你手里就多了一套极其锋利的听诊器。下次验收任何一个学出来的足式运动策略，不妨给它出下面四道不改环境外观、专戳物理命门的判别性小考题：</p>
+<figure><div class="wrap"><table><tr><td>检验项</td><td>最小扰动实验怎么设计</td><td>“死记时钟轨迹”会露出什么马脚</td><td>“掌握动态平衡”该给出什么反应</td></tr><tr><td>1. 事件同步检验</td><td>趁腾空时往落点悄悄垫一块 3 厘米薄板，让触地提前发生</td><td>按内部隐式相位钟硬走，脚已踩实仍继续猛甩髋角，当场绊顿或弹飞</td><td>触地瞬间即刻切入缓冲／扶正模式，推冲随实际最低点同步提前</td></tr><tr><td>2. 中性点反射检验</td><td>支撑期给机身一次水平推搡，令离地速度突增 Δv ＝ ＋0.4 m/s</td><td>下一跳仍按固定步幅迈腿，落地后持续前倾加速，连冲几步才乱蹬救场</td><td>紧接着那次腾空就把落足点额外前移约 ½ΔvT<sub>s</sub>＋k<sub>v</sub>Δv，一两步内刹回原速</td></tr><tr><td>3. 摩擦锥守纪检验</td><td>在必经之路铺一小块低摩擦塑料板（μ ≈ 0.2），观察刚触地与快离地两瞬</td><td>刚沾地或快离地、正压力 F<sub>z</sub> 极小时仍输出大髋部力矩，脚尖瞬间横滑</td><td>在加载与卸载边缘自动收小切向力矩，把扶正发力集中在压实中段</td></tr><tr><td>4. 耦合抗压检验</td><td>把同一块 500 克配重块先绑在躯干中心，再改绑到小腿末端各跑一趟</td><td>绑上小腿后空中摆腿激起剧烈俯仰震荡，落点失准且速度忽快忽慢</td><td>感知到惯量比恶化后放缓摆腿峰值角加速度，并在落点换算中实时扣准机身仰角</td></tr></table></div><figcaption>图 13　把 1984 年的三回路、五状态与五条解耦近似，翻译成今天检验具身足式策略的四张判别试纸。</figcaption></figure>
+<p>做完这四组对照，你会发现雷伯特四十年前搭起的那台简陋气动独腿机，一点也没有过时。神经网络可以把非线性空气弹簧、斜腿大倾角耦合和推冲偏置拟合得比手写线性公式精细得多，但地球重力不会变，腾空角动量守恒不会变，脚底摩擦锥不会变，质心印迹的前后冲量账本更不会变。</p>
+<p>合上这篇只有七页的经典论文前，不妨在脑海里再放一遍那幅画面：一根横梁，一只气缸，脚尖连一秒钟都站不住。可只要你在压到底时顺势补一口气，在半空中把脚尖往中性点前后挪几厘米，再趁踩实地面时把横梁扶平，它就能稳稳当当地迎着推搡跑起来、跳过去。下次遇到一个看似纠缠不清的多自由度控制难题时，先别急着堆大矩阵，不妨先像雷伯特那样问自己一句：如果把所有能靠物理结构自己兜住的节拍先留给身体，我还剩哪几件真正非管不可的事，能不能让它们分头在最顺手的时间窗口里各干各的？</p></section>
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1115/1.3149668" target="_blank" rel="noopener">Experiments in Balance With a 2D One-Legged Hopping Machine</a>　Marc H. Raibert · H. Benjamin Brown, Jr. · ASME Journal of Dynamic Systems, Measurement, and Control, Vol. 106, No. 1, pp. 75–81 · March 1984</p><p>按原刊结构对照：第 75–77 页介绍研究动机、二维平面气动跳跃机本体与系留吊杆测量系统；第 77–78 页给出五状态机与高度、水平速度（质心印迹与中性点）、机身姿态三部分分解控制律；第 78–80 页展示原地抗扰跳跃、按指令变速往返奔跑、定点位置转移以及助跑跃过障碍物四类实验记录。两处英文短引均取自原刊第 75 页摘要与第 77 页正文。</p><p>第十一节关于三维单腿、双足交替奔跑及四足“虚拟腿”的系统化推广，可进一步参阅 Raibert（1986）专著 <em>Legged Robots That Balance</em>（MIT Press）。与相邻作品的呼应：可前接 McGeer《Passive Dynamic Walking》比较被动极限环与最小主动补能，并对照 Hogan《Impedance Control》体会顺应物理动力学而非强追刚性轨迹的思路。</p><p class="note">文中算例为便于心算而设，不直接复现原刊气动气缸的非线性波形；实测数据另在正文注明。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>
