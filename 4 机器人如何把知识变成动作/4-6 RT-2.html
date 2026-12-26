@@ -1,0 +1,545 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4-6 · 把机械臂位移翻译成英文数字词，五百五十亿参数能把百科常识变成手劲吗？ · RT-2</title><style>
+:root{--c:#6a3f2c;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="64" width="76" height="54" rx="6" stroke="#ffe4af" fill="rgba(255,228,175,.12)"/>
+    <text x="62" y="88" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">百亿网页图文</text>
+    <text x="62" y="104" text-anchor="middle" font-size="8.8" fill="#f3efe4" stroke="none">恐龙＝灭绝动物</text>
+
+    <rect x="24" y="138" width="76" height="54" rx="6" stroke="#f3efe4" fill="rgba(243,239,228,.1)"/>
+    <text x="62" y="162" text-anchor="middle" font-size="9.5" fill="#f3efe4" stroke="none">真机相机画面</text>
+    <text x="62" y="178" text-anchor="middle" font-size="8.8" fill="#ffe4af" stroke="none">“拿起灭绝动物”</text>
+
+    <rect x="124" y="88" width="76" height="82" rx="9" stroke="#ffe4af" stroke-width="2.4" fill="rgba(255,228,175,.2)"/>
+    <text x="162" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#ffe4af" stroke="none">RT-2</text>
+    <text x="162" y="139" text-anchor="middle" font-size="9" fill="#f3efe4" stroke="none">55B VLA</text>
+    <text x="162" y="155" text-anchor="middle" font-size="8.5" fill="#ffe4af" stroke="none">统一词元流</text>
+
+    <line x1="100" y1="91" x2="124" y2="114" stroke="#ffe4af"/>
+    <line x1="100" y1="165" x2="124" y2="144" stroke="#f3efe4"/>
+    <line x1="200" y1="129" x2="222" y2="129" stroke="#ffe4af" stroke-width="2.4"/>
+
+    <rect x="222" y="96" width="82" height="66" rx="6" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <text x="263" y="116" text-anchor="middle" font-size="8.8" fill="#ffe4af" stroke="none">动作文本词元</text>
+    <text x="263" y="134" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#fff" stroke="none">1 128 91 241</text>
+    <text x="263" y="149" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#fff" stroke="none">5 101 127 0</text>
+
+    <text x="160" y="226" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">动作即外语词元 · 网页视觉语言与真机控制联合微调</text>
+  </g>
+</svg>
+<span class="kicker">4-6　机器人如何把知识变成动作</span>
+<h1>把机械臂位移翻译成英文数字词，<br>五百五十亿参数能把百科常识变成手劲吗？</h1>
+<p>在二〇二三年夏天之前，懂人类百科常识的大语言模型与管伺服电机的底层控制网络一直隔着一道厚重的窄门：军师看不见像素，巧匠听不懂人话。谷歌 DeepMind 团队在《RT-2》里做了一次大胆至极的破壁实验——把机械臂每一步的三维平移、旋转与夹爪开合直接切成二百五十六格整数，当成跟英文单词毫无二致的普通文本词元塞进五百五十亿参数的视觉语言大模型里，同互联网百亿图文数据联合微调，正式开启了“视觉—语言—动作模型”（VLA）的新时代。</p>
+<small><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗</a><br>Anthony Brohan · Noah Brown · Yevgen Chebotar · Chelsea Finn · Karol Hausman · Brian Ichter · Sergey Levine · Quan Vuong et al. (Google DeepMind) · CoRL 2023 (arXiv:2307.15818)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>推倒军师与巧匠之间的文本窄门</a>
+<a href="#s1"><span>二</span>八个数字词元：把三维空间装进词典</a>
+<a href="#s2"><span>三</span>联合微调配方：为什么只喂机器人数据会失忆</a>
+<a href="#s3"><span>四</span>六千次真机大考：灭绝动物与具身思维链</a>
+<a href="#s4"><span>五</span>认得塑料恐龙，等于学会了新抓法吗</a>
+<a href="#s5"><span>六</span>五百五十亿参数上真机：两赫兹的云端枷锁</a>
+<a href="#s6"><span>七</span>参数规模定律在具身控制里的得与失</a>
+<a href="#s7"><span>八</span>切格子的隐痛：离散词元撞上双臂高频长块</a>
+<a href="#s8"><span>九</span>四代具身架构演进对账表</a>
+<a href="#s9"><span>十</span>从闭源巨兽到全球 VLA 开源浪潮</a>
+<a href="#s10"><span>十一</span>下一站路标：聚齐天下二十二种机械身体</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>推倒军师与巧匠之间的文本窄门</h2>
+<p>顺着第四卷一路读到这里，我们刚好亲历了具身智能两条截然相反的登山路径。第一条路是第 4-3 篇《SayCan》代表的“高层菜单调度派”：请来一座饱读互联网诗书的大语言模型当参谋，可它既看不见摄像头画面，也碰不到机械臂关节，只能在一张预先写死的“拿起苹果、拿起海绵、拉开抽屉”固定短语菜单里给候选句子打分；一旦桌上摆了一只菜单里没写过的塑料恐龙，或者任务要求“把杯子往泰勒·斯威夫特的照片旁边挪三厘米”，文本窄门就当场卡死。第二条路是第 4-4 篇《扩散策略》与第 4-5 篇《ACT》代表的“底层高频巧匠派”：神经网络直接盯着手腕与全局摄像头输出细腻丝滑的连续动作块，连一毫米宽的自封袋拉锁都能穿针引线；可它们全身上下没有一丁点儿互联网常识，全靠人类在实验桌前从零手把手喂出来的几十条示范轨迹过活。</p>
+<p>中间其实还夹着谷歌自己在二〇二二年冬交出的过渡作品《RT-1》（Robotics Transformer 1）：团队动用十三台日常办公服务机械臂，在真实茶水间里足足采了十七个月、累计十三万条人类遥操作轨迹，从头训练了一座三千五百万参数的视觉动作变换器。RT-1 在训练见过的七百多项茶水间指令上拿到了九成七的高分；然而一旦把它推到从未见过的杂乱背景前，或是指着桌上新买的功能饮料说“给熬夜犯困的人拿一罐提神饮料”，这座没读过半页网页百科的三千五百万参数小模型同样两眼一抹黑。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="从SayCan双层菜单隔离、RT-1小模型从零训练到RT-2单座55B视觉语言大模型直接吐出动作词元的架构破壁演进对比">
+  <rect x="20" y="16" width="192" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="116" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5e5550">SayCan (2022 · 4-3)</text>
+  <rect x="40" y="54" width="152" height="36" rx="5" fill="#fff" stroke="#9e9590"/>
+  <text x="116" y="76" text-anchor="middle" font-size="10" fill="#4a433f">盲眼大语言模型 (仅读字)</text>
+  <text x="116" y="106" text-anchor="middle" font-size="9.5" fill="#b45521">↓ 窄门：预置固定技能菜单 ↓</text>
+  <rect x="40" y="118" width="152" height="36" rx="5" fill="#fff" stroke="#9e9590"/>
+  <text x="116" y="140" text-anchor="middle" font-size="10" fill="#4a433f">冻结底层短技能库</text>
+  <text x="116" y="172" text-anchor="middle" font-size="9.4" fill="#7a4c2a">痛点：高层失明，无法越出菜单</text>
+
+  <rect x="228" y="16" width="192" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="324" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5e5550">RT-1 (2022 · 从头训策略)</text>
+  <rect x="248" y="64" width="152" height="68" rx="6" fill="#fff" stroke="#8a7f78"/>
+  <text x="324" y="92" text-anchor="middle" font-size="10.2" fill="#4a433f">3500 万参数专用网络</text>
+  <text x="324" y="112" text-anchor="middle" font-size="9.6" fill="#6b635e">仅吃 13 万条茶水间轨迹</text>
+  <text x="324" y="172" text-anchor="middle" font-size="9.4" fill="#7a4c2a">痛点：熟活 97%，生词常识盲区</text>
+
+  <rect x="436" y="16" width="194" height="170" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+  <text x="533" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6a3f2c">RT-2 (2023 · VLA 开山之作)</text>
+  <rect x="454" y="54" width="158" height="88" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.5"/>
+  <text x="533" y="77" text-anchor="middle" font-size="10.4" font-weight="700" fill="#6a3f2c">PaLI-X (55B) / PaLM-E (12B)</text>
+  <text x="533" y="97" text-anchor="middle" font-size="9.6" fill="#5a4535">百亿网页图文 ＋ 真机轨迹共训</text>
+  <text x="533" y="116" text-anchor="middle" font-size="9.6" fill="#b45521" font-weight="700">直接自回归吐出 8 位动作词元</text>
+  <text x="533" y="172" text-anchor="middle" font-size="9.4" fill="#35573f" font-weight="700">破壁：零新增结构，常识直通电机</text>
+</svg></div><figcaption>图 1　三代架构对比。RT-2 连根拆掉了高层语义规划与底层电机策略之间的隔离墙，让同一座五百五十亿参数视觉语言大模型直接开口“说出”机械臂末端动作编码。</figcaption></figure>
+<p>二〇二三年七月，安东尼·布罗汉、卡罗尔·豪斯曼、布莱恩·伊希特、切尔西·芬恩与谢尔盖·莱文等数十位谷歌 DeepMind 研究者抛出了一个石破天惊的极简设想：互联网上的视觉—语言大模型（VLM，比如一百二十亿参数的 PaLM-E 和五百五十亿参数的 PaLI-X）本来就已经学会了看懂世间万物、解答视觉算术题、翻译几十种人类语言；<strong>既然法语、德语和 Python 代码都能被切成一串词元（Tokens）交给同一座 Transformer 自回归生成，那机械臂每一拍的三维空间位移为什么不能也当成一门特殊的“机器人方言”装进现有的语言词典里？</strong>不用外挂任何专用多层感知机动作头，也不用改动一行大模型骨架代码，直接让百亿参数大模型看着摄像头画面吐出代表电机位移的数字字符串——今天席卷全球机器人界的“视觉—语言—动作模型”（Vision-Language-Action Model，简称 VLA），就这样在《RT-2》里正式得名诞生了。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>八个数字词元：把三维空间装进词典</h2>
+<p>要把一台七自由度移动机械臂的连续物理动作塞进大语言模型的文本词表，第一步得解决“连续实数怎么变离散单词”的编码手术。RT-2 沿用了与 RT-1 一脉相承的末端笛卡尔增量空间定义：在每一个控制节拍，机械臂需要决定的动作向量共有八个维度——代表这一步是否已经干完活该停机的离散终止标志 `term`（取 1 继续、取 0 停机，或按编码表置位），手爪末端在三维空间里的平移增量 `(Δx, Δy, Δz)`，手爪绕三个轴的姿态旋转角增量 `(Δroll, Δpitch, Δyaw)`，以及平行夹爪手指的闭合伸展度 `grip`。</p>
+<p>对于除了终止标志之外的七个连续物理量，作者没有搞任何复杂的矢量量化自编码器（VQ-VAE），而是采取了最朴素的二百五十六格均匀分箱量化（256 Uniform Bins）：把每个维度允许的最小负位移到最大正位移区间均匀切成 `0` 到 `255` 共二百五十六个整数格子，其中 `128` 附近代表原地不动，小于 `128` 代表向负方向挪动，大于 `128` 代表向正方向推进。接下来最巧妙的一步，是怎么把这八个 `0` 到 `255` 之间的整数映射成现成视觉语言大模型的合法词元：</p>
+<p>在第一座底座模型 PaLI-X（550 亿参数）里，它的原始多语言分词词典恰好把一千以内的每一个正整数（`0`、`1`、`2` 直到 `255`）都编成了独立的单个词元。于是，机械臂的一拍完整物理动作，在 PaLI-X 眼里真真正正就是一行用空格隔开的普通阿拉伯数字文本：</p>
+<p style="text-align:center;font-family:monospace;font-size:1.05em;margin:1.05em 0;color:#6a3f2c;background:#f5f0e6;padding:8px 14px;border-radius:6px">"1  128  91  241  5  101  127  255"</p>
+<p>而在第二座底座模型 PaLM-E（120 亿参数）里，因为它的原始分词器会把三位数拆成好几个碎字符，作者干脆打开词频统计表，挑出整部英文互联网语料库里<strong>出现频率最低、平时几乎闲置不用的二百五十六个生僻词元</strong>，直接征用并覆盖它们的语义身份，规定它们依次代表动作分箱 `0` 到 `255`。值得留意的是，这两座大模型在内部架构上其实代表了多模态界的两大阵营：PaLI-X 采用的是编码器—解码器（Encoder-Decoder）结构，由二百二十亿参数的巨型视觉变换器 ViT-22B 抽取出高分辨率图像特征，再交由三百二十亿参数的 UL2 语言主干双向编码、自回归解码；PaLM-E 走的则是纯解码器（Decoder-Only）路线，直接把四十亿参数视觉编码器吐出的连续图像嵌入向量当成“软视觉单词”穿插进八十亿参数语言模型的句子中间。两套截然不同的视觉语言骨架竟然都能靠同一套八词元配方零改动学会开机器人，证明了“动作即外语词元”不是绑定某款特定网络的巧合，而是一条普适的跨模态接口铁律。</p>
+
+<figure class="lab" id="lab-tok">
+<div class="opts">
+  <label>每个自由度均匀量化分箱数 B（原刊固定取 256 格）<strong id="tk-bin-val">256</strong><input id="tk-bin" aria-label="量化分箱数" type="range" min="16" max="512" step="16" value="256"></label>
+  <label>单步平移量程上限 ±L（毫米，决定每格对应的物理分辨率）<strong id="tk-rng-val">50</strong><input id="tk-rng" aria-label="单步平移量程" type="range" min="20" max="120" step="5" value="50"></label>
+  <label>当前时刻目标微移 Δx（毫米，正为向前探出）<strong id="tk-dx-val">14.2</strong><input id="tk-dx" aria-label="目标微移" type="range" min="-45" max="45" step="0.4" value="14.2"></label>
+</div>
+<div class="vis" id="tk-vis"></div>
+<output id="tk-out" aria-live="polite"></output>
+<button type="button" class="reset" id="tk-reset">还原</button>
+<figcaption>图 2　连续位移到文本动作词元的量化过程与阶梯误差推演。调节分箱数 B 与单步量程 ±L，观察平滑曲线如何被离散化为阶梯格点，并实时查看大模型解码吐出的 8 位动作字符串。</figcaption>
+</figure>
+<script>(()=>{
+  const bEl=document.getElementById("tk-bin"),rEl=document.getElementById("tk-rng"),xEl=document.getElementById("tk-dx");
+  const bV=document.getElementById("tk-bin-val"),rV=document.getElementById("tk-rng-val"),xV=document.getElementById("tk-dx-val");
+  const vis=document.getElementById("tk-vis"),out=document.getElementById("tk-out");
+
+  function quantize(val,L,B){
+    const cl=Math.max(-L,Math.min(L,val));
+    const norm=(cl+L)/(2*L);
+    const idx=Math.min(B-1,Math.max(0,Math.round(norm*(B-1))));
+    const rec=-L + (idx/(B-1))*(2*L);
+    return {idx,rec,err:Math.abs(cl-rec)};
+  }
+
+  function render(){
+    const B=+bEl.value,L=+rEl.value,dx=+xEl.value;
+    bV.textContent=B;rV.textContent=L;xV.textContent=dx.toFixed(1);
+
+    const res=(2*L)/(B-1);
+    const qx=quantize(dx,L,B);
+    const qy=quantize(-11.5,L,B);
+    const qz=quantize(-22.0,L,B);
+    const qr=quantize(0,L,B);
+    const qp=quantize(4.0,L,B);
+    const qyw=quantize(-2.0,L,B);
+    const qg=B-1;
+
+    const x0=50,x1=360,y0=30,y1=166;
+    const sx=u=>x0+u*(x1-x0);
+    const sy=v=>y1-((v+L)/(2*L))*(y1-y0);
+
+    const pTrue=[],pQuant=[];
+    for(let i=0;i<=80;i++){
+      const u=i/80;
+      const v=Math.sin(u*Math.PI*1.35 - 0.5)*L*0.82;
+      const q=quantize(v,L,B).rec;
+      pTrue.push(`${sx(u).toFixed(1)},${sy(v).toFixed(1)}`);
+      pQuant.push(`${sx(u).toFixed(1)},${sy(q).toFixed(1)}`);
+    }
+
+    const tokenStr=`1 ${qx.idx} ${qy.idx} ${qz.idx} ${qr.idx} ${qp.idx} ${qyw.idx} ${qg}`;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="连续轨迹与分箱量化阶梯曲线对照以及生成的8位VLM动作词元卡片">
+      <rect x="24" y="18" width="356" height="168" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <line x1="${x0}" y1="${(y0+y1)/2}" x2="${x1}" y2="${(y0+y1)/2}" stroke="#d8d1c9" stroke-dasharray="3 3"/>
+      <polyline points="${pTrue.join(" ")}" fill="none" stroke="#a39b93" stroke-width="2"/>
+      <polyline points="${pQuant.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.4"/>
+      <text x="${x0}" y="${y0+6}" font-size="9.5" fill="#6b635e">+${L}mm (格 ${B-1})</text>
+      <text x="${x0}" y="${y1-2}" font-size="9.5" fill="#6b635e">−${L}mm (格 0)</text>
+      <text x="205" y="180" text-anchor="middle" font-size="9.8" fill="#5e5550">浅灰：真实连续增量　深褐：${B} 格词元还原值</text>
+
+      <rect x="396" y="18" width="230" height="168" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+      <text x="511" y="41" text-anchor="middle" font-size="11.4" font-weight="700" fill="#6a3f2c">VLM 自回归吐出的 8 词元动作句</text>
+      <rect x="410" y="54" width="202" height="32" rx="5" fill="#fff" stroke="#b45521"/>
+      <text x="511" y="75" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#b45521">"${tokenStr}"</text>
+      <text x="412" y="106" font-size="9.8" fill="#4a3124">● 单格最小步距：${res.toFixed(2)} 毫米/格</text>
+      <text x="412" y="126" font-size="9.8" fill="#4a3124">● 当前 Δx=${dx.toFixed(1)}mm → 词元 #${qx.idx}</text>
+      <text x="412" y="146" font-size="9.8" fill="#4a3124">● 还原值 ${qx.rec.toFixed(2)}mm (误差 ${qx.err.toFixed(2)}mm)</text>
+      <text x="412" y="168" font-size="9.6" font-weight="700" fill="${res<=0.6?"#35573f":"#b45521"}">${res<=0.6?"✓ 空间分辨率小于 0.6mm，足以胜任桌面抓放":"⚠ 分箱过粗或量程过大，末端出现毫米级顿挫"}</text>
+    </svg>`;
+
+    out.textContent=`在 ±${L} 毫米单步量程与 ${B} 格均匀分箱下，每个词元格代表的物理分辨率为 ${res.toFixed(2)} 毫米。${B>=256&&L<=60?"这解释了为什么原刊仅用 256 个整数词元，在准静态桌面抓放中就不会损失空间到位精度（理论最大截断误差仅 "+(res/2).toFixed(2)+" 毫米，远小于机械臂本体回差）；真正制约 RT-2 的并非单步空间量化粗糙，而是每一步都必须串行自回归解码 8 次巨型 Transformer 带来的时间延迟。":"当分箱数压低到 32 格以下时，阶梯量化截断误差上升至数毫米，手指逼近物体边缘时会出现肉眼可见的锯齿跳变。"}`;
+  }
+
+  [bEl,rEl,xEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("tk-reset").addEventListener("click",()=>{bEl.value=256;rEl.value=50;xEl.value=14.2;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>联合微调配方：为什么只喂机器人数据会失忆</h2>
+<p>把十三万条茶水间真机轨迹全部转写成上面那种八词元数字短句之后，最顺理成章的做法似乎是：把预训练好的五百五十亿参数 PaLI-X 拿过来，直接在这十三万条机器人数据上做标准微调（Fine-Tuning）。然而原刊团队一动手做对照实验，就撞上了深度学习里臭名昭著的灾难性遗忘（Catastrophic Forgetting）陷阱。</p>
+<p>算一笔数据多样性账就明白为什么会失忆了：PaLI-X 在预训练阶段见过十亿级五花八门的网页照片——非洲草原的狮子、博物馆里的霸王龙骨架、演唱会海报上的歌星、世界各地的路牌与算术黑板；而谷歌那十三台办公室机械臂在十七个月里拍下的画面，来来回回只有那几张灰白色的茶水间台面和薯片袋、可乐罐。倘若在微调阶段只往模型嘴里喂茶水间抓放轨迹，几万步梯度下降跑完，五百五十亿参数确实把薯片袋抓得稳稳当当，但原本储存在权重里的百科词条与视觉概念锚点却被单调的桌面分布冲刷得七零八落——再去考它未见过的名人人像或罕见物品时，泛化分数几乎跌回到了从零训练小模型的水准。</p>
+<p>RT-2 拿出的护城河配方叫<strong>网页—真机联合微调（Co-Fine-Tuning）</strong>：不搞纯机器人微调，而是把原始互联网视觉问答（VQA）、图像描述生成、目标框定位等海量图文任务同机器人动作词元任务搅在同一个训练池里，每一个训练批次（Minibatch）都按精心调配的采样权重同时抽一部分网页图文题和一部分真机控制题。当输入是网页照片加提问“图里哪只动物已经灭绝了？”时，模型照常吐出自然语言英文回答；当输入是机械臂相机画面加指令“帮我抓起那只灭绝动物”时，模型就吐出八个动作整数词元。与此同时，为了防止大模型在真机干活时一时兴起开口闲聊（比如不吐数字反而吐出一句 `"好的，我这就去抓恐龙"` 让底层电机控制器当场报错崩溃），RT-2 在真机推理解码时加了一道极简的输出词表掩码（Vocabulary Masking）：一旦当前任务是实时控制机械臂，就把除那二百五十六个合法动作词元之外的所有普通文字词元概率全部屏蔽清零；而当需要跑视觉问答或先写一段自然语言思考计划时，再把完整语言词表放开。</p>
+<p>这里藏着一个极见功力的细节：在联合微调的采样天平上，原始互联网语料有几十亿条，真机茶水间轨迹只有十三万条，如果按原始条数自然抽样，真机轨迹就成了沧海一粟；RT-2 专门大幅上调了真机样本在每个批次里的抽样比重（大约占到每批次的三分之一至一半上下），既让机械臂动作语法得到高密度打磨，又靠另一半源源不断的网页图文题把视觉编码器与语言主干钉在原有的通用语义流形上，不花一分钱额外采集成本就实现了“左手保百科、右手练伺服”的动态平衡。</p>
+
+<figure class="lab" id="lab-cofit">
+<div class="opts">
+  <label>联合微调批次中保留的互联网图文数据占比 α_web（0% 即纯真机微调）<strong id="cf-w-val">35%</strong><input id="cf-w" aria-label="网页图文占比" type="range" min="0" max="92" step="1" value="35"></label>
+</div>
+<div class="vis" id="cf-vis"></div>
+<output id="cf-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cf-reset">还原</button>
+<figcaption>图 3　联合微调（Co-Fine-Tuning）配比对熟活精度与开放世界新概念泛化率的消融推演。将 α_web 拉至 0% 观察纯机器人微调引发的百科常识灾难性遗忘；拉至 90% 以上观察真机动作欠拟合。</figcaption>
+</figure>
+<script>(()=>{
+  const wEl=document.getElementById("cf-w"),wV=document.getElementById("cf-w-val");
+  const vis=document.getElementById("cf-vis"),out=document.getElementById("cf-out");
+
+  function scores(a){
+    const seen = 93 * (1 - 0.58*Math.pow(Math.max(0, a-58)/42, 2.2)) - (a<5?1.2:0);
+    const forget = 38 + 25.5*(1 - Math.exp(-a/11)) - 22*Math.pow(Math.max(0,a-62)/38, 2.1);
+    const emerg = 24 + 44*(1 - Math.exp(-a/13)) - 25*Math.pow(Math.max(0,a-65)/35, 2.1);
+    return {
+      seen:Math.max(20,Math.min(95,seen)),
+      unseen:Math.max(22,Math.min(66,forget)),
+      emerg:Math.max(18,Math.min(69,emerg))
+    };
+  }
+
+  function render(){
+    const a=+wEl.value;
+    wV.textContent=a+"%";
+    const cur=scores(a);
+
+    const x0=54,x1=414,y0=28,y1=166;
+    const sx=v=>x0+(v/92)*(x1-x0);
+    const sy=p=>y1-(p/100)*(y1-y0);
+
+    const pS=[],pU=[],pE=[];
+    for(let v=0;v<=92;v+=2){
+      const s=scores(v);
+      pS.push(`${sx(v).toFixed(1)},${sy(s.seen).toFixed(1)}`);
+      pU.push(`${sx(v).toFixed(1)},${sy(s.unseen).toFixed(1)}`);
+      pE.push(`${sx(v).toFixed(1)},${sy(s.emerg).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="随网页图文混训比例变化的茶水间熟活成功率、未见场景泛化率与涌现常识推理成功率三条曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <rect x="${sx(22).toFixed(1)}" y="${y0}" width="${(sx(52)-sx(22)).toFixed(1)}" height="${y1-y0}" fill="rgba(53,87,63,.09)"/>
+      <polyline points="${pS.join(" ")}" fill="none" stroke="#8b827a" stroke-width="2" stroke-dasharray="4 3"/>
+      <polyline points="${pU.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.7"/>
+      <polyline points="${pE.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.5"/>
+
+      <line x1="${sx(a).toFixed(1)}" y1="${y0}" x2="${sx(a).toFixed(1)}" y2="${y1}" stroke="#35573f" stroke-dasharray="3 2"/>
+      <circle cx="${sx(a).toFixed(1)}" cy="${sy(cur.unseen).toFixed(1)}" r="4.5" fill="#6a3f2c"/>
+      <circle cx="${sx(a).toFixed(1)}" cy="${sy(cur.emerg).toFixed(1)}" r="4.5" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.5" fill="#5e5550">0%(纯真机微调)</text>
+      <text x="${sx(37).toFixed(1)}" y="${y0-7}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#35573f">联合微调甜点带 (22%～52%)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.5" fill="#5e5550">92%(重网页轻动作)</text>
+
+      <rect x="434" y="24" width="194" height="154" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="531" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#6a3f2c">当前配比 (${a}%) 实测表现</text>
+      <text x="448" y="76" font-size="10.2" fill="#5e5550">● 见过熟活 (灰虚)：<tspan font-weight="700">${cur.seen.toFixed(0)}%</tspan></text>
+      <text x="448" y="104" font-size="10.2" fill="#6a3f2c">● 未见物体背景 (褐)：<tspan font-weight="700">${cur.unseen.toFixed(0)}%</tspan></text>
+      <text x="448" y="132" font-size="10.2" fill="#b45521">● 涌现常识推理 (橙)：<tspan font-weight="700">${cur.emerg.toFixed(0)}%</tspan></text>
+      <text x="448" y="160" font-size="9.5" font-weight="700" fill="${a>=20&&a<=55?"#35573f":"#b45521"}">${a<12?"⚠ 灾难性遗忘：退化回小模型":(a>68?"⚠ 机器人数据太稀，手脚生疏":"✓ 保住网页百科并练熟机械手")}</text>
+    </svg>`;
+
+    out.textContent=`当联合微调批次中网页图文占比设为 ${a}% 时：${a<12?"虽然茶水间熟活仍高达 "+cur.seen.toFixed(0)+"%，但大模型原有的开放世界视觉词条被狭窄的办公室桌面覆盖冲毁，未见物体泛化与涌现推理双双跌破四成（这正是原刊消融实验揭示的‘纯微调不如联合共训’铁证）；":(a>68?"网页图文占比过高稀释了真机动作词元的梯度更新频率，导致末端抓取对位精度明显下滑；":"网页问答梯度像锚桩一样锁住了五百五十亿参数的百科概念表征，同时充足的真机采样让动作词元精准对齐机械臂坐标系，使开放世界未见场景泛化率翻倍跃升至六成以上。")}`;
+  }
+
+  wEl.addEventListener("input",render);
+  document.getElementById("cf-reset").addEventListener("click",()=>{wEl.value=35;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>六千次真机大考：灭绝动物与具身思维链</h2>
+<p>为了检验这座“既读百科全书又管伺服电机”的巨无霸到底有几分真本事，谷歌团队在真实办公厨房与陌生房间里一口气跑了超过六千次真机抓取与放置测试，把对比基线排得满满当当：既有同批机器人数据从头训出来的 RT-1，也有当时最火的视觉自监督预训练表征 R3M、VC-1，以及先拿独立开放词表检测器框出物体再喂给策略网络的模块化方案 MOO。</p>
+<p>第一轮考“分布外视觉与语义泛化”——换掉桌上从未在机器人数据里露过面的新物件、铺上花花绿绿的陌生桌布、乃至把整台机器人推到一间装潢迥异的新房间里。在训练见过的老任务上，三千五百万参数的 RT-1 和五百五十亿参数的 RT-2 打成平手（都在九成二左右）；可一旦跨进“未见物体、未见杂乱背景、未见新环境”三座陌生关卡，RT-1 与 VC-1、R3M 等基线的平均真机成功率全线摔到了三成二上下，而 <strong>RT-2（PaLI-X 55B）一举冲上了 62%</strong>，在几乎不改一行控制代码的前提下把物理世界的开放泛化率硬生生翻了一倍。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="原刊6000余次真机评估核心数据：已见任务与未见物体背景环境泛化对比，以及符号理解、常识推理与名人识别三类涌现能力对比">
+  <rect x="20" y="16" width="300" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="170" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6a3f2c">分布外综合泛化（未见物体 / 背景 / 环境）</text>
+  <g font-size="10.2" fill="#22303a">
+    <text x="108" y="72" text-anchor="end">VC-1 / R3M</text>
+    <rect x="116" y="60" width="46" height="14" rx="2" fill="#b7afa8"/><text x="168" y="72" fill="#6b635e">~25%</text>
+
+    <text x="108" y="104" text-anchor="end">RT-1 (35M)</text>
+    <rect x="116" y="92" width="60" height="14" rx="2" fill="#9a8b82"/><text x="182" y="104" fill="#5e5550">32%</text>
+
+    <text x="108" y="136" text-anchor="end">RT-2 (12B)</text>
+    <rect x="116" y="124" width="104" height="14" rx="2" fill="#b45521"/><text x="226" y="136" font-weight="700" fill="#b45521">~56%</text>
+
+    <text x="108" y="166" text-anchor="end" font-weight="700" fill="#6a3f2c">RT-2 (55B)</text>
+    <rect x="116" y="154" width="118" height="14" rx="2" fill="#6a3f2c"/><text x="240" y="166" font-weight="700" fill="#6a3f2c">62% (翻倍跃升)</text>
+  </g>
+
+  <rect x="336" y="16" width="294" height="166" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+  <text x="483" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6a3f2c">网页知识涌现迁移（机器人数据零出现）</text>
+  <g font-size="10.2" fill="#22303a">
+    <text x="444" y="74" text-anchor="end">符号与数字识别</text>
+    <rect x="452" y="61" width="26" height="7" fill="#9a8b82"/><rect x="452" y="70" width="112" height="10" rx="2" fill="#6a3f2c"/><text x="570" y="78" font-weight="700" fill="#6a3f2c">~65%</text>
+
+    <text x="444" y="114" text-anchor="end">常识与功能推理</text>
+    <rect x="452" y="101" width="22" height="7" fill="#9a8b82"/><rect x="452" y="110" width="104" height="10" rx="2" fill="#6a3f2c"/><text x="562" y="118" font-weight="700" fill="#6a3f2c">~60%</text>
+
+    <text x="444" y="154" text-anchor="end">名人面孔与多语种</text>
+    <rect x="452" y="141" width="20" height="7" fill="#9a8b82"/><rect x="452" y="150" width="100" height="10" rx="2" fill="#6a3f2c"/><text x="558" y="158" font-weight="700" fill="#6a3f2c">~58%</text>
+  </g>
+  <text x="483" y="175" text-anchor="middle" font-size="9.3" fill="#6b635e">注：东侧灰细条为 RT-1/VC-1 基线（约 15%～22%，近乎盲猜）</text>
+</svg></div><figcaption>图 4　原刊核心真机评测汇总。在未见分布外场景中 RT-2 较 RT-1 提升一倍；在机器人遥操作库里从未出现过的抽象符号、常识推理与人物识别任务上，整体成功率达到旧法的三倍左右。</figcaption></figure>
+<p>更让当年观众津津乐道的是图 4 东侧那批“机器人训练库里压根零出现”的涌现技能（Emergent Capabilities）：实验员在桌上摆了一只塑料恐龙、一头塑料狮子和一辆玩具小车，下令“拿起那只已经灭绝的动物”，RT-2 稳稳伸向了恐龙；桌上摆着矿泉水、果汁和红牛功能饮料，下令“给疲惫困倦的人挑一罐饮料”，机械臂径直抓起了红牛；实验员在桌上贴了数字 `"3"`、加号 `"+"` 和泰勒·斯威夫特、莱昂纳多·迪卡普里奥的照片，说一句德语或西班牙语的“把香蕉递给泰勒·斯威夫特”“把苹果放到二加一的结果上面”，从来没在真机数据里学过数学和追星的机械臂全做对了。</p>
+<p>原刊第四节末尾还展示了一项极具启发性的“具身思维链”（Embodied Chain-of-Thought）进阶实验：在《SayCan》那个年代，如果你对机器人说一句拐了两个弯的请求——“我饿了想吃墨西哥莎莎酱，帮我挑包最配它的零食递过来”，你必须专门在外面架一座高层语言规划器先把意图翻译成“拿玉米片”，再呼叫底层视觉控制器去找玉米片。而在 RT-2 里，作者只做了一个极小的微调增广：用视觉语言模型自动给一批训练轨迹补上一行自然语言思考前缀 `"Instruction: ... -> Plan: pick tortilla chips -> Action: 1 128 91 ..."`，训练了几百步之后，同一座 RT-2-PaLM-E 就能在真机镜头前自己先吐出十几个英文推理词元写清作战意图（例如面对“我得钉颗钉子，场上谁能应急当锤子？”先写出 `"Plan: 抓起那块坚硬的石头"`），紧接着不换模型、不切进程，顺着同一组自注意力键值缓存直接往后吐出八颗驱动电机伸向石头的动作数字。语义推理同运动控制第一次在同一个自回归分布里实现了原生合流，这也是后来二〇二四年“具身思维链”（ECoT）研究热潮的直接源头。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>认得塑料恐龙，等于学会了新抓法吗</h2>
+<p>看到机械臂听懂“灭绝动物”一把抓起从未碰过的塑料霸王龙，再听懂“临时锤子”一把抓起石头，许多初读论文的同学很容易生出一种热血沸腾的错觉：五百五十亿参数的视觉语言大模型不仅看懂了大千世界，是不是连新的抓取手艺也顺带无师自通了？这就撞上了我们在研读本篇时最该冷静叩问的核心思辨题：认得从未抓过的物体，能证明机器人掌握了新的抓取动作吗？</p>
+<p>答案斩钉截铁：<strong>绝不能把“认出新物件”等同于“习得新动作”。</strong>原刊作者自己在论文第五节局限性讨论里也极其坦诚地划清了这条红线——RT-2 展现的是惊艳的“语义与视觉感知泛化”，但它并没有解锁任何超出那十三万条真机遥操作分布之外的“新物理运动原语”（Physical Motion Skills）。</p>
+<p>为什么这两件事在聚光灯下极容易被混为一谈，拆开来看却泾渭分明？不妨把“抓起塑料霸王龙”这一幕放慢十倍解剖：谷歌那十三台办公机械臂在十七个月里干得最熟的一招基本功，就是“把张开的平行二指夹爪移到桌面某个三维坐标 `(x, y, z)` 正上方，垂直往下一探，合拢夹爪捏住两三厘米宽的凸起物，再垂直往上提起来”。过去三千五百万参数的 RT-1 之所以抓不到恐龙，并不是它的夹爪不会在恐龙那个坐标做“下探—合拢—上提”这套老动作，纯粹是因为它听不懂“灭绝动物”四个字指向画面里哪一团像素。RT-2 借来五百五十亿网页参数之后，打通的是“把陌生语言概念精准锚定到画面三维目标坐标”的前半程桥梁；至于后半程吐出来的那串动作词元，依然老老实实地在复读茶水间数据里早已练过十万遍的“顶视垂直下探平捏模板”。</p>
+<p>要想当场戳破“认得物体等于会抓物体”的幻觉，只需往桌上放四样五百五十亿参数大模型百分之百认得清清楚楚、甚至能写三千字百科词条介绍的日常物件：第一样是一枚平贴在光滑玻璃桌面上的薄硬币——任何平行夹爪垂直往下抓都会直接撞上桌面打滑，人类必须先用指腹压住硬币一路推滑到桌沿悬空处，再翻转手腕从侧面捏起；第二样是上一篇《ACT》里的紧扣半透明外卖调味杯或三毫米尼龙扎带——需要五十赫兹双臂一按一抠的亚毫米柔顺配合；第三样是一口柄把偏向一侧的沉重铸铁平底锅——不抓重心附近或不在手腕提前预留反扭力矩就会当场翻锅；第四样是一块刚抹了肥皂水的滑溜豆腐。在这四样东西面前，RT-2 的视觉问答模块能毫不费力地告诉你硬币的面值、平底锅的材质和豆腐的易碎性，可一旦切回动作词元掩码模式让它动手去抓，它照样只会慢吞吞地以每秒两拍的节奏从正上方直愣愣戳下去，把豆腐夹烂、在硬币表面空刮而归。互联网上的十亿张照片教会了机器“那是什么、该往哪儿伸手”，却从来没有记录过手指触碰物体那一毫秒的接触摩擦力矩与五十赫兹本体阻抗响应。</p>
+<p>把这条分界线想透了，工科生在阅读此后所有具身大模型论文时便拥有了一副防忽悠的火眼金睛：每当看到一段机器人听懂复杂人类隐喻、抓起稀奇古怪新物件的精彩演示视频时，先别急着惊叹它学会了通用灵巧操作，而是低头盯紧它的手腕与手指——看看它最终执行的那一下接触动作，究竟是换了一个新坐标重放老掉牙的“垂直平行捏取”，还是真正根据物体的几何薄厚、软硬摩擦与重心偏置改变了自己的手型姿态与力控轨迹。前者靠扩大网页图文视觉语言底座就能立竿见影地涌现，而后者唯有靠扩充真实物理接触轨迹、手腕触觉反馈或真机强化学习试错才能一寸一寸啃下来。</p>
+
+<figure class="lab" id="lab-sem">
+<div class="controls" id="sm-case">
+  <button type="button" data-k="dino" class="on">塑料霸王龙（“拿灭绝动物”）</button>
+  <button type="button" data-k="swift">名人照片旁放香蕉（“递给泰勒”）</button>
+  <button type="button" data-k="coin">紧贴光滑桌面的薄硬币</button>
+  <button type="button" data-k="zip">双臂拉合 1mm 自封保鲜袋</button>
+</div>
+<div class="vis" id="sm-vis"></div>
+<output id="sm-out" aria-live="polite"></output>
+<button type="button" class="reset" id="sm-reset">还原</button>
+<figcaption>图 5　“语义视觉新奇度”与“物理动作原语新奇度”正交四象限辨析。切换上方四种真机考题，对比五百五十亿参数 VLM 的物体认出率与 RT-2 动作词元的实际物理抓取成功率。</figcaption>
+</figure>
+<script>(()=>{
+  const CASES={
+    dino:{
+      name:"桌面塑料霸王龙",
+      sem:88, mot:18,
+      vqa:98, rt1:14, rt2:68,
+      prim:"复用已有『顶视下探平捏』老模板",
+      verdict:"语义极新、动作极熟：VLM 负责把“灭绝动物”定位到恐龙坐标，底层只需重放练过十万遍的垂直平捏，RT-2 大获全胜。"
+    },
+    swift:{
+      name:"递香蕉到歌星照片",
+      sem:92, mot:15,
+      vqa:99, rt1:11, rt2:72,
+      prim:"复用已有『平移至目标点松爪』老模板",
+      verdict:"网页名人识别直通目标落点：运动轨迹本身只是最普通的桌面抓放，充分释放互联网预训练红利。"
+    },
+    coin:{
+      name:"玻璃桌面平躺薄硬币",
+      sem:12, mot:86,
+      vqa:99, rt1:0, rt2:2,
+      prim:"需全新『按压推滑至桌沿侧捏』原语（库内零样本）",
+      verdict:"认得绝不等于会抓：模型 99% 认得出硬币，但真机库里从未录过“推至桌沿悬空再侧捏”的接触动作，照搬顶视平捏只能空刮桌面。"
+    },
+    zip:{
+      name:"双臂捏合 1mm 自封袋滑锁",
+      sem:16, mot:94,
+      vqa:98, rt1:0, rt2:0,
+      prim:"需 50Hz 双臂手腕视觉柔顺协同（超出 2Hz 单臂极限）",
+      verdict:"物理带宽与动作空间双重越界：哪怕大模型背得出十篇拉链结构说明书，单臂 2 赫兹离散词元也绝无可能凭空涌现出双臂高频巧劲。"
+    }
+  };
+
+  let cur="dino";
+  const vis=document.getElementById("sm-vis"),out=document.getElementById("sm-out");
+  const btns=[...document.querySelectorAll("#sm-case button")];
+
+  function render(){
+    const c=CASES[cur];
+    const x0=58,x1=336,y0=28,y1=168;
+    const px=s=>x0+(s/100)*(x1-x0);
+    const py=m=>y1-(m/100)*(y1-y0);
+
+    let dots="";
+    Object.entries(CASES).forEach(([k,v])=>{
+      const on=k===cur;
+      dots+=`<circle cx="${px(v.sem).toFixed(1)}" cy="${py(v.mot).toFixed(1)}" r="${on?7:4.2}" fill="${v.mot>50?"#b45521":"#35573f"}" opacity="${on?1:0.35}" stroke="${on?"#222":"none"}" stroke-width="1.5"/>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="横轴语义新奇度纵轴物理动作新奇度的二维象限图以及当前任务VQA认出率与RT-2真机执行胜率条形对照">
+      <rect x="${x0}" y="${(y0+y1)/2}" width="${x1-x0}" height="${(y1-y0)/2}" fill="rgba(53,87,63,.10)"/>
+      <rect x="${x0}" y="${y0}" width="${x1-x0}" height="${(y1-y0)/2}" fill="rgba(180,85,33,.09)"/>
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#aaa29a"/>
+      <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#aaa29a"/>
+      <line x1="${x0}" y1="${(y0+y1)/2}" x2="${x1}" y2="${(y0+y1)/2}" stroke="#b45521" stroke-dasharray="4 3"/>
+
+      <text x="${(x0+x1)/2}" y="${y0+15}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45521">上方禁区：超出遥操作动作原语库（VLA 认得出但做不到）</text>
+      <text x="${(x0+x1)/2}" y="${y1-10}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#35573f">下方舒适区：动作仍在顶视抓放包络内（RT-2 语义泛化主场）</text>
+      <text x="${(x0+x1)/2}" y="${y1+17}" text-anchor="middle" font-size="9.6" fill="#5e5550">语义与视觉概念新奇度 →</text>
+      <text x="20" y="${(y0+y1)/2}" text-anchor="middle" font-size="9.6" fill="#5e5550" transform="rotate(-90 20 ${(y0+y1)/2})">接触动作原语新奇度 →</text>
+      ${dots}
+
+      <rect x="360" y="22" width="268" height="162" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+      <text x="494" y="44" text-anchor="middle" font-size="11.4" font-weight="700" fill="#6a3f2c">${c.name}</text>
+
+      <text x="376" y="71" font-size="9.8" fill="#4a433f">VLM 视觉认出率</text>
+      <rect x="462" y="61" width="${(c.vqa*1.2).toFixed(1)}" height="11" rx="2" fill="#5e5550"/><text x="${(468+c.vqa*1.2).toFixed(1)}" y="71" font-size="9.8" font-weight="700" fill="#5e5550">${c.vqa}%</text>
+
+      <text x="376" y="99" font-size="9.8" fill="#4a433f">RT-1 真机胜率</text>
+      <rect x="462" y="89" width="${Math.max(2,c.rt1*1.2).toFixed(1)}" height="11" rx="2" fill="#9a8b82"/><text x="${(468+c.rt1*1.2).toFixed(1)}" y="99" font-size="9.8" fill="#6b635e">${c.rt1}%</text>
+
+      <text x="376" y="127" font-size="9.8" font-weight="700" fill="#6a3f2c">RT-2 真机胜率</text>
+      <rect x="462" y="117" width="${Math.max(2,c.rt2*1.2).toFixed(1)}" height="11" rx="2" fill="${c.rt2>40?"#35573f":"#b45521"}"/><text x="${(468+c.rt2*1.2).toFixed(1)}" y="127" font-size="9.8" font-weight="700" fill="${c.rt2>40?"#35573f":"#b45521"}">${c.rt2}%</text>
+
+      <text x="376" y="158" font-size="9.3" fill="#7a4c2a">${c.prim}</text>
+    </svg>`;
+
+    out.textContent=c.verdict;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("sm-reset").addEventListener("click",()=>{cur="dino";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="dino"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>五百五十亿参数上真机：两赫兹的云端枷锁</h2>
+<p>除了动作原语受限于遥操作数据分布之外，把五百五十亿参数的庞然大物直接架在机械臂闭环回路里，还立刻在计算机系统工程上撞上了另一堵硬墙：实时推理延迟与机载算力预算。</p>
+<p>不妨拿上一篇《ACT》同《RT-2》摆在一张桌子上比一比算力账本：ACT 全身上下只有约八千四百万参数，塞进一台普通台式机机箱的单张消费级显卡里，每十毫秒就能并行吐出一百步双臂关节轨迹，轻轻松松跑满五十赫兹的本地硬实时控制环。而 RT-2 最大的功臣 PaLI-X 足足有五百五十亿参数，体积是 ACT 的六百五十倍以上，别说塞进移动机器人肚子里的机载工控机，就连单张顶级服务器显卡都装不下。更要命的是自回归词元解码的串行天性：机械臂每往前迈一小步，这座五百五十亿参数的大模型都得在云端多卡 TPU 集群上顺序跑完八轮自回归前向解码，把八颗动作整数词元一颗接一颗“蹦”出来，再通过局域网无线电波传回给机器人。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="实时控制频率与参数规模光谱对比：50Hz本地巧匠ACT与Diffusion Policy、1到3Hz云端巨兽RT-2以及后续3B主干配300M流动作专家的Pi0">
+  <rect x="20" y="16" width="610" height="150" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">机器人策略的“脑容量—反应速度”天平：从 1Hz 云端巨兽到 50Hz 快慢双系统</text>
+
+  <g font-size="10" text-anchor="middle">
+    <rect x="36" y="56" width="176" height="92" rx="7" fill="#fff" stroke="#8a7f78"/>
+    <text x="124" y="77" font-weight="700" fill="#4a433f">ACT / 扩散策略 (4-4 / 4-5)</text>
+    <text x="124" y="96" fill="#35573f" font-weight="700">八千万参数 · 本地 10～50 Hz</text>
+    <text x="124" y="115" fill="#5e5550">单张消费级显卡机载直跑</text>
+    <text x="124" y="133" font-size="9.3" fill="#7a4c2a">长于亚毫米动态接触，短于零常识</text>
+
+    <rect x="236" y="56" width="178" height="92" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="325" y="77" font-weight="700" fill="#b45521">RT-2 (本篇 · 12B / 55B)</text>
+    <text x="325" y="96" fill="#b45521" font-weight="700">云端多卡集群 · 仅 1～3 Hz</text>
+    <text x="325" y="115" fill="#5a4535">每步串行吐 8 词元 (~350-900ms)</text>
+    <text x="325" y="133" font-size="9.3" fill="#7a4c2a">长于百科推理，仅限准静态慢抓放</text>
+
+    <rect x="438" y="56" width="176" height="92" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="526" y="77" font-weight="700" fill="#6a3f2c">π₀ 架构破局 (第 4-8 篇)</text>
+    <text x="526" y="96" fill="#35573f" font-weight="700">3B VLM ＋ 0.3B 流匹配动作专家</text>
+    <text x="526" y="115" fill="#4a3124">一次流积分直出 50Hz 连续动作块</text>
+    <text x="526" y="133" font-size="9.3" fill="#35573f">兼收网页视觉常识与双臂高频灵巧</text>
+  </g>
+</svg></div><figcaption>图 6　算力部署与控制带宽光谱。RT-2 证明了大模型常识可以下沉至控制层，但也暴露出百亿参数逐词元串行解码只能维持 1 至 3 赫兹慢速准静态操作的工程瓶颈。</figcaption></figure>
+<p>为了把这套云端推理链路在真实茶水间里跑通，谷歌工程师用上了模型量化与权重量化蒸馏加速，把百二十亿参数的 RT-2-PaLM-E 推到了每秒三到五拍（3–5 Hz），而五百五十亿参数的旗舰版 RT-2-PaLI-X 实测控制频率依然只有<strong>每秒一到三拍（1–3 Hz）</strong>——相当于机械臂每动一下，都要愣神零点三到一秒钟等云端把下一句八个数字发回来。在抓桌上静静躺着的薯片袋、把易拉罐挪到名人照片旁边这类准静态任务（Quasi-Static Tasks）里，慢悠悠两赫兹完全够用，因为机器人发呆那半秒钟里薯片袋不会自己长腿跑掉；可一旦碰上滚动的乒乓球、需要借惯性翻面的煎锅鸡蛋，或是弹开瞬间只有四十毫秒的紧扣调味杯盖，两赫兹的云端无线回路根本来不及做出任何动态力学响应。</p>
+<p>站在机器人系统安全的角度看，“云端无线推理闭环”还暗藏着实验室演示视频里看不到的工程惊险：办公室无线网络只要偶发一次二百毫秒的丢包重传抖动，机械臂正在下压的手爪要是没收到“停”的那一帧词元，就可能直直怼上硬桌面。因此谷歌的真机底层不得不常年套着一层极保守的速度限幅与看门狗急停壳——只要云端下一拍词元超时未到，底层关节伺服必须立刻刹停原地待命。这也解释了为什么早年 RT-2 的真机录像总给人一种“走半步、顿一顿、再伸半步”的谨慎试探感：那不是剪辑卡顿，而是五百五十亿个云端神经元跨过无线电波驱动钢铁躯干时留下的真实呼吸节拍。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>参数规模定律在具身控制里的得与失</h2>
+<p>既然五百五十亿参数跑起来这么沉重，能不能缩回五十亿参数省省算力？原刊专门在完全相同的联合微调配方下，拿五十亿参数版（5B）PaLI-X 同五百五十亿参数版（55B）PaLI-X 做了一组干净的规模定律（Scaling Law）同门对决，还顺带检验了“不加载网页预训练权重、直接拿同结构大模型从零初始化训机器人”的空白对照。</p>
+<p>实验结果给所有盲目迷信或盲目否定大参数的人各泼了一盆清醒的冷水：第一，如果不加载互联网预训练权重、从零随机初始化，哪怕给足几十亿参数，模型在真机上的表现也惨不忍睹，证明 VLA 的魔力绝不来自“参数架子大”，而是百分之百来自“互联网预训练攒下的世界表征”；第二，在茶水间日常训练见过的熟活上，五十亿参数、三千五百万参数的 RT-1 和五百五十亿参数几乎拉不开差距——记熟一张办公桌的几何抓取映射根本用不着百亿脑细胞；第三，<strong>一旦踏进需要多跳常识联想与符号推理的涌现考区（比如从“犯困”联想到“咖啡因”再锁定“红牛罐”，或是看懂纸条上的算术加号），五百五十亿参数版便大幅甩开了五十亿参数小弟</strong>。这恰与大语言模型领域的涌现规律遥相呼应：基础几何手眼协调只需几千万参数就能装下，但人类社会的百科知识图谱与多步逻辑链条，唯有足够深厚的预训练语义底座才托得住。这组消融也直接启发了后来工业界的“大小脑解耦”思路——用几十亿参数的中等视觉语言主干兜住常见语义与空间接地，再配一颗几亿参数的超快连续动作小专家跑高频控制，不必让五百亿参数去干二十毫秒一次的苦力活。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>切格子的隐痛：离散词元撞上双臂高频长块</h2>
+<p>站在整个第四卷承上启下的位置往深处再挖一层：除了云端大模型本身算得慢，RT-2 把连续物理动作硬切成二百五十六格文本词元的做法，在数学和序列扩展性上还埋着两颗日后引爆架构革命的暗雷。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 178" role="img" aria-label="单臂3Hz单步仅需8个动作词元，而一旦扩展至双臂50Hz预测2秒动作块则暴增至1400个串行词元导致十几秒解码瘫痪的词元膨胀瓶颈">
+  <rect x="20" y="16" width="286" height="146" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="163" y="40" text-anchor="middle" font-size="11.6" font-weight="700" fill="#35573f">RT-2 舒适区：单臂 3Hz 单步预测 (k＝1)</text>
+  <text x="163" y="68" text-anchor="middle" font-family="monospace" font-size="11" fill="#6a3f2c">[1] [128] [91] [241] [5] [101] [127] [0]</text>
+  <text x="163" y="96" text-anchor="middle" font-size="10.2" fill="#4a433f">每拍仅需串行解码 <tspan font-weight="700">8 个词元</tspan></text>
+  <text x="163" y="118" text-anchor="middle" font-size="9.6" fill="#6b635e">耗时 ~0.35 秒 → 勉强维持准静态慢抓放</text>
+  <text x="163" y="142" text-anchor="middle" font-size="9.4" fill="#35573f">适合：单手慢速取饮料、挪水果</text>
+
+  <rect x="330" y="16" width="300" height="146" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="480" y="40" text-anchor="middle" font-size="11.6" font-weight="700" fill="#b45521">一旦嫁接双臂 50Hz 两秒动作分块 (k＝100)</text>
+  <text x="480" y="68" text-anchor="middle" font-size="10.4" fill="#7a4c2a">14 自由度 × 100 步 ＝ <tspan font-weight="700">1400 个动作整数词元</tspan></text>
+  <text x="480" y="96" text-anchor="middle" font-size="10.2" fill="#b45521">百亿大模型逐词串行吐完一千四百词需 <tspan font-weight="700">十余秒</tspan></text>
+  <text x="480" y="118" text-anchor="middle" font-size="9.6" fill="#5a4535">且离散交叉熵把“差 1 格”与“差 200 格”同等惩罚</text>
+  <text x="480" y="142" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45521">催生出路：连续流匹配头 (π₀) 或频域压缩词元 (FAST)</text>
+</svg></div><figcaption>图 7　逐维度离散词元化在迈向高频双臂动作块时遭遇的“词元维数爆炸”。单步 8 词元尚可勉强实时，一旦与 ACT 的百步双臂分块结合便会瞬间撑爆自回归解码预算。</figcaption></figure>
+<p>第一颗暗雷正是图 7 东侧展示的高频动作块词元爆炸。我们在前两篇《扩散策略》和《ACT》里已经反复印证过，要想干好精细双臂接触活，控制频率必须上到五十赫兹，且一次必须预测未来五十到一百步的动作块（`k = 50~100`）才能斩断复合误差。RT-2 在单臂三赫兹单步设定下，每拍只要吐八个数字词元；倘若你想让 RT-2 按原样去控制一台十四自由度的 ALOHA 双臂台、一次吐出两秒钟共一百步的动作块，它得一口气按顺序自回归解码一千四百个整数词元——哪怕百亿模型每秒能飙出一百个词元，机械臂在原地傻等十四秒钟才能拿到第一块两秒轨迹，黄花菜早就凉透了。</p>
+<p>第二颗暗雷是<strong>独热交叉熵（One-Hot Cross-Entropy）对物理度量几何的漠视</strong>。在自然语言里，把 `"猫"` 猜成 `"狗"` 和猜成 `"桌子"` 都是词表里的不同索引；可在物理动作分箱里，真实标签是第 `128` 格时，猜第 `129` 格只偏了零点四毫米，猜第 `10` 格却猛甩出去四五厘米，标准词元交叉熵损失在标签端对“擦肩而过的邻格”与“十万八千里的远格”一视同仁地记为零概率惩罚，而且高频连续波形在相邻时间步之间高度平滑相关，用逐时间步逐维度的笨办法拆成碎整数，信息密度极低。看清了这两颗暗雷，你就能一眼看透二〇二四至二〇二五年机器人学界的两大补救妙招从何而来：一招是本卷第 4-8 篇《π<sub>0</sub>》果断告别离散动作词元，在大模型旁边并排挂一座三亿参数的连续流匹配动作专家（Flow Matching Action Expert），十步并行积分直接吐出五十步连续双臂动作块；另一招则是同团队后来提出的离散余弦变换频域分词器（FAST），先把平滑的连续动作曲线变到频域压缩成寥寥几个低频系数词元，再交给自回归大模型高速生成。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四代具身架构演进对账表</h2>
+<p>把第四卷前半程登场的四座里程碑摆上同一张工程对账表，从“借常识”到“练巧手”再到“脑手合一”的脉络便一览无余：</p>
+<figure><div class="wrap"><table>
+  <tr><td>对比维度</td><td>SayCan (4-3 · 2022)</td><td>RT-1 (2022 过渡基线)</td><td>扩散策略 / ACT (4-4/4-5)</td><td>RT-2 (本篇 · 2023)</td></tr>
+  <tr><td>主干网络与体量</td><td>冻结千亿 LLM ＋ 独立小价值网</td><td>3500 万参数从零训视觉变换器</td><td>约 8000 万参数专用视觉生成网</td><td>120 亿 / 550 亿参数预训练 VLM</td></tr>
+  <tr><td>互联网常识复用</td><td>仅纯文本常识，高层完全失明</td><td>无（仅靠 Imagenet 骨干初始化）</td><td>无（单任务从零模仿十分钟数据）</td><td>百亿网页图文与真机动作联合微调</td></tr>
+  <tr><td>动作输出形态</td><td>离散高层自然语言技能菜单选择</td><td>单步 256 格离散动作词元 (k＝1)</td><td>连续多步平滑动作块 (k＝16～100)</td><td>单步 256 格文本/生僻词元字符串</td></tr>
+  <tr><td>闭环频率与算力</td><td>每数秒切一次子技能，底层独立</td><td>机载或单卡 ~3–5 Hz</td><td>单张消费级显卡本地 15～50 Hz</td><td>云端多卡集群无线回路 1～3 Hz</td></tr>
+  <tr><td>能力边界判词</td><td>受困于预写菜单，无法传空间微操</td><td>茶水间熟活稳，跨场景新概念即盲</td><td>亚毫米双臂接触极强，零语义泛化</td><td>开放语义与符号推理翻倍，无新动作原语</td></tr>
+</table></div><figcaption>图 8　具身操作四代代表架构的核心能力与工程代价对照表。</figcaption></figure>
+<p>对照图 8 最后两列，工程师心里就立起了一把极准的尺子：当你面对的是仓库或家庭里成百上千种从未见过的包装盒、需要听懂人类模糊的隐喻指令做准静态分拣与摆放时，RT-2 开创的 VLA 联合微调路线拥有无可替代的语义降维打击力；而当你面对的是穿扎带、插内存条、掀软杯盖这类要求五十赫兹高频接触反馈的精密细活时，单靠把网页大模型放大到五百五十亿参数不仅远水救不了近火，反而会被两赫兹的串行词元解码拖垮反应速度——唯有把“大模型的网页视觉常识底座”同“高频连续动作分块生成头”嫁接到一起，才能真正迎来文武双全的下一代通用机器人。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从闭源巨兽到全球 VLA 开源浪潮</h2>
+<p>尽管谷歌自家的 PaLI-X 五百五十亿参数权重并未对外开源，但《RT-2》证明的那条核心定理——<strong>“现成视觉语言大模型只需经过联合微调即可直接变身机器人控制器”</strong>——犹如推倒了第一块多米诺骨牌，在随后两年里引爆了整个学术界与工业界的开源 VLA 大练兵。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="RT-2开创VLA范式后向三条路线的演进分支：跨22种机器人共训的RT-2-X、开源7B离散词元代表OpenVLA以及融合连续流匹配动作块的Pi0">
+  <rect x="20" y="16" width="610" height="142" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">RT-2 破壁之后的视觉—语言—动作（VLA）家族演化谱系</text>
+
+  <rect x="36" y="68" width="144" height="66" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+  <text x="108" y="92" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45521">RT-2 (2023 夏)</text>
+  <text x="108" y="111" text-anchor="middle" font-size="9.4" fill="#7a4c2a">确立 VLA 命名与动作词元</text>
+  <text x="108" y="126" text-anchor="middle" font-size="9.2" fill="#7a4c2a">单构型 · 55B 闭源</text>
+
+  <g font-size="9.8" text-anchor="middle">
+    <rect x="218" y="54" width="184" height="90" rx="7" fill="#fff" stroke="#6a3f2c" stroke-width="1.4"/>
+    <text x="310" y="76" font-weight="700" fill="#6a3f2c">跨具身扩展：RT-2-X (4-7)</text>
+    <text x="310" y="95" fill="#5e5550">吃下全球 22 种机械臂百万轨迹</text>
+    <text x="310" y="113" fill="#5e5550">解锁跨本体空间介词技能迁移</text>
+    <text x="310" y="131" font-size="9.2" fill="#35573f">OpenVLA (7B 开源单卡可跑复现)</text>
+
+    <rect x="434" y="54" width="180" height="90" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="524" y="76" font-weight="700" fill="#6a3f2c">连续高频化：π₀ / π₀.₇ (4-8/10)</text>
+    <text x="524" y="95" fill="#4a3124">告别 256 格慢词元，改接流匹配头</text>
+    <text x="524" y="113" fill="#4a3124">3B 轻巧 VLM 本地直驱 50Hz 双臂</text>
+    <text x="524" y="131" font-size="9.2" fill="#b45521">兼得开放世界语义与折衣洗碗巧劲</text>
+  </g>
+  <line x1="180" y1="101" x2="218" y2="101" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="402" y1="101" x2="434" y2="101" stroke="#6a3f2c" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　RT-2 点燃的 VLA 技术树。一条支线沿跨实验室多构型数据池（OXE 与开源 OpenVLA）横向拓宽身体边界，另一条支线沿流匹配连续动作专家（π₀）纵向攻克高频灵巧瓶颈。</figcaption></figure>
+<p>二〇二四年夏天，斯坦福、伯克利与丰田研究院联合开源了七十亿参数的 OpenVLA——以 Llama-2 搭配 DINOv2 与 SigLIP 双视觉编码器为底座（一个负责精细三维空间纹理接地，一个负责高层网页图文语义对齐），沿用与 RT-2 完全一致的二百五十六格离散动作词元配方，在九十七万条公开跨机器人轨迹上微调而成，不仅在一张单卡服务器上就能跑出超越五百五十亿参数闭源 RT-2-X 的多任务平均胜率，还支持消费级显卡参数高效微调（LoRA），让全世界的大学实验室第一次在自家机械臂上亲手跑通了 VLA。紧接着，CogACT、π<sub>0</sub>、GR00T 与 Gemini Robotics 相继登场，把离散数字词元升级为连续扩散或流匹配动作专家，把这棵由 RT-2 栽下的大树推向了双臂灵巧操作的深水区。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：聚齐天下二十二种机械身体</h2>
+<p>合上《RT-2》，我们刚刚解开了第五节那个最耐人寻味的扣子：五百五十亿参数的互联网图文只能替机器人补齐“认物与推理”的眼睛和大脑，却补不齐“怎么动手”的肌肉运动词库——在 RT-2 的训练池里，视觉图文虽然来自全球数十亿网页，可真机动作数据却百分之百局限在谷歌自家那一款慢吞吞的单臂轮式茶水间机器人身上。</p>
+<p>既然单靠一个实验室、同一种型号的机械臂永远攒不齐千姿百态的物理操作经验，一个顺理成章却工程难度惊人的念头便浮出了水面：<strong>假如把全世界三十四家顶尖机器人实验室各自压箱底的二十二种不同品牌机械臂数据——从工业级 Franka、KUKA、UR5 到平价桌面 WidowX、xArm，总计超过一百万条真机轨迹——全部倒进同一口大锅里训练同一座 RT-1-X 和 RT-2-X，别人的七轴工业臂学到的手法能涨自家六轴小桌面臂的本事吗？在把这二十二种长相各异的机械身体合并进同一个数据集之前，五花八门的动作坐标系、从三赫兹到五十赫兹悬殊的控制频率、以及各实验室自说自话的成功标准，到底该如何对齐？</strong>翻开下一篇，具身智能史上最大规模的全球开源协作工程《Open X-Embodiment》，正在前方等待检阅。</p>
+
+<details><summary>RT-2 是如何做到不增加任何专用动作输出网络层，就让现成的视觉—语言大模型直接控制七自由度机械臂的？</summary><p>RT-2 将每一步机械臂的 6 维末端位姿增量（Δx, Δy, Δz, Δroll, Δpitch, Δyaw）与 1 维夹爪开合度各自均匀量化为 0 到 255 共 256 个离散分箱，再连同 1 维回合终止标志拼成长度为 8 的整数序列。在 PaLI-X 中直接复用词表原有的 0～255 整数数字词元，在 PaLM-E 中则征用词频最低的 256 个生僻词元代表动作编号；训练时采用标准自回归交叉熵损失，真机部署推理时通过输出词表掩码屏蔽非动作词元，即可零结构改动直出电机指令。</p></details>
+<details><summary>RT-2 能够听懂“拿起已经灭绝的动物”并成功抓起训练期从未接触过的塑料恐龙，这能否证明它掌握了新的物理抓取动作？</summary><p>不能证明。原刊实验与局限性分析均表明，RT-2 获得的是“语义与视觉感知泛化”，而非“新物理运动原语泛化”。抓起塑料恐龙之所以成功，是因为 550 亿参数 VLM 将“灭绝动物”语义正确锚定到了恐龙所在的三维桌面坐标，随后复用了机器人遥操作库中早已大量存在的“顶视下探平行捏取”动作模板；若换成平贴光滑桌面的薄硬币（需推至桌沿侧捏）或双臂高频精细装配等超出既有遥操作运动分布的动作，即便 VLM 能准确认出物体，RT-2 也无法凭空涌现出新抓法。</p></details>
+<details><summary>为什么 RT-2 必须采用“网页图文＋真机轨迹”联合微调（Co-Fine-Tuning），而不能直接在真机数据集上单独微调预训练好的 VLM？</summary><p>真机采集场景（如单调的办公茶水间台面与几十种日常零食）在视觉与语义多样性上远窄于十亿级互联网预训练语料。若仅在机器人轨迹上单独微调，模型会迅速遭遇灾难性遗忘，冲毁原有的开放世界视觉概念、名人符号与常识推理锚点，导致面对未见物体与涌现指令时的成功率大幅退化至接近从零训练的小模型水平；联合微调在每批次中混入原始网页 VQA 与图文任务，方能兼保百科常识与真机动作精度。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a>　Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Xi Chen, Krzysztof Choromanski, Chelsea Finn, Karol Hausman, Brian Ichter, Sergey Levine, Quan Vuong et al. (Google DeepMind) · arXiv:2307.15818（发表于 <em>Conference on Robot Learning</em>, CoRL 2023）</p>
+<p>对照原刊细读时，第 3 节详述了将末端六自由度位姿增量、夹爪伸展与终止位转化为 256 格文本/生僻词元的编码方案、网页与机器人数据联合微调（Co-Fine-Tuning）策略及实时控制词表掩码；第 4 节汇报了逾六千次真机评测中在未见物体、未见背景与未见环境上较 RT-1、VC-1、R3M、MOO 翻倍的泛化表现，以及符号理解、常识推理、人物识别与具身思维链（Chain-of-Thought）实验；第 5 节则坦诚剖析了无法习得遥操作分布外新物理运动原语及云端大模型推理频率受限（1–3 Hz）两项核心局限。</p>
+<p>顺着本篇往后阅读，一方面可衔接下一篇第 4-7 篇将 RT-2 扩展至全球二十二种机器人构型百万条轨迹的 <em>Open X-Embodiment (RT-2-X)</em> 与开源复现代表 <em>OpenVLA</em>（Kim et al., 2024），另一方面可对照本卷第 4-8 篇用连续流匹配动作块正面化解离散词元高频瓶颈的 <em>π<sub>0</sub></em>。</p>
+<p class="note">文中的 256 格动作词元阶梯量化模拟器、网页与真机联合微调配比遗忘曲线及语义新奇度对物理动作原语新奇度四象限推演均为助读直观所设的概念模型，原刊八维动作格式、55B/12B 模型体量、1–3 Hz 控制节拍与 62% 对 32% 的真机泛化对比均据 2023 原文如实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

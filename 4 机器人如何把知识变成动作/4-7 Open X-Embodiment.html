@@ -1,0 +1,561 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4-7 · 把二十二种长相各异的机械臂倒进同一口大锅，别人的七轴工业手能教小桌面臂抓苹果吗？ · Open X-Embodiment</title><style>
+:root{--c:#6a3f2c;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 96 L58 68 L84 80" stroke="#ffe4af" stroke-width="2.6"/>
+    <circle cx="58" cy="68" r="3.5" fill="#ffe4af" stroke="none"/>
+    <text x="58" y="114" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">7轴 Franka</text>
+
+    <path d="M36 174 L60 150 L84 156" stroke="#f3efe4" stroke-width="2.4"/>
+    <circle cx="60" cy="150" r="3.5" fill="#f3efe4" stroke="none"/>
+    <text x="58" y="192" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">6轴 WidowX</text>
+
+    <path d="M284 96 L262 68 L236 80" stroke="#ffe4af" stroke-width="2.6"/>
+    <circle cx="262" cy="68" r="3.5" fill="#ffe4af" stroke="none"/>
+    <text x="262" y="114" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">轮式移动臂</text>
+
+    <path d="M284 174 L260 150 L236 156" stroke="#f3efe4" stroke-width="2.4"/>
+    <circle cx="260" cy="150" r="3.5" fill="#f3efe4" stroke="none"/>
+    <text x="262" y="192" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">工业 KUKA/UR</text>
+
+    <rect x="106" y="84" width="108" height="92" rx="10" stroke="#ffe4af" stroke-width="2.4" fill="rgba(255,228,175,.18)"/>
+    <text x="160" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffe4af" stroke="none">Open X-Embodiment</text>
+    <text x="160" y="131" text-anchor="middle" font-size="9.2" fill="#fff" stroke="none">34 家机构 · 22 种构型</text>
+    <text x="160" y="148" text-anchor="middle" font-size="9.2" fill="#ffe4af" stroke="none">100 万+ 统一真机轨迹</text>
+    <text x="160" y="165" text-anchor="middle" font-size="8.8" fill="#f3efe4" stroke="none">RT-1-X / RT-2-X 共训</text>
+
+    <line x1="88" y1="84" x2="106" y2="108" stroke="#ffe4af"/>
+    <line x1="88" y1="160" x2="106" y2="146" stroke="#f3efe4"/>
+    <line x1="232" y1="84" x2="214" y2="108" stroke="#ffe4af"/>
+    <line x1="232" y1="160" x2="214" y2="146" stroke="#f3efe4"/>
+
+    <text x="160" y="226" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">打破单实验室硬件孤岛 · 检验跨机械身体正向技能迁移</text>
+  </g>
+</svg>
+<span class="kicker">4-7　机器人如何把知识变成动作</span>
+<h1>把二十二种长相各异的机械臂倒进同一口大锅，<br>别人的七轴工业手能教小桌面臂抓苹果吗？</h1>
+<p>自然语言与计算机视觉之所以能率先跑出通用基座大模型，是因为全世界的文字都编码成同一种字节流、全世界的相机都输出红绿蓝三通道像素网；唯独机器人学长期困在“一间实验室一套方言”的巴别塔里——伯克利的六轴小塑料臂、斯坦福的七轴工业白臂与谷歌的轮式茶水间机器人连关节个数、坐标朝向和采样快慢都鸡同鸭讲。二〇二三年秋天，全球三十四家顶尖研究机构联手把二十二种机械构型、逾一百万条真机轨迹汇入同一座开源数据湖，第一次用铁一样的实验证据回答了那个悬置数十年的大问题：长相迥异的机器人之间，真的能互相传授动手经验吗？</p>
+<small><a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗</a><br>Open X-Embodiment Collaboration (34 Research Labs · Quan Vuong · Sergey Levine · Karol Hausman · Chelsea Finn et al.) · ICRA 2024 Best Paper (arXiv:2310.08864)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>机器人界的巴别塔：各自为政的数据孤岛</a>
+<a href="#s1"><span>二</span>合锅前三道硬坎：坐标系、频率与成功判据</a>
+<a href="#s2"><span>三</span>最大公约数豪赌：不喂连杆参数能认出自己吗</a>
+<a href="#s3"><span>四</span>小样本实验室的春天与小模型容量瓶颈</a>
+<a href="#s4"><span>五</span>跨身体借魂：异构机械臂如何互教空间介词</a>
+<a href="#s5"><span>六</span>采样温度与脏数据稀释：六十口锅怎么配权重</a>
+<a href="#s6"><span>七</span>单臂笛卡尔公约数的天花板：双臂与巧手之憾</a>
+<a href="#s7"><span>八</span>统一数据容器与开源通才生态大爆发</a>
+<a href="#s8"><span>九</span>跨具身数据合并五大对齐准则总表</a>
+<a href="#s9"><span>十</span>从攒旧账到造新数：离机器人版 ImageNet 有多远</a>
+<a href="#s10"><span>十一</span>下一站路标：三大拼图就位，只欠高频流匹配</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>机器人界的巴别塔：各自为政的数据孤岛</h2>
+<p>读完上一篇《RT-2》，我们看清了一条让人既兴奋又憋屈的现实：互联网上的百亿张图文能让机器人认出霸王龙和女歌星，却教不会机械臂哪怕半招新的物理运动技能；机器人手底下到底会多少种推、拉、拨、放的真功夫，归根结底仍取决于它吃过多少条真机物理交互轨迹。可在二〇二三年秋天之前，如果你走进全世界任何一所名校的机器人实验室，看到的却是一幅酷似十九世纪手工作坊的割裂景象。</p>
+<p>为什么视觉和语言大模型能一口气吞下全人类攒了几十年的存量数据，机器人却迟迟做不到？对比一下数据的物理形态就明白了：不管你是拿苹果手机拍的照片还是拿尼康单反拍的照片，存进硬盘里统统是一张红绿蓝三通道像素矩阵；不管你是英国人写的散文还是程序员写的代码，存进硬盘里统统是一串标准字符。可在机器人界，伯克利实验室桌子上摆的是几千美金的六自由度黑色细杆臂 WidowX，斯坦福和慕尼黑摆的是七自由度白色工业协作臂 Franka Panda，卡内基梅隆摆的是 Sawyer，谷歌跑的是带轮子的七轴定制服务臂，东京和苏黎世还有 xArm、UR5、KUKA 与 Jaco。每一家实验室的研究生为了发一篇论文，各自闷头摇手柄采三五百条自家机械臂的数据，训一个只能在自家这张桌子上跑的小策略；等论文发表完，这几百条耗费上百小时人工录出来的宝贵轨迹就被扔进服务器角落吃灰——因为隔壁实验室连机械臂自由度个数和摄像头架设角度都跟你不重样，大家默认“你的数据喂给我的机械臂肯定水土不服”。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="传统各实验室单一构型小数据孤岛模式与Open X-Embodiment联合34家机构60个数据集22种机器人构型共训RT-X通才模型的范式对比">
+  <rect x="20" y="16" width="286" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="163" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#5e5550">二〇二三前：单构型小作坊孤岛</text>
+  <g font-size="9.6" text-anchor="middle">
+    <rect x="36" y="56" width="114" height="44" rx="5" fill="#fff" stroke="#9e9590"/>
+    <text x="93" y="75" fill="#4a433f">甲室 Franka (300条)</text>
+    <text x="93" y="91" fill="#8b827a">→ 专才策略 A</text>
+
+    <rect x="172" y="56" width="118" height="44" rx="5" fill="#fff" stroke="#9e9590"/>
+    <text x="231" y="75" fill="#4a433f">乙室 WidowX (500条)</text>
+    <text x="231" y="91" fill="#8b827a">→ 专才策略 B</text>
+
+    <rect x="36" y="112" width="114" height="44" rx="5" fill="#fff" stroke="#9e9590"/>
+    <text x="93" y="131" fill="#4a433f">丙室 UR5 (200条)</text>
+    <text x="93" y="147" fill="#8b827a">→ 专才策略 C</text>
+
+    <rect x="172" y="112" width="118" height="44" rx="5" fill="#fff" stroke="#9e9590"/>
+    <text x="231" y="131" fill="#4a433f">丁室 KUKA (800条)</text>
+    <text x="231" y="147" fill="#8b827a">→ 专才策略 D</text>
+  </g>
+  <text x="163" y="173" text-anchor="middle" font-size="9.5" fill="#b45521">痛点：坐标频率各异、互不复用、极易过拟合单张实验桌</text>
+
+  <rect x="328" y="16" width="302" height="166" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+  <text x="479" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6a3f2c">Open X-Embodiment：跨构型数据大合流</text>
+  <rect x="348" y="55" width="262" height="52" rx="6" fill="#fff" stroke="#6a3f2c"/>
+  <text x="479" y="76" text-anchor="middle" font-size="10.3" font-weight="700" fill="#6a3f2c">全球 21+ 院校机构 · 60 个公开子集统一封装</text>
+  <text x="479" y="95" text-anchor="middle" font-size="9.6" fill="#5e5550">22 种机械身体 · 527 项动作技能 · 100 万+ 真机轨迹</text>
+  <line x1="479" y1="107" x2="479" y2="122" stroke="#b45521" stroke-width="2"/>
+  <rect x="366" y="122" width="226" height="36" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.5"/>
+  <text x="479" y="144" text-anchor="middle" font-size="10.3" font-weight="700" fill="#b45521">一套权重通控百臂：RT-1-X (35M) / RT-2-X (55B)</text>
+  <text x="479" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#35573f">实测：小样本实验室平均胜率反超本地专才策略 +50%</text>
+</svg></div><figcaption>图 1　从单构型手工作坊走向跨身体联合预训练。三十四家机构的作者名录在原刊首页足足排满了整整两页纸，联手奠定了机器人学首座百万级跨构型开源数据基座。</figcaption></figure>
+<p>二〇二三年十月，由谷歌 DeepMind、加州大学伯克利分校、斯坦福大学等全球三十四家研究机构、近两百位学者联合署名的浩大工程《Open X-Embodiment》（简称 OXE，意为“开放跨具身数据集”，次年摘得国际机器人顶会 ICRA 最佳论文奖）正式破局。团队把散落在欧美亚二十多间实验室硬盘里的六十份异构真机数据集全部搬出来洗净对齐，攒成了一座涵盖二十二种不同机器人本体、五百二十七项物理操作技能、十六万余项具体任务实例、总计<strong>逾一百万条真实机器人轨迹</strong>的庞大开源宝库，并在其上训练出了通才模型家族 RT-X（轻量版 RT-1-X 与巨型视觉语言动作版 RT-2-X），用无可辩驳的真机对比揭开了跨构型迁移的物理真相。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>合锅前三道硬坎：坐标系、频率与成功判据</h2>
+<p>口号喊“把六十个数据集合并进一口大锅”看似轻巧，真把各家实验室的原始硬盘拷到一块儿打开一看，迎面就是本篇最核心、也最值得每位工程师反复推敲的那道实战大考题：<strong>在把不同实验室、不同机器人的数据合并训练之前，五花八门的动作坐标系、控制频率和成功标准到底该如何对齐？</strong></p>
+<p>倘若不做精细对齐就直接把原始数组拼在一起喂给神经网络，不仅发生不了半点正向迁移，不同数据集的梯度还会当场互相抵消把策略撕碎。细看横在合锅路上的这三道物理硬坎，既能看懂当年 OXE 初版工程的取舍智慧，也能看清今日新一代具身数据管道的标准解法：</p>
+<p>第一道硬坎是动作坐标系的朝向与参考系对齐。打开各实验室日志，有的记录的是六轴或七轴电机关节角增量，有的记录的是机械臂底座坐标系下的末端三维平移旋转增量 (Δx, Δy, Δz, Δroll, Δpitch, Δyaw)，还有的记录的是随手腕一起旋转的夹爪局部坐标系增量。更隐蔽的陷阱出在“相机机位与底座坐标轴的夹角”上：甲实验室把主摄像头架在机械臂身后越肩往前拍，底座 +X 轴指向画面深处（远离镜头）；乙实验室把主摄像头架在桌子对面迎头往回拍，底座 +X 轴恰恰迎面冲向镜头。如果你不旋转坐标轴就直接合锅训练，同样看到苹果在画面正前方偏深处，甲数据教网络输出 +Δx，乙数据教网络输出 −Δx，两条梯度正负对撞直接归零。OXE 采取的对策是：先舍弃维数不一的关节角空间，统一投影到末端七维笛卡尔位姿加一维夹爪空间；再将各子集的平移与欧拉角旋转统一左乘一道刚体坐标变换，把所有机械臂的动作向量旋转对齐到一套以主视角相机朝向为准绳的规范笛卡尔系（Canonical Camera-Aligned Frame），确保在任何一台机器人的主画面里“往镜头深处伸、往画面右侧挪、往桌面上方提”都对应同一组正负号，随后再按各子集自身的统计分位数将幅值归一化到统一区间。</p>
+<p>第二道硬坎是悬殊控制频率（Control Frequency）与单步物理步幅的对齐。在这六十份数据里，谷歌移动臂以慢吞吞的三赫兹（每步间隔三百三十毫秒，一步能跨出去三四厘米）采样，伯克利 Bridge 桌面臂跑五赫兹（每步二百毫秒），许多高校的 Franka 机械臂跑十至二十赫兹，而双臂高频台则跑在五十赫兹（每步仅二十毫秒，一步只挪零点八毫米）。请想一想：假若某条二十赫兹的高频数据不做时间降采样，直接把二十毫秒内的零点八毫米微移按该数据集最大值归一化成满格词元 255，而另一条三赫兹低频数据把三百三十毫秒内的四厘米大跨步也归一化成满格词元 255，网络学出来的“往前迈一步”在不同机台上的真实物理速度就会相差数倍。在 OXE 初版 RT-X 里，作者主要靠按数据集分位数独立缩放单步增量、并在评测时按目标机器人原生控制周期还原比例来勉强兜底；但后续社区复盘发现，这种“只归一化幅值、不统一物理时间窗”的粗对齐会让跨频率迁移打折扣——更严密的现代工程标准是对高频轨迹做等物理时间窗位姿积分重采样（例如把二十赫兹的连续四步齐次变换矩阵连乘合并成五赫兹的一步等效位移），或者把控制周期 Δt 显式编码进策略条件里。</p>
+<p>第三道硬坎是夹爪极性、成功判据与回合终止帧（Termination）的清洗对齐。不同实验室连“夹爪张开叫 1 还是闭合叫 1”都正好相反；而在何时算“任务成功并置终止位 term ＝ 1”上更是五花八门：程序脚本采集的数据往往在物体距离目标点小于两厘米的那一瞬间戛然而止；人类摇手柄采集的数据在松开苹果后还常常留在原地悬停发呆一两秒才按停机键；而某些无监督自由玩耍（Play Data）或强化学习探索库里则混着大量没抓起来、半路掉在桌上的失败片段。如果不把夹爪开合统一翻转成同一套连续极性（如 0 为全闭、1 为全开），不剔除失败废片并裁掉末尾无意义的发呆尾巴，训出来的通才模型不是在半空提前松爪，就是把东西放好后永远僵在原地不知停机。</p>
+
+<figure class="lab" id="lab-align">
+<div class="controls" id="al-frame">
+  <button type="button" data-f="0">原始各异基座坐标轴</button>
+  <button type="button" data-f="1" class="on">✓ 旋转对齐至主相机规范系</button>
+</div>
+<div class="controls" id="al-freq">
+  <button type="button" data-q="0">直接混拼 3Hz / 15Hz / 30Hz 单步</button>
+  <button type="button" data-q="1" class="on">✓ 按统一物理时间窗 ΔT 重采样</button>
+</div>
+<div class="controls" id="al-clean">
+  <button type="button" data-c="0">混入反极性夹爪与失败尾巴</button>
+  <button type="button" data-c="1" class="on">✓ 统一开合极性并清洗成功终点</button>
+</div>
+<div class="vis" id="al-vis"></div>
+<output id="al-out" aria-live="polite"></output>
+<button type="button" class="reset" id="al-reset">还原</button>
+<figcaption>图 2　合并甲（3Hz 迎面机位）、乙（15Hz 越肩机位）、丙（30Hz 反极性夹爪）三家实验室数据前的三道对齐工序推演。逐项关掉上方对齐开关，观察梯度方向冲突、步幅过冲抖动与提前松爪如何摧毁合锅效果。</figcaption>
+</figure>
+<script>(()=>{
+  let fOk=1,qOk=1,cOk=1;
+  const vis=document.getElementById("al-vis"),out=document.getElementById("al-out");
+
+  function bindGroup(id,key,setter){
+    const bs=[...document.querySelectorAll(`#${id} button`)];
+    bs.forEach(b=>b.addEventListener("click",()=>{
+      bs.forEach(x=>x.classList.remove("on"));
+      b.classList.add("on");
+      setter(+b.dataset[key]);
+      render();
+    }));
+  }
+
+  function render(){
+    const coh = (fOk?0.94:0.18) * (qOk?1.0:0.72);
+    const succ = Math.round(86 * (fOk?1:0.16) * (qOk?1:0.64) * (cOk?1:0.42));
+
+    const vA = {dx:68, dy:-26};
+    const vB = fOk ? {dx:64, dy:-22} : {dx:-58, dy:28};
+    const vC = qOk ? {dx:66*(fOk?1:0.3), dy:-24*(fOk?1:-0.8)} : {dx:18*(fOk?1:0.3), dy:-7*(fOk?1:-0.8)};
+
+    const pts=[];
+    let x=260,y=146;
+    const tx=546,ty=66;
+    for(let s=0;s<=24;s++){
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      const u=s/24;
+      if(!fOk){
+        x += 3.2*Math.cos(s*0.9);
+        y -= 1.8*Math.sin(s*0.7);
+      }else{
+        const gain = qOk ? 0.14 : 0.25;
+        const osc = qOk ? 0 : Math.sin(s*1.9)*11*(1-u*0.5);
+        x += (tx-x)*gain;
+        y += (ty-y)*gain + osc*0.25;
+      }
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="左侧三家实验室原始与对齐后动作矢量场方向，右侧合锅训练后通才策略伸向目标苹果的轨迹与夹爪落点状态">
+      <rect x="22" y="18" width="194" height="166" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="119" y="40" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6a3f2c">三室同场景监督动作矢量</text>
+      <circle cx="106" cy="116" r="4.5" fill="#4a433f"/>
+      <line x1="106" y1="116" x2="${106+vA.dx}" y2="${116+vA.dy}" stroke="#6a3f2c" stroke-width="2.6"/>
+      <line x1="106" y1="116" x2="${106+vB.dx}" y2="${116+vB.dy}" stroke="${fOk?"#35573f":"#b45521"}" stroke-width="2.6"/>
+      <line x1="106" y1="116" x2="${106+vC.dx}" y2="${116+vC.dy}" stroke="${qOk?"#8a5a3c":"#b45521"}" stroke-width="2.6" stroke-dasharray="${qOk?"none":"4 2"}"/>
+      <text x="119" y="156" text-anchor="middle" font-size="9.5" fill="#5e5550">矢量方向一致度：<tspan font-weight="700">${(coh*100).toFixed(0)}%</tspan></text>
+      <text x="119" y="173" text-anchor="middle" font-size="9.2" fill="${fOk&&qOk?"#35573f":"#b45521"}">${!fOk?"✗ 迎面与越肩系正负抵消":(!qOk?"⚠ 高低频单步幅值失配":"✓ 方向与物理步幅严密同向")}</text>
+
+      <rect x="232" y="18" width="396" height="166" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+      <text x="430" y="40" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6a3f2c">合锅策略真机执行轨迹与末端抓放结局（综合胜率 ${succ}%）</text>
+      <circle cx="260" cy="146" r="5" fill="#6a3f2c"/><text x="260" y="165" text-anchor="middle" font-size="9.4" fill="#5e5550">起始手爪</text>
+      <circle cx="546" cy="66" r="11" fill="rgba(180,85,33,.22)" stroke="#b45521" stroke-width="1.8"/>
+      <text x="546" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45521">目标苹果</text>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="${succ>70?"#35573f":"#b45521"}" stroke-width="2.8"/>
+      ${!cOk&&fOk?`<text x="462" y="126" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45521">⚠ 夹爪极性冲突：半途松爪掉落</text>`:""}
+      ${fOk&&qOk&&cOk?`<text x="445" y="156" text-anchor="middle" font-size="10" font-weight="700" fill="#35573f">✓ 平滑抵达目标并准确闭合置终止位</text>`:""}
+    </svg>`;
+
+    const issues=[];
+    if(!fOk) issues.push("未统一主相机规范坐标系，迎面机位（+X 朝镜头）与越肩机位（+X 背离镜头）的动作标签正负对冲，合锅策略在原地打转无法前进");
+    if(!qOk) issues.push("未按统一物理时间窗重采样，3Hz 大步幅与 30Hz 微步幅混用同一套词元刻度，引发闭环速度振荡与过冲");
+    if(!cOk) issues.push("未清洗反极性夹爪与失败悬停片段，导致靠近苹果时误发张爪或提前置终止标志");
+    out.textContent = issues.length===0
+      ? `三道对齐工序全部就绪（综合抓取成功率约 ${succ}%）：规范相机系消除了机位朝向冲突，等时间窗积分重采样拉齐了不同采样频率下的物理速度量纲，极性与成功帧清洗保证了干净利落的收尾闭合。`
+      : `当前合锅隐患（综合成功率跌至 ${succ}%）：${issues.join("；")}。`;
+  }
+
+  bindGroup("al-frame","f",v=>fOk=v);
+  bindGroup("al-freq","q",v=>qOk=v);
+  bindGroup("al-clean","c",v=>cOk=v);
+  document.getElementById("al-reset").addEventListener("click",()=>{
+    fOk=1;qOk=1;cOk=1;
+    ["al-frame","al-freq","al-clean"].forEach((id,i)=>{
+      const k=["f","q","c"][i];
+      document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle("on",+b.dataset[k]===1));
+    });
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>最大公约数豪赌：不喂连杆参数能认出自己吗</h2>
+<p>跨过三道数据清洗坎之后，按传统机器人运动学专家的直觉，既然同一座神经网络要同时指挥二十二种高矮胖瘦截然不同的机械臂——有臂长一米二的重型工业 KUKA，也有臂长不到四十厘米的塑料桌面小臂 WidowX——输入端总该把当前这台机器人的连杆长度、DH 运动学参数表、关节扭矩上限或者至少一个“我是几号机器人”的身份编号（Embodiment ID）喂进网络吧？</p>
+<p>令人拍案称奇的是，OXE 团队在训练 RT-1-X（三千五百万参数高效视觉动作网）与 RT-2-X（五百五十亿参数视觉语言动作巨兽）时，做了一次极简到近乎激进的工程减法：<strong>不喂任何连杆几何参数、不喂相机内外参标定矩阵、甚至连本体关节角和身份编号都不喂。</strong>所有二十二种机器人共用一模一样的输入输出接口——输入端只有最近几帧普通 RGB 彩色画面外加一句自然语言任务指令，输出端统一预测那八维规范末端笛卡尔位姿增量与夹爪指令，再交由每台机器人自家底层的逆运动学控制器各自换算成电机电流。</p>
+<p>没有身份编号，网络怎么知道自己此刻附身在粗壮的白色 Franka 身上，还是附身在细小的黑色 WidowX 身上？答案就藏在第三人称相机拍到的画面里：机器人的手臂和夹爪自己就长在镜头视野中央。就像一位经验丰富的街机抓娃娃机玩家，哪怕走到一台从未玩过的新机器前，只要眼睛瞥见玻璃柜里那只铁爪子的粗细形状，再拨一下摇杆看它往左挪了多少像素，大脑在两三帧之内就能自动完成手眼比例校准。从控制论的眼光看，这也得益于视觉伺服的“压缩映射容错性”：只要相机规范坐标系的大致方向没转错（保证雅可比矩阵正定、余弦夹角小于四五十度），哪怕不同实验室的镜头焦距相差三成导致第一步伸手稍微偏大或偏小，下一帧摄像头立刻会拍到手指同苹果之间缩短后的剩余像素缝隙，闭环负反馈会在三五步之内指数级收敛到苹果正上方。多帧图像序列配闭环增量修正，天然充当了隐式的“视觉本体身份证”，省去了繁琐易错的跨机构硬件参数标定表，让六十份异构数据集第一次真正实现了零门槛即插即用。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>小样本实验室的春天与小模型容量瓶颈</h2>
+<p>大锅架好了，一百万条跨构型轨迹熬出来的同一套通用权重，拿回世界各地不同大学的真机桌面上实测，到底打不打得过各实验室专门为自家机械臂量身定做的“地头蛇专才模型”？原刊第四节与第五节交出的两组真机战报，揭示了一条极富戏剧张力的容量与数据尺度铁律。</p>
+<p>先看第一组让全球高校研究生欢呼雀跃的好消息：在斯坦福厨房操作、伯克利线缆穿引（Cable Routing）、纽约大学开门、多伦多 Jaco 机械臂与弗赖堡 Taco Play 等五间本地数据量较小（每家仅几百条示范轨迹）的高校实验室真机评测中，只用同一套权重、不做任何针对性微调的通才小模型 RT-1-X（三千五百万参数），不仅没有因为掺了二十一种外姓机械臂的数据而水土不服，反而全面碾压了各实验室在自家机械臂数据上单独训练的原生 RT-1 乃至各实验室原本发表的最强专才基线，<strong>五项真机评测平均相对成功率足足暴涨了 50%</strong>。道理一点就透：高校单间实验室只录了三百条轨迹，连桌面光影变化和常见杂物边缘都没见全，单独训练极易死记硬背过拟合；合进百万条跨构型大池子后，别家机械臂在成千上万张桌面上抓苹果、拉抽屉练出来的通用视觉物体边界表征与接近轨迹先验，全数化作了滋养小样本实验室的甘霖。</p>
+<p>然而紧接着翻到大规模数据集考区（例如谷歌自家十三万条轨迹的茶水间大库和六万条轨迹的 Bridge 大库），画风却突然反转：同样是这颗三千五百万参数的 RT-1-X，在大库考题上的真机胜率反而比单吃自家数据的原生专才 RT-1 掉了八到十几个百分点。难道跨构型合锅对大数据大厂反而有害无益吗？</p>
+<p>别急着下结论——当团队把模型主干从三千五百万参数的 RT-1-X 换成五百五十亿参数的视觉语言动作巨兽 RT-2-X（55B）重新吃下这口百万轨迹大锅时，刚才的负迁移阴云一扫而空，在大规模数据集与分布外新技能评测上双双反超了所有单机专才模型。把这两个现象拼在一起，你就亲眼见证了机器人跨具身学习的“容量瓶颈定律”：用三千五百万参数的小瓶子硬装二十二种机器人和五百多项技能，瓶子早就撑满欠拟合了，小样本实验室因为原本严重过拟合所以蹭到了正则化红利，而原本就吃饱了十几万条数据的旗舰机器人却被迫跟二十一个兄弟挤占有限的神经元；唯有把模型容量同步放大到百亿级（或后续几十亿级专用 VLA），百万条跨构型数据的正向迁移潜力才能被酣畅淋漓地释放出来。</p>
+
+<figure class="lab" id="lab-cap">
+<div class="controls" id="cp-mod">
+  <button type="button" data-m="spec">仅训本地数据：单机专才策略</button>
+  <button type="button" data-m="rt1x">跨 22 构型共训：RT-1-X (3500万参数)</button>
+  <button type="button" data-m="rt2x" class="on">跨 22 构型共训：RT-2-X (550亿参数)</button>
+</div>
+<div class="opts">
+  <label>目标实验室本地自有轨迹规模 N_local（对数刻度：从 300 条高校小库到 10 万条大厂库）<strong id="cp-n-val">500 条</strong><input id="cp-n" aria-label="本地数据规模" type="range" min="0" max="100" step="2" value="14"></label>
+</div>
+<div class="vis" id="cp-vis"></div>
+<output id="cp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cp-reset">还原</button>
+<figcaption>图 3　本地数据规模与跨具身模型容量的交互推演。小样本区 RT-1-X 大幅反超本地专才；十万条大库区 35M 模型因容量饱和欠拟合，需扩容至 55B 方能持续获益。</figcaption>
+</figure>
+<script>(()=>{
+  let md="rt2x";
+  const nEl=document.getElementById("cp-n"),nV=document.getElementById("cp-n-val");
+  const vis=document.getElementById("cp-vis"),out=document.getElementById("cp-out");
+  const btns=[...document.querySelectorAll("#cp-mod button")];
+
+  const sliderToN=s=>Math.round(250*Math.pow(480, s/100));
+
+  function evalAt(s){
+    const u=s/100;
+    const spec = 26 + 62*(1 - Math.exp(-u*3.6));
+    const rt1x = 56 + 19*(1 - Math.exp(-u*2.1));
+    const rt2x = 64 + 27*(1 - Math.exp(-u*2.6));
+    return {spec,rt1x,rt2x};
+  }
+
+  function render(){
+    const s=+nEl.value;
+    const N=sliderToN(s);
+    nV.textContent = N>=10000 ? (N/10000).toFixed(1)+" 万条" : N+" 条";
+    const cur=evalAt(s);
+
+    const x0=54,x1=412,y0=26,y1=166;
+    const sx=v=>x0+(v/100)*(x1-x0);
+    const sy=p=>y1-(p/100)*(y1-y0);
+
+    const pSp=[],p1=[],p2=[];
+    for(let v=0;v<=100;v+=4){
+      const e=evalAt(v);
+      pSp.push(`${sx(v).toFixed(1)},${sy(e.spec).toFixed(1)}`);
+      p1.push(`${sx(v).toFixed(1)},${sy(e.rt1x).toFixed(1)}`);
+      p2.push(`${sx(v).toFixed(1)},${sy(e.rt2x).toFixed(1)}`);
+    }
+
+    const activeVal = md==="spec"?cur.spec:(md==="rt1x"?cur.rt1x:cur.rt2x);
+    const diff1 = cur.rt1x - cur.spec;
+    const diff2 = cur.rt2x - cur.spec;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="随本地轨迹数量对数增长的单机专才、RT-1-X小模型与RT-2-X大模型三条真机胜率曲线交汇对照">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pSp.join(" ")}" fill="none" stroke="#8e857d" stroke-width="${md==="spec"?3:1.9}" stroke-dasharray="5 3"/>
+      <polyline points="${p1.join(" ")}" fill="none" stroke="#b45521" stroke-width="${md==="rt1x"?3.1:2}"/>
+      <polyline points="${p2.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="${md==="rt2x"?3.2:2.1}"/>
+
+      <line x1="${sx(s).toFixed(1)}" y1="${y0}" x2="${sx(s).toFixed(1)}" y2="${y1}" stroke="#35573f" stroke-dasharray="3 2"/>
+      <circle cx="${sx(s).toFixed(1)}" cy="${sy(activeVal).toFixed(1)}" r="5" fill="${md==="rt2x"?"#6a3f2c":(md==="rt1x"?"#b45521":"#5e5550")}"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.4" fill="#5e5550">250条(高校小库)</text>
+      <text x="${sx(50).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.4" fill="#5e5550">~5500条(中型库)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.4" fill="#5e5550">12万条(大厂主库)</text>
+
+      <rect x="432" y="22" width="196" height="158" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="530" y="44" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6a3f2c">N ＝ ${nV.textContent} 同台对比</text>
+      <text x="446" y="72" font-size="10" fill="#5e5550">● 本地单训专才：<tspan font-weight="700">${cur.spec.toFixed(0)}%</tspan></text>
+      <text x="446" y="98" font-size="10" fill="#b45521">● RT-1-X (35M)：<tspan font-weight="700">${cur.rt1x.toFixed(0)}%</tspan> (${diff1>=0?"+":""}${diff1.toFixed(0)}%)</text>
+      <text x="446" y="124" font-size="10" fill="#6a3f2c">● RT-2-X (55B)：<tspan font-weight="700">${cur.rt2x.toFixed(0)}%</tspan> (+${diff2.toFixed(0)}%)</text>
+      <text x="446" y="156" font-size="9.3" font-weight="700" fill="${diff1>=0?"#35573f":"#b45521"}">${s<42?"✓ 小数据区：跨构型共训大幅雪中送炭":"⚠ 大数据区：35M 容量见顶，需 55B 破瓶颈"}</text>
+    </svg>`;
+
+    out.textContent = s<42
+      ? `在本地仅有 ${nV.textContent} 示范的典型高校实验室场景下，单训专才策略仅有 ${cur.spec.toFixed(0)}% 胜率，而混入全球 22 种构型共训的 RT-1-X 一举跃升至 ${cur.rt1x.toFixed(0)}%（相对增幅显著，重现原刊小样本室平均提升 50% 的核心结论）。`
+      : `当目标机台自身已拥有 ${nV.textContent} 海量高质量轨迹时，单机专才已达 ${cur.spec.toFixed(0)}%；此时仅 3500 万参数的 RT-1-X 因同时塞入 22 种构型而遭遇严重容量欠拟合（反降至 ${cur.rt1x.toFixed(0)}%），必须将参数容量同步扩展至 RT-2-X 级别（${cur.rt2x.toFixed(0)}%），才能在大库上继续收获正向跨体红利。`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");md=b.dataset.m;render();}));
+  nEl.addEventListener("input",render);
+  document.getElementById("cp-reset").addEventListener("click",()=>{md="rt2x";btns.forEach(x=>x.classList.toggle("on",x.dataset.m==="rt2x"));nEl.value=14;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>跨身体借魂：异构机械臂如何互教空间介词</h2>
+<p>如果说小样本实验室涨分还可以解释为“蹭了更多桌面背景图的视觉正则化”，那原刊第五节第三部分展示的跨构型空间动作概念嫁接实验，则真正让所有怀疑论者心服口服地看到了“别人的机械身体替我的机械身体传授物理手艺”。</p>
+<p>请看原刊设计的这组精妙的对比考题：实验员站在谷歌自家的七自由度轮式茶水间机械臂面前，桌上放着一颗苹果和一块抹布，先后下达两句只有一词之差的指令——第一句是“把苹果挪到抹布附近（move apple near cloth）”，第二句是“把苹果挪到抹布上面（move apple onto cloth）”。翻遍谷歌这台机械臂自己那十三万条茶水间训练轨迹，里面有大量“挪动苹果”的动作，却压根没有专门区分过 near（停在旁边几厘米松爪）与 onto（悬到正上方落下去松爪）这类精细空间介词；而恰恰在几千公里外加州大学伯克利分校的 BridgeData（用廉价六轴小塑料臂 WidowX 在玩具小水槽里采集的数据集）里，人类示范员录过大量带有丰富空间方位介词的摆放轨迹。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 188" role="img" aria-label="原刊表2跨构型空间介词技能迁移铁证：结合伯克利WidowX小臂数据后，谷歌大机械臂区分near与onto空间关系指令的成功率从27%飙升至75%以上">
+  <rect x="20" y="16" width="610" height="156" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">原刊跨身体技能拼装实证：伯克利小桌面臂教谷歌服务臂分清“在旁边”与“在上面”</text>
+
+  <g font-size="10" text-anchor="middle">
+    <rect x="36" y="56" width="174" height="96" rx="7" fill="#fff" stroke="#8a7f78"/>
+    <text x="123" y="77" font-weight="700" fill="#4a433f">伯克利 Bridge 库 (WidowX)</text>
+    <text x="123" y="97" fill="#5e5550">玩具厨房小塑料六轴臂</text>
+    <text x="123" y="116" fill="#35573f" font-weight="700">富含 near / onto / into 介词</text>
+    <text x="123" y="135" font-size="9.2" fill="#6b635e">但从未见过谷歌办公室与真苹果</text>
+
+    <rect x="236" y="56" width="174" height="96" rx="7" fill="#fff" stroke="#8a7f78"/>
+    <text x="323" y="77" font-weight="700" fill="#4a433f">谷歌茶水间库 (Google Arm)</text>
+    <text x="323" y="97" fill="#5e5550">轮式七自由度大型服务臂</text>
+    <text x="323" y="116" fill="#6a3f2c" font-weight="700">熟稔真苹果与办公室桌面抓放</text>
+    <text x="323" y="135" font-size="9.2" fill="#b45521">但零条精细空间介词对比轨迹</text>
+
+    <rect x="438" y="56" width="176" height="96" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="526" y="77" font-weight="700" fill="#b45521">谷歌臂考空间介词指令胜率</text>
+    <text x="526" y="101" fill="#7a4c2a">剔除 Bridge 共训：<tspan font-weight="700">仅 ~27%</tspan></text>
+    <text x="526" y="123" fill="#35573f">纳入 Bridge 共训：<tspan font-weight="700">跃至 75.8%</tspan></text>
+    <text x="526" y="141" font-size="9.1" fill="#5a4535">（静态网页 VLM 本身仅能拿到 ~32%）</text>
+  </g>
+  <text x="223" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#6a3f2c">+</text>
+  <line x1="410" y1="104" x2="438" y2="104" stroke="#b45521" stroke-width="2"/>
+</svg></div><figcaption>图 4　跨构型技能拼装奇迹。单靠百亿静态网页图文（RT-2 不加异构真机库）并不能分清三维放置终点的精细方位差，而混入异构 WidowX 轨迹的 RT-2-X 则将空间介词控制胜率拉升了近两倍。</figcaption></figure>
+<p>看懂图 4 最右侧括号里那行对照数字，你就抓住了本篇与上一篇《RT-2》最深刻的互补关系：同样拥有五百五十亿参数的网页图文底座，不加伯克利小机械臂数据的原版 RT-2 在这道空间介词真机题上只能拿到约三成胜率；一旦把伯克利那台完全不同型号的小塑料臂数据掺进来训成 `RT-2-X`，谷歌大机械臂的实测胜率当场飙到了 <strong>75.8%</strong>（若是把 Bridge 数据从锅里抽走重训，胜率又立刻摔回 27%）。为什么十亿张互联网静态照片教不会 `"挪到旁边"` 与 `"放到上面"` 的区别，一台外校玩具厨房里的小塑料臂却一教就会？因为静态网页照片只有最终摆好拍下的那一帧定格，从来没有记录过“手爪端着物体走到目标边缘四厘米处停步落腕”同“继续平移到目标正中心上方再落腕”的动态三维轨迹分叉；唯有另一具真实机械身体在三维时空里亲手走过的运动流形，才能补上静态网页图文缺失的那半部动力学词典。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>采样温度与脏数据稀释：六十口锅怎么配权重</h2>
+<p>把六十份来历各异的数据集倒进同一座训练池时，工程师还会撞上一个极其现实的配比难题：这六十口锅的大小和干净程度实在太悬殊了。光谷歌 RT-1、Language-Table、KUKA 垃圾分拣和伯克利 Bridge 这四五个超级大户，帧数加起来就占走了整座百万轨迹库的八成江山；而许多大学实验室精心录制的开门、穿线高质量人类示范子集，每份只有寥寥两三百条。更棘手的是，某些动辄几十万条的大户其实是早年用随机探索或粗糙程序脚本自动刷出来的低质试错日志，里面塞满了生硬的折线乱撞与无语言标注的盲抓。</p>
+<p>如果你按最天真的“按原始总帧数等概率随机抽帧”，每个训练批次里一大半都是粗糙脚本在铁筐里瞎抓积木，精心录制的人类精细技能几百步才轮到露一次脸，直接被海量低质长轨迹淹没稀释；反过来，如果你按“六十个数据集一视同仁各占六十分之一”平均抽样，那些只有一百条轨迹的迷你小库不出半小时就被翻来覆去背得滚瓜烂熟，引发严重的局部过拟合。</p>
+<p>从 OXE 起步，到随后在它之上开花的开源基座模型 Octo、OpenVLA 与 π<sub>0</sub>，具身社区摸索出了一套黄金<strong>幂律温度重加权加质量清洗配方</strong>：先大刀阔斧地剔除无相机标定参考、无有效成功终点或纯随机盲撞的劣质子集（例如 OpenVLA 与 Octo 均只精选了 OXE 中质量过硬的二十五至三十个核心子集），再对各子集样本数 N<sub>i</sub> 取一个介于零到一之间的温度幂次 w<sub>i</sub> ∝ N<sub>i</sub><sup>τ</sup>（通常取 τ 约 0.35 至 0.5）并手工上调多任务精细人类遥操作库的权重乘子——既不让十几万帧的大户一手遮天，也不让百条迷你库过度透支，把整座混合池的信息熵调到最肥沃的均衡点。</p>
+<p>除了采样温度之外，六十口老锅里还有另一桩头疼遗产：早年近三分之一的轨迹库压根没录自然语言指令，或者全库几千条只笼统挂着同一个干巴巴的文件夹名（比如全叫“厨房操作”）。后续研究者在复用 OXE 时顺势引入了多模态大模型自动重标注（ hindsight relabeling ）——让现成的视觉语言模型首尾对比每一段视频的起止关键帧，替哑巴轨迹自动补写出“拉开顶层木抽屉”“把蓝色马克杯推到砧板右侧”等精准指令描述，再汇入温度采样池。这一洗一补，原本沉睡在各校硬盘里的陈年无标轨迹瞬间活成了高质量语言条件监督信号。</p>
+
+<figure class="lab" id="lab-mix">
+<div class="opts">
+  <label>跨数据集采样幂律温度指数 τ（0 为 60 库绝对均分，1 为按原始帧数自然抽样）<strong id="mx-t-val">0.40</strong><input id="mx-t" aria-label="采样温度指数" type="range" min="0.0" max="1.0" step="0.05" value="0.40"></label>
+  <label>低质自动脚本大库清洗过滤强度（0% 为原样全吞，100% 为仅留高质量真机示范）<strong id="mx-f-val">75%</strong><input id="mx-f" aria-label="脚本库过滤强度" type="range" min="0" max="100" step="5" value="75"></label>
+</div>
+<div class="vis" id="mx-vis"></div>
+<output id="mx-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mx-reset">还原</button>
+<figcaption>图 5　异构数据湖配比优化推演。调节采样幂次 τ 与低质脚本库过滤比例，观察训练批次在“海量粗糙脚本大库”“中型多样主力库”与“百条精品高校小库”三类数据源间的配额转移及多机综合泛化率变化。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("mx-t"),fEl=document.getElementById("mx-f");
+  const tV=document.getElementById("mx-t-val"),fV=document.getElementById("mx-f-val");
+  const vis=document.getElementById("mx-vis"),out=document.getElementById("mx-out");
+
+  function calc(tau,filt){
+    const rawHuge = 650000 * (1 - 0.86*(filt/100));
+    const rawMid  = 280000;
+    const rawTiny = 12000;
+
+    const wH = Math.pow(Math.max(1000,rawHuge), tau) * (1 + 0.4*(1-filt/100));
+    const wM = Math.pow(rawMid, tau) * 1.45;
+    const wT = Math.pow(rawTiny, tau) * 2.2;
+    const sum = wH+wM+wT;
+    const pH=wH/sum*100, pM=wM/sum*100, pT=wT/sum*100;
+
+    const tauPen = 24*Math.pow(tau-0.42, 2)*2.2;
+    const dirtyPen = (1 - filt/100)*19 * (pH/60);
+    const score = Math.max(28, Math.min(84, 79 - tauPen - dirtyPen));
+    return {pH,pM,pT,score};
+  }
+
+  function render(){
+    const tau=+tEl.value,filt=+fEl.value;
+    tV.textContent=tau.toFixed(2);fV.textContent=filt+"%";
+    const {pH,pM,pT,score}=calc(tau,filt);
+
+    const wTotal=540;
+    const w1=wTotal*(pH/100), w2=wTotal*(pM/100), w3=wTotal*(pT/100);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 188" role="img" aria-label="训练批次中粗糙脚本大库、中型多样主力库与精品高校小库三类样本配额堆叠条及跨22构型综合评测得分">
+      <rect x="24" y="18" width="602" height="152" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="325" y="42" text-anchor="middle" font-size="11.4" font-weight="700" fill="#6a3f2c">每一个训练批次（Minibatch）内部的数据构成比例</text>
+
+      <rect x="55" y="58" width="${w1.toFixed(1)}" height="28" fill="#b45521"/>
+      <rect x="${(55+w1).toFixed(1)}" y="58" width="${w2.toFixed(1)}" height="28" fill="#6a3f2c"/>
+      <rect x="${(55+w1+w2).toFixed(1)}" y="58" width="${w3.toFixed(1)}" height="28" fill="#35573f"/>
+
+      <g font-size="9.8">
+        <rect x="55" y="102" width="10" height="10" fill="#b45521"/>
+        <text x="71" y="111" fill="#5a4535">自动脚本粗糙大库：<tspan font-weight="700">${pH.toFixed(0)}%</tspan></text>
+
+        <rect x="242" y="102" width="10" height="10" fill="#6a3f2c"/>
+        <text x="258" y="111" fill="#4a3124">主力多样遥操作库：<tspan font-weight="700">${pM.toFixed(0)}%</tspan></text>
+
+        <rect x="438" y="102" width="10" height="10" fill="#35573f"/>
+        <text x="454" y="111" fill="#35573f">高校精品小样本库：<tspan font-weight="700">${pT.toFixed(0)}%</tspan></text>
+      </g>
+
+      <text x="325" y="148" text-anchor="middle" font-size="11.2" font-weight="700" fill="${score>=70?"#35573f":"#b45521"}">跨构型多机台平均评测成功率：约 ${score.toFixed(0)}% — ${score>=70?"配比均衡，兼顾视觉广度与动作精度":(tau>0.75?"大户垄断批次，小样本精细技能被淹没":(tau<0.15?"小样本库重复抽样过密，严重局部过拟合":"粗糙脚本脏数据占比偏高，拖累手爪细腻度"))}</text>
+    </svg>`;
+
+    out.textContent=`在温度指数 τ ＝ ${tau.toFixed(2)}、低质脚本过滤 ${filt}% 设定下，主力遥操作库与高校精品小库合计占据每批次 ${(pM+pT).toFixed(0)}% 的梯度席位。后续开源通才模型（如 Octo 与 OpenVLA）正是在 OXE 原始六十库基础上通过这套“温度幂律重采样 ＋ 剔除无语言低质脚本库”组合拳，用小十倍的模型参数跑出了媲美乃至反超初版 RT-2-X 的跨机台实测成绩。`;
+  }
+
+  [tEl,fEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("mx-reset").addEventListener("click",()=>{tEl.value=0.40;fEl.value=75;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>单臂笛卡尔公约数的天花板：双臂与巧手之憾</h2>
+<p>带着成熟工程师挑剔的眼光审视 OXE，我们在赞叹它把二十二种机械臂拧成一股绳的同时，也必须看清它为了达成全球大合流而付出的那笔昂贵折中代价——<strong>“八维单臂末端最大公约数”的天花板</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="OXE初版将所有机器人强制压入单臂8维末端笛卡尔最大公约数接口，与新一代Octo和Pi0采用统一主干加可变自由度高频关节动作块接口的演进对比">
+  <rect x="20" y="16" width="292" height="150" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="39" text-anchor="middle" font-size="11.6" font-weight="700" fill="#5e5550">初版 RT-X：单臂最大公约数接口</text>
+  <text x="166" y="66" text-anchor="middle" font-size="10.1" fill="#4a433f">强行统一为 1 视角 RGB → 8 维单步末端增量</text>
+  <text x="166" y="88" text-anchor="middle" font-size="9.6" fill="#b45521">✕ 砍掉了双臂 14 自由度协同与五指灵巧手</text>
+  <text x="166" y="108" text-anchor="middle" font-size="9.6" fill="#b45521">✕ 丢弃了腕部随动相机与本体关节力矩角</text>
+  <text x="166" y="128" text-anchor="middle" font-size="9.6" fill="#b45521">✕ 单机固定视角未标定，挪相机脚架即掉点</text>
+  <text x="166" y="150" text-anchor="middle" font-size="9.3" fill="#6b635e">历史使命：先把二十二种单臂粗抓放跑通</text>
+
+  <rect x="334" y="16" width="296" height="150" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+  <text x="482" y="39" text-anchor="middle" font-size="11.6" font-weight="700" fill="#6a3f2c">新一代跨具身架构 (Octo / π₀ · 4-8)</text>
+  <text x="482" y="66" text-anchor="middle" font-size="10.1" fill="#4a3124">共享多视角 VLM 主干 ＋ 可变维连续动作块头</text>
+  <text x="482" y="88" text-anchor="middle" font-size="9.6" fill="#35573f">✓ 兼容 6/7 轴单臂、14 轴双臂与移动全身底盘</text>
+  <text x="482" y="108" text-anchor="middle" font-size="9.6" fill="#35573f">✓ 显式喂入本体关节状态 qₜ 与左右手腕特写</text>
+  <text x="482" y="128" text-anchor="middle" font-size="9.6" fill="#35573f">✓ 50Hz 连续扩散/流匹配块突破亚毫米精细装配</text>
+  <text x="482" y="150" text-anchor="middle" font-size="9.3" font-weight="700" fill="#6a3f2c">进化方向：既保留异构共训，又不牺牲灵巧上限</text>
+</svg></div><figcaption>图 6　跨具身接口的两代演进。初版 RT-X 为求合锅将所有身体削足适履压成单臂八维增量；新一代基座模型则改用“共享语义视觉主干＋零填充可变维高频关节动作块”，把双臂精细巧活重新接了回来。</figcaption></figure>
+<p>为了把六轴臂、七轴臂、轮式臂统统塞进同一组八个整数词元里，`RT-X` 不得不砍掉一切非公共特征：既丢掉了七轴冗余机械臂灵活避障的肘部零空间姿态，也无法容纳第 4-5 篇《ALOHA》那种十四自由度双臂双手交接与手腕近距特写相机，更装不下十二到二十自由度的五指灵巧手。此外，因为六十份历史遗留子集绝大多数只在桌子旁边架了一台固定机位的第三人称相机（而且每间实验室的三角架高度俯仰角各不相同，很多只录了单一固定机位），后续研究团队测试发现：`RT-1-X` 虽然能跨实验室认出不同机械臂，可一旦把某间实验室原本固定的三角架往旁边挪开二十五度，抓取成功率仍会大幅跳水。正因为看清了这一痛点，原班核心成员紧接着在二〇二四年推出了补强工程 <strong>DROID</strong>——带着统一标定的立体外部相机加腕部随动相机走遍全球五百六十四处真实家庭、厨房与办公室现场采集，专门补上了跨视角三维几何不变性这块短板。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>统一数据容器与开源通才生态大爆发</h2>
+<p>在计算机科学史上，制定一套所有人愿意共同遵守的数据容器标准，其长远贡献往往不亚于发明一种新网络结构。在 OXE 问世之前，六十份数据集有的存成 ROS Bag 二进制包，有的存成零散的 HDF5、NPZ 数组，有的干脆是一堆命名随意的文件夹图片，一个博士生光是写齐五个外部数据集的读取脚本就要耗掉整整半学期。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="Open X-Embodiment统一RLDS格式数据底座滋养出Octo、OpenVLA、DROID与Pi0四大具身基座代表作的生态繁衍图">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">以 Open X-Embodiment (RLDS 标准格式) 为燃料长出的通用机器人模型森林</text>
+
+  <rect x="38" y="64" width="154" height="72" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+  <text x="115" y="88" text-anchor="middle" font-size="10.6" font-weight="700" fill="#b45521">OXE 百万轨迹湖</text>
+  <text x="115" y="107" text-anchor="middle" font-size="9.3" fill="#7a4c2a">统一 RLDS / TFDS 协议</text>
+  <text x="115" y="123" text-anchor="middle" font-size="9.1" fill="#7a4c2a">一行代码流式加载 60 库</text>
+
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="224" y="56" width="124" height="84" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="286" y="77" font-weight="700" fill="#6a3f2c">Octo (2024)</text>
+    <text x="286" y="96" fill="#5e5550">首款全开源跨构型</text>
+    <text x="286" y="113" fill="#5e5550">扩散动作块通用基座</text>
+    <text x="286" y="129" font-size="8.9" fill="#35573f">单卡几小时微调新臂</text>
+
+    <rect x="362" y="56" width="124" height="84" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="424" y="77" font-weight="700" fill="#6a3f2c">OpenVLA (2024)</text>
+    <text x="424" y="96" fill="#5e5550">97 万条 OXE 轨迹</text>
+    <text x="424" y="113" fill="#5e5550">训出 7B 开源 VLA</text>
+    <text x="424" y="129" font-size="8.9" fill="#35573f">胜率超越 55B RT-2-X</text>
+
+    <rect x="500" y="56" width="114" height="84" rx="6" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+    <text x="557" y="77" font-weight="700" fill="#6a3f2c">π₀ 混训池 (4-8)</text>
+    <text x="557" y="96" fill="#4a3124">以 OXE 占 ~9% 配比</text>
+    <text x="557" y="113" fill="#4a3124">辅佐万小时双臂精采</text>
+    <text x="557" y="129" font-size="8.9" fill="#b45521">拓宽桌面语义见识</text>
+  </g>
+  <line x1="192" y1="100" x2="224" y2="100" stroke="#6a3f2c" stroke-width="1.8"/>
+</svg></div><figcaption>图 7　数据标准化催生的开源生态井喷。OXE 把六十座散沙统一封装进 RLDS 流式协议后，短短一年内便孕育出 Octo、OpenVLA 以及 π₀ 预训练混训池。</figcaption></figure>
+<p>OXE 团队硬是啃下了这桩苦差事，把全部六十个子集统一转换成了标准化的 RLDS（强化学习数据集流式格式），附带规范的相机通道命名、自然语言指令字段与动作空间元数据字典，免费托管在云端供全球一键流式拉取。基础设施一旦铺平，创新便呈井喷之势：几个月后，伯克利领衔用其中八十万条轨迹训出了首款全开源扩散策略通用底座 <strong>Octo</strong>（新买一台陌生机械臂只需补录一百条示范、在一张消费级显卡上微调几小时就能上手干活）；紧接着七十亿参数的 OpenVLA 吃下九十七万条 OXE 轨迹实现了对五百五十亿参数闭源 RT-2-X 的开源反超；到了下一篇《π<sub>0</sub>》，Physical Intelligence 团队即便自己已经建起了上万小时的高频双臂数据工厂，依然特意在预训练配方里保留了约百分之九的 OXE 跨构型权重，借这六十间实验室的丰富场景替模型拓宽视觉见识。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>跨具身数据合并五大对齐准则总表</h2>
+<p>回到第二节那道贯穿全篇的工程提问，把多源异构机器人数据合锅前的五项核心对齐工序整理成案头核查总表，任何团队自建跨机台数据池时皆可按图索骥：</p>
+<figure><div class="wrap"><table>
+  <tr><td>对齐维度</td><td>直接粗暴混拼的恶果</td><td>初版 OXE (RT-X) 的破局做法</td><td>新一代跨具身工程最佳实践</td></tr>
+  <tr><td>动作参考坐标系</td><td>不同机位下 +X/+Y 方向相反，正负梯度互相抵消</td><td>统一旋转对齐至以主相机视角为基准的规范笛卡尔系</td><td>显式记录相机外参标定 ＋ 夹爪局部系或本体关节向量</td></tr>
+  <tr><td>控制采样频率</td><td>3Hz 大跨步与 50Hz 微移混用同一刻度，速度失真振荡</td><td>各库按分位数独立缩放单步增量，部署按本机周期还原</td><td>按统一物理时间窗（如 Δt）做刚体位姿积分重采样或连续块</td></tr>
+  <tr><td>自由度与身体形态</td><td>6 轴、7 轴与 14 轴双臂维数不等，张量无法拼批</td><td>削足适履取最大公约数：统一压成 8 维单臂末端增量</td><td>零填充最大动作向量（如 20 维）＋ 掩码支持单双臂混合</td></tr>
+  <tr><td>成功判据与夹爪</td><td>开合反极性致半途松爪，悬停尾巴或失败帧误导停机</td><td>翻转统一夹爪 0/1 极性，筛除低成功率无标注杂乱回合</td><td>严格过滤失败片段、裁剪末尾静止帧并配平滑连续夹爪开度</td></tr>
+  <tr><td>多库抽样权重</td><td>几十万帧粗糙脚本大库淹没百条高校精细真人示范</td><td>按任务与子集规模手工调配混合采样比例</td><td>幂律温度采样（N^0.4）＋ 高质量真人遥操作库加权上浮</td></tr>
+</table></div><figcaption>图 8　多实验室跨构型机器人数据集联合训练五大工程对齐准则。</figcaption></figure>
+<p>细读图 8 从第三列向第四列的跨越，能清晰看到具身数据工程在短短两年间的成熟轨迹：初版 OXE 像修筑第一条横贯大陆的简易铁轨，哪怕轨距有些粗糙、只能跑慢车，也率先证明了“东西两岸的货物真的可以互通有无”；而一旦跨体正向迁移的物理可行性被证实，后续团队便顺理成章地把铁轨升级成了兼容多视角腕部相机、可变自由度关节空间与五十赫兹高频连续动作块的现代高速铁路。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从攒旧账到造新数：离机器人版 ImageNet 有多远</h2>
+<p>当年 OXE 刚发布时，不少科技媒体激动地称它为“机器人界的 ImageNet 时刻”。站在今天冷静回望，这个比喻只说对了一半。说对的那一半在于：它像当年李飞飞教授的 ImageNet 一样，终结了各实验室只用几百条私有小数据自娱自乐的前现代史，确立了大规模跨分布联合预训练的行业共识。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="机器人真机数据演进三阶段对比：单室百条孤岛、OXE拼凑全球百万条历史存量单臂旧账、以及Pi0等统一硬件规范万小时级双臂高频原生精采">
+  <rect x="20" y="16" width="610" height="142" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">具身物理数据的三级跳：从“单桌百条”经“全球凑旧账”迈向“万小时原生精采”</text>
+
+  <g font-size="9.8" text-anchor="middle">
+    <rect x="36" y="56" width="174" height="84" rx="7" fill="#fff" stroke="#9e9590"/>
+    <text x="123" y="78" font-weight="700" fill="#5e5550">第一代：单室孤岛</text>
+    <text x="123" y="98" fill="#6b635e">50～1000 条 (~数小时)</text>
+    <text x="123" y="117" font-size="9.2" fill="#8b827a">单机台 · 单任务从零训</text>
+
+    <rect x="238" y="56" width="174" height="84" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="325" y="78" font-weight="700" fill="#6a3f2c">第二代：OXE 全球合旧账</text>
+    <text x="325" y="98" fill="#4a3124">100 万+ 条 (~两千小时级)</text>
+    <text x="325" y="117" font-size="9.2" fill="#35573f">证实跨 22 构型显著正迁移</text>
+
+    <rect x="440" y="56" width="174" height="84" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="527" y="78" font-weight="700" fill="#b45521">第三代：原生高频灵巧舰队</text>
+    <text x="527" y="98" fill="#7a4c2a">一万+ 小时双臂统一精采</text>
+    <text x="527" y="117" font-size="9.2" fill="#b45521">全配腕相机 · 50Hz 柔性家务</text>
+  </g>
+  <line x1="210" y1="98" x2="238" y2="98" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="412" y1="98" x2="440" y2="98" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　真机操作数据的三代跃迁。OXE 靠盘活全球历史存量数据跑通了跨体迁移验证，并直接指明了下一代原生规模化采集必须补齐的双臂高频与多视角短板。</figcaption></figure>
+<p>没说透的另一半则是体量与质量的真实差距：一百万条短短几秒钟的机械臂抓放片段，折算成真实物理时长其实只有一两千个小时，而且打开原刊第三节的动词技能饼图细看就会发现，由于它是把过去五六年各校为了不同老课题攒下的“历史旧账”拼在一起，整整七成以上的轨迹都挤在“抓起（Pick）”“放下（Place）”“推动（Push）”“挪移（Move）”这四五个最基础的刚体桌面动词上；至于擦拭台面、倾倒液体、穿插线缆、折叠软布料这类真正关乎日常家务与精密制造的接触型长尾动词，加在一起还不到总盘子的零头。更不用说九成以上的旧库都是单臂低频采样，连揉一团皱巴巴的脏衣服、收拾一桌沾满残羹的碗筷这类真正复杂的柔性双臂长程活儿几乎一片空白。<strong>OXE 最伟大的历史功绩，是用低成本“攒旧账”的方式替全人类探明了“跨机械身体大力出奇迹这条路走得通”，从而给了学术界与产业界下定决心投入上百台标准双臂工作站、按统一高频多视角规范原生采集上万小时新数据的十足底气。</strong></p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：三大拼图就位，只欠高频流匹配</h2>
+<p>读完本篇，不妨退后一步俯瞰我们在第四卷案头已经攒齐的三块重磅技术拼图：第一块来自第 4-4 与 4-5 篇《扩散策略》和《ACT》——要想干好亚毫米双臂精细活，必须输出五十赫兹的连续平滑动作块；第二块来自第 4-6 篇《RT-2》——要想听懂开放世界人话、认出大千世界万物，必须借力百亿网页图文预训练的视觉语言大模型底座；第三块来自本篇《Open X-Embodiment》——要想突破单一机械臂的动作见识局限，必须把多种不同构型的机器人轨迹汇入同一座训练池联合预训练。</p>
+<p>三块拼图近在咫尺，只差最后一道点石成金的架构粘合剂：<strong>怎样才能既保住视觉语言大模型的开放世界网页常识、又同时吃下七八种单双臂异构机器人的上万小时轨迹，还不用忍受 RT-2 那每秒两拍、逐词蹦数字的缓慢离散词元瓶颈，一举在三十亿参数的轻巧体量上跑出五十赫兹丝滑连续的双臂折衣服绝活？更进一步追问：当这样一座采用“流匹配”（Flow Matching）的新模型战胜离散词元版 RT-2 时，我们该如何设计对照实验，才能严谨地把“连续流动作表示的功劳”同“一万小时海量训练数据的功劳”剥离开来？</strong>翻开下一篇，具身通用基座里程碑《π<sub>0</sub>》即将亮剑。</p>
+
+<details><summary>在把来自全球不同实验室、22 种不同机器人的数据集合并训练之前，动作坐标系、控制频率和成功标准分别需要如何对齐？</summary><p>（1）动作坐标系：需摒弃各异的原始底座轴向，将末端平移与旋转增量统一旋转变换至以主视角相机朝向为基准的规范笛卡尔坐标系（确保画面中前后左右上下方向在各机台上符号一致），并按子集分位数做幅值归一化；（2）控制频率：面对 3Hz 至 50Hz 的采样差距，严谨做法是按统一物理时间窗 ΔT 对高频齐次位姿做积分重采样（或显式输入步长周期并预测连续时间块），避免同一归一化幅度在不同机台上对应悬殊的物理速度；（3）成功标准与夹爪：需翻转统一夹爪开合 0/1 极性，筛除探索失败废片，并裁剪回合末尾人类遥操作停顿发呆的冗余帧以对齐终止标志。</p></details>
+<details><summary>为什么 3500 万参数的 RT-1-X 在高校小样本数据集上比单机专才策略平均提升 50%，在大规模数据集上却略逊于专才策略，而换用 550 亿参数的 RT-2-X 后又能全面反超？</summary><p>这体现了跨具身共训中“数据规模与模型容量匹配”的核心规律：高校小样本室仅有数百条轨迹，单训极易过拟合，混入百万条跨构型轨迹即使在小模型上也能获得强烈的视觉与运动先验正则化红利（+50%）；但在已有十余万条轨迹的大库上，3500 万参数同时拟合 22 种构型与 527 项技能会出现严重的容量饱和与欠拟合干扰，唯有将模型容量扩展至百亿级（RT-2-X），才能消除欠拟合并在大数据域继续释放跨构型正向迁移。</p></details>
+<details><summary>RT-2-X 在谷歌机械臂上分清“把苹果挪到抹布旁边（near）”与“挪到抹布上面（onto）”的能力，为什么必须靠混入异构的伯克利 WidowX 机械臂数据才能涌现，单靠网页图文预训练却不够？</summary><p>互联网静态图文大多只呈现物体摆放完成后的单帧静态画面，缺乏三维空间中手爪接近路径与松爪终点偏移量的动态过程监督（故不加异构真机库的原版 RT-2 在该评测上仅约 30%）；而伯克利 Bridge 数据集虽使用完全不同构型的小型六轴桌面臂 WidowX，却真实记录了大量空间方位介词对应的三维运动轨迹，RT-2-X 成功将该跨构型动作语义迁移并复用到谷歌大型七轴机械臂上，使胜率跃升至 75.8%。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a>　Open X-Embodiment Collaboration (Abby O'Neill, Abdul Rehman, Abhinav Gupta, Quan Vuong, Sergey Levine, Karol Hausman, Chelsea Finn et al., 34 Research Institutions) · arXiv:2310.08864（获 <em>IEEE International Conference on Robotics and Automation</em>, ICRA 2024 最佳论文奖）</p>
+<p>对照原刊细读时，第 3 节梳理了横跨 22 种机器人本体、527 项技能与 60 个子集的百万轨迹构成及 RLDS 标准化格式；第 4 节说明了规范相机笛卡尔末端动作对齐及 RT-1-X（35M）与 RT-2-X（55B）两款跨构型通才架构；第 5 节通过逾三千六百次真机试验展示了小样本实验室平均提升 50% 的正向迁移、大模型容量解锁大数据域表现，以及伯克利 Bridge 小臂向谷歌服务臂迁移空间介词动作语义的关键消融实验。</p>
+<p>顺着本篇往后拓展，可参看补齐跨场景立体标定与腕部相机短板的后续数据集 <em>DROID</em>（Khazatsky et al., 2024），基于 OXE 训练的两大开源通才基座 <em>Octo</em>（Octo Model Team, 2024）与 <em>OpenVLA</em>（Kim et al., 2024），以及下一篇第 4-8 篇将跨构型预训练推进至万小时双臂流匹配控制的 <em>π<sub>0</sub></em>。</p>
+<p class="note">文中的三实验室坐标朝向与采样频率重采样推演、本地样本规模对模型容量欠拟合交汇曲线及异构数据湖幂律温度采样配比演示均为便于直观理解所建的概念模型，原刊 22 种构型、百万轨迹规模、小样本 +50% 增幅及空间介词 27% 至 75.8% 跃升数据均据原文实录。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

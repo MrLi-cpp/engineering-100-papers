@@ -1,0 +1,582 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4-8 · 三十亿视觉语言大脑外挂三亿流匹配巧手，机器人凭什么学会叠皱衣服与收脏碗？ · Pi 0</title><style>
+:root{--c:#6a3f2c;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="74" width="96" height="94" rx="8" stroke="#ffe4af" stroke-width="2.2" fill="rgba(255,228,175,.14)"/>
+    <text x="72" y="100" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffe4af" stroke="none">PaliGemma 3B</text>
+    <text x="72" y="118" text-anchor="middle" font-size="8.8" fill="#f3efe4" stroke="none">多视角图像 ＋ 指令</text>
+    <text x="72" y="135" text-anchor="middle" font-size="8.6" fill="#ffe4af" stroke="none">每周期仅算 1 次</text>
+    <text x="72" y="151" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">锁定语义 KV 缓存</text>
+
+    <line x1="120" y1="121" x2="146" y2="121" stroke="#ffe4af" stroke-width="2.4"/>
+
+    <rect x="146" y="74" width="150" height="94" rx="8" stroke="#ffe4af" stroke-width="2.4" fill="rgba(255,228,175,.22)"/>
+    <text x="221" y="98" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffe4af" stroke="none">300M 流匹配动作专家</text>
+    <circle cx="168" cy="128" r="4" fill="#f3efe4" stroke="none"/>
+    <line x1="172" y1="128" x2="268" y2="114" stroke="#fff" stroke-width="2.4"/>
+    <line x1="172" y1="128" x2="268" y2="142" stroke="#ffe4af" stroke-width="2" stroke-dasharray="3 2"/>
+    <circle cx="272" cy="114" r="4.5" fill="#ffe4af" stroke="none"/>
+    <text x="221" y="158" text-anchor="middle" font-size="8.6" fill="#fff" stroke="none">10 步直线积分 → 50Hz 连续动作块</text>
+
+    <text x="160" y="206" text-anchor="middle" font-size="9.6" fill="#f3efe4" stroke="none">7 种单双臂构型 · 一万小时真机预训练 ＋ 精品后训练</text>
+    <text x="160" y="226" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">π₀：视觉语言语义主干与高频连续流控制的首次合流</text>
+  </g>
+</svg>
+<span class="kicker">4-8　机器人如何把知识变成动作</span>
+<h1>三十亿视觉语言大脑外挂三亿流匹配巧手，<br>机器人凭什么学会叠皱衣服与收脏碗？</h1>
+<p>往深塑料筐里随手丢进五件揉成一团的短袖衬衫与短裤，要求机器人一件件掏出来抖平袖管、折成方正豆腐块码在桌角——这道看似平常的家务题，曾同时难倒了两条技术路线：懂百科常识的 RT-2 卡在每秒两拍的粗糙离散词元上捏不稳软布料，手脚麻利的 ACT 又因缺乏大规模预训练而在陌生褶皱面前频频死机。二〇二四年十月，Physical Intelligence 团队发布通用机器人基础模型 π₀，以分块因果注意力将三十亿参数的视觉语言主干同三亿参数的条件流匹配动作专家熔于一炉，在逾一万小时跨构型真机轨迹的浇灌下，第一次让同一套神经网络稳稳拿下了叠衣、收碗、装盒与装袋等长程柔性家务。</p>
+<small><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener">π₀: A Vision-Language-Action Flow Model for Generalist Robot Control ↗</a><br>Kevin Black · Noah Brown · Danny Driess · Chelsea Finn · Karol Hausman · Brian Ichter · Sergey Levine · Karl Pertsch · Quan Vuong et al. (Physical Intelligence) · 2024 (arXiv:2410.24164)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>一筐皱衬衫难倒两路英雄</a>
+<a href="#s1"><span>二</span>双专家分块注意力：大脑不降智，小脑飙高频</a>
+<a href="#s2"><span>三</span>条件流匹配：把弯曲去噪路拉成十步直线</a>
+<a href="#s3"><span>四</span>严谨归因：怎样分开动作表示与数据规模的功劳</a>
+<a href="#s4"><span>五</span>万小时跨构型舰队：七种身体同练一双手</a>
+<a href="#s5"><span>六</span>预训练学救场，后训练学优雅</a>
+<a href="#s6"><span>七</span>长程柔性家务大考：叠衣、收桌与装盒</a>
+<a href="#s7"><span>八</span>快慢分层接力：二十分钟家务的语义引航</a>
+<a href="#s8"><span>九</span>从 ACT、RT-2 到 π₀ 的架构进化对账表</a>
+<a href="#s9"><span>十</span>纯模仿的隐形玻璃顶：万小时示范也卡壳的瞬间</a>
+<a href="#s10"><span>十一</span>下一站路标：冲刺百分百胜率与超人手速</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>一筐皱衬衫难倒两路英雄</h2>
+<p>检验一台家用机器人的真功夫，不必去考什么高深莫测的微积分，只需在它面前摆一只装满刚烘干衣物的塑料脏衣篓。人类小孩子五六岁就能抓起揉成一团的棉布 T 恤，两手一抖认出领口和左右袖管，铺在桌面上先折左袖、再折右袖、最后对折衣摆码成整齐的一摞。可在二〇二四年秋天之前，这件再普通不过的家务活却是横亘在整个具身智能界面前的一道天堑。</p>
+<p>回顾我们在前几篇读过的各路名作，就能一眼看清它们各自栽在哪个坑里：第 4-5 篇的《ACT》与第 4-4 篇的《扩散策略》拥有五十赫兹的高频连续动作块，手指头足够细腻丝滑；可它们只是在五十条单任务示范上从零训练出来的“小作坊巧匠”，只要桌上的衬衫按照示范时的平整姿势摆好就能漂亮折完，一旦衬衫袖子缠成了一个训练期没见过的新死结，没有见过世面的小网络立刻手足无措。反过来，第 4-6 篇的《RT-2》与第 4-7 篇的《RT-2-X》背靠五百五十亿参数的网页视觉语言底座，不管衬衫印着什么稀奇图案都能一眼认出领口和袖子；可它们把物理动作硬切成二百五十六格文本整数、每一步在云端慢吞吞串行蹦八个词元，一到三赫兹的迟缓单步移动连抖开软布的动态惯性都借不上，一旦扩展到十四自由度双臂五十赫兹长动作块更是会遭遇上千词元的解码瘫痪。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="Pi0整体架构图：左侧多相机图像与语言指令进入3B PaliGemma视觉语言主干，右侧本体关节角与带噪动作块进入300M流匹配动作专家，经10步欧拉积分输出H=50步连续双臂轨迹">
+  <rect x="20" y="16" width="610" height="166" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">π₀（约 33 亿总参数）：跨模态混合变换器（Mixture-of-Transformers）总览</text>
+
+  <g font-size="9.8" text-anchor="middle">
+    <rect x="34" y="56" width="170" height="108" rx="7" fill="#fff" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="119" y="77" font-weight="700" fill="#6a3f2c">视觉语言主干 (PaliGemma 3B)</text>
+    <text x="119" y="97" fill="#5e5550">2～3 路 RGB 图像 (SigLIP 编码)</text>
+    <text x="119" y="115" fill="#5e5550">＋ 自然语言任务/子目标词元 lₜ</text>
+    <text x="119" y="135" font-size="9.2" fill="#35573f" font-weight="700">继承互联网图文语义与空间接地</text>
+    <text x="119" y="151" font-size="9" fill="#6b635e">每轮控制仅算 1 次并驻留 KV 缓存</text>
+
+    <rect x="232" y="56" width="188" height="108" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+    <text x="326" y="77" font-weight="700" fill="#6a3f2c">流匹配动作专家 (300M 独立权重)</text>
+    <text x="326" y="97" fill="#4a3124">机器人当前本体关节态 qₜ</text>
+    <text x="326" y="115" fill="#4a3124">＋ 带噪连续动作块 Aₜ^τ (50×18维)</text>
+    <text x="326" y="135" font-size="9.2" fill="#b45521" font-weight="700">分块因果注意力共享同一注意力层</text>
+    <text x="326" y="151" font-size="9" fill="#6b635e">预测直线流速度场 v_θ(Aₜ^τ, oₜ, τ)</text>
+
+    <rect x="448" y="56" width="166" height="108" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="531" y="77" font-weight="700" fill="#b45521">高频灵巧连续输出 (50 Hz)</text>
+    <text x="531" y="97" fill="#7a4c2a">τ 从 0→1 跑 10 步欧拉积分</text>
+    <text x="531" y="115" fill="#7a4c2a">直出未来 H＝50 步 (1 秒长)</text>
+    <text x="531" y="135" font-size="9.2" fill="#35573f" font-weight="700">总耗时仅数十毫秒 · 机载实时</text>
+    <text x="531" y="151" font-size="9" fill="#5a4535">通控 7 种单双臂与移动底盘构型</text>
+  </g>
+  <line x1="204" y1="110" x2="232" y2="110" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="420" y1="110" x2="448" y2="110" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 1　π₀ 软硬结合破局总图。既不放弃视觉语言大模型的网页预训练底座，也不走离散动作词元的慢速老路，而是并排接入三亿参数的连续流匹配动作专家直驱五十赫兹双臂。</figcaption></figure>
+<p>二〇二四年十月，由切尔西·芬恩、谢尔盖·莱文、卡罗尔·豪斯曼与凯文·布莱克等学者在初创机构 Physical Intelligence（物理智能）发布的通用基座模型 <strong>π<sub>0</sub>（读作 Pi-Zero）</strong>，终于把第四卷前七篇攒下的所有技术线索拧成了一股绳。团队效仿大语言模型“海量杂食预训练 ＋ 少量精品后训练”的成熟范式，在一座仅三十亿参数的开源视觉语言模型 PaliGemma 旁边，精巧地嫁接了一颗三亿参数的连续流匹配动作专家（Action Expert），再喂入自家上百台双臂工作站原生采集的逾一万小时五十赫兹灵巧操作数据与公开跨构型库 OXE。没有五百五十亿参数的云端臃肿架子，也没有二百五十六格整数切箱的生硬顿挫，一台机器人第一次像熟练家政工一样，从容不迫地把满筐乱衣一件件抖平折好、把杯盘狼藉的餐桌垃圾与碗勺分门别类收拾干净。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>双专家分块注意力：大脑不降智，小脑飙高频</h2>
+<p>打开 π<sub>0</sub> 的网络图纸（原刊图 2），最先让人眼前一亮的是它处理“离散图文语义”与“连续电机波形”同处一室时的架构洁癖。既然想让视觉语言大模型输出连续动作块，为什么不直接在三十亿参数的 PaliGemma 最后一层顶上焊一个线性投影头去回归连续速度场，非要多此一举在旁边另立一组三亿参数的“动作专家”权重呢？</p>
+<p>这里藏着两笔极精明的工程账。第一笔是保护预训练语义权重不被高频噪声冲毁：PaliGemma 的三十亿参数是在海量互联网图文词元上精心对齐好的，而流匹配训练在每一步都要往动作输入端灌入剧烈的高斯白噪声；如果强迫原本管英文语法和视觉概念的那套前馈全连接层同时去拟合带噪连续关节角的高频微积分，连续噪声梯度很容易把大模型原有的细腻语言理解力搅浑。第二笔则是十倍推理提速账：流匹配每次生成一块动作需要迭代积分十步，如果每一步积分都让整座三十三亿参数的巨网从图像像素开始重算一遍，单张机载显卡根本跑不动五十赫兹实时闭环。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="Pi0三段式分块因果注意力掩码矩阵示意：图文前缀块双向互看且仅计算1次缓存，本体状态块单向看前缀，50步带噪动作块内部双向互看并单向读取前两块KV缓存">
+  <rect x="20" y="16" width="298" height="152" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="169" y="38" text-anchor="middle" font-size="11.4" font-weight="700" fill="#6a3f2c">三段式分块因果注意力掩码（Blockwise Mask）</text>
+  <g font-size="9.2" fill="#4a433f">
+    <text x="92" y="58" text-anchor="end">1. 图文前缀 [I, l]</text>
+    <rect x="100" y="46" width="58" height="28" fill="#6a3f2c"/><rect x="160" y="46" width="36" height="28" fill="#eae5dc"/><rect x="198" y="46" width="76" height="28" fill="#eae5dc"/>
+
+    <text x="92" y="92" text-anchor="end">2. 本体关节 [qₜ]</text>
+    <rect x="100" y="78" width="58" height="26" fill="#8e5a3e"/><rect x="160" y="78" width="36" height="26" fill="#6a3f2c"/><rect x="198" y="78" width="76" height="26" fill="#eae5dc"/>
+
+    <text x="92" y="128" text-anchor="end">3. 动作块 [Aₜ^τ]</text>
+    <rect x="100" y="108" width="58" height="36" fill="#b45521"/><rect x="160" y="108" width="36" height="36" fill="#b45521"/><rect x="198" y="108" width="76" height="36" fill="#35573f"/>
+  </g>
+  <text x="169" y="159" text-anchor="middle" font-size="9" fill="#5e5550">深色为允许注意力读取，浅灰为因果屏蔽（禁止噪声反染图文）</text>
+
+  <rect x="334" y="16" width="296" height="152" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+  <text x="482" y="38" text-anchor="middle" font-size="11.4" font-weight="700" fill="#6a3f2c">KV 缓存解耦带来的推理极速红利</text>
+  <text x="352" y="66" font-size="9.8" fill="#4a3124">● <tspan font-weight="700">前缀算 1 次</tspan>：30 亿参数 VLM 编码三路相机与指令</text>
+  <text x="364" y="84" font-size="9.3" fill="#6b635e">耗时约十余毫秒，算完即锁入键值缓存（KV Cache）</text>
+  <text x="352" y="110" font-size="9.8" fill="#b45521">● <tspan font-weight="700">后缀滚 10 步</tspan>：仅 3 亿参数小专家对 50 个动作词元</text>
+  <text x="364" y="128" font-size="9.3" fill="#6b635e">循环跑 10 步欧拉积分，每步仅需约一两毫秒</text>
+  <text x="352" y="153" font-size="9.6" font-weight="700" fill="#35573f">✓ 整块 50 步轨迹生成总延迟 ~25–30ms，机载畅跑 50Hz</text>
+</svg></div><figcaption>图 2　Transfusion 风格双专家分块掩码与缓存加速机制。图文前缀看不见后缀噪声，而三亿参数的动作专家在十步流积分中直接复用冻结的视觉语义键值缓存。</figcaption></figure>
+<p>π<sub>0</sub> 借鉴了多模态生成领域的混合变换器（Mixture-of-Transformers / Transfusion）思想，让两套宽度不同的权重共享同一组自注意力交互舞台：第一段前缀块装的是多视角相机图像词元与自然语言指令词元，完全走原有的三十亿参数 PaliGemma 权重；第二段中间块装的是机器人当下的十八维本体关节角线性投影词元 q<sub>t</sub>，第三段后缀块装的是未来连续 H ＝ 50 步（在五十赫兹下恰好对应未来整整一秒钟）的带噪动作序列词元 A<sub>t</sub><sup>τ</sup>（附带流时间步 τ 的正弦嵌入），这两段统统走旁边更窄更轻巧的三亿参数动作专家权重。再配上如图 2 西侧所示的<strong>三段式分块因果掩码</strong>：前缀图文块只看自己，绝不看后面的带噪动作；而后面五十颗动作词元既能在内部双向全连接互看（确保这一秒钟的左右手轨迹首尾呼应），又能单向读取前缀图文与本体关节的键值缓存。于是到了真机上场那一刻，沉重的三十亿参数视觉大脑每轮只跑一次前传就把画面看透锁进缓存，接下来十步连续去噪积分全由三亿参数的敏捷小脑在几十个词元上飞速空翻，在单张显卡上二十多毫秒便一气呵成。</p>
+<p>细看动作专家的内部接线，连流时间步 τ 的注入方式都透着简练：网络没有动用繁琐的自适应层归一化（AdaLN）去改造每一层变换器，而是先把每一拍带噪动作向量经线性层映射，同流时间 τ 的正弦周期位置编码直接拼接起来，穿过一道带 Swish 激活函数的双层多层感知机，便化作了五十颗整齐的动作词元送入共享注意力干道。在真机执行节拍上，π<sub>0</sub> 同样吸取了第 4-4 篇《扩散策略》的经验：因为每次十步积分从随机高斯白噪声出发，相邻两次推理可能抽中略微不同的多模态分支，所以不宜像《ACT》那样跨拍强行做指数加权平均，而是采取滚动视界（Receding Horizon）或异步流水线生成——执行当前一秒动作块的前半程时，后台显卡已提前把下一块动作预热算好，既保证了关节速度的丝滑衔接，又留足了半途视觉纠偏的敏捷度。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>条件流匹配：把弯曲去噪路拉成十步直线</h2>
+<p>现在把放大镜对准那颗三亿参数的动作专家：为什么 π<sub>0</sub> 没有直接照搬第 4-4 篇《扩散策略》里的随机微分去噪（DDPM），而是升级成了<strong>条件流匹配（Conditional Flow Matching，简称 CFM 或矫正流 Rectified Flow）</strong>？</p>
+<p>用两行工科生最亲切的常微分方程就能把两者的几何高下看个通透。设 A<sub>t</sub> ∈ R<sup>50×18</sup> 是人类高手接下来一秒钟的真实五十步连续动作块，ε ~ N(0, I) 是从标准正态分布里随手抽出来的一团高斯纯噪声。传统 DDPM 扩散过程是在不同方差调度下往真动作里一步步加噪，逆向去噪轨迹在概率空间里往往是一条弯弯曲曲的弧线——路线一弯，你用大步长欧拉折线去近似就会跑偏出轨，所以传统扩散动辄要走三十到一百步迭代才算得准。而条件流匹配干脆在 τ ＝ 0 的纯噪声起点 ε 与 τ ＝ 1 的干净真动作终点 A<sub>t</sub> 之间，拉了一条笔直的欧几里得线段：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.05em 0;color:#2c2538">线性插值状态：A<sub>t</sub><sup>τ</sup> ＝ τ · A<sub>t</sub> ＋ ( 1 − τ ) · ε　，　τ ∈ [ 0 , 1 ]</p>
+<p>请问：沿着这条笔直的线段从噪声 ε 匀速走向真动作 A<sub>t</sub>，每一处的切线速度向量是多少？对 τ 求一阶导数，答案简单得令人愉悦——就是恒定不变的终点减起点矢量 u ＝ A<sub>t</sub> − ε（原刊公式亦等价写作从数据指向噪声的逆符号约定）。于是，整座三亿参数动作专家 v<sub>θ</sub>(A<sub>t</sub><sup>τ</sup>, o<sub>t</sub>, τ) 的训练损失函数，就化作了拟合这个恒定直线速度场的均方误差：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.05em 0;color:#2c2538">L(θ) ＝ E<sub>τ, ε, A<sub>t</sub></sub> [ ‖ v<sub>θ</sub>( A<sub>t</sub><sup>τ</sup> , o<sub>t</sub> , τ ) − ( A<sub>t</sub> − ε ) ‖<sup>2</sup> ]</p>
+<p>原刊第四节还披露了一处极见内功的采样细节：训练时抽样时间步 τ 并没有偷懒用 [0, 1] 均匀分布，而是专门设计了一个偏向低 τ（高噪声端）的平移 Beta 分布。为什么要重点照顾靠近 τ ＝ 0 的高噪声起步阶段？因为在刚从混沌白噪声出发的前几步里，流场必须做出“这一下到底是先伸左手抓左袖口、还是先伸右手拉领口”的全局多模态分叉决断，一旦大方向选定，接近 τ ＝ 1 时的微调不过是顺水推舟。得益于直线路径极低的几何曲率，真机推理时只需从随机高斯噪声 A<sub>t</sub><sup>0</sup> ~ N(0, I) 起步，按固定步长 δ ＝ 0.1 跑区区十步前向欧拉积分（A<sup>τ+0.1</sup> ＝ A<sup>τ</sup> ＋ 0.1 · v<sub>θ</sub>），就能以亚毫米级的轨迹保真度稳稳落进多模态高概率动作流形里。</p>
+
+<figure class="lab" id="lab-flow">
+<div class="controls" id="fl-kind">
+  <button type="button" data-k="cfm" class="on">条件流匹配 Flow Matching (π₀ 直线场)</button>
+  <button type="button" data-k="ddpm">传统弯曲扩散路径 DDPM</button>
+  <button type="button" data-k="tok">256 格自回归词元 (RT-2 串行解码)</button>
+</div>
+<div class="opts">
+  <label>连续去噪 / 欧拉积分总步数 N_steps（π₀ 默认仅取 10 步）<strong id="fl-n-val">10</strong><input id="fl-n" aria-label="积分步数" type="range" min="2" max="30" step="2" value="10"></label>
+</div>
+<div class="vis" id="fl-vis"></div>
+<output id="fl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fl-reset">还原</button>
+<figcaption>图 3　从高斯噪声流向双模态叠衣靶心的三类生成机制推演。将步数压至 4～10 步，对比直线流匹配与弯曲扩散的截断误差及离散词元的串行耗时。</figcaption>
+</figure>
+<script>(()=>{
+  let kind="cfm";
+  const nEl=document.getElementById("fl-n"),nV=document.getElementById("fl-n-val");
+  const vis=document.getElementById("fl-vis"),out=document.getElementById("fl-out");
+  const btns=[...document.querySelectorAll("#fl-kind button")];
+
+  function simPath(N,kd,startY,targetY){
+    const pts=[];
+    let x=74,y=startY;
+    const xEnd=380;
+    for(let i=0;i<=N;i++){
+      pts.push({x,y});
+      if(i===N) break;
+      const tau=i/N, dt=1/N;
+      const dx=(xEnd-74)*dt;
+      if(kd==="cfm"){
+        const vy=(targetY-startY);
+        x+=dx; y+=vy*dt;
+      }else if(kd==="ddpm"){
+        const rem=1-tau;
+        const curve = Math.sin(tau*Math.PI*1.6)*95*(startY>100?1:-1);
+        const idealNextTau=tau+dt;
+        const yNow = startY*(1-tau)+targetY*tau + Math.sin(tau*Math.PI)*36*(startY>100?1:-1);
+        const slope = (targetY-startY) + Math.PI*36*Math.cos(tau*Math.PI)*(startY>100?1:-1);
+        x+=dx;
+        y += slope*dt + (14/N)*(startY>100?1.1:-0.9);
+      }else{
+        const qStep = Math.round(((startY*(1-tau-dt)+targetY*(tau+dt))/14))*14;
+        x+=dx; y=qStep;
+      }
+    }
+    const err=Math.abs(pts[pts.length-1].y - targetY)*0.18;
+    return {pts,err};
+  }
+
+  function render(){
+    const N=+nEl.value;
+    nV.textContent=N;
+
+    const pUp=simPath(kind==="tok"?12:N, kind, 82, 54);
+    const pDn=simPath(kind==="tok"?12:N, kind, 124, 150);
+
+    const toStr=arr=>arr.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const dotsUp=pUp.pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.6" fill="#6a3f2c"/>`).join("");
+
+    const latency = kind==="cfm" ? (14 + N*1.3) : (kind==="ddpm" ? (14 + N*1.45) : 680);
+    const errMm = kind==="cfm" ? (0.12 + 2.4/(N*N)) : (kind==="ddpm" ? (0.25 + 22/(N*1.2)) : 0.45);
+
+    let bgLines="";
+    for(let k=-2;k<=2;k++){
+      const sy=102+k*15;
+      const ty = sy<=102 ? 54+k*3 : 150+k*3;
+      if(kind==="cfm"){
+        bgLines+=`<line x1="74" y1="${sy}" x2="380" y2="${ty}" stroke="#dfd8cf" stroke-width="1.1"/>`;
+      }else{
+        bgLines+=`<path d="M74 ${sy} Q 220 ${sy+(sy>102?42:-42)} 380 ${ty}" fill="none" stroke="#dfd8cf" stroke-width="1.1"/>`;
+      }
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="从噪声起点到双模态目标动作点的流匹配直线轨迹、扩散弯曲折线与离散词元耗时对比">
+      <rect x="22" y="18" width="392" height="166" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      ${bgLines}
+      <ellipse cx="74" cy="103" rx="14" ry="44" fill="rgba(138,127,120,.16)" stroke="#8a7f78" stroke-dasharray="3 2"/>
+      <text x="74" y="164" text-anchor="middle" font-size="9.3" fill="#5e5550">τ＝0 白噪声</text>
+
+      <circle cx="380" cy="54" r="9" fill="rgba(53,87,63,.2)" stroke="#35573f" stroke-width="1.8"/>
+      <text x="380" y="37" text-anchor="middle" font-size="9.2" font-weight="700" fill="#35573f">模态 A：先折左袖</text>
+      <circle cx="380" cy="150" r="9" fill="rgba(53,87,63,.2)" stroke="#35573f" stroke-width="1.8"/>
+      <text x="380" y="173" text-anchor="middle" font-size="9.2" font-weight="700" fill="#35573f">模态 B：先折右袖</text>
+
+      <polyline points="${toStr(pUp.pts)}" fill="none" stroke="#6a3f2c" stroke-width="2.6"/>
+      <polyline points="${toStr(pDn.pts)}" fill="none" stroke="#b45521" stroke-width="2.4"/>
+      ${dotsUp}
+
+      <rect x="430" y="18" width="198" height="166" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+      <text x="529" y="42" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6a3f2c">50Hz 双臂块生成指标对比</text>
+      <text x="444" y="74" font-size="9.8" fill="#4a3124">● 终点收敛误差：<tspan font-weight="700">${errMm.toFixed(2)} mm</tspan></text>
+      <text x="444" y="102" font-size="9.8" fill="#4a3124">● 整块推理延迟：<tspan font-weight="700">${latency.toFixed(0)} ms</tspan></text>
+      <text x="444" y="130" font-size="9.8" fill="#4a3124">● 多模态保留度：<tspan font-weight="700">${kind==="tok"?"受限于贪心解码":"完整分流不平均"}</tspan></text>
+      <text x="444" y="160" font-size="9.3" font-weight="700" fill="${latency<45&&errMm<0.8?"#35573f":"#b45521"}">${kind==="cfm"?(N>=6?"✓ 直线低曲率：10 步即准且快":"⚠ 步数过少存在轻微截断"):(kind==="ddpm"?(N<16?"⚠ 曲线弯曲度高：少步欧拉跑偏":"步数够多虽准，但耗时偏高"):"⚠ 50×14 维串行吐词延迟超半秒")}</text>
+    </svg>`;
+
+    out.textContent = kind==="cfm"
+      ? `条件流匹配将噪声到真动作的传输路径拉直为恒速线段，仅需 N ＝ ${N} 步欧拉积分（总延迟约 ${latency.toFixed(0)} 毫秒，终点残差约 ${errMm.toFixed(2)} 毫米），便能把 50 步双臂连续轨迹精准送入目标模态。`
+      : (kind==="ddpm"
+        ? `传统弯曲扩散路径在仅给 N ＝ ${N} 步大步长折线积分时，切线外甩引发约 ${errMm.toFixed(2)} 毫米的偏航残差，通常需拉高至二十步以上才能收拢。`
+        : `若改用 RT-2 式的逐维离散词元自回归输出一整块 50 步双臂动作（数百个整数词元），串行解码耗时飙升至 ${latency.toFixed(0)} 毫秒以上，无法支撑高频实时柔顺操作。`);
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");kind=b.dataset.k;render();}));
+  nEl.addEventListener("input",render);
+  document.getElementById("fl-reset").addEventListener("click",()=>{kind="cfm";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="cfm"));nEl.value=10;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>严谨归因：怎样分开动作表示与数据规模的功劳</h2>
+<p>读到这里，一位受过严格科学训练的工科生一定会警觉地举手发问——这也是研读本篇时最能锤炼实验设计思维的核心考题：拿吃了一万小时精采双臂数据、用流匹配输出连续块的 π<sub>0</sub>，去跟当年只吃了几百小时茶水间单臂数据、用二百五十六格离散词元的 RT-2 相比，π<sub>0</sub> 当然全面胜出；可这里同时改了“连续流动作表示”和“一万小时训练数据规模”两个巨大变量，我们到底该怎样做实验，才能把动作表示的作用同训练数据规模的作用干干净净地剥离开来？</p>
+<p>在工程科学里，只要两个自变量绑在一起同时变化，任何直接对比都会沦为浑水摸鱼。要想把账算清，必须摆出经典的<strong>二乘二正交控制变量消融矩阵（Factorial Ablation）</strong>，砍下三记干净利落的实验解剖刀——而 π<sub>0</sub> 原刊团队与随后的 FAST 频域词元研究恰恰在真机上亲手做完了这组硬核对账：</p>
+<p>第一刀：锁死同一座数据湖、同一具视觉语言主干与同一份算力预算，只替换动作输出头（纯测“动作表示”的净贡献）。具体做法是：同样拿三十亿参数的 PaliGemma 当底座，同样喂入那整整一万小时的跨构型预训练数据加完全一致的后训练示范集，连图像分辨率、训练轮数和总浮点运算量都严格拉齐；唯独把末端的“三亿参数流匹配动作专家”拆掉，换回 RT-2 与 OpenVLA 使用的“二百五十六格自回归离散动作词元头”（原刊称作自回归离散 VLA 同构基线），以及另一组“不加流匹配、直接用 L1/MSE 回归五十步动作块的确定性头”。真机一跑，真相水落石出：在慢速准静态的单臂桌面抓放题上，同吃一万小时数据的离散词元版和流匹配版差距并不悬殊；可一旦上到五十赫兹双臂叠皱衣、装纸盒、收餐桌等高维高频灵巧考题，离散词元同构基线的成功率便比流匹配版生生矮了一大截（多道长程任务落差达二三十个百分点以上），且每算一块五十步双臂动作都要原地顿挫半秒多钟；而无流匹配的确定性直接回归头，哪怕喂饱一万小时数据，也会在多模态示范分叉处输出左右折中的僵硬平均轨迹。</p>
+<p>第二刀：锁死 π<sub>0</sub> 的流匹配动作专家架构一字不改，按数量级阶梯抽走预训练数据时长（纯测“数据规模”的净贡献）。保持三亿流匹配动作头完全不变，分别比较“零小时预训练（仅用几十小时目标任务精品数据从头训，相当于挂了 VLM 视觉主干的大号 ACT 或扩散策略）”、“五百小时预训练”、“两千小时预训练”与“一万小时全量预训练”。实验再次给出清晰判词：即便拥有一模一样的流匹配连续动作头，零预训练或小数据版本只能在衬衫平整摆好的顺风局里打出漂亮动作；一旦把衬衫揉成怪异的死结丢进篮子，或者中途伸手把袖子扯歪，没有吃过万小时杂食数据的流匹配模型立刻陷入死循环抓空，而万小时版则能从容把抓偏的衣角抖开重铺——可见连续流匹配负责兑现“高频丝滑度与多峰表达上限”，而一万小时数据规模负责兑现“分布外意外救场与泛化广度”。</p>
+<p>第三刀：观察“表示方式 × 数据规模”的交叉斜率，并深挖表示失效的真正病根。当你把横轴画成训练数据时长（从二十小时扩到一万小时），纵轴画成复杂灵巧任务胜率时，确定性回归头的增长曲线在几百小时后就早早见顶躺平；逐时间步离散词元头在五十赫兹下因为相邻二十毫秒的两帧动作几乎一模一样，自回归模型极易偷懒学会“直接照抄上一拍数字”的自相关捷径而丧失长程运动结构。更妙的是，同一批作者三个月后发表的续作《FAST》又在完全相同的这一万小时数据池上补了一刀反证：一旦先用离散余弦变换（DCT）加字节对编码把五十步平滑连续波形压缩成寥寥几颗频域离散词元，消除了五十赫兹相邻帧冗余，自回归离散词元模型的叠衣胜率瞬间追平了流匹配版 π<sub>0</sub>（唯独推理耗时仍比十步并行流匹配慢三到五倍）。前后两场严丝控制变量的对照实验互为镜像，把科学归因做到了极致：RT-2 式朴素离散词元栽跟头，栽的不是“离散化”三个字本身，而是“在五十赫兹高频下不经时频压缩逐帧切碎格子”引发的自回归短视与推理阻塞。</p>
+
+<figure class="lab" id="lab-ablate">
+<div class="controls" id="ab-task">
+  <button type="button" data-t="dex" class="on">高频双臂柔性活（掏衣篓叠皱衬衫 · 50Hz）</button>
+  <button type="button" data-t="pick">准静态单臂抓放（拿桌面水果放盘 · 3Hz）</button>
+</div>
+<div class="opts">
+  <label>固定同一 3B 主干下的预训练数据总规模 D（对数刻度：20 小时 → 10000 小时）<strong id="ab-d-val">10000 小时</strong><input id="ab-d" aria-label="预训练时长" type="range" min="0" max="100" step="4" value="100"></label>
+</div>
+<div class="vis" id="ab-vis"></div>
+<output id="ab-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ab-reset">还原</button>
+<figcaption>图 4　剥离“动作表示”与“数据规模”的正交受控消融推演。固定同一 3B 主干，对比三种动作头随预训练时长增长的胜率曲线，右侧实时拆出两因子独立净增益。</figcaption>
+</figure>
+<script>(()=>{
+  let task="dex";
+  const dEl=document.getElementById("ab-d"),dV=document.getElementById("ab-d-val");
+  const vis=document.getElementById("ab-vis"),out=document.getElementById("ab-out");
+  const btns=[...document.querySelectorAll("#ab-task button")];
+
+  const sToHours=s=>Math.round(20*Math.pow(500, s/100));
+
+  function metric(s,tk){
+    const u=s/100;
+    if(tk==="dex"){
+      const flow = 34 + 51*Math.pow(u, 0.78);
+      const disc = 16 + 31*Math.pow(u, 0.72);
+      const l1   = 28 + 15*(1 - Math.exp(-u*3.2));
+      return {flow,disc,l1};
+    }else{
+      const flow = 46 + 44*Math.pow(u, 0.70);
+      const disc = 43 + 42*Math.pow(u, 0.70);
+      const l1   = 38 + 30*(1 - Math.exp(-u*3.0));
+      return {flow,disc,l1};
+    }
+  }
+
+  function render(){
+    const s=+dEl.value;
+    const H=sToHours(s);
+    dV.textContent = H>=1000 ? (H/1000).toFixed(1)+" 千小时" : H+" 小时";
+    if(H>=9800) dV.textContent="1 万小时";
+
+    const cur=metric(s,task);
+    const base0=metric(0,task);
+
+    const dRepr = cur.flow - cur.disc;
+    const dData = cur.flow - base0.flow;
+
+    const x0=54,x1=406,y0=26,y1=166;
+    const sx=v=>x0+(v/100)*(x1-x0);
+    const sy=p=>y1-(p/100)*(y1-y0);
+
+    const pF=[],pD=[],pL=[];
+    for(let v=0;v<=100;v+=4){
+      const m=metric(v,task);
+      pF.push(`${sx(v).toFixed(1)},${sy(m.flow).toFixed(1)}`);
+      pD.push(`${sx(v).toFixed(1)},${sy(m.disc).toFixed(1)}`);
+      pL.push(`${sx(v).toFixed(1)},${sy(m.l1).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="同主干同数据下流匹配头、离散词元头与确定性回归头随数据规模增长的曲线及双因子净贡献拆解">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pL.join(" ")}" fill="none" stroke="#9a9189" stroke-width="2" stroke-dasharray="4 3"/>
+      <polyline points="${pD.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.4"/>
+      <polyline points="${pF.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="3"/>
+
+      <line x1="${sx(s).toFixed(1)}" y1="${y0}" x2="${sx(s).toFixed(1)}" y2="${y1}" stroke="#35573f" stroke-dasharray="3 2"/>
+      <circle cx="${sx(s).toFixed(1)}" cy="${sy(cur.flow).toFixed(1)}" r="4.5" fill="#6a3f2c"/>
+      <circle cx="${sx(s).toFixed(1)}" cy="${sy(cur.disc).toFixed(1)}" r="4.2" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.3" fill="#5e5550">20h(仅后训练)</text>
+      <text x="${sx(50).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.3" fill="#5e5550">450h(中库)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.3" fill="#5e5550">10000h(万小时库)</text>
+
+      <rect x="424" y="20" width="204" height="162" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="526" y="42" text-anchor="middle" font-size="10.6" font-weight="700" fill="#6a3f2c">受控单变量归因账本 (${dV.textContent})</text>
+      <text x="436" y="68" font-size="9.7" fill="#6a3f2c">● 流匹配头 (褐)：<tspan font-weight="700">${cur.flow.toFixed(0)}%</tspan></text>
+      <text x="436" y="90" font-size="9.7" fill="#b45521">● 同数据离散词元 (橙)：<tspan font-weight="700">${cur.disc.toFixed(0)}%</tspan></text>
+      <text x="436" y="112" font-size="9.7" fill="#6b635e">● 同数据确定性 L1 (灰)：<tspan font-weight="700">${cur.l1.toFixed(0)}%</tspan></text>
+      <line x1="436" y1="123" x2="614" y2="123" stroke="#ded6cc"/>
+      <text x="436" y="142" font-size="9.5" fill="#35573f">表示净增益 Δ_repr：<tspan font-weight="700">+${dRepr.toFixed(0)}%</tspan> (同数据换头)</text>
+      <text x="436" y="162" font-size="9.5" fill="#4a3124">规模净增益 Δ_data：<tspan font-weight="700">+${dData.toFixed(0)}%</tspan> (同头扩数据)</text>
+    </svg>`;
+
+    out.textContent = task==="dex"
+      ? `在 50Hz 双臂叠衣任务与 ${dV.textContent} 同等训练规模下：锁定数据只将离散词元头换成流匹配头，净赢 +${dRepr.toFixed(0)} 个百分点（归因于连续高频多模态表示与十倍推理速度）；锁定流匹配头将数据从 20 小时扩至 ${dV.textContent}，净赢 +${dData.toFixed(0)} 个百分点（归因于海量乱局救场经验）。两项变量贡献清晰可分。`
+      : `切换到 3Hz 准静态单臂抓水果任务时：同数据下流匹配头仅比离散词元头高出 +${dRepr.toFixed(0)} 个百分点（印证慢速单步抓放并非离散词元的短板），此场景下的主要涨分（+${dData.toFixed(0)}%）来自扩大预训练数据覆盖的视觉与物体多样性。`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");task=b.dataset.t;render();}));
+  dEl.addEventListener("input",render);
+  document.getElementById("ab-reset").addEventListener("click",()=>{task="dex";btns.forEach(x=>x.classList.toggle("on",x.dataset.t==="dex"));dEl.value=100;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>万小时跨构型舰队：七种身体同练一双手</h2>
+<p>看懂了算法骨架，再掀开 π<sub>0</sub> 的数据底座，你会看到它对上一篇《Open X-Embodiment》那道“八维单臂最大公约数天花板”交出的漂亮破局答卷。</p>
+<p>Physical Intelligence 没有满足于捡现成的低频单臂历史旧账，而是围绕第 4-5 篇《ALOHA》开创的高性价比路线，组建了一支横跨七种截然不同机械构型的五十赫兹原生数据采集舰队：里面既有单臂六轴 UR5e 和七轴工业臂 Franka，也有双臂十二至十四自由度的 UR5e 双臂台、Trossen ALOHA 双臂台、轻巧敏捷的 ARX 与 AgileX 双臂台，还有装在轮式电动底盘上的十六至十八自由度全身移动双臂机器人，总计攒下了<strong>超过一万小时</strong>的纯真机灵巧家务轨迹，再辅以约占总采样权重百分之九的公开 OXE 数据湖做广度兜底。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="Pi0如何通过18维统一零填充动作张量与3槽位多视角相机掩码，将6轴单臂、14轴双臂与18轴移动双臂无损装入同一颗300M动作专家">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#6a3f2c">告别单臂削足适履：可变自由度零填充张量（Zero-Padded 18D Space）统一七种身体</text>
+
+  <g font-size="9.6" fill="#4a433f">
+    <text x="148" y="68" text-anchor="end">单臂 Franka (8 维有效)</text>
+    <rect x="158" y="55" width="180" height="18" rx="3" fill="#6a3f2c"/><rect x="340" y="55" width="230" height="18" rx="3" fill="#e5dfd6"/>
+    <text x="248" y="68" text-anchor="middle" fill="#fff">7 关节角 ＋ 1 夹爪</text><text x="455" y="68" text-anchor="middle" fill="#8b827a">其余 10 维补 0 并屏蔽损失掩码</text>
+
+    <text x="148" y="100" text-anchor="end">双臂 ALOHA (14 维有效)</text>
+    <rect x="158" y="87" width="318" height="18" rx="3" fill="#6a3f2c"/><rect x="478" y="87" width="92" height="18" rx="3" fill="#e5dfd6"/>
+    <text x="317" y="100" text-anchor="middle" fill="#fff">左臂 6+1 维 ＋ 右臂 6+1 维 (50Hz 关节直驱)</text><text x="524" y="100" text-anchor="middle" fill="#8b827a">4 维补 0</text>
+
+    <text x="148" y="132" text-anchor="end">移动全身双臂 (18 维满配)</text>
+    <rect x="158" y="119" width="412" height="18" rx="3" fill="#b45521"/>
+    <text x="364" y="132" text-anchor="middle" fill="#fff" font-weight="700">左臂 7 维 ＋ 右臂 7 维 ＋ 移动底盘与升降柱 4 维 (全开)</text>
+  </g>
+</svg></div><figcaption>图 5　跨构型无损对齐法。不再把双臂强行砍成单臂末端点，而是按最大构型开辟 18 维统一向量槽位与 3 路相机槽位（顶视＋左腕＋右腕），缺省槽位补零掩码，使单臂与双臂经验在同一动作专家内自由合流。</figcaption></figure>
+<p>怎么把七轴单臂和十八轴移动双臂塞进同一颗三亿参数动作专家里而不削足适履？π<sub>0</sub> 的工程解法干净利落（图 5）：直接按舰队里自由度最多的那台全身移动双臂机器人定出十八维统一配置向量与三路标准相机槽位（全局主相机、左手腕特写相机、右手腕特写相机）。当上场的是十四维桌面双臂 ALOHA 时，前十四维填真实的左右手关节角与夹爪开度，最后四维底盘槽位直接补零并在流匹配损失里挂上零掩码；当上场的是只有一只手和两只摄像头的单臂 Franka 时，右手槽位与第三路图像槽位同样置黑补零。就靠这一手简单的零填充张量对齐，所有双臂机型得以完整保留五十赫兹原生关节角控制与手腕特写相对视觉闭环，再也不用像初版 RT-X 那样忍痛自废双臂武功了。而在跨六十八项具体采集任务的抽样配比上，团队同样吸取了上一篇 OXE 的经验，对每个任务构型组合的总步数 n 取 n<sup>0.43</sup> 的幂律阻尼权重，防止“叠衬衫”等几千小时的超大家务大户把“取烤面包机吐司”等小巧任务挤压出局。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>预训练学救场，后训练学优雅</h2>
+<p>在大语言模型的炼丹炉里，全行业的共识是“万亿词元预训练赋予广博常识，几万条高质量指令微调（SFT）教会得体作答”。π<sub>0</sub> 原刊第五节第四部分第一次在真实物理机器人身上复现并验证了这套<strong>“杂食预训练 ＋ 精品后训练”两段式分工哲学</strong>，解开了一个长期困扰模仿学习界的悖论。</p>
+<p>过去大家录模仿学习示范，总纠结到底是“数量重要”还是“质量重要”：想冲上万小时规模，就必须雇几十名水平参差不齐的操作员日夜采集，里面不可避免地掺进大量笨拙试探、衣角滑脱、碰倒杯子再手忙脚乱扶正的“脏轨迹”；如果直接拿预训练完的模型零样本上场叠衣服，它虽然很少完全卡死，但动作往往犹豫拖沓、折出来的衣服歪歪扭扭。反过来，如果你只挑顶尖高手录二十小时干脆利落、零失误的标准示范从头训模型，平时顺风顺水时折得像商场专柜一样漂亮，可只要半路衣袖稍微卷了一下边，没见过任何失误现场的“温室优等生”当场就会呆立瘫痪。</p>
+<p>π<sub>0</sub> 把两者的长处无缝拼在了一起：先在那一万小时鱼龙混杂的海量跨构型数据上完成预训练——恰恰因为预训练池里装满了人类犯错又自己救回来的五花八门插曲，模型在潜移默化中摸透了软布料、硬餐盘与纸盒的物理脾气和逆境救场本能（Mistake Recovery）；随后针对某项高难目标家务（比如从深篓里连续叠五件不同款式的衬衫，或者把平板纸片折成包装纸盒），只需补喂五到几十个小时由熟练工录制的流畅标准后训练数据微调一番。最终炼出的模型既有高手行云流水的主干折衣章法，一旦半路被人故意扯乱袖口或抓滑了衣领，潜伏在底层权重里的万小时预训练记忆又会瞬间苏醒，伸手把乱袖抖平拉回正轨。</p>
+
+<figure class="lab" id="lab-stage">
+<div class="controls" id="st-recipe">
+  <button type="button" data-r="post">仅用精品库从头训（无万小时预训练）</button>
+  <button type="button" data-r="pre">仅万小时预训练（零样本直上）</button>
+  <button type="button" data-r="both" class="on">万小时预训练 ＋ 精品后训练（π₀ 两段式）</button>
+</div>
+<div class="opts">
+  <label>起手衣物褶皱与中途外力扯乱强度 D_mess（0 为平整摊开，100 为揉团丢深篓加中途拽袖）<strong id="st-m-val">70</strong><input id="st-m" aria-label="褶皱与干扰强度" type="range" min="0" max="100" step="5" value="70"></label>
+</div>
+<div class="vis" id="st-vis"></div>
+<output id="st-out" aria-live="polite"></output>
+<button type="button" class="reset" id="st-reset">还原</button>
+<figcaption>图 6　叠皱衬衫五道工序存活率漏斗推演。调低干扰可见纯后训练顺风局极稳；拉高褶皱至 70 以上，无预训练模型在前两关抓滑后迅速溃败，两段式 π₀ 则靠救场重回正轨。</figcaption>
+</figure>
+<script>(()=>{
+  let rec="both";
+  const mEl=document.getElementById("st-m"),mV=document.getElementById("st-m-val");
+  const vis=document.getElementById("st-vis"),out=document.getElementById("st-out");
+  const btns=[...document.querySelectorAll("#st-recipe button")];
+
+  const STAGES=["起手入篓","掏出抖平","收折左袖","收折右袖","对折码垛"];
+
+  function curve(rc,mess){
+    const u=mess/100;
+    let p=100;
+    const arr=[100];
+    for(let i=1;i<=4;i++){
+      if(rc==="post"){
+        const drop = (i<=2 ? 0.42*u : 0.16*u) + 0.02;
+        p *= Math.max(0.22, 1 - drop);
+      }else if(rc==="pre"){
+        const drop = 0.11 + 0.11*u;
+        p *= (1 - drop);
+      }else{
+        const drop = 0.025 + 0.055*u;
+        p *= (1 - drop);
+      }
+      arr.push(Math.max(4, Math.min(99, p)));
+    }
+    const speed = rc==="pre" ? "偏慢犹豫 (偶有反复重抓)" : (rc==="post" ? (u<0.25?"极快流畅":"卡死停摆") : "干脆利落且遇乱自救");
+    return {arr, final:arr[4], speed};
+  }
+
+  function render(){
+    const mess=+mEl.value;
+    mV.textContent=mess;
+
+    const cPost=curve("post",mess), cPre=curve("pre",mess), cBoth=curve("both",mess);
+    const active = rec==="post"?cPost:(rec==="pre"?cPre:cBoth);
+
+    const x0=62,x1=418,y0=28,y1=164;
+    const sx=i=>x0+(i/4)*(x1-x0);
+    const sy=p=>y1-(p/100)*(y1-y0);
+
+    const mkPts=a=>a.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+
+    let labels="";
+    STAGES.forEach((nm,i)=>{
+      labels+=`<text x="${sx(i).toFixed(1)}" y="${y1+17}" text-anchor="middle" font-size="9.1" fill="#5e5550">${nm}</text>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="叠衣五工序阶段累计存活率曲线对比：仅后训练、仅预训练与预训练加后训练完整两段式">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${mkPts(cPost.arr)}" fill="none" stroke="#9a8f86" stroke-width="${rec==="post"?3:1.8}" stroke-dasharray="5 3"/>
+      <polyline points="${mkPts(cPre.arr)}" fill="none" stroke="#b45521" stroke-width="${rec==="pre"?3:2}"/>
+      <polyline points="${mkPts(cBoth.arr)}" fill="none" stroke="#6a3f2c" stroke-width="${rec==="both"?3.2:2}"/>
+      ${active.arr.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="4" fill="${rec==="both"?"#6a3f2c":(rec==="pre"?"#b45521":"#5e5550")}"/>`).join("")}
+      ${labels}
+
+      <rect x="440" y="22" width="188" height="158" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="534" y="44" text-anchor="middle" font-size="10.6" font-weight="700" fill="#6a3f2c">五关走完最终成衣率</text>
+      <text x="452" y="72" font-size="9.7" fill="#5e5550">● 仅精品从头训：<tspan font-weight="700">${cPost.final.toFixed(0)}%</tspan></text>
+      <text x="452" y="96" font-size="9.7" fill="#b45521">● 仅预训练直上：<tspan font-weight="700">${cPre.final.toFixed(0)}%</tspan></text>
+      <text x="452" y="120" font-size="9.7" fill="#6a3f2c">● π₀ 预训＋后训：<tspan font-weight="700">${cBoth.final.toFixed(0)}%</tspan></text>
+      <text x="452" y="148" font-size="9.1" fill="#35573f">当前动作质感：</text>
+      <text x="452" y="165" font-size="9.2" font-weight="700" fill="#4a3124">${active.speed}</text>
+    </svg>`;
+
+    out.textContent = mess<25
+      ? `当衬衫预先平整摊在桌面（褶皱度 ${mess}）时，不加预训练直接用精品示范训练也能拿到 ${cPost.final.toFixed(0)}% 的顺风高分；这解释了为何单任务 ACT 在受控桌面上表现惊艳。`
+      : `当衬衫被揉成乱团塞进深篓且伴随滑脱干扰（强度 ${mess}）时，没见过失误恢复场的纯精品模型在“掏出抖平”前两关就成批掉队（终局仅剩 ${cPost.final.toFixed(0)}%）；纯预训练模型虽懂救场却手法粗糙（${cPre.final.toFixed(0)}%）；唯有 π₀ 两段式兼得万小时救场兜底与专家流畅章法，稳守 ${cBoth.final.toFixed(0)}% 成衣率。`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");rec=b.dataset.r;render();}));
+  mEl.addEventListener("input",render);
+  document.getElementById("st-reset").addEventListener("click",()=>{rec="both";btns.forEach(x=>x.classList.toggle("on",x.dataset.r==="both"));mEl.value=70;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>长程柔性家务大考：叠衣、收桌与装盒</h2>
+<p>翻开原刊第五节长达十余页的真机成绩单，π<sub>0</sub> 接受了三轮层层加码的严酷实战检验：第一轮是“开箱即用零微调测试”（直接拿预训练底座指挥五种不同机械臂叠衬衫、收拾餐桌、烤面包机取吐司、把超市杂货装进塑料袋）；第二轮是与七十亿参数开源离散词元霸主 OpenVLA、开源扩散底座 Octo 的跨构型指令跟随同台比武；第三轮则是连续运行五到十五分钟的超长程高难柔性家务（包括从深衣篓连续掏出多件陌生衣物叠齐、把一张硬纸板折成带卡舌的包装纸箱、把易碎鸡蛋从纸托转移进新蛋盒并扣严盒盖）。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="原刊三大评测维度实测得分对比：开箱即用跨构型通用操作与高难长程后训练家务上Pi0大幅领先OpenVLA、Octo及从头训练的ACT与Diffusion Policy">
+  <rect x="20" y="16" width="302" height="162" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="171" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">开箱即用通用指令评测（跨单双臂平均得分）</text>
+  <g font-size="10" fill="#22303a">
+    <text x="108" y="72" text-anchor="end">Octo (93M)</text>
+    <rect x="116" y="60" width="38" height="13" rx="2" fill="#b4aca4"/><text x="160" y="71" fill="#6b635e">~22%</text>
+
+    <text x="108" y="104" text-anchor="end">OpenVLA (7B)</text>
+    <rect x="116" y="92" width="60" height="13" rx="2" fill="#9a897e"/><text x="182" y="103" fill="#5e5550">~35%</text>
+
+    <text x="108" y="136" text-anchor="end">π₀-Small (无VLM)</text>
+    <rect x="116" y="124" width="94" height="13" rx="2" fill="#b45521"/><text x="216" y="135" font-weight="700" fill="#b45521">~56%</text>
+
+    <text x="108" y="164" text-anchor="end" font-weight="700" fill="#6a3f2c">π₀ (3.3B 完整版)</text>
+    <rect x="116" y="152" width="136" height="13" rx="2" fill="#6a3f2c"/><text x="258" y="163" font-weight="700" fill="#6a3f2c">~78%</text>
+  </g>
+
+  <rect x="338" y="16" width="292" height="162" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.4"/>
+  <text x="484" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">长程高难柔性家务（对比单任务从零训 ACT/DP）</text>
+  <g font-size="10" fill="#22303a">
+    <text x="436" y="74" text-anchor="end">深篓连续叠皱衣</text>
+    <rect x="444" y="61" width="32" height="7" fill="#9a897e"/><rect x="444" y="70" width="122" height="10" rx="2" fill="#6a3f2c"/><text x="572" y="78" font-weight="700" fill="#6a3f2c">~82%</text>
+
+    <text x="436" y="114" text-anchor="end">狼藉餐桌分类收碗</text>
+    <rect x="444" y="101" width="44" height="7" fill="#9a897e"/><rect x="444" y="110" width="130" height="10" rx="2" fill="#6a3f2c"/><text x="580" y="118" font-weight="700" fill="#6a3f2c">~86%</text>
+
+    <text x="436" y="154" text-anchor="end">平板折纸箱与装袋</text>
+    <rect x="444" y="141" width="28" height="7" fill="#9a897e"/><rect x="444" y="150" width="114" height="10" rx="2" fill="#6a3f2c"/><text x="564" y="158" font-weight="700" fill="#6a3f2c">~76%</text>
+  </g>
+  <text x="484" y="172" text-anchor="middle" font-size="9.1" fill="#6b635e">注：东侧灰细条为仅用目标任务数据从头训练的 ACT / 扩散策略基线</text>
+</svg></div><figcaption>图 7　原刊核心真机实测汇总。西侧证明 VLM 预训练主干配连续流匹配大幅超越离散词元 OpenVLA；东侧证明在多阶段变形物体操作上，万小时预训练底座较单任务 ACT 与扩散策略实现了两到三倍的胜率跨越。</figcaption></figure>
+<p>在“收拾狼藉餐桌（Bussing Table）”现场，实验员故意制造了一道刁钻考题：把揉皱的餐巾纸垃圾直接扔在脏盘子正上方——如果机器人只会死板地“抓盘子放进洗碗筐”，就会把垃圾一并倒进洗碗筐里；只见 π<sub>0</sub> 先用左手稳住盘沿、右手先把盘子上的纸团挑进垃圾桶，或者端起盘子轻轻一抖把残渣抖落垃圾桶，再把空盘叠进收纳箱。为了客观衡量这类动辄十几个子步骤的长程家务，原刊特意摒弃了容易受运气左右的一刀切二值打分，而是为每道任务制定了细颗粒度的里程碑进度量表（例如掏出衣篓记一分、摊平领口记一分、折好左袖记一分、折好右袖记一分、对折码齐再记一分），在数百次真机盲测中逐关统计归一化进度得分。正是这套精细账本清晰揭示出：单任务从零训练的 ACT 与扩散策略往往在第一关抓滑后便归零出局，而 π<sub>0</sub> 则能跨越十余分钟连续收完满桌十二件碗碟垃圾、或一口气从衣篓里叠完一整摞混装衣物。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>快慢分层接力：二十分钟家务的语义引航</h2>
+<p>当然，三十亿参数的 PaliGemma 毕竟是一颗为了兼顾五十赫兹机载实时性而特意选用的轻量级视觉语言主干。当面对跨越十几个子阶段、耗时十余分钟的复杂组合家务时，只看当下这一帧画面的三十亿参数小主干偶尔也会“顾头不顾尾”——比如折完左袖忘了刚才右袖有没有折过，或者桌上摆了八样杂物不知先收哪件更顺手。</p>
+<p>原刊就此做了一组承上启下的分层实验：在底层五十赫兹流匹配 π<sub>0</sub> 头顶上，再架一座每秒只慢悠悠看一眼全局画面的高层大语言视觉规划器（High-Level VLM），由高层大脑把“收拾整张桌子”实时拆解成“先把蓝色盘子上的纸巾扔进垃圾桶”、“再把两只勺子收进餐具盒”等一秒一换的自然语言短句喂给 π<sub>0</sub> 的语言输入口。你瞧，这表面上有点像回到了第 4-3 篇《SayCan》的快慢双系统，骨子里却发生了脱胎换骨的进化：《SayCan》的底层是一群互不相通的瞎子短技能死菜单，而此刻接棒的 π<sub>0</sub> 是一座听得懂任意开放几何描述、还能自己用五十赫兹双臂实时救场的通用流匹配通才。</p>
+<p>更值得玩味的是，这场快慢分层实验立刻引出了下一道架构追索：既然高层视觉语言规划器和底层 π<sub>0</sub> 内部流淌的都是同源的变换器注意力词元，何必还要拆成外挂与底座两座分离的孤岛呢？几个月后，同一支团队便在续作 π<sub>0.5</sub> 以及本卷压轴第 4-10 篇《π<sub>0.7</sub>》里把高层语义子任务自回归词元生成同底层十步流匹配连续动作专家直接缝合进了同一个联合训练目标——机器人先在自己的前缀词元流里用自然语言默想“当前衣领朝下，我得先捏住左肩翻面”，紧接着在毫秒之间切换注意力掩码由三亿动作专家完成五十赫兹翻面动作，真正打通了从开放家庭常识推理到指尖连续流场的最后一寸隔膜。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>从 ACT、RT-2 到 π₀ 的架构进化对账表</h2>
+<p>把第四卷这四座一脉相承的代表作排在同一张工程演进表上，现代通用机器人基础模型的收敛方向便清晰如画：</p>
+<figure><div class="wrap"><table>
+  <tr><td>技术维度</td><td>ACT (4-5 · 2023)</td><td>RT-2 (4-6 · 2023)</td><td>OpenVLA (2024 开源基线)</td><td>π₀ (本篇 · 2024)</td></tr>
+  <tr><td>主干与参数分工</td><td>8400 万参数 ResNet＋CVAE</td><td>550 亿参数单一巨型 VLM</td><td>70 亿参数 Llama2＋双视觉网</td><td>30 亿 VLM ＋ 3 亿独立动作专家</td></tr>
+  <tr><td>动作生成机制</td><td>确定性非自回归直出 (锁 z＝0)</td><td>256 格文本词元串行自回归</td><td>256 格生僻词元串行自回归</td><td>10 步条件流匹配连续直线速度场</td></tr>
+  <tr><td>输出窗口与频率</td><td>k＝100 步块 · 本地 50 Hz</td><td>k＝1 单步 · 云端 1～3 Hz</td><td>k＝1 单步 · 单卡 ~5–6 Hz</td><td>H＝50 步块 · 机载本地 50 Hz</td></tr>
+  <tr><td>训练数据底座</td><td>单任务 50 条 (~10 分钟真机)</td><td>单构型 13 万条 ＋ 百亿网页</td><td>OXE 跨构型 97 万条单臂轨迹</td><td>7 构型一万+ 小时双臂 ＋ OXE</td></tr>
+  <tr><td>核心能力水位</td><td>单工序亚毫米极巧，零语义泛化</td><td>开放百科推理强，无高频巧劲</td><td>开源易微调，仍困于低频单臂</td><td>兼收网页语义与长程双臂柔性操作</td></tr>
+</table></div><figcaption>图 8　从单任务高频巧匠、云端离散 VLA 到双专家连续流匹配基座的四代架构演进对账表。</figcaption></figure>
+<p>细看图 8 最后一列，π<sub>0</sub> 之所以能在短短一年内成为具身行业争相效仿的标准模板（随后英伟达 GR00T、智元与国内多家具身基座纷纷采纳“预训练 VLM ＋ 独立流匹配动作专家”双塔耦合架构），秘诀就在于它没有在“要大脑常识”和“要小脑手速”之间做二选一妥协，而是用分块注意力掩码和键值缓存让三十亿语义大脑与三亿流匹配小脑在同一块硅片上各司其职。</p>
+<p>同样值得工科生记进笔记本的是它对参数预算的克制哲学：比起动辄堆到五百五十亿参数、非得联网呼叫云端机房不可的初代巨无霸，三十三亿总参数的 π<sub>0</sub> 证明了具身控制并不需要把整部百科全书的生僻典故都背进机载显卡；把视觉语言底座精简到空间几何与日常常识刚好够用的三十亿甜点区，省下来的每一分显存带宽与浮点算力都拿去换五十赫兹的闭环响应频率和一万小时的物理接触多样性，才是真正贴合物理世界控制律的划算买卖。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>纯模仿的隐形玻璃顶：万小时示范也卡壳的瞬间</h2>
+<p>站在一万小时预训练的高峰上冷静四顾，π<sub>0</sub> 是不是已经把机器人操作问题终结了？恰恰相反——当你把 π<sub>0</sub> 放进一台要求零失误的电子工厂装配线，让它往主板上插一根公差只有零点一毫米的内存条，或者让它在厨房里颠勺把煎锅里的荷包蛋潇洒翻个面时，你会发现<strong>一切纯粹靠模仿人类遥操作数据（无论是行为克隆、扩散还是流匹配）训练出来的模型，头顶上都悬着一层看不见的玻璃天花板</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="纯模仿学习受限于人类遥操作速度与开环接触盲区在80%到88%触顶，而工业级99.9%亚毫米紧配插接与两倍人类节拍需引入真机闭环强化学习试错">
+  <rect x="20" y="16" width="294" height="142" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="167" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">大规模模仿学习舒适区 (ACT / π₀)</text>
+  <text x="167" y="66" text-anchor="middle" font-size="10" fill="#4a433f">依靠万小时人类遥操作轨迹拟合流场</text>
+  <text x="167" y="88" text-anchor="middle" font-size="9.5" fill="#35573f">✓ 极擅长广谱柔性家务（叠衣、收桌 80%～88%）</text>
+  <text x="167" y="109" text-anchor="middle" font-size="9.5" fill="#b45521">✕ 手速上限被人类摇手柄的谨慎慢动作锁死</text>
+  <text x="167" y="130" text-anchor="middle" font-size="9.5" fill="#b45521">✕ 缺乏本体毫牛级卡死亲身试错，难破 99% 红线</text>
+
+  <rect x="334" y="16" width="296" height="142" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="482" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45521">精密工业与动态极限区 (4-9 真机 RL)</text>
+  <text x="482" y="66" text-anchor="middle" font-size="10" fill="#7a4c2a">主板插内存条 · 紧配 USB · 动态颠锅翻蛋</text>
+  <text x="482" y="88" text-anchor="middle" font-size="9.5" fill="#5a4535">要求：100 次零失误（＞99%）且节拍快过人工两倍</text>
+  <text x="482" y="109" text-anchor="middle" font-size="9.5" fill="#35573f" font-weight="700">破局：真机亲自试错强化学习 ＋ 关键时刻人类纠错</text>
+  <text x="482" y="130" text-anchor="middle" font-size="9.3" fill="#6a3f2c">唯有自己卡住过并探索出巧劲，方能超越老师傅</text>
+</svg></div><figcaption>图 9　纯模仿学习的隐形天花板与真机强化学习的补位。模仿人类只能逼近人类遥操作的平均水准（约八九成胜率与偏慢节拍），要想冲上近乎百分百可靠性与超人速度，机器人必须回到真实物理接触中闭环强化学习。</figcaption></figure>
+<p>这层玻璃顶由两条物理铁律铸成：第一，人类操作员隔着摄像头和主从手柄遥操作时，丢失了指尖最微妙的高频震动触觉，为了不撞坏零件只能小心翼翼慢速试探，所以模仿数据天然锁死了机器人的运动速度上限，学生永远跑不过老师傅慢吞吞的示范手速；第二，在零点一毫米公差的紧配插槽（比如插电脑内存条或装精密齿轮）边缘，机械臂自己执行时哪怕偏了半度卡在倒角棱上，这个细微的受阻卡死状态在人类顺畅示范库里压根没出现过——不让机器人自己在真机上亲身体验“往左偏半度会卡死得零分、手腕微旋卸力就能啪嗒一声滑进去拿满分”的闭环奖惩（恰如第三卷强化学习的核心真谛），单靠离线克隆再多别人的视频也跨不过从八成五迈向百分之百的最后十个百分点。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：冲刺百分百胜率与超人手速</h2>
+<p>一边是纯离线模仿学习撞上了八九成胜率与慢手速的天花板，另一边则是让机器人在真机上跑强化学习盲目乱撞的恐怖代价——价值几十万的精密机械臂往主板上胡乱怼三次，内存条和力传感器就当场报废了。</p>
+<p>怎么才能既让机器人在真实硬件上享受强化学习超越人类手速、冲刺百分之百成功率的威力，又保证一小时真机训练里连一颗螺丝钉都不撞坏？下一篇，谢尔盖·莱文与罗剑兰团队在二〇二四年秋天交出了一套令工业界眼前一亮的实战方案《人在回路的真机强化学习（HIL-SERL）》：让一位人类安全员握着空间鼠标坐在真机旁边盯一个小时，机械臂平时自己大胆探索，只在快要撞坏零件或卡死进退两难的那两秒钟由人手轻轻拨一把救出险境。在翻开下一篇之前，不妨先揣摩那道关乎每个人时间价值的妙题：<strong>倘若你手头只有宝贵的十分钟人工时间，到底是老老实实从头到尾录二十遍完整示范更划算，还是只录两分钟起手式、把剩下八分钟全花在机器人卡壳瞬间的两秒钟精准纠错上更值？</strong>答案即将在下一篇揭晓。</p>
+
+<details><summary>π₀ 为什么不在 30 亿参数的视觉语言模型顶上直接回归动作，而是专门并排设置一颗 3 亿参数的“动作专家”并配三段式分块因果掩码？</summary><p>一是为了隔离高频连续噪声梯度：流匹配训练需向动作输入注入强高斯噪声，独立动作专家权重与前缀屏蔽掩码可防止噪声反向冲毁 30 亿参数预训练 VLM 原有的精细图文语义表征；二是为了十倍级推理提速：每次控制周期中，沉重的 30 亿参数 VLM 对图像与指令仅计算 1 次并存入 KV 缓存，随后 10 步欧拉流积分仅在 3 亿参数轻量动作专家的 50 个动作词元上循环运行，使整块 50Hz 连续双臂动作生成控制在约二十余毫秒内。</p></details>
+<details><summary>与 RT-2 对比时，π₀ 同时改变了“连续流匹配动作表示”和“一万小时训练数据规模”，应当如何设计实验将两者的贡献严格分开？</summary><p>需采用正交控制变量消融法：（1）剥离动作表示的净作用：固定同一 30 亿参数 PaliGemma 主干、完全相同的一万小时预训练加后训练数据池与同等算力预算，仅将输出头在“条件流匹配连续块”“RT-2 式 256 格自回归离散词元”与“确定性 L1 回归”间切换，在 50Hz 双臂柔性任务上即可测出流匹配带来的大幅胜率与十倍推理速度净增益；（2）剥离数据规模的净作用：固定 π₀ 流匹配架构不变，按数量级缩减预训练时长（如 0 小时仅后训练、数百小时至一万小时），即可测出大规模预训练专门赋予的分布外褶皱适应力与失误救场净增益。</p></details>
+<details><summary>在 π₀ 的训练体系中，一万小时的跨构型“预训练”与几十小时的目标任务“后训练”各自承担了什么不可替代的角色？</summary><p>一万小时杂食预训练数据涵盖多位操作员在多样混乱场景下的尝试、失误与纠偏过程，负责教会机器人广博的物理常识与掉入分布外险境时的“救场恢复能力”（但直接零样本执行时动作偏慢且不够规整）；而少量高水准专家录制的精品后训练数据则像指令微调一样，教会机器人流畅高效的标准折叠与收纳策略，两者结合方能做到“顺风局行云流水、逆风局抖袖自救”。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener">π₀: A Vision-Language-Action Flow Model for Generalist Robot Control</a>　Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Karol Hausman, Brian Ichter, Sergey Levine, Karl Pertsch, Quan Vuong et al. (Physical Intelligence) · arXiv:2410.24164（2024 年 10 月发布）</p>
+<p>对照原刊细读时，第 3–4 节完整给出了基于 PaliGemma（3B）与独立动作专家（300M）的分块因果注意力混合变换器架构、条件流匹配速度场损失、偏向高噪区的平移 Beta 时间步采样分布以及 18 维零填充跨构型接口；第 5 节通过横跨 7 种单双臂与移动机器人构型、逾一万小时真机数据的系统实验，对比了 π₀ 与 OpenVLA、Octo、自回归离散同构基线以及无预训练 ACT/扩散策略在开箱即用指令跟随、叠皱衣、收拾餐桌、折纸箱等长程任务上的表现。</p>
+<p>顺着本篇前后串联，向前可回看为其奠定双臂动作分块的 <em>ACT</em>（第 4-5 篇）、确立 VLA 联合训练范式的 <em>RT-2</em>（第 4-6 篇）与跨构型数据先驱 <em>Open X-Embodiment</em>（第 4-7 篇）；向后可衔接同团队探索频域离散动作压缩的 <em>FAST</em>（Pertsch et al., 2025）、融合高层推理并迈向开放家庭泛化的 <em>π<sub>0.5</sub></em> 与本卷第 4-10 篇 <em>π<sub>0.7</sub></em>。</p>
+<p class="note">文中的直线条件流匹配与弯曲扩散路径十步欧拉积分对比、同主干同数据下动作表示对数据规模正交受控消融推演及五阶段叠衣救场存活漏斗均为助读所建的概念模型，原刊 3B＋300M 参数配比、10 步积分、H＝50 步 50Hz 窗口与一万小时跨构型实测结论均按原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

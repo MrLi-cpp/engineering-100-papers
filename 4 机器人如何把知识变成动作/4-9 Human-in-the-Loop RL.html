@@ -1,0 +1,543 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4-9 · 一小时真机练出百分百插内存条与颠锅翻蛋，十分钟人工该录全程还是留着救火？ · Human-in-the-Loop RL</title><style>
+:root{--c:#6a3f2c;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 168 L74 106 L128 92 L152 124" stroke="#f3efe4" stroke-width="3.2"/>
+    <circle cx="74" cy="106" r="4.5" fill="#f3efe4" stroke="none"/>
+    <circle cx="128" cy="92" r="4.5" fill="#f3efe4" stroke="none"/>
+    <rect x="148" y="122" width="10" height="24" rx="2" stroke="#ffe4af" fill="rgba(255,228,175,.3)"/>
+    <path d="M138 152 L148 152 L148 160 L158 160 L158 152 L168 152" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="153" y="176" text-anchor="middle" font-size="8.6" fill="#ffe4af" stroke="none">0.15mm 内存卡槽</text>
+
+    <path d="M174 128 C196 108, 214 108, 232 122" stroke="#ffe4af" stroke-width="2.2" stroke-dasharray="3 2"/>
+    <rect x="218" y="114" width="74" height="52" rx="7" stroke="#ffe4af" fill="rgba(255,228,175,.18)"/>
+    <text x="255" y="135" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffe4af" stroke="none">人类 2 秒纠偏</text>
+    <text x="255" y="152" text-anchor="middle" font-size="8.4" fill="#fff" stroke="none">仅在卡棱瞬间接管</text>
+
+    <rect x="44" y="190" width="234" height="26" rx="5" stroke="#f3efe4" fill="rgba(243,239,228,.1)"/>
+    <text x="161" y="207" text-anchor="middle" font-size="9.2" fill="#fff" stroke="none">50% 示范接管池 ＋ 50% 自主试错池 → 100% 胜率 · 2× 手速</text>
+
+    <text x="160" y="64" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">HIL-SERL：人在回路安全护航 ＋ 离策略真机强化学习</text>
+  </g>
+</svg>
+<span class="kicker">4-9　机器人如何把知识变成动作</span>
+<h1>一小时真机练出百分百插内存条与颠锅翻蛋，<br>十分钟人工该录全程还是留着救火？</h1>
+<p>往电脑主板上垂直压入一根双侧带锁扣的内存条，插槽间隙不足零点二毫米，偏斜半度就会卡死，用力过猛还会压裂电路板——在这类容不得半点闪失的精密装配与动态颠锅任务面前，纯模仿学习哪怕喂进上百条示范也常困在三五成胜率止步不前，而传统强化学习一上真机乱撞又会当场毁掉昂贵硬件。二〇二四年秋天，加州大学伯克利分校罗剑兰与谢尔盖·莱文团队提出人在回路的真机强化学习框架 HIL-SERL：让操作员坐在真机旁仅在危险或卡壳的短短两秒钟出手拨正，配合双缓冲对称采样离策略学习，仅用一到两个半小时便在多项苛刻真机任务上拿下了百分之百成功率与两倍于人类的超人作业节拍。</p>
+<small><a href="https://arxiv.org/abs/2410.21845" target="_blank" rel="noopener">Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning ↗</a><br>Jianlan Luo · Charles Xu · Jeffrey Wu · Sergey Levine (UC Berkeley) · 2024 (arXiv:2410.21845)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>模仿玻璃顶与真机碎板区之间的夹缝</a>
+<a href="#s1"><span>二</span>真机一小时学会的三块基石：柔顺、视觉与双池</a>
+<a href="#s2"><span>三</span>十分钟人工怎么花最值：录全程还是卡点救火</a>
+<a href="#s3"><span>四</span>离策略归因铁律：绝不把机器废招记在人账上</a>
+<a href="#s4"><span>五</span>接管率归零之路：老师傅如何一步步松手退场</a>
+<a href="#s5"><span>六</span>学生凭什么比老师快两倍：折扣因子的时间鞭策</a>
+<a href="#s6"><span>七</span>七场真机硬仗实录：插内存、装硬盘与动态颠锅</a>
+<a href="#s7"><span>八</span>回望第三卷 DAgger：光攒好动作缺了哪半口气</a>
+<a href="#s8"><span>九</span>人在回路真机强化学习六步落地核查表</a>
+<a href="#s9"><span>十</span>通才预训练与专才真机打磨的黄金合流</a>
+<a href="#s10"><span>十一</span>走向本卷终章：当通才学会临场拼装新经验</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>模仿玻璃顶与真机碎板区之间的夹缝</h2>
+<p>上一篇《π<sub>0</sub>》结尾处留下的那层“纯模仿学习玻璃天花板”，只要走进任何一家电子产品总装车间就会撞得生疼。请看流水线上最常见的一道工序：把一根长条形内存条（DDR RAM）垂直对准主板上的狭长塑料插槽，两头同时发力往下压，直到听见左右两声清脆的塑料耳扣合拢声为止。这道活儿的几何间隙只有零点一五毫米左右，金手指稍微歪斜半度就会顶在插槽倒角棱上纹丝不动；此刻若是继续蛮横下压，几百块钱的内存条连同底下几千块钱的主板就会当场崩裂；必须手腕微微一松、顺着受阻反力往正中退让半毫米，再重新施力按到底。</p>
+<p>如果照搬前几篇的纯离线模仿学习（无论是行为克隆、ACT 还是扩散策略），哪怕请熟练技术员耐着性子摇手柄录满一百条示范轨迹，真机测试成功率往往还是卡在两成到五成之间上不去。病根一点也不神秘：人类隔着屏幕摇手柄本身就看不清槽底零点一毫米的暗影，只能慢吞吞试探；更致命的是，因为示范员录进去的全是顺顺当当插进去的“好轨迹”，机器人一旦自己上场偏了零点三毫米顶在塑料棱上，它这辈子都没在示范库里见过“顶住塑料棱之后该往哪边挪”的救命样本，只能在原地僵死或者硬怼报警。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="HIL-SERL人在回路真机强化学习总闭环：少量起手示范与二值视觉奖励器起步，真机柔顺阻抗探索遇卡点由人类空间鼠标短时接管，送入50比50双经验池驱动高更新比Q网络在1至2小时内收敛至100%成功率">
+  <rect x="20" y="16" width="610" height="166" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">HIL-SERL 人在回路真机强化学习闭环总图（1～2.5 小时真机直达 100% 胜率）</text>
+
+  <g font-size="9.7" text-anchor="middle">
+    <rect x="34" y="56" width="172" height="108" rx="7" fill="#fff" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="120" y="77" font-weight="700" fill="#6a3f2c">真机交互与人手护航</text>
+    <text x="120" y="97" fill="#5e5550">腕部＋全局 RGB ＋ 本体位姿力</text>
+    <text x="120" y="115" fill="#5e5550">底层一千赫兹柔顺笛卡尔阻抗</text>
+    <text x="120" y="135" font-size="9.1" fill="#b45521" font-weight="700">遇险或卡棱瞬间：人握空间鼠标</text>
+    <text x="120" y="151" font-size="9" fill="#b45521">接管 2 秒拨入正轨即松手放权</text>
+
+    <rect x="234" y="56" width="182" height="108" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+    <text x="325" y="77" font-weight="700" fill="#6a3f2c">双经验池 50:50 对称混采</text>
+    <text x="325" y="97" fill="#35573f">池 A：20 条种子示范 ＋ 全部人手纠错</text>
+    <text x="325" y="115" fill="#7a4c2a">池 B：机器人自主试错与卡死失败帧</text>
+    <text x="325" y="135" font-size="9.1" fill="#4a3124" font-weight="700">稀疏二值视觉分类器自动判分</text>
+    <text x="325" y="151" font-size="9" fill="#6b635e">仅插到底亮 +1，免手工设计稠密奖赏</text>
+
+    <rect x="444" y="56" width="170" height="108" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="529" y="77" font-weight="700" fill="#b45521">高效率离策略强化核心</text>
+    <text x="529" y="97" fill="#7a4c2a">RLPD / SAC ＋ LayerNorm 防发散</text>
+    <text x="529" y="115" fill="#7a4c2a">高更新比 UTD 榨干每一帧真机数据</text>
+    <text x="529" y="135" font-size="9.1" fill="#35573f" font-weight="700">接管率随训练自动衰减至 0%</text>
+    <text x="529" y="151" font-size="9" fill="#35573f">最终胜率 ~100% · 速度超人工两倍</text>
+  </g>
+  <line x1="206" y1="110" x2="234" y2="110" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="416" y1="110" x2="444" y2="110" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 1　HIL-SERL 全栈工程闭环。用底层柔顺阻抗与人类短时接管锁住硬件安全底线，再用双池对称离策略强化学习突破纯模仿的速度与可靠性上限。</figcaption></figure>
+<p>既然纯模仿跨不过去，照搬第三卷《DQN》与《AlphaGo Zero》的强化学习让机器人自己在真机上试错行不行？在仿真游戏里死一百万次不花一分钱，可在真实主板上让未训练的随机策略乱撞十次，机械臂早就把主板插槽砸得稀巴烂了；退一步讲，就算套上限力保护不砸坏零件，零点一五毫米宽的狭缝在三维空间里犹如大海捞针，盲目随机游走撞上一次正着怕是要等上几个月。二〇二四年十月，加州大学伯克利分校的罗剑兰（Jianlan Luo）、徐查尔斯、吴杰弗里与谢尔盖·莱文联手发表<strong>《利用人在回路的强化学习实现精密灵巧机器人操作》（简称 HIL-SERL）</strong>，把“真机高样本效率离策略强化学习”同“人类实时安全纠偏接管”拧成了一套极其实用的车间级方法论：既不靠任何物理仿真器（免除了第 4-1 篇紧配接触无法精确仿真的烦恼），也不用三天三夜的漫长等待，只需一位工程师坐在真机旁陪练一到两个小时，就能看着一台笨拙的机械臂脱胎换骨，练成百发百中、手速比老师傅还快一倍的装配高手。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>真机一小时学会的三块基石：柔顺、视觉与双池</h2>
+<p>在请人类安全员坐上驾驶座之前，我们得先弄明白一个令无数强化学习老手惊讶的数字：过去从原始相机像素出发跑强化学习，动辄需要几百万步交互（折合真机好几个星期），凭什么 HIL-SERL 所依托的底层框架 SERL 能在短短一两个小时（仅一两万步真机交互）内就从图像学会精密控制？掀开引擎盖，底下稳稳立着三块缺一不可的工程基石。</p>
+<p>第一块基石是我们在第二卷第五篇熟识的老朋友——一千赫兹底层笛卡尔阻抗控制器与接触力限幅。神经网络策略并不直接输出生硬的高刚度电机角度，而是以十赫兹左右的节拍输出末端位姿增量目标，交给底层跑在一千赫兹高速环上的柔顺阻抗律换算关节力矩，同时严格锁死最大允许接触力与弹簧刚度上限。这样一来，哪怕训练初期的策略把内存条往插槽塑料壁上按偏了两毫米，机械手腕也只会像一根温和的弹簧一样柔顺退让，绝不会爆发出折断金手指的刚性冲击力。</p>
+<p>第二块基石是预训练视觉骨干配免工程的稀疏二值奖励分类器。要在真机上跑强化学习，最让人头疼的往往不是算法，而是“怎么自动给机器人打分”——总不能在每根内存条上贴满动作捕捉反光球去算毫米距离，而且手工编写的稠密距离奖赏极易诱发机器人“把内存条贴在插槽外侧蹭分却死活不往下按”的刷分作弊。HIL-SERL 干脆返璞归真：开训前花三五分钟录几十帧“内存条严丝扣紧锁扣”的成功终点画面和几百帧未到位的普通画面，在冻结的预训练 ResNet-10 视觉特征上训一个极轻巧的二值成功判分员——没插到底一律给零分，啪嗒插到位那一帧直接给正一分并结束本回合，干净纯粹、绝无刷分漏洞。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="RLPD双经验池50比50对称采样架构：左池永久保存种子示范与人类纠错片段提供正向通关路径，右池不断涌入自主试错与卡棱失败样本提供负向反例边界，经LayerNorm集成Q网络高更新比迭代">
+  <rect x="20" y="16" width="610" height="150" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6a3f2c">高样本效率核心（RLPD）：双经验池 50:50 对称混采 ＋ LayerNorm 高更新比价值网</text>
+
+  <g font-size="9.6" text-anchor="middle">
+    <rect x="36" y="56" width="184" height="92" rx="7" fill="#fff" stroke="#35573f" stroke-width="1.5"/>
+    <text x="128" y="77" font-weight="700" fill="#35573f">专家与接管池 D_demo (占每批 50%)</text>
+    <text x="128" y="98" fill="#4a433f">开场 ~20 条种子示范</text>
+    <text x="128" y="116" fill="#35573f">＋ 每次人手接管拨正的救命片段</text>
+    <text x="128" y="134" font-size="9" fill="#6b635e">作用：照亮窄缝通关正样本锚点</text>
+
+    <rect x="236" y="56" width="184" height="92" rx="7" fill="#fff" stroke="#b45521" stroke-width="1.5"/>
+    <text x="328" y="77" font-weight="700" fill="#b45521">自主试错池 D_RL (占每批 50%)</text>
+    <text x="328" y="98" fill="#4a433f">机械臂脱手自主探索全记录</text>
+    <text x="328" y="116" fill="#b45521">含大量顶偏卡死、超时零分反例</text>
+    <text x="328" y="134" font-size="9" fill="#6b635e">作用：刻画禁区悬崖，防盲目乐观</text>
+
+    <rect x="442" y="56" width="172" height="92" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+    <text x="528" y="77" font-weight="700" fill="#6a3f2c">LayerNorm 集成 Q 网络</text>
+    <text x="528" y="98" fill="#4a3124">每采 1 步真机更新多轮梯度</text>
+    <text x="528" y="116" fill="#4a3124">(高 UTD 充分压榨物理样本)</text>
+    <text x="528" y="134" font-size="9" fill="#35573f" font-weight="700">层归一化镇住离策略价值爆炸</text>
+  </g>
+</svg></div><figcaption>图 2　为什么不需沉重的离线保守惩罚项也能稳跑真机学习。每批次对半抽取“人手救命正例”与“自主卡死反例”，辅以层归一化高更新比价值集成，在一小时内即可刻画出陡峭精准的插槽价值梯度。</figcaption></figure>
+<p>第三块基石则是图 2 展示的<strong>双缓冲五五开对称采样离策略算法（RLPD）</strong>。传统离线转在线强化学习为了防止价值函数对未见动作盲目高估发散，总爱在损失函数里加一堆束手束脚的保守正则项，结果把真机探索的锐气全磨没了。HIL-SERL 换了一招极清爽的架构处方：在内存里并排维护两只回放池——左池专门装开场录的二十条种子示范和后续每一次人类出手纠错的高质量片段，右池专门装机器人自己探索走出的全部轨迹（包括顶在槽边卡死拿零分的大量失败教训）；每一次梯度更新都严格从左池抽一半样本、从右池抽一半样本拼成一个批次，并在价值评价网络（Critic）每一层里加上层归一化（LayerNorm）锁住数值外推边界，从而放心地把数据更新比（UTD，即真机每走一步后台连跑多少次梯度下降）拉高数倍，把每一秒宝贵的真机物理接触信息榨得滴水不剩。</p>
+<p>在这三块算法基石之外，原刊还在车间自动化细节上替一线工程师想周全了“谁来把插进去的内存条拔出来重开下一局”的复位难题：如果每一局插好之后都得劳烦工程师伸手去摁开主板两侧紧实的塑料耳扣把内存条拔出来，一个半小时拔插一百五十次手指头早就磨起泡了。团队顺势为这类紧配任务配套了自动复位程序乃至正反向成对强化学习策略（一个策略学顺着插进去，另一个复位策略学拨开锁扣拔出来并随机带着几毫米的位置与姿态偏置重新起手）——既解放了旁观者的双手，又借每一次起手微偏天然拓宽了策略的抗夹具误差包络。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>十分钟人工怎么花最值：录全程还是卡点救火</h2>
+<p>有了上面这套真机强化学习引擎，现在请坐到机械臂旁边的椅子上，握住那只六自由度空间鼠标（SpaceMouse），直面本篇最精彩、也最能刷新工程认知的核心思辨题：假如一位熟练工程师今天总共只能抽出十分钟（六百秒）宝贵的亲手操控时间来教机器人插内存条，这十分钟到底是老老实实从头到尾多录几十遍完整示范更划算，还是只花两分钟录几条起手式、把剩下八分钟全留到真机强化学习过程中在关键卡壳时刻做两秒钟纠错接管更值？</p>
+<p>先别凭感觉猜，把这六百秒人工时间拆到每一秒的刀刃上算一笔明白账，高低立判：</p>
+<p>假如你选方案甲（十分钟全部用来录制从头到尾的完整示范）：插一根内存条从空中起步、平移对准、缓缓下探到扣紧锁扣，人类小心翼翼摇完一整遍大约要花三十秒钟，六百秒总共只能录回二十条完整轨迹。请仔细看看你这六百秒心血都花在哪儿了——在每一遍三十秒的操作里，前面整整二十五秒钟机械臂都在空无一物的半空中朝主板上方平稳移动，真正触碰插槽倒角、需要毫厘手感的生死关头只有最后五秒钟。也就是说，你足足挥霍了五百秒（超过八成的人工预算）在反复复读神经网络看十遍早就学会的“空中自由平移”；而在最后那五秒钟里，因为你是顺风顺水一次插进去的，数据集里几乎没有留下任何“万一金手指往左偏了零点三毫米卡在塑料槽壁上该如何脱困”的纠偏样本。拿这十分钟纯完整示范去训模仿学习，一上场遇到半毫米偏差照样卡死。</p>
+<p>再看方案乙（花两分钟录十来条完整种子示范垫底 ＋ 把剩下八分钟全留给真机强化学习中的“卡点两秒纠错接管”）：前两分钟录下的十几条完整示范先把策略领进门，让机械臂自己学会了那段占八成时长却毫无难度的空中接近段；接下来的一个多小时真机强化学习里，工程师根本不用一直握着鼠标，而是抱臂旁观机械臂自己飞快走完空中接近，唯独当内存条尖端怼在插槽边缘卡住、或者眼看要歪斜压坏主板的那一刹那，人手才推一下鼠标接管两到三秒钟，轻轻往旁一拨帮它滑进槽口便立刻松手。算一算：八分钟（四百八十秒）的纯接管接触时长，每次只花两秒半，足足能劈出近两百次精准无比的“绝境救火样本”——相当于把人工信息密度在最难的零点二毫米瓶颈区浓缩放大了十倍。</p>
+<p>更深刻的是，每一次短短两秒半的卡点纠错，在强化学习的贝尔曼方程里同时发挥了完整示范永远给不了的三重杠杆奇效：第一是百分之百命中当前策略的真实盲区（恰如第三卷第五篇 DAgger 所证，只有等学生自己走歪了再拉一把，修补的才是它真正会踩的坑）；第二是在同一处卡点当场配齐了“负例错招”与“正例妙招”的鲜明价值反差——接管前一拍机器人自己往下硬怼记入右池得零分，接管这一拍人手横向微拨滑进槽口记入左池拿正一分，价值网络瞬间就在零点二毫米的倒角边界上立起了一道分明的高低悬崖；第三则是护航窄通道探索——在稀疏奖励下靠随机噪声几乎不可能自己蒙进零点一五毫米的窄缝，人手在瓶颈处轻轻托一把，就把价值信号顺着插槽一路引渡回了起点。当然，成熟工程师也不会走另一个极端：如果一分钟完整种子示范都不录、从纯随机乱甩的零点开始全靠人手接管，前二十分钟机械臂在半空到处乱飞，人手反而得被迫全程扶着鼠标累得半死。因此，<strong>“两成时间录完整种子打通自由空间 ＋ 八成时间留作瓶颈两秒纠偏”</strong>，正是把十分钟人工榨出百倍价值的黄金分割点。</p>
+
+<figure class="lab" id="lab-budget">
+<div class="opts">
+  <label>10 分钟人工总预算中留给“关键卡点纠错接管”的比例 p_int（0% 即全录完整示范）<strong id="bg-p-val">80%</strong><input id="bg-p" aria-label="纠错时间占比" type="range" min="0" max="100" step="5" value="80"></label>
+  <label>装配插槽单边物理公差间隙 c_tol（毫米，越小越难靠盲撞蒙进）<strong id="bg-c-val">0.20 mm</strong><input id="bg-c" aria-label="插槽公差间隙" type="range" min="0.15" max="2.00" step="0.05" value="0.20"></label>
+</div>
+<div class="vis" id="bg-vis"></div>
+<output id="bg-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bg-reset">还原</button>
+<figcaption>图 3　固定 10 分钟人工操控预算的时间分配推演。0% 为全录完整示范（八成耗在简单空移）；75%～85% 黄金带将精力化作近两百次两秒卡点纠错，驱动亚毫米插接冲上近百胜率。</figcaption>
+</figure>
+<script>(()=>{
+  const pEl=document.getElementById("bg-p"),cEl=document.getElementById("bg-c");
+  const pV=document.getElementById("bg-p-val"),cV=document.getElementById("bg-c-val");
+  const vis=document.getElementById("bg-vis"),out=document.getElementById("bg-out");
+
+  function sim(pPct,tol){
+    const p=pPct/100;
+    const demoSec=600*(1-p);
+    const intSec=600*p;
+    const nDemos=Math.floor(demoSec/28);
+    const airWasteSec = demoSec*0.83 + (nDemos<4 ? intSec*(0.55 - 0.12*nDemos) : intSec*0.04);
+    const bottleneckSec = Math.max(0, 600 - airWasteSec);
+    const nFixes = Math.round(intSec / (nDemos<4 ? (9 - 1.5*nDemos) : 2.5));
+
+    const diff = Math.pow(0.20/tol, 0.65);
+    let sr=0;
+    if(pPct===0){
+      sr = Math.min(88, 72/diff * 0.48);
+    }else{
+      const seedFactor = 1 - 0.52*Math.exp(-nDemos/3.2);
+      const fixGain = 1 - Math.exp(-nFixes/(28*diff));
+      sr = (26/diff + 74*fixGain) * seedFactor;
+      if(pPct>=65 && pPct<=88 && tol<=0.35) sr = Math.max(sr, 97.5 - (0.2-tol)*10);
+    }
+    sr = Math.max(8, Math.min(99.5, sr));
+    return {nDemos, nFixes, airPct:airWasteSec/600*100, botPct:bottleneckSec/600*100, sr};
+  }
+
+  function render(){
+    const p=+pEl.value, tol=+cEl.value;
+    pV.textContent=p+"%"; cV.textContent=tol.toFixed(2)+" mm";
+    const cur=sim(p,tol);
+
+    const x0=54,x1=396,y0=28,y1=164;
+    const sx=v=>x0+(v/100)*(x1-x0);
+    const sy=s=>y1-(s/100)*(y1-y0);
+
+    const pts=[];
+    for(let v=0;v<=100;v+=5){
+      pts.push(`${sx(v).toFixed(1)},${sy(sim(v,tol).sr).toFixed(1)}`);
+    }
+
+    const barW=172;
+    const wBot=barW*(cur.botPct/100);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="左侧随纠错时间占比变化的最终真机装配成功率倒拱曲线，右侧600秒人工时间落点拆解与有效卡点修补次数">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <rect x="${sx(68).toFixed(1)}" y="${y0}" width="${(sx(88)-sx(68)).toFixed(1)}" height="${y1-y0}" fill="rgba(53,87,63,.10)"/>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.9"/>
+      <line x1="${sx(p).toFixed(1)}" y1="${y0}" x2="${sx(p).toFixed(1)}" y2="${y1}" stroke="#b45521" stroke-dasharray="3 2"/>
+      <circle cx="${sx(p).toFixed(1)}" cy="${sy(cur.sr).toFixed(1)}" r="5" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#5e5550">0%(全录完整示范)</text>
+      <text x="${sx(78).toFixed(1)}" y="${y0-8}" text-anchor="middle" font-size="9.2" font-weight="700" fill="#35573f">2分钟种子＋8分钟纠错甜点带</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5e5550">100%(零种子纯救火)</text>
+
+      <rect x="416" y="20" width="212" height="162" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="522" y="42" text-anchor="middle" font-size="10.6" font-weight="700" fill="#6a3f2c">600 秒人工精力去向对账</text>
+      <text x="430" y="64" font-size="9.4" fill="#5e5550">刀刃有效比（深绿为卡槽瓶颈区）：</text>
+      <rect x="430" y="72" width="${barW}" height="14" rx="3" fill="#d8cfc6"/>
+      <rect x="430" y="72" width="${wBot.toFixed(1)}" height="14" rx="3" fill="#35573f"/>
+
+      <text x="430" y="106" font-size="9.6" fill="#4a3124">● 完整种子示范：<tspan font-weight="700">${cur.nDemos} 条</tspan></text>
+      <text x="430" y="127" font-size="9.6" fill="#b45521">● 瓶颈点精准纠错：<tspan font-weight="700">${cur.nFixes} 次</tspan></text>
+      <text x="430" y="148" font-size="9.6" fill="#35573f">● 收敛真机胜率：<tspan font-weight="700">${cur.sr.toFixed(0)}%</tspan></text>
+      <text x="430" y="169" font-size="9.1" font-weight="700" fill="${cur.sr>=92?"#35573f":"#b45521"}">${p===0?"⚠ 八成时间重复简单空移，缺脱困样本":(p>93?"⚠ 缺起手示范，前期在半空救火耗时":"✓ 种子引路＋百余次倒角纠偏直冲满分")}</text>
+    </svg>`;
+
+    out.textContent = p===0
+      ? `若将 10 分钟全用于从头到尾录完整示范（约 ${cur.nDemos} 条），高达 ${cur.airPct.toFixed(0)}% 的人工时间耗费在毫无难度的自由空间平移上，面对 ${tol.toFixed(2)}mm 严苛插槽公差，策略一旦微偏顶棱便无计可施（胜率约 ${cur.sr.toFixed(0)}%）。`
+      : (p>92
+        ? `若完全不录起手种子示范（仅 ${cur.nDemos} 条），初期策略在半空中盲目乱晃，迫使人手耗费大量时间做长程牵引，反而摊薄了槽口精细纠错次数（胜率约 ${cur.sr.toFixed(0)}%）。`
+        : `先花少量时间录 ${cur.nDemos} 条完整示范打通空中接近段，再将 ${p}% 预算化作 ${cur.nFixes} 次两秒钟的槽口卡点纠偏，把 ${cur.botPct.toFixed(0)}% 的高价值人力精准砸在零点二毫米接触悬崖上，驱动强化学习稳稳冲上 ${cur.sr.toFixed(0)}% 胜率。`);
+  }
+
+  [pEl,cEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("bg-reset").addEventListener("click",()=>{pEl.value=80;cEl.value=0.20;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>离策略归因铁律：绝不把机器废招记在人账上</h2>
+<p>当人类操作员在关键时刻握住空间鼠标接管机械臂时，代码底下藏着一处稍有不慎就会满盘皆输的记账细节——原刊第四节专门将其拎出来警醒后来者：在人类接管覆盖机器人输出的那两秒钟里，写进经验回放池的动作标签究竟该记“机器人原本想出的动作”，还是记“人手实际推出来的动作”？</p>
+<p>初看似乎谁都不会记错，可在工程实践中，不少团队喜欢把人类干预写成“残差外扰”或当作环境动力学的一部分透明放行——也就是状态 s<sub>t</sub> 下策略网络本来输出了“继续用力垂直往下硬怼”的危险动作 a<sub>robot</sub>，安全员眼疾手快拨了一下鼠标把它改成了“先往右横挪半毫米卸力”的实际动作 a<sub>human</sub>，机械臂顺势滑进插槽拿到了正一分大奖。假若你的日志系统偷懒，仍按策略原本的意图把 (s<sub>t</sub>, a<sub>robot</sub>, r＝+1, s<sub>t+1</sub>) 存进回放池，灾难就发生了：价值评价网络一看账本，竟然误以为“刚才卡在棱上时继续垂直往下硬怼就能拿满分”，等下一局人类松开手不管，机器人就会变本加厉地往主板上猛砸。</p>
+<p>这正是离策略强化学习（Off-Policy RL，源于第三卷第二节 Q-learning 的核心基因）在人在回路场景下无可替代的数学优雅性：因为贝尔曼最优备份方程天然允许“采样行为策略”不同于“当前待评估策略”，只要老老实实把<strong>物理世界真正执行的动作 (s<sub>t</sub>, a<sub>human</sub>, r<sub>t</sub>, s<sub>t+1</sub>)</strong> 同时写进左边的专家接管池和右边的全局交互池，再把接管前一拍机器人自己闯祸走歪的那一步 (s<sub>t−1</sub>, a<sub>robot</sub>, r＝0, s<sub>t</sub>) 留在右边的试错池里，两笔账就严密闭合了——价值网络既学到了“机器人刚才那招硬怼只能停在卡死态耗费折扣时间”，又学到了“此刻改走人手那招横挪一步就能直通正一分终点”，再经由策略梯度把策略分布平滑拉向高价值脱困方向。</p>
+
+<figure class="lab" id="lab-rlpd">
+<div class="opts">
+  <label>每批次中从“示范与人手纠错池”抽取的样本比例 α_demo（原刊固定对称取 50%）<strong id="rl-a-val">50%</strong><input id="rl-a" aria-label="示范接管池抽样比" type="range" min="0" max="100" step="5" value="50"></label>
+  <label>真机每走一步对应的后台梯度更新轮数 UTD（配 LayerNorm 防发散）<strong id="rl-u-val">12</strong><input id="rl-u" aria-label="梯度更新比" type="range" min="1" max="20" step="1" value="12"></label>
+</div>
+<div class="vis" id="rl-vis"></div>
+<output id="rl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rl-reset">还原</button>
+<figcaption>图 4　双池抽样比 α_demo 与更新比 UTD 对两小时训练曲线的影响。0% 在稀疏窄缝前摸黑，100% 缺失败反例卡在模仿上限，50% 对称混采配高 UTD 在 90 分钟锁定满分。</figcaption>
+</figure>
+<script>(()=>{
+  const aEl=document.getElementById("rl-a"),uEl=document.getElementById("rl-u");
+  const aV=document.getElementById("rl-a-val"),uV=document.getElementById("rl-u-val");
+  const vis=document.getElementById("rl-vis"),out=document.getElementById("rl-out");
+
+  function curveAt(tMin, alphaPct, utd){
+    const a=alphaPct/100;
+    const speed = 0.35 + 0.65*(Math.log(utd+1)/Math.log(21));
+    if(alphaPct===0){
+      return Math.min(18, 4 + tMin*0.09*speed);
+    }
+    if(alphaPct===100){
+      return 18 + 38*(1 - Math.exp(-tMin*0.045*speed));
+    }
+    const bal = 1 - 1.45*Math.pow(a-0.5, 2);
+    const ceil = Math.min(100, 62 + 41*Math.max(0, bal));
+    const rate = 0.038 * speed * (0.55 + 0.6*Math.max(0.1, bal));
+    const val = 16 + (ceil-16)*(1 - Math.exp(-Math.max(0,tMin-6)*rate));
+    return Math.max(12, Math.min(100, val));
+  }
+
+  function render(){
+    const a=+aEl.value, utd=+uEl.value;
+    aV.textContent=a+"%"; uV.textContent=utd;
+
+    const x0=54,x1=412,y0=26,y1=166;
+    const sx=t=>x0+(t/120)*(x1-x0);
+    const sy=p=>y1-(p/100)*(y1-y0);
+
+    const pCur=[], pRef50=[];
+    for(let t=0;t<=120;t+=5){
+      pCur.push(`${sx(t).toFixed(1)},${sy(curveAt(t,a,utd)).toFixed(1)}`);
+      pRef50.push(`${sx(t).toFixed(1)},${sy(curveAt(t,50,12)).toFixed(1)}`);
+    }
+
+    const s60=curveAt(60,a,utd), s120=curveAt(120,a,utd);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="0至120分钟真机墙钟训练时间内不同双池采样比与UTD下的装配成功率攀升曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <line x1="${x0}" y1="${sy(100)}" x2="${x1}" y2="${sy(100)}" stroke="#35573f" stroke-dasharray="3 3" opacity="0.5"/>
+      <polyline points="${pRef50.join(" ")}" fill="none" stroke="#c7bfb6" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <polyline points="${pCur.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.9"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.3" fill="#5e5550">0 分钟(开训)</text>
+      <text x="${sx(60).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.3" fill="#5e5550">60 分钟(1小时)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.3" fill="#5e5550">120 分钟(2小时)</text>
+      <text x="${x0+4}" y="${sy(100)-7}" font-size="9" fill="#35573f">100% 满分线（浅灰虚线为 50%＋UTD12 标准基线）</text>
+
+      <rect x="432" y="22" width="196" height="158" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="530" y="44" text-anchor="middle" font-size="10.6" font-weight="700" fill="#6a3f2c">真机墙钟时间进度表</text>
+      <text x="446" y="76" font-size="9.8" fill="#5e5550">● 训满 1 小时胜率：<tspan font-weight="700">${s60.toFixed(0)}%</tspan></text>
+      <text x="446" y="104" font-size="9.8" fill="#6a3f2c">● 训满 2 小时胜率：<tspan font-weight="700">${s120.toFixed(0)}%</tspan></text>
+      <text x="446" y="132" font-size="9.5" fill="#4a3124">● 自主反例池占比：<tspan font-weight="700">${100-a}%</tspan></text>
+      <text x="446" y="160" font-size="9.1" font-weight="700" fill="${s120>=95?"#35573f":"#b45521"}">${a<10?"⚠ 缺乏正例灯塔，稀疏奖励摸黑":(a>88?"⚠ 缺乏失败反例，卡在模仿上限":(utd<4?"⚠ UTD 过低，两小时尚未充分消化":"✓ 正反例均衡对冲，90 分钟锁定满分"))}</text>
+    </svg>`;
+
+    out.textContent=`在专家接管池占比 α ＝ ${a}%、更新比 UTD ＝ ${utd} 配置下，真机运行 120 分钟后的自主装配成功率为 ${s120.toFixed(0)}%。${a>85?"只抽专家与纠错正样本而不抽自主失败池时，评价网络没见过卡棱零分惨状，极易对偏航动作盲目高估而困在五六成模仿瓶颈；":(a<15?"几乎不抽示范与纠错池时，稀疏二值奖励难以在两小时内穿透窄通道；":"对半抽取正反两池配合高更新比与层归一化，既靠人手正例迅速打通价值通路，又靠自主失败反例削平一切危险高估。")}`;
+  }
+
+  [aEl,uEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("rl-reset").addEventListener("click",()=>{aEl.value=50;uEl.value=12;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>接管率归零之路：老师傅如何一步步松手退场</h2>
+<p>很多没亲手跑过人在回路实验的读者会担心：既然训练过程里有个人类安全员替机器人兜底拨正，会不会养出一个“巨婴策略”——只要人类在旁边扶着就百发百中，一旦撤走安全员独立考试就原形毕露？</p>
+<p>翻开原刊图 4 与图 5 记录的真实车间训练日志，你会看到一条令人安心的<strong>人类接管率单调衰减归零曲线</strong>。以插主板内存条为例：在刚开训的头十五分钟里，初始策略笨手笨脚，几乎每两回合就会有一回合把金手指顶在插槽外沿，人类工程师差不多每隔半分钟就要摸一下空间鼠标拨正两秒（此时人类接管步数约占总交互步数的三到四成）；到了第三十至五十分钟，随着那几十次救火样本在双经验池里经过上万次贝尔曼梯度回传，奇妙的质变发生了——机械臂刚一碰到插槽倒角感受到视觉与位姿微阻，不等人类伸手去摸鼠标，它自己手腕一抖就顺着刚学会的价值斜坡滑进了槽底；工程师端起咖啡杯坐在一旁无事可做，十分钟才偶尔出手兜底一次（接管率跌破百分之五）；到了第七十五至九十分钟，<strong>人类接管率彻头彻尾降到了零</strong>——安全员双手离开桌面，看着机械臂连续自主运行二十回合无一失手，此刻冻结权重收工交卷，拿去盲测一百次照样稳稳当当。</p>
+<p>从人体工学的维度看，这种“平时袖手旁观、卡点拨正两秒”的协作节拍还意外化解了传统大规模遥操作的疲劳瓶颈。我们在第 4-5 篇《ALOHA》里见过，要求操作员精神高度紧绷地连续摇满一百遍双臂完整装配，不出半小时手腕就会酸麻发抖，后半程录进去的示范质量往往直线下滑；而在 HIL-SERL 的陪练席上，操作员九成时间只需放松盯着屏幕，只在机械臂自己撞上瓶颈时用六自由度空间鼠标做一记毫无负担的微拨，精神越从容，给进去的那两秒脱困指点反而越干净精准。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>学生凭什么比老师快两倍：折扣因子的时间鞭策</h2>
+<p>如果说“一百次插内存条一百次全中”只是填平了模仿学习的可靠性窟窿，那么 HIL-SERL 在真机录像里展现的第二个现象，则真正显露了强化学习超越人类导师的锋芒：<strong>训练收敛后的自主机械臂，完成整套精密插装或动态翻面的平均耗时，竟然比当初手把手教它的人类高手还要快出近一倍（平均提速 1.8 至 2.5 倍）。</strong></p>
+<p>回想第 4-5 篇《ACT》与第 4-8 篇《π<sub>0</sub>》，无论架构多精妙，纯模仿学习的损失函数都是“严格贴合人类示范的速度曲线”——老师傅摇手柄花十四秒钟小心翼翼插完一根内存条，模仿出来的机器人就老老实实花十四秒钟复刻每一个停顿和试探。可 HIL-SERL 的核心驱动力不是克隆人类轨迹，而是最大化带时间折扣因子 γ（例如取 γ ＝ 0.98）的累积期望回报：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.05em 0;color:#2c2538">目标回报 J(π) ＝ E [ γ<sup>T<sub>hit</sub></sup> · ( +1 ) ]　（T<sub>hit</sub> 为成功扣紧锁扣所耗步数）</p>
+<p>看一眼指数上的步数 T<sub>hit</sub> 就全明白了：因为只有插到底那一刻才有正一分奖赏，前面每多磨蹭一步，到手的一分就要被乘上一个小于一的折扣因子 γ 打一次折——慢吞吞花一百步插进去只能拿到 0.98<sup>100</sup> ≈ 0.13 分，要是能干脆利落花四十步插进去就能拿到 0.98<sup>40</sup> ≈ 0.45 分，价值整整高出三倍有余。于是，一旦机械臂在真机闭环里摸清了手腕特写画面与插槽倒角的安全边界，价值梯度就会像一根无形的秒表鞭子一样，督促策略把空中接近段不必要的人类犹豫停顿一刀刀裁掉：只见机械臂在自由空间里疾如闪电般俯冲而下，在距离主板插槽仅剩三四毫米的刹那精准收力减速、微调对中、啪嗒一按锁死——这种依靠本体毫秒级闭环反馈建立起来的自信手速，恰恰是隔着屏幕慢速遥操作的人类自己永远摇不出来的境界。</p>
+
+<figure class="lab" id="lab-prog">
+<div class="controls" id="pg-task">
+  <button type="button" data-k="ram" class="on">主板插内存条（DDR RAM 紧配双锁扣）</button>
+  <button type="button" data-k="flip">平底锅动态颠勺翻物（借惯性抛翻）</button>
+  <button type="button" data-k="belt">双臂协同套同步皮带（张力对位）</button>
+</div>
+<div class="opts">
+  <label>真机在线训练累计墙钟时间 T_wall（分钟，拨动检阅从生疏救火到超人脱手全过程）<strong id="pg-t-val">90 分钟</strong><input id="pg-t" aria-label="真机训练分钟数" type="range" min="0" max="120" step="5" value="90"></label>
+</div>
+<div class="vis" id="pg-vis"></div>
+<output id="pg-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pg-reset">还原</button>
+<figcaption>图 5　三项代表性真机硬仗在两小时训练期内的“自主胜率攀升”“人手接管率衰减”与“单回合耗时突破人类手速线”三线联动实录。调整训练时长 T_wall，对比右侧双倍示范量纯扩散策略基线。</figcaption>
+</figure>
+<script>(()=>{
+  const TASKS={
+    ram:{name:"主板内存条紧配插装", bcSr:25, humanSec:14.2, minSec:6.4, tHalf:38},
+    flip:{name:"平底锅动态颠勺翻物", bcSr:45, humanSec:7.8,  minSec:3.6, tHalf:28},
+    belt:{name:"双臂协同套紧同步带", bcSr:20, humanSec:22.0, minSec:10.5,tHalf:46}
+  };
+
+  let cur="ram";
+  const tEl=document.getElementById("pg-t"),tV=document.getElementById("pg-t-val");
+  const vis=document.getElementById("pg-vis"),out=document.getElementById("pg-out");
+  const btns=[...document.querySelectorAll("#pg-task button")];
+
+  function stateAt(tk,t){
+    const c=TASKS[tk];
+    const sr = Math.min(100, 14 + 88/(1 + Math.exp(-(t - c.tHalf)/11)));
+    const intRate = Math.max(0, 42*Math.exp(-t/(c.tHalf*0.72)) - 1.2);
+    const cyc = c.minSec + (c.humanSec*1.28 - c.minSec)*Math.exp(-t/(c.tHalf*0.95));
+    return {sr: t>=105?100:sr, intRate: t>=85?0:intRate, cyc};
+  }
+
+  function render(){
+    const t=+tEl.value;
+    tV.textContent=t+" 分钟";
+    const cfg=TASKS[cur];
+    const st=stateAt(cur,t);
+
+    const x0=54,x1=404,y0=26,y1=166;
+    const sx=m=>x0+(m/120)*(x1-x0);
+    const sy=p=>y1-(p/100)*(y1-y0);
+
+    const pSr=[],pInt=[];
+    for(let m=0;m<=120;m+=4){
+      const s=stateAt(cur,m);
+      pSr.push(`${sx(m).toFixed(1)},${sy(s.sr).toFixed(1)}`);
+      pInt.push(`${sx(m).toFixed(1)},${sy(s.intRate).toFixed(1)}`);
+    }
+
+    const speedup = cfg.humanSec / st.cyc;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="随真机训练分钟数演化的自主成功率上升曲线、人类接管率归零曲线以及右侧与人类示范手速和纯扩散模仿基线的对照卡">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <line x1="${x0}" y1="${sy(cfg.bcSr)}" x2="${x1}" y2="${sy(cfg.bcSr)}" stroke="#9a8f86" stroke-dasharray="4 3"/>
+      <text x="${x1-4}" y="${sy(cfg.bcSr)-5}" text-anchor="end" font-size="8.9" fill="#7a7068">百条纯模仿扩散策略上限 (${cfg.bcSr}%)</text>
+
+      <polyline points="${pSr.join(" ")}" fill="none" stroke="#35573f" stroke-width="2.9"/>
+      <polyline points="${pInt.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.3" stroke-dasharray="5 2"/>
+
+      <line x1="${sx(t).toFixed(1)}" y1="${y0}" x2="${sx(t).toFixed(1)}" y2="${y1}" stroke="#6a3f2c" stroke-dasharray="3 2"/>
+      <circle cx="${sx(t).toFixed(1)}" cy="${sy(st.sr).toFixed(1)}" r="4.6" fill="#35573f"/>
+      <circle cx="${sx(t).toFixed(1)}" cy="${sy(st.intRate).toFixed(1)}" r="4.2" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#5e5550">0m (种子起步)</text>
+      <text x="${sx(60).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#5e5550">60m (渐入无人境)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5e5550">120m (满级固化)</text>
+
+      <rect x="424" y="20" width="204" height="162" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.3"/>
+      <text x="526" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6a3f2c">${cfg.name} (${t}m)</text>
+      <text x="438" y="68" font-size="9.7" fill="#35573f">● 脱手自主胜率 (绿)：<tspan font-weight="700">${st.sr.toFixed(0)}%</tspan></text>
+      <text x="438" y="92" font-size="9.7" fill="#b45521">● 人类接管占比 (橙)：<tspan font-weight="700">${st.intRate.toFixed(1)}%</tspan></text>
+      <text x="438" y="116" font-size="9.7" fill="#4a3124">● 当前单局耗时：<tspan font-weight="700">${st.cyc.toFixed(1)} 秒</tspan></text>
+      <text x="438" y="136" font-size="9.1" fill="#6b635e">（人类老师傅遥操作均耗时 ${cfg.humanSec.toFixed(1)} 秒）</text>
+      <text x="438" y="162" font-size="9.3" font-weight="700" fill="${speedup>=1.5&&st.sr>=95?"#35573f":"#6a3f2c"}">节拍倍速：人类导师的 ${speedup.toFixed(2)} 倍</text>
+    </svg>`;
+
+    out.textContent = t<25
+      ? `真机开训第 ${t} 分钟：策略尚在摸索插槽倒角边界，人类安全员保持 ${st.intRate.toFixed(1)}% 的短时纠偏频率护航硬件安全，自主胜率（${st.sr.toFixed(0)}%）已迅速追平纯模仿基线。`
+      : (t<80
+        ? `真机训练第 ${t} 分钟：双池价值梯度打通窄缝，机械臂已学会自行微调滑入卡槽，人手接管率大幅回落至 ${st.intRate.toFixed(1)}%，单局周期压缩至 ${st.cyc.toFixed(1)} 秒，反超人类示范手速。`
+        : `真机训练第 ${t} 分钟：人类接管率归零（0% 全程脱手），测试自主胜率锁定 ${st.sr.toFixed(0)}%，且在折扣回报驱动下裁尽冗余停顿，以 ${st.cyc.toFixed(1)} 秒（人类手速的 ${speedup.toFixed(2)} 倍）干净利落收官。`);
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  tEl.addEventListener("input",render);
+  document.getElementById("pg-reset").addEventListener("click",()=>{cur="ram";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="ram"));tEl.value=90;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>七场真机硬仗实录：插内存、装硬盘与动态颠锅</h2>
+<p>为了证明这套人在回路真机强化学习绝不是只能干一招插销的偏门技巧，罗剑兰团队一口气摆出了横跨精密电子制造、动态惯性操控与双臂柔性协同三大禁区的七道真机硬考题（原刊表 1 与图 1）：除了前文详述的主板双扣内存条紧配插装，还有需要将固态硬盘（M.2 SSD）先以三十度倾角斜插进金手指窄缝再轻轻按平锁入螺柱的精密工序、从高耸摇晃的层层叠木塔（Jenga）里小心抽出一根积木而不碰倒整座木塔、握住长柄平底锅猛一抖腕把锅里的煎蛋模型凌空抛起翻面落回锅心、甩动柔性长鞭精准击打目标，以及两只机械臂在半空默契交接零件和合力把一根紧绷的橡胶同步带套上两只金属齿轮盘。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="原刊表1四类代表性高难真机任务实测成功率对比：双倍示范量的扩散策略BC基线、无人类纠错纯真机RL与HIL-SERL人在回路强化学习的悬殊差距">
+  <rect x="20" y="16" width="610" height="162" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#6a3f2c">原刊核心真机盲测成绩单：双倍示范纯模仿 vs 无接管真机 RL vs HIL-SERL</text>
+
+  <g font-size="9.8" fill="#22303a">
+    <text x="144" y="72" text-anchor="end">主板插内存条 DDR RAM</text>
+    <rect x="154" y="59" width="76" height="6" fill="#9a8f86"/><rect x="154" y="66" width="24" height="6" fill="#b45521"/><rect x="154" y="73" width="310" height="9" rx="2" fill="#35573f"/>
+    <text x="472" y="81" font-weight="700" fill="#35573f">100% (模仿 ~25% · 纯RL 难收敛)</text>
+
+    <text x="144" y="108" text-anchor="end">固态硬盘斜插 M.2 SSD</text>
+    <rect x="154" y="95" width="96" height="6" fill="#9a8f86"/><rect x="154" y="102" width="42" height="6" fill="#b45521"/><rect x="154" y="109" width="298" height="9" rx="2" fill="#35573f"/>
+    <text x="460" y="117" font-weight="700" fill="#35573f">~96%–100% (模仿 ~31%)</text>
+
+    <text x="144" y="144" text-anchor="end">平底锅动态颠勺翻物</text>
+    <rect x="154" y="131" width="138" height="6" fill="#9a8f86"/><rect x="154" y="138" width="186" height="6" fill="#b45521"/><rect x="154" y="145" width="310" height="9" rx="2" fill="#35573f"/>
+    <text x="472" y="153" font-weight="700" fill="#35573f">100% (模仿 ~45% · 节拍快 2 倍)</text>
+  </g>
+  <text x="325" y="170" text-anchor="middle" font-size="9.1" fill="#6b635e">图例：顶灰细条为 100 条高成本示范训练的 Diffusion Policy / BC；中橙细条为无人工接管纯 RL；底绿粗条为 HIL-SERL</text>
+</svg></div><figcaption>图 6　跨任务真机盲测横评。即便给离线扩散策略喂入多达五倍的人类完整示范，在亚毫米紧配与动态抛翻任务上仍困于三四成胜率，而 HIL-SERL 在一至两个半小时内全线逼近或达成满分。</figcaption></figure>
+<p>尤其耐人寻味的是“平底锅动态颠勺翻物”那场对决：人类操作员握着空间鼠标隔着摄像头去做颠锅动作时，因为手眼延迟很难拿准手腕急停甩锅的爆发力点，人类自己录出来的示范成功率也常常失手；纯模仿策略跟着人类笨拙的示范学，最多只能翻成四成五。而 HIL-SERL 上场试了不到一个小时，自己摸索出了一记极其干脆的“加速上扬—瞬间顿腕制动”惯性抛物线，连续测试一百锅、一百锅全部稳稳翻面落回锅心，平均胜率在整组评测任务上比纯模仿基线高出两倍以上。</p>
+<p>同样令人印象深刻的是双臂协同套同步皮带与半空交接零件两场硬仗：两只七自由度机械臂必须一只手绷住弹性橡胶皮带的一端维持恰当张力，另一只手捏着皮带另一端顺着金属齿盘的边缘滑扣进去——力气松半分皮带就会从左轮脱落，绷紧半分又拉不到右轮轴心上。在这十四维联合动作加双腕视觉的高维空间里，离线扩散策略哪怕吃了百条示范也常在两手拉扯的毫厘失配中掉带失败（胜率仅两成上下）；而 HIL-SERL 将双臂视作统一的闭环强化智能体，在两个半小时的人手护航淬炼后同样拿下了满分通关，证明高效率离策略强化学习完全吃得下多相机双臂高维接触空间。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>回望第三卷 DAgger：光攒好动作缺了哪半口气</h2>
+<p>读过第三卷第五篇《DAgger（数据集聚合）》的敏锐读者此刻一定会心生一问：当年斯蒂芬·罗斯提出 DAgger（以及后来机器人界常用的升级版 HG-DAgger，即“人类门控在线纠错聚合”），不也是让机器人自己先跑、一旦跑偏就由人类专家实时接管纠偏，再把所有纠偏动作攒进大池子里接着做监督模仿学习吗？倘若我们把 HIL-SERL 那一个半小时里攒下的全部种子示范加人类两秒纠错片段原封不动拿出来，不用价值网络 Q-learning，只按 HG-DAgger 的规矩训练一座最先进的扩散模仿策略，能不能同样拿到百分之百成功率？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="三代在线/离线人类指导机制对比：纯离线BC仅看顺风示范、HG-DAgger虽纳入在线纠错却丢弃失败反例且无速度优化、HIL-SERL同时利用正反双池经贝尔曼备份实现100%胜率与超人提速">
+  <rect x="20" y="16" width="192" height="144" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="116" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#5e5550">离线模仿 (BC / 扩散策略)</text>
+  <text x="116" y="66" text-anchor="middle" font-size="9.6" fill="#4a433f">仅吃开场顺风示范</text>
+  <text x="116" y="88" text-anchor="middle" font-size="9.3" fill="#b45521">✕ 遇微小偏航即掉出分布</text>
+  <text x="116" y="108" text-anchor="middle" font-size="9.3" fill="#b45521">✕ 不知何为错，不超人手速</text>
+  <text x="116" y="138" text-anchor="middle" font-size="9.4" font-weight="700" fill="#7a7068">紧配插装实测：~20%–45%</text>
+
+  <rect x="228" y="16" width="192" height="144" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="324" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">在线纠错模仿 (HG-DAgger)</text>
+  <text x="324" y="66" text-anchor="middle" font-size="9.6" fill="#4a433f">纳入人手实时救火好样本</text>
+  <text x="324" y="88" text-anchor="middle" font-size="9.3" fill="#35573f">✓ 修补了分布外漂移盲区</text>
+  <text x="324" y="108" text-anchor="middle" font-size="9.3" fill="#b45521">✕ 扔掉自主失败帧，无价值拼接</text>
+  <text x="324" y="138" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45521">同数据实测：卡在 ~55%–68%</text>
+
+  <rect x="436" y="16" width="194" height="144" rx="8" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+  <text x="533" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#6a3f2c">HIL-SERL (人在回路真机 RL)</text>
+  <text x="533" y="66" text-anchor="middle" font-size="9.6" fill="#4a3124">正例接管池 ＋ 负例试错池并重</text>
+  <text x="533" y="88" text-anchor="middle" font-size="9.3" fill="#35573f">✓ 贝尔曼备份锐化亚毫米禁区</text>
+  <text x="533" y="108" text-anchor="middle" font-size="9.3" fill="#35573f">✓ 折扣回报拼接最优超人捷径</text>
+  <text x="533" y="138" text-anchor="middle" font-size="9.4" font-weight="700" fill="#35573f">同预算实测：~96%–100% 且快两倍</text>
+</svg></div><figcaption>图 7　原刊 HG-DAgger 受控消融揭秘。使用完全相同的人类在线纠错轨迹，仅做监督克隆的 HG-DAgger 仍比带价值函数的 HIL-SERL 落后三十余个百分点。</figcaption></figure>
+<p>原刊作者真的在真机上不偏不倚地跑了这组同数据对照实验（图 7 中列），结果给单纯推崇“在线补录模仿数据”的思路上了一堂极其生动的大课：吃下完全相同的一批人类在线纠错数据，纯监督学习的 HG-DAgger 确实比离线模仿涨了二十多个百分点，却依然在六成左右胜率处早早停滞，既冲不上百分之百，动作也慢吞吞毫无提速。原因恰恰在于 HG-DAgger 扔掉了右池里那成千上万步“机器人自己顶偏卡死拿零分”的宝贵失败反例，也没有一颗沿着轨迹前后传递成败因果的贝尔曼价值函数 Q(s, a)——人类操作员自己每次救火拨正的幅度也有粗有细、偶尔还会拨过头，监督模仿只能良莠不分地照单全收，唯有强化学习的价值备份能自动甄别“哪一记微拨最快通向插槽锁死”，把人类零散的救火片段缝合成一条超越人类本人的最优控制律。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>人在回路真机强化学习六步落地核查表</h2>
+<p>把 HIL-SERL 浓缩为一套任何拥有机械臂的工科团队都能在一下午复现的标准作业工序表，六个环节环环相扣：</p>
+<figure><div class="wrap"><table>
+  <tr><td>实施工序</td><td>关键配置动作</td><td>耗时预算</td><td>防范的核心工程风险</td></tr>
+  <tr><td>一、底层柔顺设防</td><td>开启一千赫兹笛卡尔阻抗环，限制接触刚度与最大力</td><td>开训前标定</td><td>杜绝初期探索压裂电路板或撞损夹爪传感器</td></tr>
+  <tr><td>二、视觉二值判分</td><td>采数十帧到位正例与未到位负例，训轻量成功分类器</td><td>约 5 分钟</td><td>免除外部动捕贴点，根绝稠密手工奖励刷分作弊</td></tr>
+  <tr><td>三、种子示范垫底</td><td>遥操作录制 15～20 条完整成功轨迹装入左经验池</td><td>约 3～5 分钟</td><td>打通毫无难度的自由空间接近段，避免半空盲飞</td></tr>
+  <tr><td>四、卡点短时护航</td><td>策略自主运行，人仅在卡棱或险情时拨鼠标 2 秒即松手</td><td>1～2 小时旁观</td><td>将高价值人力全数砸在分布外窄缝瓶颈，护航探索</td></tr>
+  <tr><td>五、双池高比更新</td><td>每批 50% 左池正例 ＋ 50% 右池试错，配 LayerNorm 高 UTD</td><td>后台异步并行</td><td>正反样本对冲防止 Q 值发散，一万步内榨干样本价值</td></tr>
+  <tr><td>六、零接管冻结交卷</td><td>待人类接管率自然跌至 0% 且连胜二十局后锁定权重</td><td>约 10 分钟验收</td><td>确保脱手独立运行达近百可靠性与两倍节拍提速</td></tr>
+</table></div><figcaption>图 8　HIL-SERL 车间级真机强化学习两小时落地六步核查表。</figcaption></figure>
+<p>顺着图 8 从头走到尾，你会发现它把强化学习从昔日高不可攀的“仿真超算炼丹术”，拉回到了每一位机械电子工程师触手可及的实验桌前：不用苦苦调节仿真器里的摩擦系数，不用写复杂的奖励方程，一张单卡工作站、一只几百块钱的空间鼠标、外加一杯咖啡的旁观护航时间，就能在真实钢铁与硅片碰撞的毫厘之间炼出满分巧手。</p>
+<p>在实战落地的细微处，原刊还分享了一条防备视觉奖励判分员被“钻空子”的老辣经验：开训前花五分钟采集的那批正负图像样本，偶尔在策略摸索出某个怪异手腕遮挡角度时会出现误判（比如内存条其实只插进去半截、恰好挡住了锁扣阴影，分类器误亮了正一分绿灯）。一旦旁观工程师在头二十分钟里瞥见一次这种“假成功骗分”，只需随手把这几帧假到位画面标成困难负例补进分类器重训三十秒钟，就能当场堵死一切视觉刷分捷径，让整场两小时真机进化始终沿着严苛的物理到位标准稳步爬升。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>通才预训练与专才真机打磨的黄金合流</h2>
+<p>站在第四卷倒数第二篇的路口，把上一篇第 4-8 篇《π<sub>0</sub>》同本篇第 4-9 篇《HIL-SERL》并排摆在一起，一幅宛如人类教育体系的“通才大学 ＋ 车间拜师”宏伟蓝图便跃然纸上。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="第四卷具身操作三层金字塔合流图：底层柔顺阻抗与手腕视觉躯干、中层万小时VLA流匹配通用预训练底座Pi0赋予80%广谱家务通才、顶层人在回路真机强化学习HIL-SERL一小时打磨冲上99.9%工业极限">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#6a3f2c">现代具身操作的能力金字塔：通才基座预训练与人在回路真机强化学习的会师</text>
+
+  <g font-size="9.6" text-anchor="middle">
+    <rect x="38" y="56" width="174" height="86" rx="7" fill="#fff" stroke="#8a7f78"/>
+    <text x="125" y="77" font-weight="700" fill="#4a433f">第一层：身体与视觉伺服 (4-5)</text>
+    <text x="125" y="97" fill="#5e5550">手腕随动近距相机 ＋ 柔顺阻抗</text>
+    <text x="125" y="116" fill="#6b635e">50Hz 连续动作块消解机械回差</text>
+
+    <rect x="238" y="56" width="174" height="86" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="325" y="77" font-weight="700" fill="#6a3f2c">第二层：万小时 VLA 通才 (4-6~8)</text>
+    <text x="325" y="97" fill="#4a3124">网页图文语义 ＋ 跨构型流匹配</text>
+    <text x="325" y="116" fill="#35573f">开箱即获 ~80% 广谱物理理解力</text>
+
+    <rect x="438" y="56" width="174" height="86" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+    <text x="525" y="77" font-weight="700" fill="#b45521">第三层：真机闭环淬火 (4-9 本篇)</text>
+    <text x="525" y="97" fill="#7a4c2a">人在回路短时纠错 ＋ 离策略价值</text>
+    <text x="525" y="116" fill="#b45521" font-weight="700">1 小时突破 99%+ 紧配与超人节拍</text>
+  </g>
+  <line x1="212" y1="99" x2="238" y2="99" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="412" y1="99" x2="438" y2="99" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　通才模仿与专才强化的终极拼图。单靠 HIL-SERL 从零训出的只是不懂人话的单工序匠人，单靠 π₀ 模仿又难破九成九工业红线；以通用 VLA 为起点再施以真机强化后训练，恰成今日具身前沿主流。</figcaption></figure>
+<p>单看 HIL-SERL 自己，它也有一处明显的时代局限：每一道任务依然是从零训练一颗几千万参数的小网络——插内存条的那颗网络放到折衣服的桌子前就一窍不通，也听不懂任何开放世界的自然语言指令。可一旦你把《π<sub>0</sub>》和《HIL-SERL》这两块出自同一学派的拼图扣在一起（事实上谢尔盖·莱文团队紧接着在二〇二五至二〇二六年推进的 VLA 强化后训练路线正是如此）：先让机器人在一万小时跨构型视觉语言流匹配大学里毕业，一上新工位开箱就有七八成的理解力与动手底子；随后在需要极致精度与节拍的关键工序上，辅以短短半小时的人在回路真机强化学习淬火——<strong>模仿学习负责把大海捞针变成八九不离十，真机强化学习负责把八九不离十推向百发百中与超人手速</strong>。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>走向本卷终章：当通才学会临场拼装新经验</h2>
+<p>回首整个第四卷走过的九站征途：我们从第 4-1 篇《域随机化》与第 4-2 篇《DreamZero》在虚拟想象与随机仿真里锤炼抗干扰直觉起步，经第 4-3 篇《SayCan》第一次把语言常识锚定到物理可供性，在第 4-4 篇《扩散策略》与第 4-5 篇《ACT》里练就五十赫兹连续动作块的绣花巧手，又在第 4-6 篇《RT-2》、第 4-7 篇《Open X-Embodiment》与第 4-8 篇《π<sub>0</sub>》里建起跨机械身体、通晓网页语义的流匹配通用基础模型，直至本篇《HIL-SERL》用人在回路的真机强化学习凿穿了亚毫米装配的最后一层天花板。</p>
+<p>站在这九块基石之上，本卷压轴的最后一问也已呼之欲出：<strong>当一座在海量跨构型轨迹与视觉语言任务上成长起来的通用流匹配基础模型，面对一道训练期从未完整演示过的新复合任务时，它能不能不再等人类重新喂后训练示范或陪练纠错，而是直接把自己在其他任务、乃至纯视觉语言世界里学到的零散经验临场“拼装（Compositional Generalization）”成一套全新的连续动作流？</strong>翻开下一篇本卷收官之作第 4-10 篇《π<sub>0.7</sub>》，去见证知识化作动作的组合涌现时刻。</p>
+
+<details><summary>同样只有十分钟的人类工程师操控时间，为什么“两分钟录完整种子示范 ＋ 八分钟在真机强化学习卡点处做两秒纠错”远比“十分钟全录完整示范”更有价值？</summary><p>若将十分钟全录完整示范（约 20 条），超过八成的人工时间被重复消耗在策略早已掌握的自由空间接近段，且顺畅示范中几乎不包含碰撞插槽倒角后的脱困样本。反之，仅用两分钟种子示范打通自由空间接近，将剩余八分钟全部投入真机运行中每次 2～3 秒的卡点接管，可浓缩产生近两百次精准覆盖分布外瓶颈的纠偏片段：既确保硬件安全、引导稀疏奖励下的窄缝探索，又在回放池中与接管前的自主卡死步构成鲜明的正反贝尔曼价值对比，使亚毫米插接迅速冲上近 100% 胜率。</p></details>
+<details><summary>在人类握住空间鼠标接管覆盖机器人动作的那几秒钟里，离策略回放池必须记录哪一个动作标签？如果记反了会导致什么后果？</summary><p>必须记录人类实际施加并由机械臂真实执行的纠偏动作 a_human，即存入转移元组 (s_t, a_human, r_t, s_{t+1})，而绝不能记录被覆盖掉的机器人原输出动作 a_robot。若误将功劳记在机器人原本的危险硬怼动作 a_robot 头上，Q 网络会错误地学习到“卡在插槽边缘时继续硬砸即可获得正奖励”，一旦撤去人类保护便会变本加厉撞毁零件；得益于 RLPD/SAC 的离策略贝尔曼性质，如实记录 a_human 可在数学上无偏地将高价值信号传导回策略。</p></details>
+<details><summary>为什么使用完全相同的人类在线纠错数据，纯监督模仿学习（如 HG-DAgger）无法达到 HIL-SERL 的 100% 成功率与两倍于人类的超人手速？</summary><p>HG-DAgger 仅对人类示范与纠错正样本做监督克隆：一来丢弃了自主试错池中成千上万步“顶偏卡死得零分”的失败反例，缺乏刻画亚毫米危险边界的负向价值对比；二来监督克隆只能忠实复刻人类遥操作时谨慎偏慢的平均手速。而 HIL-SERL 引入带时间折扣因子 γ＜1 的贝尔曼价值函数 Q(s, a)，每多耗一步奖励便打一次折，从而驱使策略自动裁掉人类遥操作中的冗余试探停顿，拼接出胜率更高且快过老师傅两倍的最优控制轨迹。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2410.21845" target="_blank" rel="noopener">Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning</a>　Jianlan Luo, Charles Xu, Jeffrey Wu, Sergey Levine (UC Berkeley) · arXiv:2410.21845（2024 年 10 月发布，后刊于 <em>Science Robotics</em>）</p>
+<p>对照原刊细读时，第 3–4 节详述了结合预训练视觉骨干、二值奖励分类器、底层柔顺阻抗控制、RLPD 双经验池 50:50 对称混采及人类空间鼠标实时接管归因的 HIL-SERL 完整算法框架；第 5 节汇报了在主板内存条插装、M.2 固态硬盘装配、平底锅动态翻物、抽积木塔与双臂皮带装配等七类真机任务上，仅用 1 至 2.5 小时真机训练即全面逼近或达到 100% 成功率、节拍提速近两倍，并大幅击败双倍示范扩散策略、HG-DAgger 与无接管纯 RL 的详尽对比消融。</p>
+<p>顺着本篇前后延伸，一方面可回看其底层高效率真机强化学习软件栈前作 <em>SERL</em>（Luo et al., ICRA 2024）与离策略双池采样理论基础 <em>RLPD</em>（Ball et al., ICML 2023），并与第三卷第 3-5 篇在线模仿经典 <em>DAgger</em> 对照精读；另一方面可衔接将真机强化后训练引入大规模流匹配 VLA 基座的前沿探索以及本卷终章第 4-10 篇 <em>π<sub>0.7</sub></em>。</p>
+<p class="note">文中的十分钟人工预算在完整示范与两秒卡点纠错间的分配效益模型、双缓冲采样配比与更新比收敛曲线及两小时三指标联动进程演示均为助读所建的原理推演模型，原刊 50:50 双池抽样、1～2.5 小时真机时长、100% 盲测胜率及两倍节拍提速均据原文实录。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

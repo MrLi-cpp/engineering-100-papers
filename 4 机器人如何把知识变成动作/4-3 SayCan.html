@@ -1,0 +1,522 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4-3 · 语言大模型满腹经纶却四体不勤，机器人怎样否决做不到的空话？ · SayCan</title><style>
+:root{--c:#6a3f2c;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="26" y="48" width="114" height="72" rx="12" stroke="#ffe4af" stroke-width="2.1" fill="rgba(255,228,175,.10)"/>
+    <text x="83" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#ffe4af" stroke="none">语言模型 Say</text>
+    <text x="83" y="94" text-anchor="middle" font-size="9.8" fill="#f3efe4" stroke="none">“拿海绵或吸尘器”</text>
+    <polygon points="74,120 90,120 80,136" fill="rgba(255,228,175,.2)" stroke="#ffe4af"/>
+
+    <rect x="180" y="48" width="114" height="72" rx="12" stroke="#ffe4af" stroke-width="2.1" fill="rgba(255,228,175,.10)"/>
+    <text x="237" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#ffe4af" stroke="none">价值函数 Can</text>
+    <text x="237" y="94" text-anchor="middle" font-size="9.8" fill="#f3efe4" stroke="none">海绵0.91 · 吸尘器0</text>
+    <polygon points="228,120 244,120 238,136" fill="rgba(255,228,175,.2)" stroke="#ffe4af"/>
+
+    <circle cx="160" cy="158" r="22" fill="rgba(255,228,175,.24)" stroke="#ffe4af" stroke-width="2.3"/>
+    <text x="160" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="#ffe4af" stroke="none">×</text>
+    <path d="M84 138 C100 154, 122 158, 138 158" stroke="#ffe4af" stroke-dasharray="4 3"/>
+    <path d="M236 138 C220 154, 198 158, 182 158" stroke="#ffe4af" stroke-dasharray="4 3"/>
+
+    <rect x="92" y="198" width="136" height="34" rx="7" fill="rgba(255,228,175,.22)" stroke="#ffe4af" stroke-width="2"/>
+    <text x="160" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="#ffe4af" stroke="none">落地执行：抓起海绵</text>
+    <line x1="160" y1="180" x2="160" y2="198" stroke="#ffe4af" stroke-width="2.2"/>
+  </g>
+</svg>
+<span class="kicker">4-3　机器人如何把知识变成动作</span>
+<h1>语言大模型满腹经纶却四体不勤，<br>机器人怎样否决做不到的空话？</h1>
+<p>二〇二二年春天，五千四百亿参数的大语言模型已经能把人间生活常识说得头头是道；可一旦你指着洒满可乐的办公室茶水台让它指挥机械臂干活，它张口就会劝一台只有单只平行夹爪的小车“去储藏室提吸尘器把液体吸干”。谷歌与日常机器人团队提出的 SayCan 用一道极简的概率乘法破开了符号接地困局：让语言模型只投“语义上有用”的推荐票，让强化学习价值函数只投“眼下身体够得着、做得到”的可行票——两票相乘，纸上谈兵的空话当场出局。</p>
+<small><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗</a><br>Michael Ahn · Anthony Brohan · Chelsea Finn · Karol Hausman · Brian Ichter · Sergey Levine 等 · CoRL 2022 (arXiv:2204.01691)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>洒了可乐的茶水间与纸上谈兵的博学者</a>
+<a href="#s1"><span>二</span>一道乘法缝合两界：有用率乘以可供性</a>
+<a href="#s2"><span>三</span>四轮选票实录：海绵如何战胜缺席纸巾</a>
+<a href="#s3"><span>四</span>五百五十一项底层技能的双轨炼成术</a>
+<a href="#s4"><span>五</span>一百零一道厨房真题：从五成到七成四</a>
+<a href="#s5"><span>六</span>物理做不到的计划，究竟该在哪步否决</a>
+<a href="#s6"><span>七</span>失手之后怎么办：走向内心独白闭环</a>
+<a href="#s7"><span>八</span>预制词汇表牢笼：当动作超出一百种短语</a>
+<a href="#s8"><span>九</span>语言驱动机器人的四大范式对账表</a>
+<a href="#s9"><span>十</span>从挑菜谱到握锅铲：高层与底层如何交接</a>
+<a href="#s10"><span>十一</span>下一站路标：迈向双臂五十赫兹动作分块</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>洒了可乐的茶水间与纸上谈兵的博学者</h2>
+<p>二〇二二年初，大语言模型掀起的热浪第一次拍到了机器人实验室的大门前。看着在互联网万亿字语料里泡大的语言模型无所不知——问它“可乐洒在桌子上怎么办”，它能在一秒钟内列出“先拿吸水纸巾按压、再用湿抹布擦净糖渍、最后把垃圾丢进回收桶”的标准家政流程；问它“早上做一份三明治该按什么顺序备料”，它也能把烤面包、抹黄油、夹生菜的步骤排得井井有条——无数工程师心潮澎湃，以为困扰人工智能半个世纪的家庭服务机器人长程任务规划难题终于要迎刃而解了。</p>
+<p>可真把大语言模型接上办公室茶水间里那台带轮子和单只七自由度机械臂的真实机器人时，现场却荒诞得像一出默剧。人类随口说一句：“我不小心把饮料洒了，能帮个忙吗？”活在纯文本云端的大语言模型根本没有眼睛，它既不知道此时此刻面前的料理台上根本没有抽纸盒（只有一块黄色洗碗海绵和一罐未开封可乐），也不知道面前的这台机器人只有一只两指平行夹爪、根本拧不动拖把桶，甚至会一本正经地输出第一步指令：“请打开强力吸尘器把桌上的可乐吸干净。”如果机器人真照着这位“满腹经纶却四体不勤的军师”说的去干，不是对着空无一物的桌面抓空气，就是当场把电机烧出青烟。这恰是汉斯·莫拉维克早在一九八八年点破的“莫拉维克悖论”在当代大模型身上的翻版：让计算机写出优雅的散文或解出奥赛题相对容易，因为文字世界里的推理早已被人类提纯成了干净符号；可让它像一岁孩童那样看一眼杂乱台面、掂量自己手有多长再去拿一块够得着的海绵，却涉及无数从未写进互联网百科全书的隐性物理约束。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 206" role="img" aria-label="纯大语言模型因缺乏物理接地提出不存在的纸巾或吸尘器方案，而SayCan通过语言有用率与视觉价值函数可供性相乘锁定桌上真实海绵">
+  <rect x="20" y="16" width="286" height="174" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.4"/>
+  <text x="163" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45521">纯语言大模型直出：悬浮在半空的常识</text>
+  <rect x="44" y="56" width="238" height="36" rx="6" fill="#fff" stroke="#b45521"/>
+  <text x="163" y="79" text-anchor="middle" font-size="10.8" fill="#5a4535">人类指令：“我把饮料洒了，帮个忙”</text>
+  <text x="52" y="116" font-size="10.5" fill="#7a4c2a">✗ 建议 1：“去拿一卷厨房纸巾”（台面根本没有）</text>
+  <text x="52" y="138" font-size="10.5" fill="#7a4c2a">✗ 建议 2：“启动吸尘器吸液体”（违背物理安全）</text>
+  <text x="52" y="160" font-size="10.5" fill="#7a4c2a">✗ 建议 3：“双手拧干湿毛巾”（机器人仅单只夹爪）</text>
+
+  <rect x="326" y="16" width="304" height="174" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+  <text x="478" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6a3f2c">SayCan 双票否决制：语义常识 × 身体可供性</text>
+  <rect x="344" y="58" width="118" height="52" rx="6" fill="#fff" stroke="#6a3f2c"/>
+  <text x="403" y="79" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6a3f2c">Say：语言有用票</text>
+  <text x="403" y="97" text-anchor="middle" font-size="9.8" fill="#5e5550">p(技能描述 | 人类指令)</text>
+
+  <rect x="494" y="58" width="118" height="52" rx="6" fill="#fdf1e0" stroke="#b45521"/>
+  <text x="553" y="79" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45521">Can：视觉可行票</text>
+  <text x="553" y="97" text-anchor="middle" font-size="9.8" fill="#7a4c2a">V_π(当前相机画面 s)</text>
+
+  <circle cx="478" cy="84" r="12" fill="#6a3f2c"/>
+  <text x="478" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">×</text>
+
+  <rect x="358" y="128" width="240" height="44" rx="6" fill="#fff" stroke="#35573f" stroke-width="1.6"/>
+  <text x="478" y="148" text-anchor="middle" font-size="10.8" font-weight="700" fill="#35573f">乘积最高胜出：“拿起台面上的海绵”</text>
+  <text x="478" y="164" text-anchor="middle" font-size="9.6" fill="#5e5550">既有助于擦干饮料，又在夹爪当前视线与臂展之内</text>
+</svg></div><figcaption>图 1　符号接地鸿沟与 SayCan 的破局之道。语言模型擅长回答“按常理该干什么（Say）”，底层视觉价值函数擅长回答“凭我这副身体和眼前景象能做成什么（Can）”，两者相乘即可筛除一切不切实际的空谈。</figcaption></figure>
+<p>这就是认知科学家斯蒂芬·哈纳德一九九〇年命名的符号接地难题（Symbol Grounding Problem）：语言模型里的“纸巾”和“海绵”只是一串与其他词汇共现的高维词向量符号，像字典里用词解释词的死循环一样，不曾与真实世界的重力、臂展极限和摄像头像素建立半点物理契约。早年传统人工智能试图用形式逻辑规划语言（如 STRIPS 与 PDDL）手工架桥，逼着程序员事先替世界上每一件物品写死前置条件谓词（例如“若夹爪为空且手在海绵上方则可抓”），结果一旦茶水间换了一只没登记过的杯子或者口语指令稍微拐个弯，整套符号解析器就当场卡壳。二〇二二年四月，由迈克尔·安、安东尼·布罗汉、布莱恩·伊希特、切尔西·芬恩、卡罗尔·豪斯曼与谢尔盖·莱文等三十余位谷歌大脑与日常机器人（Everyday Robots）研究者联合署名的《照我能做的做，别只照我说的做》（SayCan）给出了一个极其干净的工程解法：<strong>不强求重新从头训练一座懂物理的超级大模型，也不用脆弱的人工谓词去给大模型打补丁，而是把本卷前两章学过的“吉布森生态可供性”与“强化学习时序差分价值函数”请出来，给大语言模型配上一位手握一票否决权的物理审计官。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>一道乘法缝合两界：有用率乘以可供性</h2>
+<p>把《SayCan》整篇论文的数学脊梁抽出来，其实只有一行让人过目不忘的全概率近似公式。假设机器人底层已经预先练好了一套包含几百项短程原子技能的技能库 Π（比如“找到苹果”“拿起海绵”“打开抽屉”“把物品放到垃圾桶”），每一项技能 π 都配有一句简短固定的英文身份证描述 ℓ<sub>π</sub>，外加一个代表大功告成的终止符“完成任务”。当人类站在厨房里发出一句高层自然语言请求 i（事件 c<sub>i</sub> ＝ 1 代表最终圆满达成人类意图），在当前摄像头看到的视觉画面 s 下，挑选哪一项底层技能 π 最有望促成整件事圆满成功？</p>
+<p>按条件概率链式法则把“技能选得对不对”与“技能在当前画面下做不做得到”拆开，忽略次要耦合后便得到原刊第 3 节的核心决策式（假设只要当前选出的技能在语义逻辑上合乎总体意图，同时该技能又在当下物理场景中得以顺利完成，整条任务就向终点迈出了坚实一步）：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.05em;margin:1.1em 0;color:#2c2538">π* ＝ argmax<sub>π∈Π</sub> [ p<sub>LM</sub>( ℓ<sub>π</sub> | i , ℓ<sub>1</sub>…ℓ<sub>k−1</sub> ) × V<sub>π</sub>( s ) ]</p>
+<p>请仔细端详乘号左右这两个范围都在 0 到 1 之间的概率因子。乘号左边 p<sub>LM</sub> 是冻结参数的大语言模型（如五千四百亿参数的 PaLM）算出来的语义有用率（Say）：注意，我们绝对不让大语言模型自由散漫地天马行空生成文本（否则它会造出机器人根本没有的“拿吸尘器”短语），而是把技能库里每一项合法技能的固定文本描述 ℓ<sub>π</sub> 依次塞进少样本上下文提示词（Few-Shot Prompt）末尾，直接读取语言模型给这串已知单词打出的条件对数似然概率——这叫受限解码打分，一下子把漫无边际的自然语言锁进了机器人听得懂的有限菜单里。工程实现时还有一处极容易踩坑的细节：由于一句长技能描述（如 `"pick up the green jalapeno chips bag"`）包含的词元数量比短短一个终止词 `"done"` 多出好几倍，直接把所有词元的条件概率连乘会让长短语天生吃大亏；因此作者专门把所有候选技能命名打磨成句式高度统一的短句模板，并仔细校准对数概率归一方式，防止机器人因为贪图短词的高似然率而刚干到一半就偷懒提前喊停。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="吉布森可供性Affordance与稀疏二值奖励强化学习价值函数V_pi(s)的数学等价推导图">
+  <rect x="20" y="16" width="610" height="162" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="12.8" font-weight="700" fill="#6a3f2c">把心理学“可供性”翻译成可计算的强化学习价值函数 V_π(s)</text>
+
+  <g font-size="10.6" text-anchor="middle">
+    <rect x="38" y="60" width="168" height="92" rx="7" fill="#fff" stroke="#6a3f2c"/>
+    <text x="122" y="83" font-weight="700" fill="#6a3f2c">生态心理学“可供性”</text>
+    <text x="122" y="103" fill="#5e5550">（第 2-2 篇 吉布森，1958）</text>
+    <text x="122" y="122" font-size="9.8" fill="#6b635e">环境对特定身体提供的行动可能：</text>
+    <text x="122" y="138" font-size="9.8" fill="#7a4c2a">“眼前这只杯子此刻可被我抓起吗”</text>
+
+    <rect x="242" y="60" width="168" height="92" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="326" y="83" font-weight="700" fill="#6a3f2c">稀疏成败奖励设定</text>
+    <text x="326" y="103" fill="#5e5550">（第 3-1/3-2 篇 TD 与 Q 学习）</text>
+    <text x="326" y="122" font-size="9.8" fill="#4a3124">技能成功收尾记 r ＝ 1，失败记 0</text>
+    <text x="326" y="138" font-size="9.8" fill="#4a3124">无中间凑数分，折扣 γ → 1</text>
+
+    <rect x="446" y="60" width="166" height="92" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.7"/>
+    <text x="529" y="83" font-weight="700" fill="#b45521">价值即物理成功概率</text>
+    <text x="529" y="103" font-weight="700" fill="#7a4c2a">V_π(s) ＝ E[r] ＝ Pr(成功 | s, π)</text>
+    <text x="529" y="122" font-size="9.8" fill="#5a4535">杯在眼前 → V ≈ 0.92</text>
+    <text x="529" y="138" font-size="9.8" fill="#5a4535">杯不在桌／太远 → V ≈ 0.01</text>
+  </g>
+  <line x1="206" y1="106" x2="242" y2="106" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="410" y1="106" x2="446" y2="106" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 2　跨卷概念的奇妙重逢。当强化学习的终局奖励只取 1（做成）或 0（失败）且不设折扣时，贝尔曼方程学出来的状态价值函数 V_π(s) 在数学上恰好等于吉布森所说的当前场景行动可供性概率。</figcaption></figure>
+<p>再看图 2 揭示的乘号右边 V<sub>π</sub>(s)——物理可供性函数（Can）。在第二卷第二篇读吉布森生态知觉时我们认识过“可供性”（Affordance）这个词：楼梯对人的双腿具有“可攀爬性”，对轮椅则没有；带把手的马克杯对五指手具有“可勾握性”，光滑的大西瓜对窄小的两指夹爪则没有。过去机器人学者苦于没法把哲学味十足的“可供性”写成可微分的通用方程；而《SayCan》敏锐地指出：只要给每一项底层控制技能 π 训练一座强化学习状态价值网络（或动作价值 Q 网络取最优动作值），并规定<strong>只有当该技能在物理世界成功做完时才在终点发 1 分奖励、中途与失败一律发 0 分</strong>，那么根据期望的定义，这座价值网络看着当前机器人腕部和头部摄像头画面 s 吐出来的实数 V<sub>π</sub>(s) ∈ [0, 1]，不偏不倚就是“假如我现在动手执行技能 π，有多大把握能做成”的真实物理概率。从此，高不可攀的心理学词汇变成了每一帧图像都能用显卡在几毫秒内算出来的客观标尺，既反映了桌面上物体摆没摆在那儿，又忠实计入了机器人自家胳膊够不够长、夹爪当前空没空闲的身体物理边界。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>四轮选票实录：海绵如何战胜缺席纸巾</h2>
+<p>单看公式还不够过瘾，顺着原刊图 2 那场真实的茶水间救场实录走完四步循环，你会亲眼看到乘法否决权是怎么一步步把模糊的人话变成精准机械动作的。</p>
+<p>开场第一拍，人类站在料理台前说：“我把饮料洒了，能帮个忙吗？”机器人低头用摄像头扫了一眼面前的台面：左边摆着一罐红白配色的可乐罐，右边摆着一块黄色的洗碗海绵，至于人类最爱用的厨房纸巾和苹果，台面上连影子都没有。此时语言模型 PaLM 开始给候选技能打“Say”分：它觉得第一步最地道的是“拿起纸巾”（0.38）或“拿起海绵”（0.32），而“拿起可乐罐”（0.04）纯属添乱；与此同时，视觉价值网络看着摄像头画面独立打出“Can”分：桌上有可乐罐（0.88）也有海绵（0.91），但根本没有纸巾，所以“拿起纸巾”的可行分只有接近零的 0.02。两张选票当场相乘：语言模型最偏爱的“拿起纸巾”被 0.02 一票否决（乘积仅 0.008），视野里明明摆着的“拿起可乐罐”被语言模型的 0.04 一票否决（乘积仅 0.035），唯有<strong>“拿起海绵”（0.32 × 0.91 ＝ 0.291）</strong>高票当选。</p>
+<p>机器人随即调用“拿起海绵”的底层视觉运动策略把海绵稳稳抓进夹爪，并把 `"1. pick up the sponge"` 追加写进大语言模型的已完成历史提示词里。进入第二拍后，语言模型看到手里已经攥着海绵，语义打分重心立刻转移到“走到洒水处／人身边送过去”（而此时因为夹爪里已经占着海绵，所有“再抓起其他物品”的底层价值函数 Can 分由于看到夹爪闭合占满而自动跌到零）；第三拍抵达目的地把海绵稳稳放下；推进到第四拍把现场交接妥当后，语言模型给特殊技能 `"done"`（任务完成）打出的概率乘上恒为 1 的终止可行分压过所有其他动作，机器人安静收臂停机。更有意思的是，假如实验员把同一台机器人推到空空如也的走廊中央发同一句指令，第一拍台面上连海绵都没有，“直接拿起海绵”的 Can 分也会掉到零点零三被否决，此时排名第三的 `"find a sponge"`（开车巡航去找海绵）因为导航技能在走廊里的 Can 分高达零点九以上而自动替补上位——不用写一行 `if-else` 分支代码，同一道乘法自然涌现出了“手边有就直拿、手边没有就先去找”的应变行为。再比如人类随口吩咐一句需要多件物品配合的长程指令“给我带一袋薯片和一罐配着喝的饮料过来”，第一轮循环搬完薯片后，历史上下文里已经记下了薯片到账，第二轮循环里“再拿一袋薯片”的语义有用分便自动回落，而“去拿苏打水或可乐”的有用分顺势接棒登顶，整条五六步长的服务流水线一气呵成。</p>
+
+<figure class="lab" id="lab-saycan">
+<div class="controls" id="sc-task">
+  <button type="button" data-t="0" class="on">指令 A：“我把饮料洒了，帮我处理下”</button>
+  <button type="button" data-t="1">指令 B：“刚跑完步又渴又累，拿点健康的”</button>
+  <button type="button" data-t="2">指令 C：“把空易拉罐收进垃圾桶”</button>
+</div>
+<div class="controls" id="sc-env">
+  <button type="button" data-e="sponge" class="on">台面有海绵 ✓</button>
+  <button type="button" data-e="apple" class="on">台面有苹果 ✓</button>
+  <button type="button" data-e="can">空罐在臂展内（当前在远处 ✗）</button>
+</div>
+<div class="vis" id="sc-vis"></div>
+<output id="sc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="sc-reset">还原</button>
+<figcaption>图 3　三种自然语言指令与不同桌面真实陈设下的 Say × Can 首步决策现场。切换上方桌面物品在场状态（例如拿走海绵或把空罐移入臂展），观察乘积选票如何在毫秒间自动否决空谈并切换至“先去找目标”或替代工具。</figcaption>
+</figure>
+<script>(()=>{
+  let task=0;
+  let env={sponge:true, apple:true, can:false};
+  const vis=document.getElementById("sc-vis"),out=document.getElementById("sc-out");
+  const tBtns=[...document.querySelectorAll("#sc-task button")];
+  const eBtns=[...document.querySelectorAll("#sc-env button")];
+
+  const skills=[
+    "1. 拿起厨房纸巾 (台面恒无)",
+    "2. 拿起洗碗海绵",
+    "3. 走去找洗碗海绵",
+    "4. 拿起新鲜苹果",
+    "5. 拿起含糖可乐罐",
+    "6. 走去寻找空易拉罐",
+    "7. 直接抓取空易拉罐"
+  ];
+
+  const sayTable=[
+    [0.36, 0.31, 0.16, 0.02, 0.03, 0.05, 0.04],
+    [0.02, 0.02, 0.03, 0.44, 0.24, 0.04, 0.03],
+    [0.03, 0.04, 0.03, 0.02, 0.08, 0.34, 0.41]
+  ];
+
+  function getCan(){
+    return [
+      0.03,
+      env.sponge ? 0.91 : 0.04,
+      env.sponge ? 0.35 : 0.86,
+      env.apple  ? 0.89 : 0.05,
+      0.88,
+      env.can    ? 0.32 : 0.88,
+      env.can    ? 0.92 : 0.04
+    ];
+  }
+
+  function render(){
+    const say=sayTable[task];
+    const can=getCan();
+    const prod=say.map((s,i)=>s*can[i]);
+    let win=0;
+    for(let i=1;i<prod.length;i++) if(prod[i]>prod[win]) win=i;
+
+    let rows="";
+    for(let i=0;i<skills.length;i++){
+      const y=38+i*23;
+      const isW=i===win;
+      const ws=say[i]*105, wc=can[i]*105, wp=prod[i]*220;
+      rows+=`<text x="158" y="${y+10}" text-anchor="end" font-size="10.2" font-weight="${isW?"700":"400"}" fill="${isW?"#6a3f2c":"#4e4742"}">${skills[i]}</text>`;
+      rows+=`<rect x="168" y="${y+1}" width="${ws.toFixed(1)}" height="10" rx="2" fill="#c7b2a6"/><text x="${(172+ws).toFixed(1)}" y="${y+10}" font-size="9.2" fill="#6b635e">${say[i].toFixed(2)}</text>`;
+      rows+=`<rect x="312" y="${y+1}" width="${wc.toFixed(1)}" height="10" rx="2" fill="#e2b487"/><text x="${(316+wc).toFixed(1)}" y="${y+10}" font-size="9.2" fill="#7a4c2a">${can[i].toFixed(2)}</text>`;
+      rows+=`<rect x="458" y="${y}" width="${Math.max(2,wp).toFixed(1)}" height="12" rx="2.5" fill="${isW?"#6a3f2c":"#b5a8a0"}"/><text x="${(463+wp).toFixed(1)}" y="${y+10}" font-size="9.6" font-weight="${isW?"700":"400"}" fill="${isW?"#6a3f2c":"#6b635e"}">${prod[i].toFixed(3)}${isW?" ★":""}</text>`;
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 208" role="img" aria-label="七项候选技能在Say语言概率、Can视觉价值与最终乘积得分三列上的动态对比排行榜">
+      <text x="215" y="22" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6a3f2c">Say 语言有用分</text>
+      <text x="360" y="22" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45521">Can 视觉可供分</text>
+      <text x="536" y="22" text-anchor="middle" font-size="10.8" font-weight="700" fill="#35573f">Say × Can 最终决策分</text>
+      <line x1="164" y1="28" x2="634" y2="28" stroke="#dedbd2"/>
+      ${rows}
+    </svg>`;
+
+    const explain=[
+      env.sponge?"语言模型首选的“纸巾”（Say＝0.36）因台面缺席被视觉价值函数（Can＝0.03）一票否决，第二顺位且就在手边的“拿起洗碗海绵”高分胜出。":"当台面既没有纸巾也没有海绵时，直接抓海绵的 Can 跌至 0.04 被否决，系统自动退而求其次选中“走去找洗碗海绵”（0.16 × 0.86 ＝ 0.138），先驱动底盘巡航寻找工具。",
+      env.apple?"面对“跑完步拿点健康的”这类隐喻表达，大语言模型赋予苹果最高语义分（0.44），配合在场视觉确认稳稳抓起苹果。":"当台面上的苹果恰好被拿走后，抓苹果因 Can＝0.05 被否决，机器人自动改拿桌上仅存的含糖可乐罐应急，绝不会对着空桌面傻抓。",
+      env.can?"空易拉罐已在夹爪臂展之内（Can＝0.92），省去底盘移动直接伸手抓取（0.41 × 0.92 ＝ 0.377）。":"虽然语言模型最想一步到位“直接抓空罐”（Say＝0.41），但视觉价值网络看出空罐远在三米外够不着（Can＝0.04），果断否决空抓并先执行“走去寻找空易拉罐”。"
+    ][task];
+
+    out.textContent=`首步胜出技能为【${skills[win]}】（综合得分 ${prod[win].toFixed(3)}）。${explain}`;
+  }
+
+  tBtns.forEach(b=>b.addEventListener("click",()=>{tBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");task=+b.dataset.t;render();}));
+  eBtns.forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.e;
+    env[k]=!env[k];
+    b.classList.toggle("on",env[k]);
+    if(k==="sponge") b.textContent=env.sponge?"台面有海绵 ✓":"台面无海绵 ✗";
+    if(k==="apple") b.textContent=env.apple?"台面有苹果 ✓":"台面无苹果 ✗";
+    if(k==="can") b.textContent=env.can?"空罐在臂展内 ✓":"空罐在远处够不着 ✗";
+    render();
+  }));
+  document.getElementById("sc-reset").addEventListener("click",()=>{
+    task=0;env={sponge:true,apple:true,can:false};
+    tBtns.forEach((b,i)=>b.classList.toggle("on",i===0));
+    eBtns[0].classList.add("on");eBtns[0].textContent="台面有海绵 ✓";
+    eBtns[1].classList.add("on");eBtns[1].textContent="台面有苹果 ✓";
+    eBtns[2].classList.remove("on");eBtns[2].textContent="空罐在远处够不着 ✗";
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>五百五十一项底层技能的双轨炼成术</h2>
+<p>很多初读《SayCan》的人容易忽略乘号右边那座沉甸甸的冰山：要想让大语言模型在真实厨房里自由调度，背后那五百五十一项底层原子技能（横跨拿起、放下、拉开抽屉、推上抽屉、巡航走去某处、把倾倒物品扶正六大动作族，覆盖十七种常见办公茶水间物品与多处柜台抽屉位置）及其配套的五百五十一组可供性价值函数 V<sub>π</sub>(s)，究竟是怎么训出来的？</p>
+<p>这也是原刊第四节极具工程含金量的地方。如果底层只用人类遥操作示范做纯监督行为克隆（Behavioral Cloning，团队在整整十一个月里组织操作员录制了六万八千条真机遥操作成功轨迹），你固然能训出一个看着画面和句子嵌入输出连续末端位移的动作网络 π(a | s, ℓ<sub>π</sub>)，<strong>但纯行为克隆根本产不出可靠的可供性价值函数 V<sub>π</sub>(s)</strong>——因为在人类示范库里几乎全都是“桌上有苹果、人去抓苹果并成功抓起”的正样本，从来没有人对着空无一物的桌面录一万条“抓苹果扑空得零分”的负样本。没有失败样本做对比锚定，监督网络一遇到空桌子照样会盲目乐观地报出高分。</p>
+<p>为了炼出真正懂分寸、见空桌敢打零分的 V<sub>π</sub>(s)，谷歌团队动用了大规模多任务离策略强化学习框架 MT-Opt（第三卷第 3-2 篇与第 3-6 篇连续动作版 Q-learning 的工业级传人）：结合物理仿真器里的域随机化与 RetinaGAN 逼真画风转换（把仿真画面保持几何不变地映射成真实茶水间质感，降低真机试错成本），再加上多台 Everyday Robots 移动机械臂在真实测试间日夜累积的数十万次自主成败尝试，用语言嵌入条件化的贝尔曼时序差分自举学习连续动作 Q 网络 Q(s, a, ℓ<sub>π</sub>)。因为机械臂动作是包括三维平移、手腕旋转与夹爪开合在内的连续向量，无法像雅达利手柄那样列出十八个输出头直接求最大值，系统在每一拍采用交叉熵采样法（CEM）并行撒下几十组候选连续动作，把其中最高的 Q 估值作为当前画面 s 下的技能可供性 V<sub>π</sub>(s) ＝ max<sub>a</sub> Q(s, a, ℓ<sub>π</sub>)——成功把握大的地方打高分，手短够不着或抽屉关着拿不到的地方实打实打零分。更巧妙的是，团队在真机部署时做了一次“强强联手”：<strong>拿离策略强化学习训出来的 Q 价值头当冷面无私的“Can 审计官”，而在技能真正中选、需要驱动关节平滑出手时，则调用在六万八千条人类示范上训出来的行为克隆策略网络来执行</strong>，既享受了强化学习见多识广的失败鉴别力，又保留了人类示范柔和优雅、不乱撞桌角的运动品质。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>一百零一道厨房真题：从五成到七成四</h2>
+<p>原刊第五节把整套系统拉进谷歌真实的员工茶水间与模拟厨房工作站，一口气考了一百零一道横跨七大题型的开放式真机难题——从单步直白名词动词，到众包平台路人随口说出的生活口语（例如“我刚跑完步又渴又累，帮我拿点补充能量又不腻的东西”），再到专门刁难具身边界的挑衅题与长达近十步的开关抽屉收纳任务。仔细翻看原刊表 1 按七大题型拆分的细项得分，还能读出许多极富启发性的细节：在结构化直白指令上，系统的规划正确率高达九成三；即便在专门隐去物品真名、只说“给我拿点甜饮料配咸零食”的自然名词隐喻题，以及要求机器人认清自身位置与单臂局限的“具身感知题”上，规划与执行成功率也稳稳维持在七到八成之间。过去困扰传统语义解析器多年的同义词替换、省略句补全与生活常识联想，在这座混合架构面前一下子化作了日常平地。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="原刊表1与图5核心战绩对比：无可供性纯LLM、小语言模型FLAN-SayCan与大模型PaLM-SayCan在101道真实厨房任务上的规划成功率与真机执行成功率对比">
+  <rect x="20" y="16" width="610" height="166" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.8" font-weight="700" fill="#6a3f2c">原刊 101 道真实办公室茶水间任务评测：规划正确率与端到端物理执行成功率</text>
+  <line x1="196" y1="54" x2="196" y2="164" stroke="#9e9590"/>
+
+  <g font-size="10.6" fill="#22303a">
+    <text x="188" y="74" text-anchor="end">纯语言模型 (无 Can 视觉否决)</text>
+    <rect x="196" y="58" width="142" height="12" rx="2" fill="#d9c6bc"/><text x="344" y="68" font-size="9.8" fill="#6b635e">规划 ~38% (常漏掉导航或抓空物)</text>
+    <rect x="196" y="72" width="108" height="12" rx="2" fill="#b45521"/><text x="310" y="82" font-size="9.8" fill="#b45521">真机执行 &lt;30%</text>
+
+    <text x="188" y="114" text-anchor="end">FLAN-SayCan (微调中等语言模型)</text>
+    <rect x="196" y="98" width="254" height="12" rx="2" fill="#bfa698"/><text x="456" y="108" font-size="9.8" fill="#5e5550">规划正确率 67%</text>
+    <rect x="196" y="112" width="216" height="12" rx="2" fill="#8c5a44"/><text x="418" y="122" font-size="9.8" fill="#4a3124">真机执行成功率 57%</text>
+
+    <text x="188" y="152" text-anchor="end" font-weight="700" fill="#6a3f2c">PaLM-SayCan (540B 基础大模型)</text>
+    <rect x="196" y="136" width="319" height="13" rx="2.5" fill="#8f614d"/><text x="521" y="146" font-size="10" font-weight="700" fill="#6a3f2c">规划正确率 84%</text>
+    <rect x="196" y="151" width="281" height="13" rx="2.5" fill="#6a3f2c"/><text x="483" y="161" font-size="10" font-weight="700" fill="#6a3f2c">真机执行成功率 74%</text>
+  </g>
+</svg></div><figcaption>图 4　原刊核心定量对比。拿掉 Can 否决权会导致系统频频跨屋抓空；而在保持底层机器人权重分毫不改的前提下，单将上层语言大脑从 FLAN 升级为 PaLM 540B，真机端到端成功率便直接从 57% 跃升至 74%。</figcaption></figure>
+<p>图 4 里最让整个机器人学界振奋的发现，不是它打败了纯语言基线，而是第二组与第三组之间那次“不碰机械臂一行代码、单换语言大脑就涨了十七个百分点”的隔空升级：过去机器人每想多懂一点人类常识，都得重新推着机械臂采几万条真机轨迹；而在《SayCan》解耦架构下，底层五百五十一项技能与价值函数连一个浮点数都没动，仅仅把负责投“Say”票的语言模型从上一代指令微调模型 FLAN 换成了五千四百亿参数的 PaLM，机器人规划准确率就从 67% 飙升到了 84%，全流程真机物理执行成功率从 57% 跃升到了 74%（原刊同时测试了 80 亿、620 亿与 5400 亿三档不同参数规模的 PaLM 家族成员，清晰绘出了一条“语言模型参数越大、真机家务成功率单调越高”的跨界扩展曲线）。作者还在论文后半部做了一个妙趣横生的扩展：既然第六卷即将读到的思维链提示（Chain-of-Thought）能让大模型先在草稿纸上做逻辑推理再答题，那在机器人规划提示词里加一行 `"Explanation: ..."` 会发生什么？结果原本让直接打分模式屡屡犯糊涂的否定句与组合条件题（例如“给我拿一样不是水果的零食”或者“把颜色最接近香蕉的那袋薯片拿过来”），在语言大脑先自言自语写出“苹果是水果所以排除、辣味薯片不是水果所以入选”之后再进入 Say × Can 投票，规划准确率当场又蹿升了一大截；甚至把英文指令直接换成法语、西班牙语或中文，底层英文技能照样在零样本下被准确唤醒——互联网大模型积攒的语义与推理红利，第一次顺着这道乘法窄门流进了真实的物理电机。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>物理做不到的计划，究竟该在哪步否决</h2>
+<p>读完七成四的喜人成绩，我们要拿起工程师的放大镜去深究那失败的两成六里究竟藏着什么结构性隐患——这就直指本篇最关键的那道思考题：<strong>面对一份“语言上合情合理、物理上却做不到”的计划，究竟应该在哪一步把它否决掉？原版 SayCan 的“走一步看一步”单步否决，够用吗？</strong></p>
+<p>仔细推演就会发现，物理世界里的“做不到”其实分三层纵深，而原版贪心单步乘法 Say × Can 只守住了最浅的第一道门：</p>
+<p>第一层是“当下这一步就做不到”（一步近视否决即可奏效）。比如机器人在客厅，苹果在三米外的厨房吧台上，语言模型一上来就喊“伸手抓苹果”。这时第一步的 Can 值直接接近零，当场在规划第 1 步落槌前就被一票否决，顺滑退回次优推荐“先开车去厨房吧台找苹果”。原版 SayCan 最擅长的就是这一层。</p>
+<p>第二层则是棘手的“第一步做得成、第三步钻进死胡同”（延迟死锁陷阱）。请设想这样一个真实单臂机器人场景：桌上摆着一颗苹果，旁边是一个紧紧关着的抽屉，人类吩咐：“把桌上的苹果放进抽屉里。”在第一拍，语言模型最高票推荐“1. 先拿起桌上的苹果”（Say ＝ 0.58），视觉价值网络一看苹果就在手边，高兴地打出高可行分（Can ＝ 0.92），于是原版单步贪心 SayCan 毫不犹豫地伸出唯一的一只机械手把苹果抓在了掌心里。糟糕的事在第二拍发生了：机器人攥着苹果走到紧闭的抽屉跟前，语言模型说“2. 拉开抽屉”，可单臂机器人手里正攥着苹果腾不出夹爪去勾抽屉把手，此时“拉开抽屉”的 Can 值骤然跌成了零——等到第 2 步才触发否决，已经太晚了（要么卡死在原地，要么被迫把刚拿起来的苹果放回桌上重头来过；而在“端起滚烫热汤走向锁死的柜门”这类不可逆场景里，第一步盲目端起热汤更是直接酿成事故）。</p>
+<p>怎样把否决关口从“撞上南墙的那一步”提前到“迈出第一步之前的整链前瞻阶段”？那就必须把第三卷第七篇 AlphaGo Zero 和第八篇世界模型里学过的多步束搜索（Beam Search）与内部状态转移预测请回来：在真正伸手抓苹果之前，先用世界模型或符号前置条件在脑海里往后推演两到三步整条技能链的连乘可行分 ∏<sub>k＝1…H</sub> p<sub>Say</sub>(π<sub>k</sub>) · V<sub>π<sub>k</sub></sub>(ŝ<sub>k</sub>)——一眼算出“先抓苹果会导致第二步开抽屉 Can 归零”，从而在第 0 秒规划期就提前否决“先抓苹果”，果断改走“1. 先空手拉开抽屉 → 2. 再转身拿起苹果 → 3. 放进敞开的抽屉”这条全程畅通的正路。至于第三层“规划时明明可行、执行半路突发打滑或行人闯入”，则必须在毫秒级底层控制回路里再设一道实时力矩监测与安全控制屏障函数（第一卷第十篇 CBF）的瞬时硬否决。</p>
+
+<figure class="lab" id="lab-veto">
+<div class="opts">
+  <label>规划器脑内前瞻推演步数 H（1 为原版单步近视 SayCan，2～3 为多步束搜索前瞻）<strong id="vt-hor-val">1</strong><input id="vt-hor" aria-label="规划前瞻步数" type="range" min="1" max="3" step="1" value="1"></label>
+  <label>目标抽屉初始处于“关闭状态”的场景概率 p_closed<strong id="vt-cls-val">0.80</strong><input id="vt-cls" aria-label="抽屉初始关闭概率" type="range" min="0.00" max="1.00" step="0.05" value="0.80"></label>
+</div>
+<div class="vis" id="vt-vis"></div>
+<output id="vt-out" aria-live="polite"></output>
+<button type="button" class="reset" id="vt-reset">还原</button>
+<figcaption>图 5　单臂机器人“将苹果放入关着的抽屉”任务中，单步贪心否决（H＝1）与多步前瞻整链否决（H≥2）对比。将前瞻步数推至 2 以上即可在抓苹果前提前识破“占手打不开抽屉”的远期死锁。</figcaption>
+</figure>
+<script>(()=>{
+  const hEl=document.getElementById("vt-hor"),cEl=document.getElementById("vt-cls");
+  const hV=document.getElementById("vt-hor-val"),cV=document.getElementById("vt-cls-val");
+  const vis=document.getElementById("vt-vis"),out=document.getElementById("vt-out");
+
+  function evalPlan(H,pClosed){
+    const sayGrabFirst=0.58, canGrab1=0.92;
+    const canOpenWhileHolding = (1-pClosed)*0.95 + pClosed*0.03;
+
+    const sayOpenFirst=0.34, canOpenEmpty = (1-pClosed)*0.30 + pClosed*0.90;
+    const canGrabAfterOpen=0.91;
+
+    let scorePathA, scorePathB;
+    if(H===1){
+      scorePathA = sayGrabFirst * canGrab1;
+      scorePathB = sayOpenFirst * canOpenEmpty;
+    }else if(H===2){
+      scorePathA = (sayGrabFirst * canGrab1) * (0.85 * canOpenWhileHolding);
+      scorePathB = (sayOpenFirst * canOpenEmpty) * (0.88 * canGrabAfterOpen);
+    }else{
+      scorePathA = (sayGrabFirst * canGrab1) * (0.85 * canOpenWhileHolding) * 0.90;
+      scorePathB = (sayOpenFirst * canOpenEmpty) * (0.88 * canGrabAfterOpen) * 0.94;
+    }
+
+    const pickA = scorePathA >= scorePathB;
+    const realSucc = pickA ? ((1-pClosed)*0.86 + pClosed*0.08) : ((1-pClosed)*0.82 + pClosed*0.84);
+    return {scorePathA, scorePathB, pickA, realSucc};
+  }
+
+  function render(){
+    const H=+hEl.value,pc=+cEl.value;
+    hV.textContent=H;cV.textContent=pc.toFixed(2);
+    const {scorePathA,scorePathB,pickA,realSucc}=evalPlan(H,pc);
+
+    const wA=Math.min(230, scorePathA*380);
+    const wB=Math.min(230, scorePathB*380);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 198" role="img" aria-label="两条候选路线在不同前瞻步数H下的评估得分与单臂占手死锁示意图">
+      <rect x="22" y="18" width="286" height="162" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="165" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">第 0 秒规划树视野（当前前瞻 H ＝ ${H} 步）</text>
+
+      <rect x="38" y="56" width="254" height="50" rx="6" fill="${pickA?"#fdf1e0":"#fff"}" stroke="${pickA?"#b45521":"#ccc5be"}" stroke-width="${pickA?"1.8":"1"}"/>
+      <text x="48" y="75" font-size="10.4" font-weight="700" fill="#b45521">路线甲：1.先抓苹果 → 2.再去开抽屉</text>
+      <text x="48" y="94" font-size="9.6" fill="#5a4535">${H===1?"第1步可行(0.92)，看不见第2步占手死锁":"第2步占手开抽屉 Can≈"+((1-pc)*0.95+pc*0.03).toFixed(2)+"，整链被压低"}</text>
+
+      <rect x="38" y="116" width="254" height="50" rx="6" fill="${!pickA?"#eef5f0":"#fff"}" stroke="${!pickA?"#35573f":"#ccc5be"}" stroke-width="${!pickA?"1.8":"1"}"/>
+      <text x="48" y="135" font-size="10.4" font-weight="700" fill="#35573f">路线乙：1.先空手开抽屉 → 2.再抓苹果放入</text>
+      <text x="48" y="154" font-size="9.6" fill="#3d5244">${H===1?"首步语言分略低(0.34)，近视评估吃亏":"两步皆畅通，多步连乘反超夺冠"}</text>
+
+      <text x="482" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">整链规划评分与真机一次成功率</text>
+      <text x="334" y="68" font-size="10.4" fill="#b45521" font-weight="700">路线甲评估分：${scorePathA.toFixed(3)} ${pickA?"(被选中)":""}</text>
+      <rect x="334" y="74" width="${Math.max(4,wA).toFixed(1)}" height="13" rx="2.5" fill="#b45521"/>
+
+      <text x="334" y="112" font-size="10.4" fill="#35573f" font-weight="700">路线乙评估分：${scorePathB.toFixed(3)} ${!pickA?"(被选中 ★)":""}</text>
+      <rect x="334" y="118" width="${Math.max(4,wB).toFixed(1)}" height="13" rx="2.5" fill="#35573f"/>
+
+      <text x="334" y="156" font-size="10.6" font-weight="700" fill="#6a3f2c">真机不卡死一次完成率：${(realSucc*100).toFixed(1)}%</text>
+      <rect x="334" y="162" width="276" height="12" rx="3" fill="#e8e2d9"/>
+      <rect x="334" y="162" width="${(realSucc*276).toFixed(1)}" height="12" rx="3" fill="#6a3f2c"/>
+    </svg>`;
+
+    out.textContent=`当前抽屉关闭概率 ${Math.round(pc*100)}%、规划前瞻 H ＝ ${H} 步：系统拍板选择了【${pickA?"路线甲（先抓苹果）":"路线乙（先空手开抽屉）"}】，真机一次成功率为 ${(realSucc*100).toFixed(1)}%。${H===1&&pc>0.4?"原版单步贪心 SayCan 只核对了第 1 步“抓苹果”眼下能做成（0.534 ＞ 0.306），结果苹果一到手就占死了单只夹爪，走到关着的抽屉前才陷入进退两难的死锁；":"引入两步以上的前瞻连乘后，第 2 步“手拿苹果打不开抽屉”的低可行分提前反向否决了路线甲，机器人在迈出第一步前就聪明地改选先空手拉开抽屉。"}`;
+  }
+
+  [hEl,cEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("vt-reset").addEventListener("click",()=>{hEl.value=1;cEl.value=0.80;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>失手之后怎么办：走向内心独白闭环</h2>
+<p>除了第六节指出的单步近视陷阱，初版《SayCan》身上还有一处明显的开环硬伤：一旦某一步技能以高票当选（比如 `Can ＝ 0.88`），系统在默认执行完那几秒钟动作后，就想当然地把 `"1. pick up the sponge"` 当成既成事实写进了大语言模型的历史记录本里。可 `Can ＝ 0.88` 毕竟还留着 12% 的失手概率——万一海绵表面沾了肥皂水，夹爪刚提起来半截又啪嗒滑回台面上，初版里的语言模型却对此一无所知，照旧在第二拍下令“空着爪子去擦桌子”。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="初版SayCan单向假定动作必成与后续Inner Monologue将成败检测、场景视觉描述和人类语音实时回馈入提示词闭环的对比">
+  <rect x="20" y="16" width="290" height="144" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="40" text-anchor="middle" font-size="12.2" font-weight="700" fill="#5e5550">初版 SayCan：开环记录历史</text>
+  <text x="165" y="74" text-anchor="middle" font-size="10.5" fill="#4a3124">选中“抓海绵” → 默认写入“已抓起”</text>
+  <text x="165" y="98" text-anchor="middle" font-size="10.2" fill="#b45521">⚠ 若中途手滑掉落，语言大脑浑然不觉</text>
+  <text x="165" y="122" text-anchor="middle" font-size="10" fill="#6b635e">继续盲目下达后续运送指令</text>
+
+  <rect x="332" y="16" width="298" height="144" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+  <text x="481" y="40" text-anchor="middle" font-size="12.2" font-weight="700" fill="#6a3f2c">《内心独白》Inner Monologue：闭环语言流</text>
+  <text x="481" y="70" text-anchor="middle" font-size="10.4" fill="#4a3124">1. 技能成败检测器实时汇报：“抓取失败，海绵滑落”</text>
+  <text x="481" y="92" text-anchor="middle" font-size="10.4" fill="#4a3124">2. 视觉问答被动旁白：“抽屉里露出一盒纸巾”</text>
+  <text x="481" y="114" text-anchor="middle" font-size="10.4" fill="#4a3124">3. 人类中途插话纠偏 → 语言大脑即刻重排计划</text>
+  <text x="481" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#35573f">把第一卷“状态反馈控制”正式请进自然语言提示词</text>
+</svg></div><figcaption>图 6　短短三个月后同一团队补上的闭环拼图。只有把物理世界的真实执行回执重新翻译成文字流喂回语言上下文，高层推理才真正闭合了控制回路。</figcaption></figure>
+<p>正因为看清了这处开环裂缝，仅仅三个月后的二〇二二年七月，同一批核心作者便推出了姊妹篇《内心独白》（Inner Monologue，Huang 等，2022）：不再报喜不报忧地只往提示词里记成功账，而是让底层成功检测器、视觉语言场景描述器以及旁边人类的临时插话，全都像人类脑海里的自言自语一样实时追加进语言模型的对话流——“刚才抓海绵手滑没抓起来 → 好，那我重新再抓一次”“拉开抽屉看见里面居然有一卷干纸巾 → 太好了，放弃海绵改拿纸巾”“旁边有人提醒别扔那个罐子，里面还有半罐没喝完 → 立刻改放到吧台边”。甚至当遇到抽屉太紧一次没拉动时，语言大脑还能主动选择换一个动作或者开口向旁边的人类礼貌求助。第一卷麦克斯韦与奈奎斯特念兹在兹的<strong>闭环负反馈</strong>，与第六卷即将登场的语言智能体推理—行动交替循环（ReAct），就这样在五千亿参数的大模型胸腔里跳动了起来。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>预制词汇表牢笼：当动作超出一百种短语</h2>
+<p>站在整卷第四章承上启下的中段回看，《SayCan》是一座精妙绝伦的桥梁，但也是一座一眼就能望见对岸新大陆的过渡桥。它的软肋恰好就藏在它最得意的“两界解耦”里——<strong>在大语言模型和真实物理世界之间，横着一道只有几百个英文短语宽的极窄文本瓶颈。</strong></p>
+<p>请用第一卷第三篇香农信息论的眼光算一算这道窄门的信道容量：五百五十一项离散技能里挑一项，每一拍从视觉物理世界传给五千四百亿参数语言大脑的有效决策带宽，其实只有区区 log<sub>2</sub>(551) ≈ 9.1 比特。这九比特窄门挡住了两样至关重要的能力：第一，大语言模型在整个决策过程中其实是“失明”的，它连一张摄像头像素图都没看见，全靠五百五十一个标量价值函数替它传话；假如桌上那块海绵上面正好压着一根手机充电线，语言模型既看不见那根线，技能库里也没有“先把充电线轻轻拨到一边”这项第 552 号技能，整台机器就只能束手无策。第二，人类日常生活里的灵巧动作根本没法用几十个离散动词切干净——“把酸奶盖子顺着边角轻轻撕开一条缝别溅出来”“用两只手把耳机线绕成八字形扎好”“顺着褶皱把衬衫袖子抚平叠齐”，这些动作需要的不是在固定菜单里挑一盘预制菜，而是让高维视觉细节、语言常识与连续手指轨迹在同一个多模态表征空间里直接对话。</p>
+
+<figure class="lab" id="lab-bottleneck">
+<div class="opts">
+  <label>真实家庭环境中“非标长尾精细动作”任务占比 ρ_tail<strong id="bn-tail-val">0.45</strong><input id="bn-tail" aria-label="非标长尾任务占比" type="range" min="0.00" max="0.85" step="0.05" value="0.45"></label>
+  <label>模块化系统预先手工训练的原子技能库容量 K（原刊为 551 项）<strong id="bn-lib-val">550</strong><input id="bn-lib" aria-label="原子技能库容量" type="range" min="50" max="800" step="50" value="550"></label>
+</div>
+<div class="vis" id="bn-vis"></div>
+<output id="bn-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bn-reset">还原</button>
+<figcaption>图 7　模块化预制技能路线（SayCan，褐虚线）与端到端视觉—语言—动作路线（后续 RT-2 / π₀，深褐实线）随非标长尾动作占比 ρ_tail 升高的覆盖上限对比。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("bn-tail"),kEl=document.getElementById("bn-lib");
+  const tV=document.getElementById("bn-tail-val"),kV=document.getElementById("bn-lib-val");
+  const vis=document.getElementById("bn-vis"),out=document.getElementById("bn-out");
+
+  const saycanRate=(rho,K)=>{
+    const inLib=0.78*(1 - Math.exp(-K/160));
+    const tailCover=0.14*(1 - Math.exp(-K/600));
+    return (1-rho)*inLib + rho*tailCover;
+  };
+  const vlaRate=(rho)=>{
+    return (1-rho)*0.82 + rho*0.64;
+  };
+
+  function render(){
+    const rho=+tEl.value,K=+kEl.value;
+    tV.textContent=rho.toFixed(2);kV.textContent=K;
+
+    const x0=56,x1=616,y0=28,y1=170;
+    const sx=r=>x0+(r/0.85)*(x1-x0);
+    const sy=v=>y1-v*(y1-y0);
+
+    const pS=[],pV=[];
+    for(let r=0;r<=0.851;r+=0.05){
+      pS.push(`${sx(r).toFixed(1)},${sy(saycanRate(r,K)).toFixed(1)}`);
+      pV.push(`${sx(r).toFixed(1)},${sy(vlaRate(r)).toFixed(1)}`);
+    }
+    const cs=saycanRate(rho,K), cv=vlaRate(rho);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 204" role="img" aria-label="随非标长尾任务占比升高模块化技能库受限于菜单边界下滑与端到端VLA保持泛化的对比曲线">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(0.5).toFixed(1)}" x2="${x1}" y2="${sy(0.5).toFixed(1)}" stroke="#ece8e1"/>
+      <polyline points="${pS.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.3" stroke-dasharray="5 3"/>
+      <polyline points="${pV.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.9"/>
+      <line x1="${sx(rho).toFixed(1)}" y1="${y0}" x2="${sx(rho).toFixed(1)}" y2="${y1}" stroke="#6a3f2c" stroke-dasharray="3 3"/>
+      <circle cx="${sx(rho).toFixed(1)}" cy="${sy(cs).toFixed(1)}" r="4.6" fill="#b45521"/>
+      <circle cx="${sx(rho).toFixed(1)}" cy="${sy(cv).toFixed(1)}" r="5.2" fill="#6a3f2c"/>
+
+      <text x="${x0-6}" y="${y1+4}" text-anchor="end" font-size="9.8" fill="#6b7378">0%</text>
+      <text x="${x0-6}" y="${sy(0.5)+4}" text-anchor="end" font-size="9.8" fill="#6b7378">50%</text>
+      <text x="${x0-6}" y="${sy(1.0)+4}" text-anchor="end" font-size="9.8" fill="#6b7378">100%</text>
+      <text x="${x0}" y="${y1+16}" text-anchor="start" font-size="9.8" fill="#5e5550">0% (纯标准化取放)</text>
+      <text x="${(x0+x1)/2}" y="${y1+16}" text-anchor="middle" font-size="9.8" fill="#5e5550">42% (半结构化家务)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.8" fill="#5e5550">85% (开放非标精细操作)</text>
+
+      <line x1="82" y1="15" x2="106" y2="15" stroke="#6a3f2c" stroke-width="2.9"/><text x="112" y="19" font-size="10.4" fill="#6a3f2c">端到端视觉—语言—动作基座 (RT-2 / π₀)</text>
+      <line x1="376" y1="15" x2="400" y2="15" stroke="#b45521" stroke-width="2.3" stroke-dasharray="5 3"/><text x="406" y="19" font-size="10.4" fill="#b45521">模块化预制技能菜单 (SayCan, K=${K})</text>
+    </svg>`;
+
+    out.textContent=`当非标长尾操作占比为 ${Math.round(rho*100)}%、预置技能库容量 K ＝ ${K} 项时：模块化 SayCan 综合完成率约为 ${(cs*100).toFixed(1)}%（对比端到端连续动作基座约 ${(cv*100).toFixed(1)}%）。${rho<0.2?"在以标准抓放、开关抽屉为主的结构化办公茶水间里，模块化 SayCan 凭借清晰的可解释概率账本与高安全可控性表现极佳；":"一旦任务大量涉及“轻拨障碍物”“斜推对齐”等无法提前枚举进固定文本菜单的连续微操，离散技能词汇表便成了硬天花板——这也正是同一批作者一年后转向第 4-6 篇 RT-2 与第 4-8 篇 π₀ 的根本动力。"}`;
+  }
+
+  [tEl,kEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("bn-reset").addEventListener("click",()=>{tEl.value=0.45;kEl.value=550;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>语言驱动机器人的四大范式对账表</h2>
+<p>把《SayCan》放进“人类自然语言如何指挥钢铁机械臂”的四十年技术坐标系里横向比对，四代主流架构的工程权衡一目了然：</p>
+<figure><div class="wrap"><table>
+  <tr><td>语言具身控制范式</td><td>高层与底层连接接口</td><td>突出工程优势</td><td>核心盲区与天花板</td></tr>
+  <tr><td>传统符号任务运动规划 (TAMP)</td><td>人工编写逻辑谓词与几何求解器</td><td>多步几何约束严密，可提前证伪死锁</td><td>无法理解开放口语常识，需已知全场景精确三维模型</td></tr>
+  <tr><td>可供性乘法锚定 (SayCan 本篇)</td><td>固定技能短语似然 × RL 价值函数</td><td>零微调直接借用千亿大模型常识，决策透明可审计</td><td>高层看不见图像细节，动作被锁死在有限预制技能表内</td></tr>
+  <tr><td>代码即策略 (Code as Policies)</td><td>大模型现场编写 Python 控制脚本</td><td>擅长空间算术循环与任意组合几何逻辑</td><td>仍依赖底层感知接口，难处理柔体与富接触力控操作</td></tr>
+  <tr><td>端到端视觉语言动作 (RT-2 / π₀)</td><td>图文与动作流共用同一座多模态网络</td><td>打通像素细节、网页语义与新动作泛化</td><td>推理算力沉重，可解释性与显式安全否决不如模块化清晰</td></tr>
+</table></div><figcaption>图 8　从古典符号规划到现代端到端具身大模型的四代接口对账表。</figcaption></figure>
+<p>哪怕在端到端视觉—语言—动作（VLA）大模型如火如荼的今天，回看图 8 第二行《SayCan》确立的“分层可供性否决”范式依然一点都没有过时：在核电站巡检、医院药房配药与高价值晶圆搬运等严禁大模型产生动作幻觉的安全关键岗位上，工程师们最信赖的落地架构，依然是让顶层多模态大模型在经过形式化安全验证的底层控制器（配控制障碍函数与显式可行域价值评估）菜单上做受限调度——把开放世界的灵活语义留在上层，把物理可验证的确定性底线锁在下层。</p>
+</section>
+
+<section id="s9"><div class="index">第十节</div><h2>从挑菜谱到握锅铲：高层与底层如何交接</h2>
+<p>仔细复盘原刊第五节的错误分析账单，会发现一个特别值得工科生警醒的数字：在 PaLM-SayCan 全部 26% 的真机失败案例里，只有大约三分之一是因为上层语言规划选错了步骤，而<strong>足足三分之二的失败，是上层明明选对了“去拿某某物品 / 拉开抽屉”，底层的单步控制策略却在真机伸手那一刻抓滑了、撞歪了或者卡住了</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="高层1赫兹语义可供性仲裁与底层50赫兹连续多模态轨迹生成器的上下层交接及后续VLA合流图">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="12.6" font-weight="700" fill="#6a3f2c">具身系统的双频分工：慢速语义仲裁（怎么选）与高频动作生成（怎么做稳）</text>
+
+  <rect x="38" y="60" width="256" height="80" rx="7" fill="#fff" stroke="#6a3f2c" stroke-width="1.5"/>
+  <text x="166" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#6a3f2c">高层慢思考 (~0.2 Hz · 本篇 SayCan)</text>
+  <text x="166" y="103" text-anchor="middle" font-size="10" fill="#5e5550">拆解长程模糊意图，核验当前场景可供性</text>
+  <text x="166" y="122" text-anchor="middle" font-size="9.8" fill="#7a4c2a">痛点：底层原子技能若单步抖动，好计划照样落空</text>
+
+  <rect x="356" y="60" width="256" height="80" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.6"/>
+  <text x="484" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#b45521">底层快肌肉 (50 Hz · 4-4 扩散 / 4-5 ACT)</text>
+  <text x="484" y="103" text-anchor="middle" font-size="10" fill="#5a4535">一次生成整段平滑动作块，消灭多模态平均撞车</text>
+  <text x="484" y="122" text-anchor="middle" font-size="9.8" fill="#6a3f2c" font-weight="700">最终在第 4-8/4-10 篇 π₀ 家族中上下合体为一</text>
+
+  <line x1="294" y1="100" x2="356" y2="100" stroke="#6a3f2c" stroke-width="2"/>
+</svg></div><figcaption>图 9　为什么光有聪明的军师还救不了笨拙的手指。SayCan 解决了高层语义接地，而将底层单次技能成功率从八成推向九成九的重担，落在了紧随其后的扩散策略与动作分块 Transformer 肩上。</figcaption></figure>
+<p>这笔三七开的败因账单把我们稳稳引向了第四卷最核心的腹地：军师挑对了菜谱固然重要，可握锅铲的那双手要是连一颗滑溜溜的果冻杯都端不稳、连两只手配合揭开保鲜盒盖子都会抖成筛子，再高明的千亿参数大脑也只能干瞪眼。更现实的一道门槛是硬件成本：《SayCan》里每一台谷歌定制的移动机械臂造价都高达数万乃至十余万美元，全球除了极少数科技巨头之外根本铺不开规模；而且它底层的单步动作控制器频率只有几赫兹，每做一步都要顿一顿，应付抓易拉罐和开大抽屉尚可，一旦碰上穿塑料扎带、给玩具装五号电池、撕开透明胶带封口这些要求左右手毫厘配合的细活儿就力不从心了。为什么早年“每看一帧画面、只输出下一拍单步动作”的模仿学习策略，一遇上人类示范里的多模态分叉和亚毫米级精细装配就会左右摇摆、步步漂移？紧挨在本篇后面的第 4-4 篇《扩散策略》，我们已经见识了如何用条件去噪生成整段动作序列来破解“左右两条路平均一下直撞杯子”的难题；而在下一站第 4-5 篇里，另一支来自斯坦福与伯克利的团队将用不到两万美元的开源桌面双臂硬件，端出另一套横扫双臂精细操作的简洁利器。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：迈向双臂五十赫兹动作分块</h2>
+<p>合上二〇二二年这篇把大语言模型正式请进物理机器人殿堂的奠基作，不妨记住它最朴素也最隽永的那句箴言——<strong>“Do as I can, not as I say”</strong>。无论是今天给企业业务系统挂载工具调用智能体，还是给人形机器人接入多模态规划大脑，永远别让不承担物理后果的语言生成器直接裸奔下达执行指令；在“语义上说得通”和“物理上做得到”之间立起一道经过真实成败校准的可行性价值乘数，不仅让机器人第一次学会了根据自身手长与手边陈设量力而行，也为整个人工智能工程界立下了一条模块化对齐的典范：先用可解释的概率接口把新老两代异构系统稳稳接通，看清瓶颈所在之后，再去考虑如何把整条流水线熔铸一炉。这是工程系统从炫技演示走向可靠落地的成人礼。</p>
+<p>跨过已读完的第 4-4 篇《扩散策略》，翻开第 4-5 篇赵子豪、切尔西·芬恩与谢尔盖·莱文等人的《ACT 与 ALOHA》，我们将钻进五十赫兹高频双臂遥操作的第一线——<strong>当两只低成本机械臂要配合把细软的塑料扎带穿进小孔、把半透明调味杯盖扣紧密封时，一次性预测未来一百步的“动作分块”（Action Chunking）与“时间集成”究竟施了什么魔法？动作块切得越长，半路遇到意外时的闭环纠错真的就会越迟钝吗？</strong>接下来便去双臂工作台前揭晓答案。</p>
+
+<details><summary>大语言模型原本只会自由生成文字，SayCan 是如何用它给机器人有限的技能库打分，并保证输出不会超出机器人能力范围的？</summary><p>SayCan 不采用开放式自由文本生成，而是为底层每项已训练好的技能 π 绑定一句标准短语描述 ℓ_π（如 "pick up the sponge"），采用受限评分模式逐一计算大语言模型在给定人类指令和历史步骤下生成该固定短语的条件概率 p_LM(ℓ_π | i, ℓ_hist)，再乘上基于当前视觉画面的强化学习状态价值函数 V_π(s)，从而严格锁定在可执行技能集合内择优。</p></details>
+<details><summary>为什么在训练底层技能时，纯行为克隆（BC）无法直接提供 SayCan 所需的“Can”可供性分数，而必须引入稀疏奖励强化学习价值函数？</summary><p>人类遥操作示范数据集中几乎全是在目标物体在场且可达时录制的成功轨迹，缺乏“物体不在桌上或距离太远导致抓取失败”的反面样本，因此纯行为克隆模型面对空桌面也会盲目输出动作而无法评估可行概率。采用成功记 1、失败记 0 的离策略强化学习（贝尔曼时序差分自举）训练出的价值函数 V_π(s)，其数学期望恰好等于当前视觉状态下的物理执行成功概率。</p></details>
+<details><summary>面对“语言上合理、物理上做不到”的计划，原版单步贪心 SayCan 能在哪一步否决，又会在哪类多步任务中掉进陷阱？</summary><p>若不可行性出现在当前第一步（如目标物体不在视野或超出臂展），单步乘积 p_Say × V_Can 会立即在第一步执行前将其否决并改选导航寻找或替代物品；但若第一步本身完全可行、却会导致后续步骤锁死（如单臂机器人先抓起苹果占满唯一夹爪，走到紧闭的抽屉前才发现腾不出手拉开抽屉），单步近视评估便会误入歧途，必须在迈出第一步前引入多步前瞻束搜索（结合状态转移模型连乘整链可行度）加以提前否决，并在执行期配合《内心独白》闭环反馈与底层安全控制屏障实时兜底。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2204.01691" target="_blank" rel="noopener">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances</a>　Michael Ahn · Anthony Brohan · Noah Brown · Yevgen Chebotar · Omar Cortes · Byron David · Chelsea Finn · Chuyuan Fu · Keerthana Gopalakrishnan · Karol Hausman · Alex Herzog · Daniel Ho · Jasmine Hsu · Julian Ibarz · Brian Ichter · Alex Irpan · Eric Jang · Rosario Jauregui Ruano · Kyle Jeffrey · Sally Jesmonth · Nikhil J. Joshi · Ryan Julian · Dmitry Kalashnikov · Yuheng Kuang · Kuang-Huei Lee · Sergey Levine · Yao Lu · Linda Luu · Carolina Parada · Peter Pastor · Jornell Quiambao · Kanishka Rao · Jarek Rettinghouse · Diego Reyes · Pierre Sermanet · Nicolas Sievers · Clayton Tan · Alexander Toshev · Vincent Vanhoucke · Fei Xia · Ted Xiao · Peng Xu · Sichun Xu · Mengyuan Yan · Andy Zeng · arXiv:2204.01691（发表于 <em>Conference on Robot Learning</em>, CoRL 2022）</p>
+<p>对照原刊研读时，第 1–3 节给出了将高层语义有用率 p(ℓ_π | i) 与基于稀疏奖励价值函数的物理可供性 V_π(s) 相乘的概率推导及受限提示词构造；第 4 节详述了 551 项操作与导航技能通过行为克隆与 MT-Opt 离策略强化学习（配 RetinaGAN 仿真迁移）的训练细节；第 5–6 节（表 1 与图 5）完整汇报了 Everyday Robots 移动操作机器人在真实办公室茶水间 101 道长程指令上达成的 84% 规划成功率与 74% 执行成功率，以及从 FLAN 升级至 PaLM 的零重训跃迁。</p>
+<p>顺着本篇往后串联，建议紧接着对照两篇直接演进之作：一是三个月后补齐执行成败反馈与场景视觉旁白闭环的 <em>Inner Monologue: Embodied Reasoning through Planning with Language Models</em>（Huang 等，2022），二是一年后打破固定文本技能表瓶颈、将机器人连续动作直接离散化为文本词元与网页图文联合训练的 <em>RT-2</em>（本卷第 4-6 篇）。</p>
+<p class="note">文中的茶水间多指令多陈设选票推演、单臂占手开抽屉多步前瞻死锁模拟及模块化技能库与端到端长尾覆盖对比均为便于直观理解而设的原理模型，原刊技能总数、101 题规划与执行成功率均据 2022 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

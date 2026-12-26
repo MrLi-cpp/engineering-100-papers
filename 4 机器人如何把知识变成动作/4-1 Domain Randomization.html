@@ -1,0 +1,532 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4-1 · 把虚拟世界涂成五颜六色的迷幻万花筒，真机反而认得更准？ · Domain Randomization</title><style>
+:root{--c:#6a3f2c;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="144" cy="136" rx="108" ry="76" stroke="#ffe4af" stroke-width="2" stroke-dasharray="6 4" fill="rgba(255,228,175,.07)"/>
+    <rect x="64" y="92" width="28" height="28" rx="3" stroke="rgba(243,239,228,.75)" fill="rgba(255,228,175,.18)"/>
+    <line x1="64" y1="106" x2="92" y2="106" stroke="rgba(243,239,228,.55)"/><line x1="78" y1="92" x2="78" y2="120" stroke="rgba(243,239,228,.55)"/>
+    <polygon points="134,76 152,106 116,106" stroke="rgba(243,239,228,.75)" fill="rgba(243,239,228,.14)"/>
+    <circle cx="98" cy="166" r="15" stroke="rgba(243,239,228,.7)" stroke-dasharray="3 2"/>
+    <rect x="192" y="96" width="26" height="26" rx="4" transform="rotate(22 205 109)" stroke="rgba(243,239,228,.7)"/>
+
+    <circle cx="164" cy="148" r="24" fill="rgba(255,228,175,.28)" stroke="#ffe4af" stroke-width="2.4"/>
+    <rect x="155" y="139" width="18" height="18" rx="2" fill="#ffe4af" stroke="none"/>
+    <text x="164" y="186" text-anchor="middle" font-size="10.5" fill="#ffe4af" stroke="none">真实世界落入包络</text>
+
+    <path d="M262 62 L288 62 L288 94" stroke="#ffe4af" stroke-width="2.4"/>
+    <line x1="282" y1="94" x2="282" y2="114" stroke="#ffe4af" stroke-width="2.2"/>
+    <line x1="294" y1="94" x2="294" y2="114" stroke="#ffe4af" stroke-width="2.2"/>
+    <path d="M276 118 C252 142, 218 148, 192 148" stroke="#ffe4af" stroke-dasharray="4 3"/>
+  </g>
+</svg>
+<span class="kicker">4-1　机器人如何把知识变成动作</span>
+<h1>把虚拟世界涂成五颜六色的迷幻万花筒，<br>真机反而认得更准？</h1>
+<p>在第三卷里，我们见识了智能体如何在脑海里做梦与试错；可一旦踏进第四卷的物理机械臂实验室，第一道拦路虎就是仿真与现实之间那道深不见底的视觉裂缝。二〇一七年春天，乔希·托宾与彼得·阿比尔团队反其道而行之：不再耗费巨资追求照片级逼真的三维渲染，而是故意给仿真器里的桌面涂上刺眼的棋盘格、架起乱闪的彩色射灯并撒满干扰积木——结果这座从未见过哪怕一张真实照片的卷积网络，一睁眼就在真实杂乱桌面上报出了误差仅一点五厘米的三维抓取坐标。</p>
+<small><a href="https://arxiv.org/abs/1703.06907" target="_blank" rel="noopener">Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World ↗</a><br>Josh Tobin · Rachel Fong · Alex Ray · Jonas Schneider · Wojciech Zaremba · Pieter Abbeel · IROS 2017 (arXiv:1703.06907)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>越追求照片级逼真，越栽进现实裂缝</a>
+<a href="#s1"><span>二</span>六组故意失真的旋钮：棋盘格与干扰物</a>
+<a href="#s2"><span>三</span>改写分类主干：从认猫狗到报三维坐标</a>
+<a href="#s3"><span>四</span>一点五厘米的惊喜：零真图抓起三十八次</a>
+<a href="#s4"><span>五</span>拆开消融账本：哪颗旋钮才是救命稻草</a>
+<a href="#s5"><span>六</span>当任务依赖颜色，怎样随机化才不色盲</a>
+<a href="#s6"><span>七</span>从视觉走向动力学：魔方灵巧手的接力</a>
+<a href="#s7"><span>八</span>万花筒的副作用：过度保守与在线适应</a>
+<a href="#s8"><span>九</span>仿真到真机四大迁移流派对账表</a>
+<a href="#s9"><span>十</span>第四卷开篇定位：看准坐标后动作从哪来</a>
+<a href="#s10"><span>十一</span>下一站路标：从硬编码抓取走向动作生成</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>越追求照片级逼真，越栽进现实裂缝</h2>
+<p>把第三卷里那些在雅达利像素屏幕和围棋棋盘上叱咤风云的深度网络搬进真实机器人实验室的那一天，几乎所有工程师都结结实实挨了一记闷棍：在游戏仿真器里跑一千万帧不过是显卡几小时的电费，而在真实的七自由度机械臂上采几十万次抓取，代价却高得吓人。就在本篇发表前一年，谷歌大脑为了纯靠真实图像训出一座视觉抓取网络，不得不摆开十四台工业机械臂组成庞大的“机械臂农场”，叮叮当当连续抓了八十万次、耗时数月才勉强喂饱卷积层。普通大学实验室既买不起十四台机械臂，更赔不起日夜碰撞磨损的谐波减速器——最顺理成章的出路，自然是“先在免费的三维物理仿真器里把本事练熟，再一键拷进真机干活”。</p>
+<p>可这条看似平坦的捷径上横着一道臭名昭著的鸿沟——<strong>现实差距（Reality Gap）</strong>。二〇一六年前后，计算机图形学与机器人界的主流执念是“把仿真器做得尽可能逼真”：请美术师精细扫描真实木桌的纹理贴图，用光线追踪模拟头顶日光灯管的柔和阴影，甚至连摄像头的镜头畸变系数都拿标定板量到小数点后四位。奇怪的是，不管工程师把仿真画面雕琢得多么像照片，训出来的深度卷积网络一接上真实实验室的 USB 摄像头，预测出的物体位置照样动辄偏出十来厘米——仅仅因为下午三点钟窗外斜射进来一缕仿真器里没画过的阳光，或者金属夹爪边缘多反了一道刺眼的高光，在仿真温室里养娇气的卷积核就当场认不出桌上的积木了。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 204" role="img" aria-label="传统照片级单点逼真仿真因微小失配落入分布外失效，与域随机化主动撑大非真实分布包络将真实世界囊括其中的几何对比">
+  <rect x="20" y="16" width="292" height="172" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.4"/>
+  <text x="166" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45521">传统执念：耗巨资逼近照片级逼真单点</text>
+  <circle cx="118" cy="112" r="22" fill="rgba(106,63,44,.16)" stroke="#6a3f2c" stroke-width="2"/>
+  <text x="118" y="116" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6a3f2c">高精仿真</text>
+  <circle cx="216" cy="112" r="16" fill="rgba(180,85,33,.22)" stroke="#b45521" stroke-width="2"/>
+  <text x="216" y="116" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b45521">真实桌面</text>
+  <line x1="142" y1="112" x2="198" y2="112" stroke="#b45521" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="170" y="102" text-anchor="middle" font-size="9.8" fill="#b45521">细微光影失配</text>
+  <text x="166" y="166" text-anchor="middle" font-size="10.4" fill="#5a4535">网络死记仿真渲染伪影，真机落于训练分布之外</text>
+
+  <rect x="334" y="16" width="296" height="172" rx="9" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.6"/>
+  <text x="482" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6a3f2c">域随机化：用夸张多样性撑开巨型包络</text>
+  <ellipse cx="482" cy="108" rx="116" ry="50" fill="rgba(106,63,44,.09)" stroke="#6a3f2c" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="402" cy="96" r="5" fill="#9c7a6b"/><circle cx="446" cy="76" r="5" fill="#9c7a6b"/><circle cx="548" cy="88" r="5" fill="#9c7a6b"/>
+  <circle cx="424" cy="132" r="5" fill="#9c7a6b"/><circle cx="556" cy="128" r="5" fill="#9c7a6b"/><circle cx="488" cy="142" r="5" fill="#9c7a6b"/>
+  <circle cx="498" cy="106" r="15" fill="rgba(180,85,33,.25)" stroke="#b45521" stroke-width="2.2"/>
+  <text x="498" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">真实桌面</text>
+  <text x="482" y="175" text-anchor="middle" font-size="10.4" fill="#4a3124">真实世界退化为万千迷幻训练变体中平平无奇的一例</text>
+</svg></div><figcaption>图 1　跨越仿真与现实鸿沟的范式翻转。与其费尽心机把左侧仿真小圆往真实小圆上凑，不如主动打乱一切非本质视觉外观，把仿真分布吹成一只足以包住现实的大气球。</figcaption></figure>
+<p>二〇一七年三月，当时在 OpenAI 与加州大学伯克利分校联合攻关的乔希·托宾、雷切尔·方与导师彼得·阿比尔等人发表了这篇只有八页、却深刻改写具身机器人训练常规的经典《用于将深度神经网络从仿真迁移至真实世界的域随机化》（与同期萨德吉和莱文用无真实照片的随机三维走廊训出室内无人机避障的 CAD2RL 遥相呼应）。他们的破局思路干脆得像一句禅宗公案：神经网络之所以一上真机就犯糊涂，不是因为仿真器画得“不够真”，恰恰是因为仿真器画得“太单一”——单一到让拥有几千万参数的深度网络偷懒背熟了某块木纹的反光色号和合成渲染器的锯齿伪影。<strong>既然永远不可能把仿真器调得跟现实分毫不差，那就干脆放弃逼真度，在仿真器里把颜色、纹理、灯光和机位大幅搅乱成五颜六色的迷幻万花筒；只要合成世界的变异跨度足够宽广，在神经网络眼里，真实的物理实验室不过是它见过的十万种怪诞画风里平淡无奇的第一万零一种罢了。</strong></p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>六组故意失真的旋钮：棋盘格与干扰物</h2>
+<p>走进托宾团队用轻量物理引擎 MuJoCo 搭起来的合成摄影棚，任何习惯了精美游戏画面的美术设计师都会大吃一惊：这里没有一张照片级材质，每一帧合成训练图看起来都像二十世纪九十年代初显卡坏掉时的屏保画面。每一次生成新训练样本前，程序都会独立转动六组完全违背日常审美的随机旋钮：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 198" role="img" aria-label="原刊第3节MuJoCo合成数据工厂在每帧独立打乱的六类随机化要素图解">
+  <rect x="20" y="16" width="610" height="166" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#6a3f2c">原刊 MuJoCo 合成视觉工厂：每帧独立抽样的六组随机化旋钮</text>
+
+  <g font-size="10.6" text-anchor="middle">
+    <rect x="36" y="56" width="180" height="50" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="126" y="76" font-weight="700" fill="#6a3f2c">1. 物体与桌面程序化纹理</text>
+    <text x="126" y="94" font-size="9.8" fill="#5e5550">纯色 / 线性渐变 / 高对比棋盘格</text>
+
+    <rect x="235" y="56" width="180" height="50" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="325" y="76" font-weight="700" fill="#6a3f2c">2. 零至九件随机干扰积木</text>
+    <text x="325" y="94" font-size="9.8" fill="#5e5550">任意几何体随机撒落制造局部遮挡</text>
+
+    <rect x="434" y="56" width="180" height="50" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="524" y="76" font-weight="700" fill="#6a3f2c">3. 多光源方位与镜面高光</text>
+    <text x="524" y="94" font-size="9.8" fill="#5e5550">1～3 盏灯随机移位，变换漫反射系数</text>
+
+    <rect x="36" y="118" width="180" height="50" rx="6" fill="#fdf1e0" stroke="#b45521"/>
+    <text x="126" y="138" font-weight="700" fill="#b45521">4. 相机机位与视场角微抖</text>
+    <text x="126" y="156" font-size="9.8" fill="#7a4c2a">方位俯仰 ±几厘米／几度抵抗标定误差</text>
+
+    <rect x="235" y="118" width="180" height="50" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="325" y="138" font-weight="700" fill="#6a3f2c">5. 目标物全桌面位姿遍历</text>
+    <text x="325" y="156" font-size="9.8" fill="#5e5550">随机三维位置与偏航旋转角真值免标注</text>
+
+    <rect x="434" y="118" width="180" height="50" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="524" y="138" font-weight="700" fill="#6a3f2c">6. 传感器像素级高斯白噪</text>
+    <text x="524" y="156" font-size="9.8" fill="#5e5550">打破合成渲染器过于光滑的理想表面</text>
+  </g>
+</svg></div><figcaption>图 2　不花一分钱人工标注的合成训练流水线。六组外观与几何干扰在每一帧渲染前全部重新掷骰子，唯独目标积木相对于桌面原点的真实三维坐标 (x, y, z) 保持绝对精确。</figcaption></figure>
+<p>在这六组旋钮里，最反直觉的一笔发现藏在第一组“程序化纹理”中。当时不少人猜想：就算要做纹理随机化，把互联网上几千张真实的风景照、木纹照、地毯照贴到三维桌面和积木上，总比贴呆板的“红绿棋盘格”和“双色渐变条纹”更接近现实吧？作者专门做了一组对比，结果却让人大跌眼镜：直接贴有限数量的真实自然照片时，深度网络极容易记住某张风景照局部的高频花纹特征，迁移到真机桌面时的定位误差反而居高不下；倒是用数学公式即时随机生成的<strong>随机纯色、平滑渐变与疏密不等的棋盘格</strong>，因为连半点可偷懒死记的固定图案都不给网络留，反倒逼着底层卷积核老老实实去提取“三维多面体棱线转折、底面接触轮廓与透视缩放比例”这些真正跨世界不变的几何骨架。</p>
+<p>与此同时，第二组“随机撒落零到九件干扰几何体”和第四组“相机机位与视场角微抖”则精准预演了真实机器人最头疼的两桩工程现场事故：真实料理台绝不会像教科书插图那样干干净净只摆一个目标物，旁边总会横七竖八堆着水杯和杂物遮住目标的一角；而工人用扳手把摄像头支架拧到机械臂肩膀上时，外参标定总会歪上一两度、偏出几毫米。提前在仿真器里让虚拟相机在标称机位附近不停晃动（位置随机偏移数厘米、姿态偏转数度、视场角轻微伸缩），等于逼着网络学会通过观察桌面边缘本身的透视几何来自行校准视线，不再盲目迷信死板的像素行号与列号。更省心的是合成标签的“零成本精确真值”：在真实世界里要想给五万张桌面照片标出毫米级精确的三维物体中心 (x, y, z)，就算架起昂贵的光学动捕红外反光球阵列也得折腾好几个星期，反光球本身还会污染图像外观；而在物理仿真器内部，每一帧渲染落笔的那一微秒，每个刚体相对于世界原点的精确三维位姿就现成躺在内存变量里，一小时就能零误差吐出几万组图文配对样本。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>改写分类主干：从认猫狗到报三维坐标</h2>
+<p>看清了合成画面的来路，再看接在画面后端的那座神经网络是怎么改写的。在第五卷计算机视觉的传统目标检测任务（如 Faster R-CNN 或 YOLO）里，网络干的活儿是在二维照片上框出一个矩形像素框 (u<sub>1</sub>, v<sub>1</sub>, u<sub>2</sub>, v<sub>2</sub>)。可对于一台站在桌子跟前准备伸手抓东西的机械臂而言，光知道“目标在照片左上角第 80 到 140 像素之间”远远不够——没有深度相机点云或立体三角测量，或者当点云在反光金属表面破洞百出时，夹爪真正急需的是目标物体中心在<strong>机器人基座或桌面三维物理坐标系下的米制坐标 (x, y, z)</strong>。</p>
+<p>托宾团队没有把系统拆成“先框二维检测框、再查深度图、再乘相机外参矩阵”的冗长易碎链条，而是直接端出第五卷经典的十六层深度卷积骨架 <strong>VGG-16</strong>（输入 224×224×3 彩色单目 RGB 图像），动了一刀极干净的外科手术：保留前五组提取多尺度边缘与形状的卷积特征层，砍掉原本用于输出一千类 ImageNet 猫狗概率的几千万参数巨型全连接层，换上两层仅 256 维与 64 维的精巧全连接隐藏层，最顶端直接线性回归吐出三个连续实数 (x̂, ŷ, ẑ)（当桌面同时摆有八种指定几何形状需要分别定位时，或将目标物体类别作为条件，或并行回归各类目标的三维坐标）。整套训练过程只使用普通的亚当（Adam）自适应动量优化器，小批量设为六十四张合成图，学习率从千分之二阶梯衰减，既不需要花哨的对抗判别器，也不需要任何手工几何先验约束，单凭几万次端到端梯度更新就让高层神经元建立起了从像素网格到物理厘米的连续映射。</p>
+<p>请停下来想一想单凭一张二维彩色照片直接报出三维米制坐标意味着什么：单目相机原本存在近大远小的尺度歧义，一只近处的小积木和远处的大积木投影长宽一模一样；之所以这座改写后的 VGG-16 敢从单张单目照片直接报准物理厘米数，正是因为在仿真器里目标积木的物理尺寸范围与桌面高度几何已经被隐式编码进了透视投影规律里——只要域随机化把颜色和光照干扰全数剥离，十六层卷积网络自己就从桌面边框与物体轮廓的透视几何关系中反解出了精确的三维空间标尺。原刊还顺带验证了一笔极实用的“仿真预热＋少量真机微调”经济账：假如你手头好不容易人工标注了三百张真实桌面照片，直接拿这三百张真图训 VGG 网络，测试误差依然高达三四厘米以上；可如果先在零成本的随机化万花筒里训好几何底座，再拿这区区一百到三百张真机照片微调几轮，定位误差还能从一点五厘米进一步压低到一厘米出头，把昂贵真机数据的利用效率放大了数十倍。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>一点五厘米的惊喜：零真图抓起三十八次</h2>
+<p>到了揭晓真机大考成绩单的时刻。研究团队把在 MuJoCo 迷幻万花筒里训好的 VGG-16 权重冻结起来，没有喂给它哪怕一张真实世界拍的照片，也没有用半张真机验证集去挑选提前停止点，直接把它接上了加州实验室里一台真实的七自由度移动操作机器人 Fetch 头顶的普通消费级彩色摄像头。</p>
+<p>测试台是一张真实的浅色办公桌，头顶是实验室随时间变化的自然窗光加荧光灯，桌面上不仅摆着待抓取的目标多面体（立方体、圆柱、三角柱等），还故意堆上了仿真器里从未出现过的胶带卷、螺丝刀盒等异形生活杂物，甚至在机器人伸出粗大的白色机械臂横穿镜头遮住大半张桌子时持续测试定位精度。实测结果令整个机器人学界眼前一亮：在完全零真机样本（Zero-Shot Sim-to-Real）的严苛条件下，网络在真实桌面上的三维坐标平均定位误差稳稳落在了<strong>约 1.5 厘米（部分网格精细测试低至 1.3 厘米左右）</strong>——而 Fetch 机械臂平行夹爪张开的有效容差宽度大约是两到三厘米，一点五厘米的视觉定位精度已经足以让抓取指令稳稳卡进物理容差带中心。哪怕把两块积木上下叠放制造高度跳变，或是让机械臂前臂挡住目标积木的一半轮廓，网络报出的坐标依然纹丝不乱；在随后四十次堆满杂物干扰的真实桌面抓取与放置闭环实测中，Fetch 机械臂干净利落地成功抓起并放准了 38 次（成功率达 95%）。</p>
+
+<figure class="lab" id="lab-env">
+<div class="opts">
+  <label>外观与机位随机化展开幅度 σ_rand（0.05 为传统单一逼真渲染）<strong id="dr-sig-val">0.85</strong><input id="dr-sig" aria-label="随机化展开幅度" type="range" min="0.05" max="1.00" step="0.05" value="0.85"></label>
+  <label>合成训练库独立程序纹理种数 M（千种，原刊建议 ≥1 千种）<strong id="dr-tex-val">5.0</strong><input id="dr-tex" aria-label="独立纹理种数" type="range" min="0.1" max="10.0" step="0.1" value="5.0"></label>
+</div>
+<div class="vis" id="dr-vis"></div>
+<output id="dr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="dr-reset">还原</button>
+<figcaption>图 3　视觉特征分布包络（西侧）与真机定位厘米误差随纹理种数收敛曲线（东侧）。压低 σ_rand 或将纹理种数缩至百种，可观察真机掉出包络后误差如何升破 2.5 厘米夹爪容差线。</figcaption>
+</figure>
+<script>(()=>{
+  const sEl=document.getElementById("dr-sig"),tEl=document.getElementById("dr-tex");
+  const sV=document.getElementById("dr-sig-val"),tV=document.getElementById("dr-tex-val");
+  const vis=document.getElementById("dr-vis"),out=document.getElementById("dr-out");
+
+  function errCm(sig,texK){
+    const envGap=Math.max(0, 0.62 - sig)*11.5;
+    const texPenalty=4.6*Math.exp(-texK/0.85);
+    const overWide=Math.max(0, sig-0.90)*1.2;
+    return 1.32 + envGap + texPenalty + overWide;
+  }
+
+  function pseudo(n){
+    const x=Math.sin(n*19.13+7.71)*43758.5453;
+    return x-Math.floor(x);
+  }
+
+  function render(){
+    const sig=+sEl.value,tex=+tEl.value;
+    sV.textContent=sig.toFixed(2);tV.textContent=tex.toFixed(1);
+
+    const cx=128,cy=108;
+    const rx=16+sig*96, ry=12+sig*56;
+    const realX=174, realY=94;
+
+    let dots="";
+    const nDots=Math.min(54, Math.round(8+tex*5));
+    for(let i=0;i<nDots;i++){
+      const a=pseudo(i*3+1)*Math.PI*2;
+      const r=Math.sqrt(pseudo(i*7+2));
+      const px=cx+Math.cos(a)*rx*r*0.92;
+      const py=cy+Math.sin(a)*ry*r*0.92;
+      const hue=Math.round(pseudo(i*11+5)*320);
+      dots+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.1" fill="hsl(${hue},55%,52%)" opacity="0.72"/>`;
+    }
+
+    const normDist=Math.pow((realX-cx)/rx,2)+Math.pow((realY-cy)/ry,2);
+    const covered=normDist<=1.0;
+
+    const gx0=356,gx1=616,gy0=34,gy1=168;
+    const sx=k=>gx0+((k-0.1)/9.9)*(gx1-gx0);
+    const sy=e=>gy1-(Math.min(10,e)/10)*(gy1-gy0);
+
+    const pts=[];
+    for(let k=0.1;k<=10.01;k+=0.3){
+      pts.push(`${sx(k).toFixed(1)},${sy(errCm(sig,k)).toFixed(1)}`);
+    }
+    const curE=errCm(sig,tex);
+    const graspOk=curE<=2.5;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 204" role="img" aria-label="仿真特征包络覆盖真实域点云图与真机三维定位厘米误差下降曲线">
+      <rect x="22" y="24" width="268" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="156" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">外观表征空间：仿真包络与真实桌面</text>
+      <ellipse cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="rgba(106,63,44,.08)" stroke="#6a3f2c" stroke-width="1.8" stroke-dasharray="5 3"/>
+      ${dots}
+      <circle cx="${realX}" cy="${realY}" r="12" fill="${covered?"rgba(53,87,63,.22)":"rgba(180,85,33,.25)"}" stroke="${covered?"#35573f":"#b45521"}" stroke-width="2.2"/>
+      <text x="${realX}" y="${realY+25}" text-anchor="middle" font-size="10" font-weight="700" fill="${covered?"#35573f":"#b45521"}">${covered?"真机已入包络":"真机掉出分布外"}</text>
+
+      <text x="486" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a3f2c">真机三维定位平均误差 (厘米)</text>
+      <line x1="${gx0}" y1="${gy1}" x2="${gx1}" y2="${gy1}" stroke="#ccc7d6"/>
+      <line x1="${gx0}" y1="${sy(2.5).toFixed(1)}" x2="${gx1}" y2="${sy(2.5).toFixed(1)}" stroke="#35573f" stroke-dasharray="4 3"/>
+      <text x="${gx1}" y="${sy(2.5)-5}" text-anchor="end" font-size="9.6" fill="#35573f">Fetch 夹爪稳定抓取容差上限 (2.5 cm)</text>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.8"/>
+      <circle cx="${sx(tex).toFixed(1)}" cy="${sy(curE).toFixed(1)}" r="5.2" fill="${graspOk?"#6a3f2c":"#b45521"}"/>
+      <text x="${gx0-6}" y="${gy1+4}" text-anchor="end" font-size="9.8" fill="#6b7378">0</text>
+      <text x="${gx0-6}" y="${sy(5)+4}" text-anchor="end" font-size="9.8" fill="#6b7378">5cm</text>
+      <text x="${gx0-6}" y="${sy(10)+4}" text-anchor="end" font-size="9.8" fill="#6b7378">10cm</text>
+      <text x="${gx0}" y="${gy1+16}" text-anchor="middle" font-size="9.8" fill="#5e5550">0.1千种纹理</text>
+      <text x="${(gx0+gx1)/2}" y="${gy1+16}" text-anchor="middle" font-size="9.8" fill="#5e5550">5千种纹理</text>
+      <text x="${gx1}" y="${gy1+16}" text-anchor="middle" font-size="9.8" fill="#5e5550">1万种纹理</text>
+    </svg>`;
+
+    out.textContent=`在随机化跨度 σ_rand ＝ ${sig.toFixed(2)}、合成纹理库 ${Math.round(tex*1000)} 种下：真机实测平均定位误差约为 ${curE.toFixed(2)} 厘米。${!covered?"由于仿真外观分布过窄，真实实验室的光照与阴影落在训练包络之外，单目网络外推失准导致抓取扑空；":(tex<1.0?"虽然分布跨度够宽，但独立纹理少于一千种，大容量 VGG 网络记住了有限色块组合，泛化误差仍高于 2.5 厘米容差线；":"超过一千种随机程序纹理配齐宽幅机位光照扰动后，真机误差稳稳压入 1.5 厘米以内，零真机样本即可闭合抓取回路。")}`;
+  }
+
+  [sEl,tEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("dr-reset").addEventListener("click",()=>{sEl.value=0.85;tEl.value=5.0;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>拆开消融账本：哪颗旋钮才是救命稻草</h2>
+<p>在工程论文里，“一套组合拳打出了 95% 成功率”只算故事讲了一半；真正替后人省下无数冤枉路的，是原刊第四节把六组旋钮一颗颗拧掉之后测出来的<strong>消融错题账本</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 202" role="img" aria-label="原刊表1与图4消融实验对比：完整域随机化1.5厘米与去掉纹理随机、去掉相机抖动、去掉干扰物及从零训练与ImageNet预训练的误差条形图">
+  <rect x="20" y="16" width="610" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.8" font-weight="700" fill="#6a3f2c">原刊消融实测：逐一拔掉随机化组件后的真机三维定位误差对比（越短越准）</text>
+  <line x1="196" y1="52" x2="196" y2="168" stroke="#9e9590"/>
+  <line x1="296" y1="52" x2="296" y2="168" stroke="#35573f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="296" y="180" text-anchor="middle" font-size="9.8" font-weight="700" fill="#35573f">2.5 cm 抓取容差线</text>
+
+  <g font-size="10.6" fill="#22303a">
+    <text x="188" y="67" text-anchor="end" font-weight="700" fill="#6a3f2c">完整域随机化 (预训练主干)</text><rect x="196" y="55" width="60" height="14" rx="3" fill="#6a3f2c"/><text x="263" y="67" font-weight="700" fill="#6a3f2c">~1.5 cm (稳抓)</text>
+    <text x="188" y="90" text-anchor="end">完整域随机化 (随机初始化从零训)</text><rect x="196" y="78" width="66" height="14" rx="3" fill="#855642"/><text x="269" y="90" fill="#4a3124">~1.6 cm (大数据下追平预训练)</text>
+    <text x="188" y="113" text-anchor="end">仅用 100 种纹理 (多样性不足)</text><rect x="196" y="101" width="156" height="14" rx="3" fill="#b45521"/><text x="359" y="113" fill="#7a4c2a">~3.9 cm (死记纹理颜色)</text>
+    <text x="188" y="136" text-anchor="end">锁死相机机位 (无外参微抖)</text><rect x="196" y="124" width="212" height="14" rx="3" fill="#b45521"/><text x="415" y="136" fill="#7a4c2a">~5.3 cm (真机标定微偏即失准)</text>
+    <text x="188" y="159" text-anchor="end">固定单一逼真纹理 / 拔除干扰块</text><rect x="196" y="147" width="308" height="14" rx="3" fill="#9c3d1c"/><text x="511" y="159" font-weight="700" fill="#9c3d1c">&gt;7.5 cm (杂乱桌面失效)</text>
+  </g>
+</svg></div><figcaption>图 4　原刊核心消融证据。少于一千种纹理或省去相机机位微抖均会导致厘米级失准；而当随机化合成图像扩充至五万张以上时，即便完全不用 ImageNet 自然图像预训练权重，从零随机初始化也能在真机上达到同等精度。</figcaption></figure>
+<p>盯着图 4 第二行那个不起眼的“1.6 厘米”细想三秒钟，你会读出一个在二〇一七年极富冲击力的结论：在此之前，几乎所有机器人视觉论文都把“加载 ImageNet 一百二十万张自然照片预训练权重”奉为保命符，大家默认只有看过真实世界的猫狗树木，卷积核才懂什么是自然图像边缘。可托宾团队证明，只要合成图像的随机纹理超过一千种、总样本量跨过五万张门槛，<strong>一颗从未见过地球上任何真实照片、从纯高斯白噪声起步的随机初始化网络，单靠看五颜六色的棋盘格积木就能自己长出同样敏锐的真实世界边缘检测器</strong>，真机定位精度与 ImageNet 预训练模型几乎毫无二致。这等于宣告：困扰深度视觉的从来不是“合成像素缺乏某种神秘的现实灵魂”，纯粹只是早年合成数据集的方差太小罢了。</p>
+<p>同样具有实战警示意义的是第四行“锁死相机机位”的惨败：如果你在实验室拿卷尺和棋盘标定板把真机摄像头的位置量得再准，只要在仿真训练时偷懒把虚拟相机钉死在这唯一一组标定坐标上不加微抖，真机误差就会从一点五厘米成倍恶化到五厘米开外——因为机械臂底座每一次移动震动带来的零点五度俯仰偏差，在死记像素坐标的网络眼里都等同于整张桌子往前平移了五厘米。此外，原刊还对比了训练损失函数的细节：在回归三维坐标时，结合平滑绝对值误差（L1）与均方误差（L2）的表现相当稳健，而若拿掉随机撒落的几何干扰物、只在空荡荡的桌面上训单块积木，一旦真实桌面上同时出现两三件杂物，卷积全连接层就会把远处杂物的边缘响应错误混入坐标加权平均，令预测点被生生拽偏到两件物体连线的中点半空去。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>当任务依赖颜色，怎样随机化才不色盲</h2>
+<p>读到这里，敏锐的读者一定已经抓住了托宾原版配方里藏着的一处逻辑软肋——这正是本篇最核心的那道方法论思考题：<strong>原版域随机化能奏效，是因为“积木是什么颜色”跟“积木摆在哪个坐标”毫无关系，所以可以放心把红色积木乱涂成蓝绿紫棋盘格，强迫网络修成完全的“色盲”；可倘若任务本身偏偏依赖颜色——比如医院分拣台要求机械臂“只抓红盖采血管、绝不能碰蓝盖试剂瓶”，或者果园采摘要求“只摘熟透的红草莓、留着青草莓”，你还敢把仿真里的红草莓乱涂成霓虹紫和绿格纹吗？</strong></p>
+<p>当然不敢。从群论与统计不变性的视角看，任何感知观测 x 都是“任务充分变量 z<sub>task</sub>”与“环境干扰变量 z<sub>nuisance</sub>”共同生成的：域随机化的数学本意，是在固定 z<sub>task</sub> 标签的前提下遍历打乱 z<sub>nuisance</sub>，从而逼着神经网络学出对干扰变量的不变性（∂f／∂z<sub>nuisance</sub> ＝ 0）。一旦你在训练分拣器时把目标红盖管随机涂成蓝色和绿色，同时标签照旧标它是“待抓取目标”，颜色就被错误地划进了干扰变量池，最小化回归损失的神经网络为了自保，第一件事就是把第一层卷积核对红绿蓝通道差分的响应权重全部清零——你亲手把机器人训成了全色盲，放到真机分拣台上它只能闭着眼睛在红管和蓝管之间胡乱猜测。</p>
+<p>那是不是一遇上依赖颜色的任务，域随机化就武功尽废、只能退回脆弱的固定仿真老路了呢？恰恰相反。成熟的工程师会把域随机化从“盲目全盘打乱”升级为任务充分统计量与环境干扰因子的正交解耦随机化，在实践中有两把极为好使的解剖刀：</p>
+<p>第一把刀叫语义色相锥锚定加光照白平衡强随机。仔细区分一下：真实世界里让红盖采血管变难认的究竟是什么？不是红塑料盖自己一夜之间变成了蓝塑料，而是清晨冷白日光灯（色温六千五百开尔文）与傍晚暖黄台灯（色温两千七百开尔文）照在同一个红盖子上，摄像头拍出来的 RGB 像素值发生了大幅色偏，外加阴影压暗了明度、表面反光冲淡了饱和度。因此，在仿真器里应当把目标物体的固有表面反射率锚定在物理“红色色相锥”以内（例如仅允许色相角在正负十五度内轻微浮动以覆盖不同批次塑料色差），同时对全局光源色温、环境光颜色、镜面高光强度、饱和度明度以及背景桌布与非红色干扰物的纹理实施高强度随机化。这样训出来的网络绝不会变成色盲，反而学会了像人类视觉皮层那样的色彩恒常性（Color Constancy）——哪怕在昏黄台灯下红盖子拍出来偏橘黄，它也能通过比对周围桌面与背景的整体色偏，准确还原出材料的真实光谱反射率，认出哪支才是真正的红盖管。</p>
+<p>第二把刀叫目标条件化同步随机（Goal-Conditioned Randomization）。倘若想训练一座能听懂“帮我拿红色圆柱”“帮我拿蓝色方块”的通用策略，那就照样在每一局仿真里把圆柱随机涂成红、黄、蓝、绿任意颜色，但同步把当下的真实颜色写进语言指令或目标参考图里喂给网络，同时照旧把桌面、背景贴成五颜六色的棋盘格。如此一来，背景纹理因为跟指令无关而被网络学会自动忽略，物体颜色因为是对齐指令的唯一钥匙而被网络重点保留并跨光照泛化。</p>
+
+<figure class="lab" id="lab-color">
+<div class="controls" id="cl-mode">
+  <button type="button" data-m="fix">固定逼真仿真（不随机）</button>
+  <button type="button" data-m="naive">盲目全色域随机（目标也乱涂）</button>
+  <button type="button" data-m="orth" class="on">正交解耦随机（锚定色相锥＋随机白平衡与背景）</button>
+</div>
+<div class="opts">
+  <label>真机现场光源色温偏移 ΔT（开尔文，0 为正午标准白光，2400 为暖黄夕照）<strong id="cl-tmp-val">1600</strong><input id="cl-tmp" aria-label="光源色温偏移" type="range" min="0" max="2600" step="100" value="1600"></label>
+</div>
+<div class="vis" id="cl-vis"></div>
+<output id="cl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cl-reset">还原</button>
+<figcaption>图 5　“抓取红盖管、避开蓝绿干扰管”任务在三种仿真随机化策略下的真机抗色偏识别准确率对比。切换上方三种策略并拉动色温偏移 ΔT，对比固定仿真的见光死、盲目全随机的色盲退化与正交随机的色彩恒常性。</figcaption>
+</figure>
+<script>(()=>{
+  let mode="orth";
+  const tEl=document.getElementById("cl-tmp"),tV=document.getElementById("cl-tmp-val");
+  const vis=document.getElementById("cl-vis"),out=document.getElementById("cl-out");
+  const btns=[...document.querySelectorAll("#cl-mode button")];
+
+  const accFix=dt=>97*Math.exp(-Math.pow(dt/920, 2)) + 18*(1-Math.exp(-Math.pow(dt/920, 2)));
+  const accNaive=dt=>33.3 + 1.2*Math.cos(dt/500);
+  const accOrth=dt=>94.5 - 5.5*Math.pow(dt/2600, 2);
+
+  function render(){
+    const dt=+tEl.value;
+    tV.textContent=dt;
+
+    const warmAlpha=(dt/2600)*0.34;
+    const x0=304,x1=618,y0=30,y1=170;
+    const sx=t=>x0+(t/2600)*(x1-x0);
+    const sy=a=>y1-(a/100)*(y1-y0);
+
+    const pF=[],pN=[],pO=[];
+    for(let t=0;t<=2600;t+=100){
+      pF.push(`${sx(t).toFixed(1)},${sy(accFix(t)).toFixed(1)}`);
+      pN.push(`${sx(t).toFixed(1)},${sy(accNaive(t)).toFixed(1)}`);
+      pO.push(`${sx(t).toFixed(1)},${sy(accOrth(t)).toFixed(1)}`);
+    }
+
+    const curVal=mode==="fix"?accFix(dt):(mode==="naive"?accNaive(dt):accOrth(dt));
+
+    vis.innerHTML=`<svg viewBox="0 0 650 204" role="img" aria-label="色温偏移下固定仿真、盲目全随机与正交解耦随机的目标颜色分拣成功率曲线">
+      <rect x="24" y="26" width="236" height="150" rx="8" fill="#ece7dc" stroke="#cfc8b8"/>
+      <rect x="24" y="26" width="236" height="150" rx="8" fill="rgba(235,148,42,${warmAlpha.toFixed(2)})"/>
+      <text x="142" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#4a3124">真机相机画面 (ΔT＝+${dt}K)</text>
+
+      <rect x="62" y="92" width="26" height="54" rx="4" fill="#d8e2e8" stroke="#788892"/>
+      <rect x="60" y="80" width="30" height="14" rx="3" fill="rgb(${Math.min(245,205+Math.round(dt/65))},${Math.min(130,42+Math.round(dt/34))},38)"/>
+      <text x="75" y="163" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6a3f2c">目标红管</text>
+
+      <rect x="129" y="92" width="26" height="54" rx="4" fill="#d8e2e8" stroke="#788892"/>
+      <rect x="127" y="80" width="30" height="14" rx="3" fill="rgb(${Math.min(150,38+Math.round(dt/28))},${Math.min(145,98+Math.round(dt/60))},${Math.max(95,195-Math.round(dt/32))})"/>
+      <text x="142" y="163" text-anchor="middle" font-size="9.8" fill="#5e5550">干扰蓝管</text>
+
+      <rect x="196" y="92" width="26" height="54" rx="4" fill="#d8e2e8" stroke="#788892"/>
+      <rect x="194" y="80" width="30" height="14" rx="3" fill="rgb(${Math.min(175,52+Math.round(dt/24))},${Math.min(185,155+Math.round(dt/95))},62)"/>
+      <text x="209" y="163" text-anchor="middle" font-size="9.8" fill="#5e5550">干扰绿管</text>
+
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <polyline points="${pF.join(" ")}" fill="none" stroke="#9a7b6c" stroke-width="${mode==="fix"?"3":"1.8"}" stroke-dasharray="5 3"/>
+      <polyline points="${pN.join(" ")}" fill="none" stroke="#b45521" stroke-width="${mode==="naive"?"3":"1.8"}" stroke-dasharray="2 3"/>
+      <polyline points="${pO.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="${mode==="orth"?"3.1":"2"}"/>
+      <circle cx="${sx(dt).toFixed(1)}" cy="${sy(curVal).toFixed(1)}" r="5.2" fill="#6a3f2c"/>
+
+      <text x="${x0-6}" y="${y1+4}" text-anchor="end" font-size="9.6" fill="#6b7378">0%</text>
+      <text x="${x0-6}" y="${sy(50)+4}" text-anchor="end" font-size="9.6" fill="#6b7378">50%</text>
+      <text x="${x0-6}" y="${sy(100)+4}" text-anchor="end" font-size="9.6" fill="#6b7378">100%</text>
+      <text x="${x0}" y="${y1+16}" text-anchor="start" font-size="9.6" fill="#5e5550">0K(标准白光)</text>
+      <text x="${(x0+x1)/2}" y="${y1+16}" text-anchor="middle" font-size="9.6" fill="#5e5550">+1300K</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.6" fill="#5e5550">+2600K(暖黄光)</text>
+
+      <line x1="296" y1="15" x2="314" y2="15" stroke="#6a3f2c" stroke-width="2.8"/><text x="319" y="19" font-size="10" fill="#6a3f2c">正交解耦随机</text>
+      <line x1="412" y1="15" x2="430" y2="15" stroke="#9a7b6c" stroke-width="2" stroke-dasharray="5 3"/><text x="435" y="19" font-size="10" fill="#6b6875">固定仿真</text>
+      <line x1="504" y1="15" x2="522" y2="15" stroke="#b45521" stroke-width="2" stroke-dasharray="2 3"/><text x="527" y="19" font-size="10" fill="#b45521">盲目全随机(色盲)</text>
+    </svg>`;
+
+    out.textContent=`当前真机色温偏移 ＋${dt}K，所选策略分拣正确率为 ${curVal.toFixed(1)}%。${mode==="fix"?"固定仿真在标准白光下虽高达 97%，但夕阳暖光一照，红盖与背景整体偏黄，死记绝对 RGB 阈值的网络迅速失灵；":(mode==="naive"?"盲目把目标红管也在训练时乱涂成蓝绿紫，迫使网络完全屏蔽了颜色特征，在三支形状相同的试管前永远只能拿 33.3% 的瞎猜分；":"正交解耦方案守住了目标的红色语义区间，同时大力打乱环境光源色温与桌面背景，逼着网络学会通过相对色差认出红盖管，全程稳守九成以上准确率。")}`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.m;render();}));
+  tEl.addEventListener("input",render);
+  document.getElementById("cl-reset").addEventListener("click",()=>{mode="orth";btns.forEach(x=>x.classList.toggle("on",x.dataset.m==="orth"));tEl.value=1600;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>从视觉走向动力学：魔方灵巧手的接力</h2>
+<p>二〇一七年这篇论文推倒的第一张多米诺骨牌，在随后三年里迅速从“眼睛看到的像素”蔓延到了“手指感受到的牛顿力学”。既然连摄像头画面都不用追求照片级逼真，那困扰机器人控制几十年的刚体接触摩擦、电机扭矩死区与连杆转动惯量误差，岂不是也可以用同一套“撑大仿真包络”的哲学一并拿下？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="从2017视觉域随机化到2018动力学域随机化再到2019自动域随机化单手解魔方的三步演进脉络">
+  <rect x="20" y="16" width="610" height="150" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="12.8" font-weight="700" fill="#6a3f2c">域随机化三年三级跳：从静态单目定位直抵五指灵巧手闭环控制</text>
+
+  <g font-size="10.6" text-anchor="middle">
+    <rect x="36" y="58" width="174" height="88" rx="7" fill="#fff" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="123" y="80" font-weight="700" fill="#6a3f2c">视觉域随机化 (2017 本篇)</text>
+    <text x="123" y="99" fill="#5e5550">打乱纹理 · 灯光 · 相机机位</text>
+    <text x="123" y="117" fill="#6b635e">单目 VGG 报准 1.5 cm 坐标</text>
+    <text x="123" y="134" font-size="9.6" fill="#7a4c2a">Fetch 机械臂杂乱桌面抓取</text>
+
+    <rect x="238" y="58" width="174" height="88" rx="7" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="325" y="80" font-weight="700" fill="#6a3f2c">动力学随机化 (Peng 2018)</text>
+    <text x="325" y="99" fill="#5e5550">每局打乱摩擦 · 质量 · 延迟</text>
+    <text x="325" y="117" fill="#6b635e">循环策略 LSTM 隐式辨识环境</text>
+    <text x="325" y="134" font-size="9.6" fill="#7a4c2a">仿真策略零样本推圆盘上真机</text>
+
+    <rect x="440" y="58" width="174" height="88" rx="7" fill="#fdf1e0" stroke="#b45521" stroke-width="1.7"/>
+    <text x="527" y="80" font-weight="700" fill="#b45521">自动域随机化 ADR (2019)</text>
+    <text x="527" y="99" fill="#7a4c2a">随成功率自动撑宽随机边界</text>
+    <text x="527" y="117" fill="#5a4535">虚拟积攒一万年指尖搓转经验</text>
+    <text x="527" y="134" font-size="9.6" font-weight="700" fill="#b45521">24自由度灵巧手真机单手解魔方</text>
+  </g>
+  <line x1="210" y1="102" x2="238" y2="102" stroke="#6a3f2c" stroke-width="1.8"/>
+  <line x1="412" y1="102" x2="440" y2="102" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 6　从视觉走向全身动力学控制的三级跳：2018 年将质量摩擦与延迟纳入随机池，2019 年 OpenAI 提出自动扩张边界的 ADR，零真机训练驱动五指机械手单手还原真实魔方。</figcaption></figure>
+<p>紧接着在二〇一八年，彭雪斌与托宾、阿比尔合作把这套思想搬进了机械臂推冰球圆盘的动力学强化学习（回想第三卷第 3-8 篇《世界模型》第九节读到的梦境加噪温度 τ ＝ 1.15，两者在数学精神上遥相呼应）：每一局仿真开场前，不仅乱涂颜色，还顺手把圆盘重量、桌面摩擦系数、电机响应延迟统统乘上一组随机倍率；而且在训练时采用“非对称演员—评论家”（Asymmetric Actor-Critic）技巧——只允许活在仿真器里的价值评论家偷看真实的摩擦系数和物体精确位姿真值来加速收敛，而最终要拷上真机的策略演员则只准看带噪观测与历史轨迹。到了二〇一九年，OpenAI 团队更进一步发明了<strong>自动域随机化（ADR）</strong>——不再让人手工拍脑袋定随机范围，而是从极窄的简单仿真起步，每当强化学习策略在当前边界边缘成功率达标，系统就自动把重力和摩擦力的随机包络再往外撑宽一圈。靠着在计算机集群里攒下的等效上万年虚拟搓转经验，一只拥有二十四个自由度、绳驱间隙与摩擦复杂到根本无法精确写微分方程的 Shadow 五指灵巧手，第一次在镜头前单手转出了还原的真实魔方。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>万花筒的副作用：过度保守与在线适应</h2>
+<p>不过，站在今天四足机器狗与双臂精细操作的成熟工业视角回望，也必须给域随机化泼上一瓢冷静的凉水：把训练包络无止境地往外吹大，并不是一顿免费的午餐。</p>
+<p>在纯视觉定位里，不管桌面涂成红格纹还是蓝条纹，积木真正的几何中心 (x, y, z) 是唯一确定的真值，扩大外观随机范围不会牺牲最优解的理论上限。可一旦进入物理动力学随机化，情况就截然不同了：假设你在仿真里把水杯重量从五十克空纸杯一直随机到两公斤铁水壶，又把桌面摩擦系数从溜冰场（0.05）一直随机到粗砂纸（1.8），然后逼着一座没有历史记忆的无状态前馈策略 π(a | s<sub>t</sub>) 在所有虚拟平行宇宙里都拿高分。因为单看第一帧静止状态 s<sub>t</sub> 根本猜不出眼下这只杯子到底是轻纸杯还是重铁壶，可怜的无记忆策略为了不在铁壶宇宙里失手摔杯，唯一的活路就是采取最坏情形下的极度保守折中（Minimax Conservatism）——不管抓什么都使出全身力气死死猛捏（结果把真机桌上的薄纸杯当场捏扁），走路时不管在干爽地毯还是水泥地上都迈着僵硬缓慢的小碎步（生怕下一秒地面突然变成冰面）。</p>
+
+<figure class="lab" id="lab-tradeoff">
+<div class="opts">
+  <label>训练期物理参数随机化包络宽度 W（过窄易失配，过宽诱发无记忆策略僵硬保守）<strong id="tr-wid-val">0.70</strong><input id="tr-wid" aria-label="物理随机化包络宽度" type="range" min="0.05" max="1.00" step="0.05" value="0.70"></label>
+</div>
+<div class="vis" id="tr-vis"></div>
+<output id="tr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="tr-reset">还原</button>
+<figcaption>图 7　动力学随机宽度 W 对无记忆前馈策略（橙虚线）与带短期历史在线辨识的自适应策略 RMA（褐实线）的真机表现对比。W＞0.45 后无记忆策略因迁就最坏极端假设而明显退化。</figcaption>
+</figure>
+<script>(()=>{
+  const wEl=document.getElementById("tr-wid"),wV=document.getElementById("tr-wid-val");
+  const vis=document.getElementById("tr-vis"),out=document.getElementById("tr-out");
+
+  const memless=w=>{
+    const oodCover=1 - Math.exp(-w/0.16);
+    const conservDrag=0.46*Math.pow(Math.max(0,w-0.22), 1.35);
+    return Math.max(0.18, 0.92*oodCover - conservDrag);
+  };
+  const adaptive=w=>{
+    const oodCover=1 - Math.exp(-w/0.16);
+    const mildCost=0.07*Math.pow(Math.max(0,w-0.65), 1.5);
+    return Math.max(0.20, 0.95*oodCover - mildCost);
+  };
+
+  function render(){
+    const W=+wEl.value;
+    wV.textContent=W.toFixed(2);
+
+    const x0=56,x1=616,y0=28,y1=170;
+    const sx=w=>x0+((w-0.05)/0.95)*(x1-x0);
+    const sy=v=>y1-v*(y1-y0);
+
+    const pM=[],pA=[];
+    for(let w=0.05;w<=1.001;w+=0.03){
+      pM.push(`${sx(w).toFixed(1)},${sy(memless(w)).toFixed(1)}`);
+      pA.push(`${sx(w).toFixed(1)},${sy(adaptive(w)).toFixed(1)}`);
+    }
+
+    const cm=memless(W), ca=adaptive(W);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 204" role="img" aria-label="物理随机化宽度增加时无记忆策略冲高回落与历史自适应策略高位稳守的性能对比图">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc7d6"/>
+      <line x1="${x0}" y1="${sy(0.5).toFixed(1)}" x2="${x1}" y2="${sy(0.5).toFixed(1)}" stroke="#ece8e1"/>
+      <polyline points="${pM.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.3" stroke-dasharray="5 3"/>
+      <polyline points="${pA.join(" ")}" fill="none" stroke="#6a3f2c" stroke-width="2.9"/>
+      <line x1="${sx(W).toFixed(1)}" y1="${y0}" x2="${sx(W).toFixed(1)}" y2="${y1}" stroke="#6a3f2c" stroke-dasharray="3 3"/>
+      <circle cx="${sx(W).toFixed(1)}" cy="${sy(cm).toFixed(1)}" r="4.6" fill="#b45521"/>
+      <circle cx="${sx(W).toFixed(1)}" cy="${sy(ca).toFixed(1)}" r="5.2" fill="#6a3f2c"/>
+
+      <text x="${x0-6}" y="${y1+4}" text-anchor="end" font-size="9.8" fill="#6b7378">0%</text>
+      <text x="${x0-6}" y="${sy(0.5)+4}" text-anchor="end" font-size="9.8" fill="#6b7378">50%</text>
+      <text x="${x0-6}" y="${sy(1.0)+4}" text-anchor="end" font-size="9.8" fill="#6b7378">100%</text>
+      <text x="${x0}" y="${y1+16}" text-anchor="start" font-size="9.8" fill="#5e5550">W=0.05(窄仿真)</text>
+      <text x="${(x0+x1)/2}" y="${y1+16}" text-anchor="middle" font-size="9.8" fill="#5e5550">W=0.50(适中包络)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.8" fill="#5e5550">W=1.00(极端宽包络)</text>
+
+      <line x1="88" y1="15" x2="112" y2="15" stroke="#6a3f2c" stroke-width="2.9"/><text x="118" y="19" font-size="10.4" fill="#6a3f2c">在线隐参数辨识策略 (RMA / 循环记忆)</text>
+      <line x1="376" y1="15" x2="400" y2="15" stroke="#b45521" stroke-width="2.3" stroke-dasharray="5 3"/><text x="406" y="19" font-size="10.4" fill="#b45521">无记忆前馈策略 (一刀切保守折中)</text>
+    </svg>`;
+
+    out.textContent=`在随机化包络宽度 W ＝ ${W.toFixed(2)} 时：无记忆策略真机综合表现为 ${(cm*100).toFixed(1)}%，而配备近 50 拍本体感觉历史编码器的自适应策略达 ${(ca*100).toFixed(1)}%。${W<0.22?"随机范围太窄时，真机摩擦或负载稍有偏差就掉出训练分布，两类策略双双失手；":(W>0.55?"当随机包络拉得很宽时，无记忆策略被迫按最滑冰面与最重负载的保守假设出招，动作笨拙迟缓；而自适应策略通过前零点二秒迈步打滑反馈即时猜出当前地面真实摩擦系数 z_env，兼得宽包络的生存率与窄专精的敏捷度。":"适度包络下两者均能稳健迁移，但继续拓宽工况时必须引入历史记忆消除保守退化。")}`;
+  }
+
+  wEl.addEventListener("input",render);
+  document.getElementById("tr-reset").addEventListener("click",()=>{wEl.value=0.70;render();});
+  render();
+})();</script>
+<p>怎么破解图 7 里橙色虚线后半段那道“越随机越笨拙”的紧箍咒？答案把第一卷第五篇读过的卡尔曼状态估计与本篇的域随机化巧妙缝合在了一起——这就是今天四足与人形机器人界标配的快速电机适应（RMA，Kumar 等，2021）与循环记忆控制：训练时照样在仿真器里把地面摩擦和背负重量大幅打乱，但不再逼着策略瞎蒙，而是给策略配一只读取最近五十步关节指令与实际编码器转速差的小型时序适应模块。机器狗踏上真机地面的头零点二秒内，脚底稍微一滑，时序模块立刻从指令与实际角速度的残差里反推出当前地面的隐式物理特征向量 z<sub>env</sub>（“原来今天踩的是湿瓷砖，不是干地毯”），随即切换到专门针对湿瓷砖的最优敏捷步态——<strong>在离线训练时拥抱万花筒般的宽广不确定性，在真机落地的第一秒钟内用闭环反馈迅速收束不确定性</strong>，这才是域随机化走向精密控制的完全体。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>仿真到真机四大迁移流派对账表</h2>
+<p>把托宾二〇一七年开创的域随机化放进机器人 Sim-to-Real 演进全景里横向比对，便能理解为什么即便在今天视觉基础大模型与物理渲染器突飞猛进的年代，几乎每一家机器人公司训练底层运动控制与三维姿态估计时，依然把域随机化当作不可或缺的保底护城河：</p>
+<figure><div class="wrap"><table>
+  <tr><td>Sim-to-Real 技术流派</td><td>核心做法与假设</td><td>需要多少真实世界数据</td><td>典型失效边界与工程代价</td></tr>
+  <tr><td>高保真系统辨识＋光线追踪</td><td>精细测准摩擦惯量与材质贴图</td><td>少量真机标定轨迹与材质扫描</td><td>建模极其昂贵，光照一变或柔体接触未建模即脆断</td></tr>
+  <tr><td>朴素域随机化（2017 本篇）</td><td>在仿真里大幅随机打乱外观与干扰</td><td>零真机图像（纯仿真直迁）</td><td>物理参数随机过宽会导致无记忆策略过度保守平庸</td></tr>
+  <tr><td>生成对抗域适应（GAN／CycleGAN）</td><td>学映射把仿真图翻译成真机画风</td><td>需数千张无标签真机场景照片</td><td>易产生几何幻觉把远处小零件擦掉，训练不稳定</td></tr>
+  <tr><td>域随机化＋在线隐辨识（RMA）</td><td>宽随机仿真＋借短期历史在线猜环境参数</td><td>零或极少量真机微调数据</td><td>需保证真实物理机制至少落在参数化模型族内部</td></tr>
+</table></div><figcaption>图 8　机器人从虚拟仿真迈向真实物理世界的四大工程范式取舍总表。</figcaption></figure>
+<p>尤其值得拿表里第三行“生成对抗风格迁移（如 CycleGAN 与 PixelDA）”同本篇对照一读：二〇一七到二〇一八年间，计算机视觉界曾非常流行收集几千张真实机械臂照片，训一座生成器把干净的仿真图“染”成带真实木纹和阴影的照片再去训策略。表面看画风极其逼真，可在实际工业分拣线上却频频闯祸——因为无配对约束的对抗生成器只关心整张画“看起来像不像实验室拍的”，经常自作主张把夹爪尖端旁边一颗只占十几个像素的真实小螺母当成噪点抹掉，或者在空白桌面上凭空画出一道逼真的假阴影。对于性命攸关的物理接触控制而言，<strong>几何位置的绝对忠实永远压倒纹理画风的赏心悦目</strong>——这正是风格迁移后来在工业抓取中渐渐退居二线，而几何零失真的域随机化反倒长盛不衰的根本原因。</p>
+</section>
+
+<section id="s9"><div class="index">第十节</div><h2>第四卷开篇定位：看准坐标后动作从哪来</h2>
+<p>作为第四卷《机器人如何把知识变成动作》的揭幕第一篇，读完托宾这篇流畅痛快的经典后，一定要留心原刊第四节结尾一行极容易被匆匆略过的工程交代：当那座经过域随机化洗礼的 VGG-16 漂亮地报出目标积木在桌面上的三维坐标 (x̂, ŷ, ẑ) 之后，Fetch 机械臂究竟是怎么把积木抓起来的？</p>
+<p>答案是：<strong>靠一段程序员事先写死的传统逆运动学硬编码脚本</strong>——“先移动到 (x̂, ŷ, ẑ ＋ 10cm) 正上方悬停 → 垂直下降到 ẑ → 闭合平行夹爪 → 垂直抬升”。在二〇一七年，这套“深度神经网络只管看清三维坐标 ＋ 传统几何脚本包办后续动作”的分工在抓刚性积木时好使极了；可只要稍微往真实家庭和工厂深处多走半步，这根硬编码动作拐杖就会寸步难行：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="第四卷全10篇知识演进地图：从4-1感知坐标迁移出发，走向4-3语言可供性规划、4-4与4-5多模态连续动作块生成，直至4-6至4-10跨具身视觉语言动作大模型与真机强化精修">
+  <rect x="20" y="16" width="610" height="152" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="40" text-anchor="middle" font-size="12.8" font-weight="700" fill="#6a3f2c">第四卷《机器人如何把知识变成动作》十篇演进路标</text>
+
+  <g font-size="10.2" text-anchor="middle">
+    <rect x="34" y="58" width="132" height="88" rx="6" fill="#fdf1e0" stroke="#b45521" stroke-width="1.7"/>
+    <text x="100" y="79" font-weight="700" fill="#b45521">视觉跨越现实裂缝</text>
+    <text x="100" y="98" fill="#6a3f2c" font-weight="700">4-1 域随机化 (本篇)</text>
+    <text x="100" y="116" fill="#5e5550">4-2 DreamZero</text>
+    <text x="100" y="133" font-size="9.4" fill="#7a4c2a">打通虚拟感知与零样本预演</text>
+
+    <rect x="184" y="58" width="134" height="88" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="251" y="79" font-weight="700" fill="#6a3f2c">高层语义锚定物理</text>
+    <text x="251" y="98" fill="#4a3124">4-3 SayCan (2022)</text>
+    <text x="251" y="116" fill="#5e5550">语言常识 × 技能可供性</text>
+    <text x="251" y="133" font-size="9.4" fill="#6b635e">否决物理做不到的空谈</text>
+
+    <rect x="336" y="58" width="136" height="88" rx="6" fill="#fff" stroke="#6a3f2c"/>
+    <text x="404" y="79" font-weight="700" fill="#6a3f2c">灵巧多模态动作生成</text>
+    <text x="404" y="98" fill="#4a3124">4-4 扩散策略 · 4-5 ACT</text>
+    <text x="404" y="116" fill="#5e5550">条件去噪与动作分块集成</text>
+    <text x="404" y="133" font-size="9.4" fill="#6b635e">穿扎带 · 撕胶带 · 双臂协同</text>
+
+    <rect x="490" y="58" width="126" height="88" rx="6" fill="#f9f3ee" stroke="#6a3f2c" stroke-width="1.5"/>
+    <text x="553" y="79" font-weight="700" fill="#6a3f2c">通用 VLA 与真机精修</text>
+    <text x="553" y="98" fill="#4a3124">4-6 RT-2 · 4-7 OXE</text>
+    <text x="553" y="116" fill="#4a3124">4-8 π₀ · 4-9 HIL-RL</text>
+    <text x="553" y="133" font-size="9.4" fill="#6a3f2c" font-weight="700">4-10 π₀.₇ 通用基座</text>
+  </g>
+  <line x1="166" y1="102" x2="184" y2="102" stroke="#6a3f2c" stroke-width="1.6"/>
+  <line x1="318" y1="102" x2="336" y2="102" stroke="#6a3f2c" stroke-width="1.6"/>
+  <line x1="472" y1="102" x2="490" y2="102" stroke="#6a3f2c" stroke-width="1.6"/>
+</svg></div><figcaption>图 9　第四卷全卷问题链条：从“看破仿真外观假象”起步，一步步追问高层语言常识如何落地、多模态连续轨迹如何生成，直至互联网规模知识与真机闭环强化如何熔铸出通用具身基础模型。</figcaption></figure>
+<p>请你试着给这套“报一个坐标 (x, y, z) ＋ 走固定脚本”的系统出三道真实家务题：第一道题，主人走进厨房说“我不小心把可乐洒在桌子上了，帮我收拾一下”——桌上根本没有叫“收拾”的积木，机器人得自己把这句模糊人话拆成“先找海绵、没有海绵就拿纸巾、擦完再扔进垃圾桶”的可执行技能链；第二道题，让两只机械手配合把一根软趴趴的塑料扎带穿进两毫米宽的锁扣眼，或者把一盒酸奶盖子平稳撕开——根本不存在一个单一的三维抓取点，而是需要每秒五十次连续输出十四维柔顺协调轨迹，任何一步开环硬编码脚本遇到半毫米卡阻就会把塑料盒挤翻；第三道题，怎样把全世界二十二种结构各异的机械臂攒下的百万条经验与网页常识合炼进同一座大模型里，让机器人面对从未见过的陌生器物也能抬手就做？这三道大题，恰恰构成了图 9 里整卷第四章步步深入的十级台阶。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：从硬编码抓取走向动作生成</h2>
+<p>合上二〇一七年这篇开启 Sim-to-Real 黄金时代的短篇经典，不妨带走它最核心的那条工程心法：<strong>当你的模型不可避免地带有误差时，诚实地把你不知道的维度大幅打乱，逼着学习器在千变万化的假象背后抓住那根唯一不变的物理几何脊梁，远比粉饰一座脆弱的逼真沙雕可靠得多。</strong>同时也要清醒看到仿真器的天然边界：刚体几何与四足步态可以在虚拟万花筒里刷上一亿步，可诸如家庭餐桌上的人类常识指令、切菜叠衣这类难以在刚体引擎里忠实模拟的柔体接触，终究还要去互联网人类知识库与低成本真机遥操作数据里汲取养分。</p>
+<p>紧挨在本篇后面的第 4-2 篇《DreamZero》，我们已经读过世界动作模型如何联合预测未来视频与动作以检验零样本物理运动泛化；而在紧随其后的第 4-3 篇《SayCan》里，我们将迎来大语言模型第一次真正踏进真实厨房与办公室的历史性时刻——<strong>当满腹经纶却四体不勤的大语言模型张口建议机器人“用吸尘器吸干洒出来的水”或“去拿视野里根本不存在的苹果”时，机器人该用哪一把数学尺子，在失控动作发生之前一票否决那些“语言上头头是道、物理上根本做不到”的空头支票？</strong>翻过第 4-2 篇，我们在《SayCan》的真实移动操作厨房里接着往下拆。</p>
+
+<details><summary>为什么在《域随机化》实验中，用非写实的随机棋盘格和渐变色贴图训练，迁移到真实桌面的效果反而常常优于贴少量真实的自然照片？</summary><p>大容量卷积网络极擅长走捷径记忆高频纹理特征：若只贴有限数量的真实自然照片，网络容易记住照片中特定的局部花纹来定位物体，一遇真实桌面便发生过拟合失效；而每次即时随机生成的非写实纯色、渐变与棋盘格切断了任何固定纹理线索，迫使卷积核提取三维棱边轮廓、透视缩放与空间遮挡等真正跨环境不变的几何特征。</p></details>
+<details><summary>如果机器人执行的任务本身依赖颜色（例如“抓取红盖试管、避开蓝盖试管”），直接套用原版全色域域随机化为什么会失败？应如何改进？</summary><p>原版将目标物体也随机涂成所有颜色，会显式迫使网络学出对色相完全不敏感的“色盲”表征，抹除区分红管与蓝管的任务充分统计量。正确做法是实行“正交解耦随机化”：要么将目标物体的固有色相锚定在物理红色色相锥内，同时对环境光源色温（白平衡）、阴影明度、高光反射及背景纹理做强随机化以习得色彩恒常性；要么在全色域变换物体颜色的同时，将当下颜色同步写入语言或图像目标提示作为条件输入。</p></details>
+<details><summary>把域随机化从视觉外观推广到摩擦、质量等物理动力学参数时，为什么随机范围过宽会让无记忆控制策略变得笨拙保守？现代机器人如何解决这一矛盾？</summary><p>当不同虚拟环境的最优控制力矩互相冲突（如抓轻纸杯需轻捏、抓重铁壶需重握）且策略仅看单帧观测无从分辨身处哪个环境时，无记忆前馈策略只能采取迁就最坏极端情况的保守折中（Minimax）。现代方法（如 RMA）将宽动力学随机化与短期本体感觉历史编码器结合，在真机接触的头零点几秒内根据指令与实际运动残差在线辨识出当前环境的隐物理参数，从而兼具宽覆盖稳健性与针对性灵巧度。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/1703.06907" target="_blank" rel="noopener">Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World</a>　Josh Tobin · Rachel Fong · Alex Ray · Jonas Schneider · Wojciech Zaremba · Pieter Abbeel · arXiv:1703.06907（发表于 <em>IEEE/RSJ International Conference on Intelligent Robots and Systems</em>, IROS 2017, pp. 23–30）</p>
+<p>对照原刊细读时，第 1–2 节剖析了传统高保真建模与域适应方法在机器人数据稀缺下的瓶颈；第 3 节详述了基于 MuJoCo 的六类非写实随机化生成机制以及改写自 VGG-16 的单目三维坐标直接回归网络；第 4 节（表 1、表 2 与图 4）给出了真实桌面约 1.5 厘米定位精度、Fetch 机械臂杂乱环境 38/40 抓取成功率，以及针对纹理种数、样本规模、相机机位随机化和 ImageNet 预训练权重的系统消融分析。</p>
+<p>顺着本篇往后延伸，最值得串读的三篇代表作是：彭雪斌、托宾等（2018）将随机化推进至刚体质量摩擦与延迟并引入循环记忆的 <em>Sim-to-Real Transfer of Robotic Control with Dynamics Randomization</em>，OpenAI（2019）自动扩张随机边界驱动五指灵巧手解魔方的 <em>Solving Rubik's Cube with a Robot Hand</em>，以及库马尔等（2021）结合短期历史在线辨识环境隐变量以消除过度保守的 <em>RMA: Rapid Motor Adaptation for Legged Robots</em>。</p>
+<p class="note">文中的二维表征空间分布包络覆盖示意、色温漂移下的正交色彩随机化对比及无记忆与在线适应策略宽度权衡曲线均为便于直观推演而设的原理模型，原刊真机厘米级误差、纹理种数拐点与 Fetch 抓取成功率均按 2017 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

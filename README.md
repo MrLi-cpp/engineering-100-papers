@@ -1,7 +1,7 @@
 # 工科生的第一座思想书架：从自动控制到具身智能的 100 篇原典精读
 
 > **把教科书里被抹去的“问题现场”还给工科生。**  
-> 目前已上线精读小书 **42 / 100 篇**（累计约 **46.1 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
+> 目前已上线精读小书 **49 / 100 篇**（累计约 **53.5 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
 
 ### 📖 在线阅读总入口（点开即读，无需下载）
 - **在线交互总书架**：[**https://MrLi-cpp.github.io/engineering-100-papers/**](https://MrLi-cpp.github.io/engineering-100-papers/)
@@ -122,28 +122,28 @@
 - **`3-10` DreamerV3**（Hafner 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/3%20%E4%BB%8E%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%83%B3%E8%B1%A1%E6%9C%AA%E6%9D%A5/3-10%20DreamerV3.html) · [原刊链接](https://arxiv.org/abs/2301.04104)  
   *不改一行超参数横扫百余世界，模型算不准的地方恰是胜负手吗？* —— 在潜在空间中想象轨迹，追求跨任务复用相同的学习设置。
 
-### 4 · 机器人如何把知识变成动作（已上线 3 / 10）
+### 4 · 机器人如何把知识变成动作（已上线 10 / 10）
 
 从仿真迁移、扩散策略到视觉—语言—动作基座模型：如何把抽象语义与人类演示转化为毫秒级连续物理接触动作。
 
-- `4-1` **域随机化**（Tobin 等，2017）— *撰稿中* · [原刊: *Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World*](https://arxiv.org/abs/1703.06907)  
-  主动改变仿真中的外观，让现实有机会落在训练分布内。（*想一想：如果任务依赖颜色，怎样随机化才能保留关键信息？*）
+- **`4-1` 域随机化**（Tobin 等，2017）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-1%20Domain%20Randomization.html) · [原刊链接](https://arxiv.org/abs/1703.06907)  
+  *把虚拟世界涂成五颜六色的迷幻万花筒，真机反而认得更准？* —— 主动改变仿真中的外观，让现实有机会落在训练分布内。
 - **`4-2` DreamZero**（Ye 等，2026）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-2%20DreamZero.html) · [原刊链接](https://arxiv.org/abs/2602.15922)  
   *它认得画笔，为什么不会画一条线？* —— 联合预测未来视频与动作，把物理运动的泛化单独拿出来测。
-- `4-3` **SayCan**（Ahn 等，2022）— *撰稿中* · [原刊: *Do As I Can, Not As I Say: Grounding Language in Robotic Affordances*](https://arxiv.org/abs/2204.01691)  
-  把语言模型建议的步骤与机器人执行技能的可行性结合。（*想一想：语言上合理、物理上做不到的计划，在哪一步应该被否决？*）
+- **`4-3` SayCan**（Ahn 等，2022）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-3%20SayCan.html) · [原刊链接](https://arxiv.org/abs/2204.01691)  
+  *语言大模型满腹经纶却四体不勤，机器人怎样否决做不到的空话？* —— 把语言模型建议的步骤与机器人执行技能的可行性结合。
 - **`4-4` 扩散策略**（Chi 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-4%20Diffusion%20Policy.html) · [原刊链接](https://arxiv.org/abs/2303.04137)  
   *两条路都走得通，平均一下却撞了杯子* —— 把一段动作当作条件生成对象，并在执行中滚动重规划。
-- `4-5` **ACT 与 ALOHA**（Zhao 等，2023）— *撰稿中* · [原刊: *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware*](https://arxiv.org/abs/2304.13705)  
-  把低成本双臂遥操作、动作分块和时间集成放到同一系统检验。（*想一想：块越长，纠错越慢吗？时间集成能弥补多少？*）
-- `4-6` **RT-2**（Brohan 等，2023）— *撰稿中* · [原刊: *RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control*](https://arxiv.org/abs/2307.15818)  
-  把机器人动作编码成符号，与网页视觉语言任务联合训练。（*想一想：认得从未抓过的物体，能证明掌握了新的抓取动作吗？*）
-- `4-7` **跨机器人数据**（Open X-Embodiment Collaboration，2023）— *撰稿中* · [原刊: *Open X-Embodiment: Robotic Learning Datasets and RT-X Models*](https://arxiv.org/abs/2310.08864)  
-  把不同实验室和不同机器人的数据放在一起检验迁移。（*想一想：合并数据前，动作坐标系、控制频率和成功标准该如何对齐？*）
-- `4-8` **π₀**（Black 等，2024）— *撰稿中* · [原刊: *π₀: A Vision-Language-Action Flow Model for General Robot Control*](https://arxiv.org/abs/2410.24164)  
-  用流匹配生成连续动作序列，把视觉语言知识接到控制上。（*想一想：与 RT-2 对比时，怎样把动作表示的作用和训练数据规模分开？*）
-- `4-9` **人在回路的强化学习**（Luo 等，2024）— *撰稿中* · [原刊: *Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning*](https://arxiv.org/abs/2410.21845)  
-  让人接管危险或困难片段，配合真机强化学习改进操作。（*想一想：同样十分钟人工时间，用于完整示范还是关键时刻纠错更值？*）
+- **`4-5` ACT 与 ALOHA**（Zhao 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-5%20ACT%20and%20ALOHA.html) · [原刊链接](https://arxiv.org/abs/2304.13705)  
+  *两万美金的塑料双臂穿扎带撕杯盖，一次算一百步会反应迟钝吗？* —— 把低成本双臂遥操作、动作分块和时间集成放到同一系统检验。
+- **`4-6` RT-2**（Brohan 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-6%20RT-2.html) · [原刊链接](https://arxiv.org/abs/2307.15818)  
+  *把机械臂位移翻译成英文数字词，五百五十亿参数能把百科常识变成手劲吗？* —— 把机器人动作编码成符号，与网页视觉语言任务联合训练。
+- **`4-7` 跨机器人数据**（Open X-Embodiment Collaboration，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-7%20Open%20X-Embodiment.html) · [原刊链接](https://arxiv.org/abs/2310.08864)  
+  *把二十二种长相各异的机械臂倒进同一口大锅，别人的七轴工业手能教小桌面臂抓苹果吗？* —— 把不同实验室和不同机器人的数据放在一起检验迁移。
+- **`4-8` π₀**（Black 等，2024）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-8%20Pi%200.html) · [原刊链接](https://arxiv.org/abs/2410.24164)  
+  *三十亿视觉语言大脑外挂三亿流匹配巧手，机器人凭什么学会叠皱衣服与收脏碗？* —— 用流匹配生成连续动作序列，把视觉语言知识接到控制上。
+- **`4-9` 人在回路的强化学习**（Luo 等，2024）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-9%20Human-in-the-Loop%20RL.html) · [原刊链接](https://arxiv.org/abs/2410.21845)  
+  *一小时真机练出百分百插内存条与颠锅翻蛋，十分钟人工该录全程还是留着救火？* —— 让人接管危险或困难片段，配合真机强化学习改进操作。
 - **`4-10` π₀.₇**（Physical Intelligence，2026）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-10%20Pi%200.7.html) · [原刊链接](https://arxiv.org/abs/2604.15483)  
   *叠坏的那几条毛巾，值得留下来教机器人吗？* —— 把子目标图像、表现信息等作为条件，让策略可按不同方式完成任务。
 
