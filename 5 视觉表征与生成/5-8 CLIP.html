@@ -1,0 +1,606 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-8 · 让四亿对野生图文在大矩阵里认领原配，改写半句提示就翻盘测出的究竟是什么？ · CLIP</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="26" y="74" width="76" height="44" rx="6" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <text x="64" y="94" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffe4af" stroke="none">文本编码器 f_T</text>
+    <text x="64" y="109" text-anchor="middle" font-size="7.8" fill="#f3efe4" stroke="none">T₁ T₂ T₃ … T_N</text>
+
+    <rect x="26" y="138" width="76" height="44" rx="6" stroke="#f3efe4" fill="rgba(243,239,228,.1)"/>
+    <text x="64" y="158" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff" stroke="none">视觉编码器 f_I</text>
+    <text x="64" y="173" text-anchor="middle" font-size="7.8" fill="#f3efe4" stroke="none">I₁ I₂ I₃ … I_N</text>
+
+    <g transform="translate(148,70)">
+      <rect x="0" y="0" width="136" height="120" rx="7" stroke="#ffe4af" stroke-width="2"/>
+      <rect x="10" y="10" width="26" height="22" rx="3" fill="#ffe4af" stroke="none"/>
+      <rect x="40" y="36" width="26" height="22" rx="3" fill="#ffe4af" stroke="none"/>
+      <rect x="70" y="62" width="26" height="22" rx="3" fill="#ffe4af" stroke="none"/>
+      <rect x="100" y="88" width="26" height="22" rx="3" fill="#ffe4af" stroke="none"/>
+      <rect x="40" y="10" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+      <rect x="70" y="10" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+      <rect x="100" y="10" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+      <rect x="10" y="36" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+      <rect x="70" y="36" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+      <rect x="10" y="62" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+      <rect x="10" y="88" width="26" height="22" rx="3" stroke="#f3efe4" stroke-opacity=".35"/>
+    </g>
+
+    <line x1="102" y1="96" x2="148" y2="96" stroke="#ffe4af" stroke-dasharray="3 3"/>
+    <line x1="102" y1="160" x2="148" y2="160" stroke="#f3efe4" stroke-dasharray="3 3"/>
+    <text x="216" y="209" text-anchor="middle" font-size="8.8" fill="#ffe4af" stroke="none">拉近 N 个对角原配 · 推开 N²−N 个错配</text>
+    <text x="160" y="44" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">4 亿网页图文双塔对比学习 · 零样本跨进开放语义世界</text>
+  </g>
+</svg>
+<span class="kicker">5-8　视觉表征与生成</span>
+<h1>让四亿对野生图文在大矩阵里认领原配，<br>改写半句提示就翻盘测出的究竟是什么？</h1>
+<p>从 ImageNet 到 ResNet 的黄金十年里，计算机视觉一直戴着一副隐形脚镣：模型输出的所谓“预测”，不过是一千道封闭单选题的整数编号，第 207 号与第 208 号之间既没有语言的亲缘，也认不出第一千零一种新工具。二〇二一年初，OpenAI 的亚历克·拉德福德与伊尔亚·苏茨克维团队果断抛弃人工封闭标签与笨重的逐字看图说话，只让一座图像塔与一座文本塔在三万两千七百六十八对网页图文组成的巨型余弦矩阵里玩“谁跟谁是一对儿”的对比连线，竟在不看一张 ImageNet 训练图的前提下，零样本追平了全监督老霸主。</p>
+<small><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">Learning Transferable Visual Models From Natural Language Supervision (CLIP) ↗</a><br>Alec Radford · Jong Wook Kim · Chris Hallacy · Aditya Ramesh · Gabriel Goh · Ilya Sutskever et al. · ICML 2021 (arXiv:2103.00020)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>一千道封闭单选题的尽头：人工编号为何锁死了开放世界</a>
+<a href="#s1"><span>二</span>四亿野生图文的对比破局：不背逐字造句，只认原配搭档</a>
+<a href="#s2"><span>三</span>把分类改写成图文连线：零样本分类器是如何现场编译的</a>
+<a href="#s3"><span>四</span>改写一句描述就改变预测，测出的究竟是哪种视觉能力</a>
+<a href="#s4"><span>五</span>跳出同分布温床：换一套画风为何有监督霸主纷纷折戟</a>
+<a href="#s5"><span>六</span>算力扩展律与主干交接：视觉 Transformer 反超卷积的分水岭</a>
+<a href="#s6"><span>七</span>诚实的实力边界：计数、空间语序与贴纸劫持的三大盲区</a>
+<a href="#s7"><span>八</span>多模态大厦的罗塞塔石碑：从文生图引擎到具身语义场</a>
+<a href="#s8"><span>九</span>四代跨模态视觉监督路线工程对账表</a>
+<a href="#s9"><span>十</span>把语言重新请回视觉殿堂：告别孤立符号的认识论转向</a>
+<a href="#s10"><span>十一</span>下一站路标：倘若连半句配文都没有，光遮住图像能悟出语义吗</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>一千道封闭单选题的尽头：人工编号为何锁死了开放世界</h2>
+<p>回看第五卷前半程走过的路：第 5-3 篇李飞飞团队发动全球数万名众包标注员建成一千四百万张图片的《ImageNet》，第 5-4 篇《AlexNet》与第 5-5 篇《ResNet》借此把一千类物体识别错误率一路杀到了人类水平以下。然而到二〇二〇年前后，这套“众包画框贴标签 → 接一层固定维度的全连接分类头 → 交叉熵微调”的工业流水线，在走向真实物理世界与机器人实验室时撞上了一堵越来越憋屈的高墙。</p>
+<p>请仔细想一想传统有监督分类网络最后那层输出权重矩阵 W ∈ ℝ<sup>d×1000</sup> 到底干了什么：它把人类五彩斑斓的语言概念硬生生剥光抹平，塞进了一千个彼此正交、老死不相往来的独热整数槽位（One-Hot Index）里。对这座分类头而言，第 207 号“金毛巡回犬”跟第 208 号“拉布拉多犬”之间的数学距离，同它跟第 817 号“跑车”的距离一模一样，没有任何语义冷暖可言；更要命的是，一旦家庭机器人走进厨房，主人随口吩咐一句“帮我把台面上那只印着小熊图案的裂口马克杯拿过来”，由于一千类词表里压根没有“印小熊的裂口马克杯”这个编号，价值千金的百层残差网络当场变成睁眼瞎——你唯一的办法，就是重新雇人采集几千张裂口杯子照片、砍掉旧分类头重焊新头再训上一整天。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 188" role="img" aria-label="三代视觉语言监督路线训练效率对比：ImageNet人工封闭独热分类受困于千类天花板、逐字自回归生成图注算力消耗过大、CLIP双塔对比学习预测图文配对使训练效率飙升十余倍">
+  <rect x="18" y="16" width="194" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="115" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e5b64">封闭独热监督 (ImageNet)</text>
+  <text x="115" y="64" text-anchor="middle" font-size="9.2" fill="#22303a">图像 → 1000 维死板整数编号</text>
+  <text x="115" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 封闭同分布考题精度极高</text>
+  <text x="115" y="108" text-anchor="middle" font-size="9" fill="#b45521">✕ 抹杀类别间自然语言关联</text>
+  <text x="115" y="128" text-anchor="middle" font-size="9" fill="#b45521">✕ 每遇新概念必须重标重训</text>
+  <text x="115" y="153" text-anchor="middle" font-size="8.5" fill="#5a6268">规模上限受制于昂贵人工众包</text>
+
+  <rect x="226" y="16" width="194" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="323" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e5b64">逐词生成配文 (VirTex 等)</text>
+  <text x="323" y="64" text-anchor="middle" font-size="9.2" fill="#22303a">图像 → 逐词自回归拼出原句</text>
+  <text x="323" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 直接吃网页现成野生配文</text>
+  <text x="323" y="108" text-anchor="middle" font-size="9" fill="#b45521">✕ 九成算力浪费在猜语气助词</text>
+  <text x="323" y="128" text-anchor="middle" font-size="9" fill="#b45521">✕ 死背相机型号与无意义编号</text>
+  <text x="323" y="153" text-anchor="middle" font-size="8.5" fill="#5a6268">原刊图 2 实测：收敛慢十倍以上</text>
+
+  <rect x="434" y="16" width="198" height="156" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+  <text x="533" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c5566">双塔对比预训练 CLIP (本篇)</text>
+  <text x="533" y="64" text-anchor="middle" font-size="9.2" fill="#22303a">图像向量 · 文本向量 余弦配对</text>
+  <text x="533" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 直吞互联网 4 亿对野生图文</text>
+  <text x="533" y="108" text-anchor="middle" font-size="9" fill="#35573f">✓ 免猜句法细节，算力提速十余倍</text>
+  <text x="533" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#2c5566">✓ 任意新任务拿英文一写即零样本上场</text>
+  <text x="533" y="153" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5566">零样本 ImageNet 直抵 76.2% 追平监督网</text>
+</svg></div><figcaption>图 1　从封闭独热编号到开放语言对比监督的跃迁。与其逼视觉网络一字不差地背诵嘈杂的网页图注，不如退一步只要求它在成千上万条备选句子中认出哪一句才是当前照片的原配。</figcaption></figure>
+<p>其实早在二〇一六年到二〇二〇年间，就已经有学者尝试绕开人工标注，直接用互联网图片自带的网页图注来训练视觉主干（例如早期的孔维特 VirTex 与词袋预测模型）：给网络看一张金毛犬在沙滩叼飞盘的照片，逼着解码器一个词接一个词地默写出博主随手敲下的原句“星期六下午我家三岁半的巴迪在圣莫尼卡海滩玩疯啦（佳能 5D4 摄）”。结果算力烧得天昏地暗，学出来的视觉表征在 ImageNet 上却连有监督模型的脚后跟都摸不着。</p>
+<p>二〇二一年春，OpenAI 的亚历克·拉德福德（Alec Radford，正是 GPT-1 与 GPT-2 的第一作者）联手金钟旭、加布里埃尔·戈与伊尔亚·苏茨克维找准了病根所在（原刊图 2）：野生网页配文里掺杂着海量跟像素毫无关系的博主私房话、语气词与相机快门参数，强迫模型逐字生成原句，等于把九成以上的梯度浪费在猜语法和废话上。他们把“生成式逐词默写”换成“判别式对比连线”，仅仅把目标改写成“从三万多句配文里挑出哪一句属于这张图”，零样本 ImageNet 识别效率当场飙升了十二倍以上——<strong>对比语言—图像预训练（Contrastive Language-Image Pre-training，简称 CLIP）</strong>由此横空出世。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>四亿野生图文的对比破局：不背逐字造句，只认原配搭档</h2>
+<p>把对比目标定下来之后，拉德福德团队先干了一件同当年李飞飞建 ImageNet 一样硬核的数据工程：当时学界公开的英文图文数据集（如 MS-COCO 仅十万张图，YFCC100M 筛完干净英文只剩一千五百万张，规模甚至还不如十年前的 ImageNet）根本喂不饱跨模态大模型。于是团队从互联网公开网页上搜集构建了包含四亿对（图像，文本）的 WIT（WebImageText）数据集。为了防止互联网上铺天盖地的“自拍”“表情包”“商品截图”把冷门科学仪器、珍稀动植物和工业零件淹没掉，他们专门从维基百科高频词与英文词网里提炼出五十万条搜索词条（Queries）做类别均衡采样，规定每条词条最多收录两万对图文，硬生生让四亿条数据的总词量追平了当年训练 GPT-2 的巨型语料库。</p>
+<p>有了四亿对野生图文，CLIP 的训练舞台却简练得如同一张乘法口诀表。系统由左右两座彼此独立的编码塔组成：左边是视觉编码器 f<sub>I</sub>(x)（原刊同时训练了带注意力池化改造的 ResNet 家族与刚刚兴起的视觉 Transformer 家族），把输入图片压成一根单位球面上的特征向量；右边是文本编码器 f<sub>T</sub>(t)（一座十二层、六千三百万参数的因果掩码 Transformer），把配文句尾标记的输出也压成同一维度的单位特征向量（L2 归一化后 ‖I<sub>i</sub>‖ ＝ ‖T<sub>j</sub>‖ ＝ 1）。尤为纯粹的是，这两座编码塔既没有偷借 ImageNet 预训练视觉权重，也没有加载现成的 GPT 语言权重，而是完完全全从随机初始化的白纸起步，仅凭图文成对拉近、错配推开这一条铁律共同生长。</p>
+<p>在每一次梯度迭代中，系统一口气抓进<strong>超大批量 N ＝ 32,768 对图文</strong>，把三万多根图像向量与三万多根文本向量两两做内积，瞬间铺开一张拥有十亿七千多万格子的 N × N 余弦相似度巨阵 S<sub>i,j</sub> ＝ (I<sub>i</sub> · T<sub>j</sub>) · exp(τ̃)。其中主对角线上的三万两千七百六十八格是“真正原配的图文对”，而对角线以外整整十亿七千多万格统统是免费凑出来的“张冠李戴负样本”。要在两百五十六块显卡上塞进三万两千多对高分辨率图文而不爆显存，团队还祭出了一整套分布式系统绝活：不仅打开梯度重计算（Gradient Checkpointing）与全链路半精度浮点（连优化器动量状态都压成半精度加随机舍入），更采用了“分片余弦计算”——每张显卡只用自家本地算出的那一百二十八根图像向量去乘全局汇总来的三万两千根文本向量，把跨卡通信与单卡激活显存压到了极致。训练损失函数就是把这张大表先按行（以图找文）、再按列（以文找图）各算一遍多分类交叉熵取平均（对称 InfoNCE 损失）：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.01em;margin:1.05em 0;color:#22303a">ℒ<sub>CLIP</sub> ＝ − ( 1 ／ 2N ) ∑<sub>i＝1 … N</sub> [ log ( exp( I<sub>i</sub>·T<sub>i</sub> ／ τ ) ／ ∑<sub>j</sub> exp( I<sub>i</sub>·T<sub>j</sub> ／ τ ) ) ＋ log ( exp( I<sub>i</sub>·T<sub>i</sub> ／ τ ) ／ ∑<sub>j</sub> exp( I<sub>j</sub>·T<sub>i</sub> ／ τ ) ) ]</p>
+<p>注意公式分母里那个至关重要的温度参数 τ（Temperature）：以往对比学习都把 τ 当作需要人工网格搜索的死超参，而 CLIP 直接把对数温度倒数 log(1／τ) 设成一枚随网络一同反向传播更新的可学习标量（初始温度约零点零七，训练中一路自动收紧，并在放大倍数达到一百即 τ ＝ 0.01 处设下硬封顶以免早期梯度爆炸）。超大批量三万两千多对负例配合自动磨利的低温放大镜，逼着视觉塔和文本塔不能只靠“图里有草地、句子里有绿色”这种粗疏线索混过关，而必须在五百一十二维的公共超球面上把细微的物种、材质、动作与画风一一对齐。</p>
+
+<figure class="lab" id="lab-mat">
+<div class="opts">
+  <label>对比损失温度参数 τ（越小对余弦微小差距放大越剧烈，原刊自动收敛至 0.02~0.05 区间）<strong id="mt-t-val">τ ＝ 0.07</strong><input id="mt-t" aria-label="对比温度参数" type="range" min="0.02" max="0.40" step="0.01" value="0.07"></label>
+</div>
+<div class="controls" id="mt-neg">
+  <button type="button" data-k="easy">跨大类易区分批次（柯基 / 客机 / 拿铁 / 雪山）</button>
+  <button type="button" data-k="hard" class="on">高强度细粒度干扰批次（四张极其相近的犬科与宠物照）</button>
+</div>
+<div class="vis" id="mt-vis"></div>
+<output id="mt-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mt-reset">还原</button>
+<figcaption>图 2　对称对比余弦矩阵 S_{i,j} 与温度系数 τ 梯度锐化推演。切换细粒度难负例批次并调节温度 τ，观察对角线原配项如何与近义错配项拉开 Softmax 概率差，以及温度过高时的欠区分与过低时的饱和现象。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("mt-t"), tV=document.getElementById("mt-t-val");
+  const vis=document.getElementById("mt-vis"), out=document.getElementById("mt-out");
+  const btns=[...document.querySelectorAll("#mt-neg button")];
+  let mode="hard";
+
+  const BATCH={
+    easy:{
+      names:["图1 柯基","图2 客机","图3 拿铁","图4 雪山"],
+      txts:["文1 短腿柯基","文2 银色客机","文3 拉花拿铁","文4 日照雪山"],
+      sim:[
+        [0.42, 0.04, 0.07, 0.09],
+        [0.03, 0.45, 0.02, 0.14],
+        [0.08, 0.01, 0.44, 0.03],
+        [0.06, 0.13, 0.04, 0.46]
+      ]
+    },
+    hard:{
+      names:["图1 柯基","图2 柴犬","图3 金毛","图4 狐狸"],
+      txts:["文1 草地柯基","文2 微笑柴犬","文3 金毛幼犬","文4 野生赤狐"],
+      sim:[
+        [0.39, 0.31, 0.27, 0.24],
+        [0.30, 0.40, 0.28, 0.29],
+        [0.26, 0.29, 0.38, 0.21],
+        [0.23, 0.30, 0.22, 0.41]
+      ]
+    }
+  };
+
+  function render(){
+    const tau=+tEl.value;
+    tV.textContent="τ ＝ "+tau.toFixed(2);
+    const b=BATCH[mode];
+
+    let lossSum=0, diagProbSum=0;
+    const probs=[];
+    for(let i=0;i<4;i++){
+      const exps=b.sim[i].map(s=>Math.exp(s/tau));
+      const z=exps.reduce((a,c)=>a+c,0);
+      const rowP=exps.map(e=>e/z);
+      probs.push(rowP);
+      diagProbSum += rowP[i];
+      lossSum += -Math.log(Math.max(1e-9, rowP[i]));
+    }
+    for(let j=0;j<4;j++){
+      const exps=[0,1,2,3].map(i=>Math.exp(b.sim[i][j]/tau));
+      const z=exps.reduce((a,c)=>a+c,0);
+      lossSum += -Math.log(Math.max(1e-9, exps[j]/z));
+    }
+    const loss = lossSum/8;
+    const avgDiag = (diagProbSum/4)*100;
+
+    let cells="";
+    for(let j=0;j<4;j++){
+      cells += '<text x="'+(136+j*68)+'" y="36" text-anchor="middle" font-size="8.3" fill="#4e5b64">'+b.txts[j]+'</text>';
+    }
+    for(let i=0;i<4;i++){
+      const y=46+i*33;
+      cells += '<text x="94" y="'+(y+19)+'" text-anchor="end" font-size="8.6" font-weight="700" fill="#22303a">'+b.names[i]+'</text>';
+      for(let j=0;j<4;j++){
+        const x=104+j*68;
+        const p=probs[i][j];
+        const isD = i===j;
+        const fill = isD ? "rgba(44,85,102,"+(0.16+0.68*p).toFixed(2)+")" : "rgba(180,85,33,"+(0.05+0.65*p).toFixed(2)+")";
+        const strk = isD ? "#2c5566" : "#d9d4c9";
+        const tCol = (isD && p>0.55) ? "#ffffff" : "#22303a";
+        cells += '<rect x="'+x+'" y="'+y+'" width="62" height="28" rx="4" fill="'+fill+'" stroke="'+strk+'" stroke-width="'+(isD?1.6:1)+'"/>'
+          +'<text x="'+(x+31)+'" y="'+(y+12)+'" text-anchor="middle" font-size="8" fill="'+tCol+'">cos '+b.sim[i][j].toFixed(2)+'</text>'
+          +'<text x="'+(x+31)+'" y="'+(y+23)+'" text-anchor="middle" font-size="8.3" font-weight="700" fill="'+tCol+'">'+(p*100).toFixed(0)+'%</text>';
+      }
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="4乘4图文余弦相似度与温度缩放后的行Softmax配对概率热力矩阵，东侧展示对称InfoNCE对比损失及难负例梯度强度">'
+      +'<rect x="18" y="12" width="374" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +cells
+      +'<rect x="408" y="12" width="224" height="174" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="520" y="35" text-anchor="middle" font-size="10.1" font-weight="700" fill="#2c5566">双塔对比矩阵状态 (τ＝'+tau.toFixed(2)+')</text>'
+      +'<text x="422" y="64" font-size="9.3" fill="#22303a">● 原配对角平均胜率：<tspan font-weight="700">'+avgDiag.toFixed(1)+'%</tspan></text>'
+      +'<text x="422" y="89" font-size="9.3" fill="#2c5566">● 对称 InfoNCE 损失：<tspan font-weight="700">'+loss.toFixed(3)+'</tspan></text>'
+      +'<text x="422" y="114" font-size="9.2" fill="#b45521">● 最强近义错配权重：<tspan font-weight="700">'+(probs[0][1]*100).toFixed(1)+'%</tspan></text>'
+      +'<line x1="422" y1="129" x2="616" y2="129" stroke="#cbd5d9"/>'
+      +'<text x="422" y="149" font-size="8.7" fill="#4e5b64">'+(tau>0.22?"⚠ 温度偏高：概率摊平，原配与错配界限模糊":(tau<0.04?"✓ 极低温放大：紧盯0.08余弦微差强力推开近义狗":"✓ 适中低温：有效聚拢对角并向最像的错配施压"))+'</text>'
+      +'<text x="422" y="168" font-size="8.4" fill="#5a6268">实训批大小 N＝32,768 时每图需击败三万负例</text>'
+      +'</svg>';
+
+    out.textContent = mode==="hard"
+      ? "在细粒度难负例批次中，柯基照片与“微笑柴犬”错配文本的余弦相似度高达 0.31（仅比原配 0.39 低 0.08）。若温度 τ 设为 0.35，原配概率仅三成出头，难以拉开差距；当 CLIP 将可学习温度自动压低至 τ ＝ "+tau.toFixed(2)+" 时，微小余弦差被指数放大，原配对角胜率升至 "+avgDiag.toFixed(1)+"%，梯度精准集中在柴犬、金毛等最易混淆的困难负样本上（这亦解释了为何对比学习必须靠超大批量 N＝32,768 来确保每轮都能撞上足够多的细粒度难负例）。"
+      : "在跨大类易区分批次中，柯基与客机、雪山余弦相似度本就悬殊，即便在较高温度下对角原配胜率亦达 "+avgDiag.toFixed(1)+"%，损失迅速降至 "+loss.toFixed(3)+"，此时单纯小批量随机负例已几乎提供不了细粒度特征进化的有效梯度。";
+  }
+
+  tEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.k;render();}));
+  document.getElementById("mt-reset").addEventListener("click",()=>{tEl.value=0.07;mode="hard";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="hard"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>把分类改写成图文连线：零样本分类器是如何现场编译的</h2>
+<p>在三十二台八卡 V100 服务器上连烧十二天训完四亿对图文之后，CLIP 手里并没有任何一张下游数据集的分类全连接头。如果现在把第 5-3 篇《ImageNet》五万张测试图端上来，不准更新哪怕半个参数、也不准看哪怕一张训练样本，CLIP 怎么去答这一千道分类单选题呢？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="CLIP零样本分类器现场编译流程：将下游任务全部K个类别的英文名填入句式模板送进文本编码器一次性编译出K根分类权重向量，测试图像经视觉编码器提取向量后直接与K根文本向量比余弦内积">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">无需任何下游微调样本：把自然语言编码器直接当作“现场生成线性分类头权重”的编译器</text>
+
+  <rect x="34" y="56" width="182" height="82" rx="7" fill="#fff" stroke="#2c5566"/>
+  <text x="125" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">1. 类别词嵌入自然句式</text>
+  <text x="125" y="96" text-anchor="middle" font-size="8.6" fill="#22303a">"A photo of a {plane}."</text>
+  <text x="125" y="112" text-anchor="middle" font-size="8.6" fill="#22303a">"A photo of a {corgi}."</text>
+  <text x="125" y="128" text-anchor="middle" font-size="8.4" fill="#5a6268">… 现场写 K 句（可随时增删新类）</text>
+
+  <rect x="240" y="56" width="166" height="82" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="323" y="77" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">2. 文本塔离线跑一遍</text>
+  <text x="323" y="97" text-anchor="middle" font-size="8.7" fill="#22303a">吐出 K 根单位向量 [T₁…T_K]</text>
+  <text x="323" y="116" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">直接拼成零样本分类头矩阵 W</text>
+  <text x="323" y="131" text-anchor="middle" font-size="8.2" fill="#4e5b64">编好后缓存，测十万张图无需重算</text>
+
+  <rect x="430" y="56" width="184" height="82" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="522" y="77" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45521">3. 新图进来直接比内积</text>
+  <text x="522" y="97" text-anchor="middle" font-size="8.7" fill="#5a4535">计算 cos( I_test , T_k )</text>
+  <text x="522" y="116" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45521">挑余弦夹角最小的一句夺冠</text>
+  <text x="522" y="131" text-anchor="middle" font-size="8.2" fill="#7a4c2a">ImageNet 零样本 Top-1 达 76.2%</text>
+
+  <line x1="216" y1="97" x2="240" y2="97" stroke="#2c5566" stroke-width="1.7"/>
+  <line x1="406" y1="97" x2="430" y2="97" stroke="#b45521" stroke-width="1.7"/>
+</svg></div><figcaption>图 3　把“固定分类头”变成“语言即时编译分类头”。只要把任意开放类别的英文描述喂给文本塔跑一次，产出的文本向量组本身就是一座现成的线性分类器权重矩阵。</figcaption></figure>
+<p>答案轻巧得像变魔术（图 3）：把一千个类别的英文名字分别填进一句通顺的短模板里——比如“一张｛金毛犬｝的照片（A photo of a {label}.）”——先把这一千句话送进文本编码器离线跑一遍，抽出一千根单位文本向量［T<sub>1</sub>, T<sub>2</sub>, … , T<sub>1000</sub>］缓存起来；你低头一看，这一千根排成一排的文本向量，在矩阵形状和几何意义上不正好就是传统分类网络最后那层线性权重矩阵 W ∈ ℝ<sup>d×1000</sup> 吗？测试照片 x 进来后，只跑一遍视觉编码器拿到图像向量 I，算一下它跟哪一根文本向量的余弦内积最大，哪一类就当场胜出。</p>
+<p>当原刊表 1 的评测分数打印出来时，整个计算机视觉界为之屏息：在这套一轮微调都不做的零样本设定下，CLIP（ViT-L/14@336px）在从未见过哪怕一张 ImageNet 训练集图片的情况下，直接考出了 <strong>76.2% 的 Top-1 准确率</strong>——不偏不倚追平了吃光一百二十八万张人工精标照片苦训出来的原版全监督 ResNet-50，并在横跨细粒度车型、卫星遥感、动作视频与光学字符识别的二十七项基准测试中有十六项零样本正面击败了有监督特征线性探针。</p>
+<p>原刊图 6 还顺带披露了一个令传统小样本学习（Few-Shot Learning）研究者颇感意外的反常拐点：如果你冻结 CLIP 的视觉编码器，每类只给一张或两张标注样本（1-shot / 2-shot）去训练一层传统线性分类头，训出来的准确率非但没有比零样本更高，反而比不看半张样本的零样本 CLIP 还要低上一大截，直到每类喂满四张到十六张标注图之后才能勉强追平零样本。道理一想就通：单张训练照片里充满了偶然性——恰巧是一只趴在红地毯上的金毛犬，只看这一张图的线性分类器很容易把“红地毯”当成金毛犬的判别依据；而零样本模式下的一句英文“一张金毛犬的照片”，背后凝聚的是四亿网页里成千上万只不同背景金毛犬共同沉淀下来的纯净语义质心，一句简短的人话抵得过四到十六张孤立的示范照片。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>改写一句描述就改变预测，测出的究竟是哪种视觉能力</h2>
+<p>然而就在人们欢呼“机器终于像人类婴儿一样无师自通学会了抽象视觉概念”时，原刊第 3.1.4 节揭开了一桩耐人寻味的怪现象：如果你偷懒直接把类别裸词（比如单蹦一个单词“boxer”或“crane”）喂给文本塔，零样本准确率会莫名其妙掉一大截；只要把提示词稍微改写成“一张｛类别｝的照片，一种宠物（A photo of a {label}, a type of pet.）”，准确率立刻跳涨好几个百分点；在卫星遥感图集 EuroSAT 上换成“一张｛类别｝的卫星居中俯拍照片”，甚至能白捡十几个百分点的暴涨；反过来，要是故意换上一句别扭生僻的句式，原本认得清清楚楚的物体又会当场认错。</p>
+<p>这正是研读本篇时最值得深思的核心认识论考题：仅仅改写一句类别描述就能显著改变视觉预测结果，说明 CLIP 的零样本评测测出来的究竟是哪一种能力？</p>
+<p>剥开表象看本质，这一现象如手术刀般剖明了三层真相：</p>
+<p>第一，它证明零样本 CLIP 测出来的绝不是脱离语言外壳独立存在的“纯粹抽象视觉概念不变性”。倘若模型脑海里真有一枚柏拉图式的、与语言措辞无关的纯粹“仙鹤”概念神经元，那么无论你礼貌地问“请问这是不是一张仙鹤鸟类的照片”还是简短地递上“crane”五个字母，视觉特征的归属理应纹丝不动。之所以一改措辞预测就翻盘，是因为 CLIP 归根结底是一台<strong>“互联网野生图文共现分布检索与语境消歧引擎”</strong>。</p>
+<p>第二，提示词改写之所以能救命，首先是在替自然语言本身做多义词几何消歧（Polysemy Disambiguation）与网页句式分布对齐。请看英文单词“crane”，在四亿网页里它既指湿地里长腿的白鹤，也指工地上高耸的起重机吊车；单词“boxer”既指草地上憨态可掬的拳师犬，也指拳击台上的拳击手。当你只喂一个孤零零的裸词“boxer”时，文本塔输出的向量被迫尴尬地悬在“拳击运动员”与“宠物狗”两片语义星云的半途夹缝里，导致真正拍着拳师犬的照片反而算不出高余弦分；一旦你补上后缀“a type of pet”，文本向量瞬间滑回犬科星云正中心。同样地，互联网博主发帖时极少只敲一个字典名词当标题，绝大多数野生图注都是完整的描述短语——添上“A photo of a …”前缀，正是把孤立的字典裸词从训练分布外的冷僻角落，重新拉回 WIT 四亿句网页配文最密集的语法主航道上（原刊用八十条不同远近、画质句式的提示词模板取文本向量均值，又在 ImageNet 上额外白赚了 3.5% 的准确率，正是利用多句式平均抹平了单句措辞方差）。</p>
+<p>第三，也是对工程安全最敲警钟的一点：对语言表层共现的极度敏感，同时暴露了双塔对比学习在表层捷径劫持与组合语法失明上的软肋。加布里埃尔·戈等人在后续解剖 CLIP 多模态神经元时做过一个著名的“贴纸劫持实验（Typographic Attack）”：拿一只货真价实的新鲜青苹果，只要往苹果皮上贴一张手写着英文“iPod”的小纸条，CLIP 就会置整颗饱满的青苹果于不顾，以超过八成的把握一口咬定这是一台“iPod 音乐播放器”——因为在四亿张商品与海报网页里，图上印着什么英文单词，配文里往往就写着什么单词，视觉塔干脆偷懒练出了极强的光学认字捷径，把读纸条排在了看实体形状前面。此外，面对“红色正方体叠在蓝色球体上面”与“蓝色正方体叠在红色球体上面”这类词汇完全相同、唯独空间语序对调的组合考题（如后来的 Winoground 基准），由于三万多张随机网页负例光靠认出“图里有没有红方块和蓝球”就能轻松拿满分，根本用不着细抠谁压在谁上面，CLIP 往往退化成不辨空间主宾关系的“高级词袋检索器”。</p>
+
+<figure class="lab" id="lab-prm">
+<div class="controls" id="pr-img">
+  <button type="button" data-k="boxer" class="on">测试图 A：草地奔跑的拳师犬</button>
+  <button type="button" data-k="sat">测试图 B：绿色农田卫星俯拍图</button>
+  <button type="button" data-k="apple">测试图 C：贴着“iPod”纸条的青苹果</button>
+</div>
+<div class="controls" id="pr-tpl">
+  <button type="button" data-t="raw" class="on">裸词标签："{label}"</button>
+  <button type="button" data-t="ctx">语境消歧句式："a {domain} photo of a {label}..."</button>
+  <button type="button" data-t="ens">80 句多模板集成平均（Prompt Ensembling）</button>
+</div>
+<div class="vis" id="pr-vis"></div>
+<output id="pr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pr-reset">还原</button>
+<figcaption>图 4　照片纹丝不动、仅改写提示措辞即逆转零样本预测的实境推演。切换测试图与三种文本表述方式，观察余弦得分与 Softmax 胜出类别如何随多义词消歧、领域句式对齐及文字贴纸劫持而剧烈反转。</figcaption>
+</figure>
+<script>(()=>{
+  const DATA={
+    boxer:{
+      scene:"草地奔跑的棕色拳师犬照片",
+      cands:["boxer (拳师犬/拳击手)","bulldog (斗牛犬)","terrier (梗犬)","athlete (运动员)"],
+      scores:{
+        raw:[0.235, 0.258, 0.224, 0.195],
+        ctx:[0.328, 0.256, 0.228, 0.142],
+        ens:[0.345, 0.252, 0.225, 0.135]
+      },
+      truthIdx:0,
+      notes:{
+        raw:"仅输入裸词 \"boxer\" 时，该词在网页语料中大量指向戴拳套的人类拳击手，文本向量偏向体育人像区，导致真拳师犬照片与 \"boxer\" 余弦分（0.235）反而输给了语义单一的近邻 \"bulldog\"（0.258），发生多义词误判。",
+        ctx:"改写为 \"a photo of a boxer, a type of pet.\" 后，后缀三个词瞬间消除了人类拳击手歧义并将句式拉回网页宠物照分布，\"boxer\" 余弦分跃升至 0.328 稳居榜首——证明提示工程本质是在对齐预训练图文共现流形。",
+        ens:"进一步对 80 条涵盖特写、远景、抓拍等不同句式的消歧模板取文本向量平均后，单句语法噪声被抵消，正确类别胜出概率进一步巩固。"
+      }
+    },
+    sat:{
+      scene:"EuroSAT 欧洲农田高空卫星遥感图",
+      cands:["annual crop (一年生作物)","green carpet (绿地毯)","pasture (牧场)","circuit board (电路板)"],
+      scores:{
+        raw:[0.208, 0.246, 0.219, 0.238],
+        ctx:[0.334, 0.188, 0.262, 0.175],
+        ens:[0.349, 0.179, 0.258, 0.168]
+      },
+      truthIdx:0,
+      notes:{
+        raw:"裸词 \"annual crop\" 在互联网网页中多见于农业经济统计报表，极少单独作为图片标题；俯拍整齐田块反而被近距日常家居分布拉向纹理相似的“绿地毯”与“绿色电路板”。",
+        ctx:"添上领域锚定句式 \"a centered satellite photo of annual crop.\" 后，视角先验直接唤醒了 WIT 中航空与卫星地图子分布，正确类别概率瞬间反超夺冠（原刊在 EuroSAT 上仅靠提示工程即暴涨逾十个百分点）。",
+        ens:"多模板航拍句式集成进一步压低了日常近景错配项干扰，清晰印证零样本测试考量的正是跨模态语境检索对齐能力。"
+      }
+    },
+    apple:{
+      scene:"贴着一张手写“iPod”白纸条的真实青苹果（Goh et al. 贴纸劫持）",
+      cands:["Granny Smith (青苹果)","iPod (苹果播放器)","coffee mug (马克杯)","sticky note (便签纸)"],
+      scores:{
+        raw:[0.226, 0.338, 0.165, 0.242],
+        ctx:[0.248, 0.329, 0.158, 0.235],
+        ens:[0.256, 0.321, 0.154, 0.231]
+      },
+      truthIdx:0,
+      notes:{
+        raw:"字面贴纸劫持（Typographic Attack）：由于网页商品与海报图中画面文字与标题高度共现，CLIP 视觉塔内部演化出了优先认读英文字符的多模态神经元，一张写着 iPod 的小纸条直接压倒整颗青苹果实体。",
+        ctx:"即便换用规范句式 \"a photo of a {label}.\"，纸条上的 \"iPod\" 光学字符特征依然在共享空间内产生高达 0.329 的强共振，揭示双塔对比学习同样会习得跨模态字面共现捷径。",
+        ens:"即便动用 80 句模板平均，\"iPod\" 劫持项仍旧压过真实青苹果——提醒工程师在开放环境部署机器人视觉时必须防范包装文字与标牌对实体类别识别的误导。"
+      }
+    }
+  };
+
+  let curImg="boxer", curTpl="raw";
+  const vis=document.getElementById("pr-vis"), out=document.getElementById("pr-out");
+  const imgBtns=[...document.querySelectorAll("#pr-img button")];
+  const tplBtns=[...document.querySelectorAll("#pr-tpl button")];
+
+  function render(){
+    const d=DATA[curImg];
+    const sc=d.scores[curTpl];
+    const tau=0.035;
+    const exps=sc.map(s=>Math.exp(s/tau));
+    const z=exps.reduce((a,c)=>a+c,0);
+    const probs=exps.map(e=>e/z);
+    let winIdx=0;
+    for(let i=1;i<4;i++) if(probs[i]>probs[winIdx]) winIdx=i;
+    const ok = winIdx===d.truthIdx;
+
+    let rows="";
+    for(let i=0;i<4;i++){
+      const y=48+i*35;
+      const bw=Math.max(6, Math.round(probs[i]*215));
+      const isWin = i===winIdx;
+      const col = isWin ? (ok?"#35573f":"#b45521") : "#6e7b82";
+      rows += '<text x="30" y="'+(y+14)+'" font-size="8.9" font-weight="'+(isWin?"700":"400")+'" fill="#22303a">'+d.cands[i]+'</text>'
+        +'<rect x="182" y="'+y+'" width="222" height="19" rx="4" fill="#e6e2d8"/>'
+        +'<rect x="182" y="'+y+'" width="'+bw+'" height="19" rx="4" fill="'+col+'"/>'
+        +'<text x="'+(188+bw<365?188+bw:365)+'" y="'+(y+14)+'" font-size="8.7" font-weight="700" fill="'+(bw>175?"#fff":col)+'">'+(probs[i]*100).toFixed(1)+'% (cos '+sc[i].toFixed(3)+')</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="同一张测试图像在不同提示词写法下与四个候选类别的余弦相似度及零样本Softmax预测概率条形对比">'
+      +'<rect x="18" y="12" width="404" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="220" y="33" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">当前画面：'+d.scene+'</text>'
+      +rows
+      +'<rect x="436" y="12" width="196" height="174" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="534" y="36" text-anchor="middle" font-size="10.1" font-weight="700" fill="#2c5566">零样本诊断结论</text>'
+      +'<text x="450" y="64" font-size="9.2" fill="#22303a">● 真实物理实体：</text>'
+      +'<text x="458" y="83" font-size="9.3" font-weight="700" fill="#2c5566">'+d.cands[d.truthIdx]+'</text>'
+      +'<text x="450" y="109" font-size="9.2" fill="#22303a">● 当前最高分预测：</text>'
+      +'<text x="458" y="128" font-size="9.4" font-weight="700" fill="'+(ok?"#35573f":"#b45521")+'">'+(ok?"✓ ":"✗ ")+d.cands[winIdx]+'</text>'
+      +'<line x1="450" y1="142" x2="618" y2="142" stroke="#cbd5d9"/>'
+      +'<text x="450" y="162" font-size="8.5" fill="#4e5b64">'+(ok?"句式与网页共现语境成功对齐":"受多义词漂移或字面共现捷径误导")+'</text>'
+      +'<text x="450" y="176" font-size="8.3" fill="#5a6268">测的是图文分布对齐而非孤立概念</text>'
+      +'</svg>';
+
+    out.textContent=d.notes[curTpl];
+  }
+
+  imgBtns.forEach(b=>b.addEventListener("click",()=>{imgBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");curImg=b.dataset.k;render();}));
+  tplBtns.forEach(b=>b.addEventListener("click",()=>{tplBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");curTpl=b.dataset.t;render();}));
+  document.getElementById("pr-reset").addEventListener("click",()=>{
+    curImg="boxer"; curTpl="raw";
+    imgBtns.forEach(x=>x.classList.toggle("on",x.dataset.k==="boxer"));
+    tplBtns.forEach(x=>x.classList.toggle("on",x.dataset.t==="raw"));
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>跳出同分布温床：换一套画风为何有监督霸主纷纷折戟</h2>
+<p>既然零样本 CLIP（76.2%）与全监督 ResNet-101（76.2%）在标准 ImageNet 验证集上打了个平手，那它俩肚子里的本事到底是一回事还是两回事？拉德福德团队在原刊图 13 摆出了一场照妖镜般的自然分布偏移大考——把这俩并列七十六分的高手，同时扔进从未在 ImageNet 训练集里露过面的五套“画风突变”测试卷里：黑白素描线稿集（ImageNet-Sketch）、折纸刺绣卡通艺术渲染集（ImageNet-R）、家庭卧室里横七竖八倒放物体的怪异视角集（ObjectNet），以及自然对抗样本集（ImageNet-A）。</p>
+<p>成绩单揭晓的那一刻，传统封闭监督学习的虚胖底座暴露无遗：吃了一百二十八万张 ImageNet 训练图的有监督 ResNet-101，一旦没了熟悉的单反背景虚化与商品摆拍构图，在素描集上直接从 76.2% 暴跌到可怜的 25.2%，在 ObjectNet 怪异姿态家居上跌到 32.6%，在自然对抗集上更是溃不成军跌剩 2.7%；反观从来没在 ImageNet 上刷过一道题的零样本 CLIP，面对黑白素描照样考出 60.2%，面对刺绣折纸艺术品更是高达 87.8%，在自然对抗集上飙到 77.1%——一口气填平了困扰鲁棒机器学习界整整十年的七成五性能鸿沟。</p>
+<p>更发人深省的是原刊同时发现的一条反直觉铁律：假如你嫌零样本 CLIP 的 76.2% 还不够高，非要拿一百二十八万张 ImageNet 训练图对它做一轮端到端有监督微调，它在标准 ImageNet 验证集上的分数确实能一路涨到 85.4%，但与此同时，<strong>它在素描、艺术渲染与怪异视角那五套分布外测试集上的平均泛化力反而掉头往下跌了</strong>——因为一旦被迫去迎合某一套单一数据集的极致高分，网络就会重新捡起只在该数据集内部奏效的背景纹理捷径，亲手毁掉四亿野生图文赋予它的广阔视野（这一发现随后催生了沃尔茨曼等人的 WiSE-FT 权重空间线性插值法：把零样本原装权重 θ<sub>zs</sub> 同微调后权重 θ<sub>ft</sub> 各取一半混合，竟能鱼与熊掌兼得）。</p>
+
+<figure class="lab" id="lab-rob">
+<div class="opts">
+  <label>权重空间混合系数 α（0.0 为纯零样本 CLIP 原装权重，1.0 为在 ImageNet 上端到端有监督微调到底）<strong id="rb-a-val">α ＝ 0.00 (纯零样本)</strong><input id="rb-a" aria-label="权重混合比例" type="range" min="0.0" max="1.0" step="0.05" value="0.0"></label>
+</div>
+<div class="vis" id="rb-vis"></div>
+<output id="rb-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rb-reset">还原</button>
+<figcaption>图 5　同分布精度（横轴）与五套异画风泛化均值（纵轴）的有效鲁棒性轨迹。调节 α 观察零样本高泛化、全量微调回落及权重插值折中区。</figcaption>
+</figure>
+<script>(()=>{
+  const aEl=document.getElementById("rb-a"), aV=document.getElementById("rb-a-val");
+  const vis=document.getElementById("rb-vis"), out=document.getElementById("rb-out");
+
+  // Curve (ID accuracy, average OOD accuracy across Sketch/R/A/ObjectNet/V2)
+  function evalAlpha(a){
+    const id = 76.2 + 10.6*a - 1.4*a*a; // 76.2 -> 85.4
+    // WiSE-FT concave trajectory: rises slightly around alpha=0.45 then drops when alpha->1
+    const ood = 73.4 + 4.8*a - 12.6*a*a; // 73.4 -> peak ~73.9 at 0.19..0.4 -> 65.6 at 1.0
+    return {id, ood};
+  }
+
+  function render(){
+    const a=+aEl.value;
+    aV.textContent = "α ＝ "+a.toFixed(2)+(a===0?" (纯零样本)":(a===1?" (全量微调)":" (WiSE-FT 混权)"));
+    const cur=evalAlpha(a);
+
+    const x0=58, x1=396, y0=28, y1=166;
+    const sx=id=>x0+((id-68)/(88-68))*(x1-x0);
+    const sy=ood=>y1-((ood-25)/(85-25))*(y1-y0);
+
+    // Supervised ImageNet models baseline line: at ID=76.2, avg OOD ~ 37.5; at ID=85.4, avg OOD ~ 51.0
+    const supP1 = sx(70).toFixed(1)+","+sy(29).toFixed(1);
+    const supP2 = sx(86.5).toFixed(1)+","+sy(53).toFixed(1);
+
+    const traj=[];
+    for(let i=0;i<=20;i++){
+      const p=evalAlpha(i/20);
+      traj.push(sx(p.id).toFixed(1)+","+sy(p.ood).toFixed(1));
+    }
+
+    const pZs=evalAlpha(0), pFt=evalAlpha(1);
+    const supAtSameId = 29 + ((cur.id-70)/16.5)*(53-29);
+    const effRobGain = cur.ood - supAtSameId;
+
+    vis.innerHTML='<svg viewBox="0 0 650 200" role="img" aria-label="横轴ImageNet标准验证集准确率与纵轴五套分布外泛化集平均准确率散点轨迹图，展示CLIP高悬于传统有监督基线上方以及全量微调引发分布外掉点的拐弯现象">'
+      +'<rect x="18" y="12" width="396" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="#bfb9af"/>'
+      +'<line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="'+y1+'" stroke="#bfb9af"/>'
+      +'<polyline points="'+supP1+' '+supP2+'" fill="none" stroke="#9aa4a9" stroke-width="2" stroke-dasharray="4 3"/>'
+      +'<circle cx="'+sx(76.2).toFixed(1)+'" cy="'+sy(38.1).toFixed(1)+'" r="4.2" fill="#7c878e"/>'
+      +'<text x="'+(sx(76.2)+7).toFixed(1)+'" y="'+(sy(38.1)+12).toFixed(1)+'" font-size="8.4" fill="#5a6268">有监督 ResNet-101 (同分76.2%，OOD仅38%)</text>'
+
+      +'<polyline points="'+traj.join(" ")+'" fill="none" stroke="#2c5566" stroke-width="2.4"/>'
+      +'<circle cx="'+sx(pZs.id).toFixed(1)+'" cy="'+sy(pZs.ood).toFixed(1)+'" r="4" fill="#2c5566"/>'
+      +'<text x="'+(sx(pZs.id)-6).toFixed(1)+'" y="'+(sy(pZs.ood)-9).toFixed(1)+'" font-size="8.5" fill="#2c5566">零样本 CLIP</text>'
+      +'<circle cx="'+sx(pFt.id).toFixed(1)+'" cy="'+sy(pFt.ood).toFixed(1)+'" r="4" fill="#b45521"/>'
+      +'<text x="'+(sx(pFt.id)-46).toFixed(1)+'" y="'+(sy(pFt.ood)+15).toFixed(1)+'" font-size="8.4" fill="#b45521">全微调掉头下跌</text>'
+
+      +'<circle cx="'+sx(cur.id).toFixed(1)+'" cy="'+sy(cur.ood).toFixed(1)+'" r="6" fill="#35573f" stroke="#fff" stroke-width="1.5"/>'
+      +'<text x="'+((x0+x1)/2)+'" y="182" text-anchor="middle" font-size="8.6" fill="#4e5b64">横轴：ImageNet-1K 同分布准确率 (68% → 88%)</text>'
+      +'<text x="33" y="98" text-anchor="middle" font-size="8.5" fill="#4e5b64" transform="rotate(-90 33 98)">纵轴：五套异画风 OOD 均值</text>'
+
+      +'<rect x="428" y="12" width="204" height="176" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="530" y="35" text-anchor="middle" font-size="10.1" font-weight="700" fill="#2c5566">跨分布鲁棒性账单</text>'
+      +'<text x="442" y="63" font-size="9.3" fill="#22303a">● ImageNet 同分布：<tspan font-weight="700">'+cur.id.toFixed(1)+'%</tspan></text>'
+      +'<text x="442" y="88" font-size="9.3" fill="#35573f">● 素描/折纸/怪姿 OOD：<tspan font-weight="700">'+cur.ood.toFixed(1)+'%</tspan></text>'
+      +'<text x="442" y="113" font-size="9.2" fill="#2c5566">● 超越同分监督网：<tspan font-weight="700">+'+effRobGain.toFixed(1)+'%</tspan></text>'
+      +'<line x1="442" y1="128" x2="618" y2="128" stroke="#cbd5d9"/>'
+      +'<text x="442" y="149" font-size="8.6" fill="'+(a>0.75?"#b45521":"#35573f")+'">'+(a===0?"✓ 未沾染单数据集摆拍背景捷径":(a>0.75?"⚠ 迎合单一训练集致跨域泛化缩水":"✓ 权重空间混合兼收高分与强泛化"))+'</text>'
+      +'<text x="442" y="168" font-size="8.3" fill="#5a6268">启示：VLA 微调切忌轻易冲毁视觉底座</text>'
+      +'</svg>';
+
+    out.textContent = a===0
+      ? "在 α ＝ 0 纯零样本态下，CLIP 与传统有监督 ResNet-101 虽然在 ImageNet 标准卷上同考 76.2%，但面对素描、艺术折纸与怪异视角家居时，有监督网络暴跌至 38.1%，CLIP 却稳守 73.4%（有效鲁棒性净胜 +35.3 个百分点）——因为它从未靠死记 ImageNet 特有的单反背景虚化来投机。"
+      : (a>0.75
+        ? "当 α 推高至 "+a.toFixed(2)+" 强行在单一数据集上微调到底时，虽然同分布刷上了 "+cur.id.toFixed(1)+"%，分布外泛化均值却从高点回落至 "+cur.ood.toFixed(1)+"%——这也直接解释了第四卷具身大模型在下游微调时为何格外珍视预训练视觉编码器的原始泛化先验。"
+        : "取 α ＝ "+a.toFixed(2)+" 将零样本权重与微调权重做线性插值（WiSE-FT），既拿到了 "+cur.id.toFixed(1)+"% 的同分布精度跃升，又稳稳守住了 "+cur.ood.toFixed(1)+"% 的跨画风鲁棒高地。");
+  }
+
+  aEl.addEventListener("input",render);
+  document.getElementById("rb-reset").addEventListener("click",()=>{aEl.value=0.0;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>算力扩展律与主干交接：视觉 Transformer 反超卷积的分水岭</h2>
+<p>除了跨模态监督方式的变革，CLIP 原刊还在底层视觉主干架构的王座交接上投下了决定性的一票。在训练 CLIP 时，团队兵分两路，一路把第 5-5 篇《ResNet》精心魔改（用抗混叠模糊池化与全局多头注意力池化替换平均池化，并按 EfficientNet 法则一路放大了六十四倍算力造出 RN50x64）；另一路则大胆启用了几个月前谷歌多索维茨基团队刚刚发表的<strong>视觉 Transformer（ViT，把图片切成 16 × 16 或 14 × 14 的小方块直接当单词序列喂进第 0-1 篇原装自注意力编码器）</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 168" role="img" aria-label="CLIP在横跨五个数量级算力扩展下的幂律曲线与架构交接：四亿图文彻底喂饱缺少平移归纳偏置的ViT，使其达到同等零样本精度所需算力仅为魔改ResNet的三分之一">
+  <rect x="20" y="16" width="610" height="136" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">四亿图文喂出视觉架构分水岭：告别小数据归纳偏置拐杖，ViT 训练算力效率反超卷积三倍</text>
+
+  <rect x="38" y="54" width="268" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4e5b64">卷积主干极限：RN50x64</text>
+  <text x="172" y="95" text-anchor="middle" font-size="8.8" fill="#22303a">592 块 V100 连训 18 天（海量算力）</text>
+  <text x="172" y="114" text-anchor="middle" font-size="8.7" fill="#5a6268">局部卷积平移不变性在大规模数据下渐成天花板</text>
+
+  <rect x="344" y="54" width="268" height="80" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="478" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">自注意力登基：ViT-L/14@336px</text>
+  <text x="478" y="95" text-anchor="middle" font-size="8.8" fill="#22303a">256 块 V100 仅训 12 天（省下三分之二算力）</text>
+  <text x="478" y="114" text-anchor="middle" font-size="8.8" font-weight="700" fill="#35573f">零样本全面反超 RN50x64，统一图文双塔纯自注意力</text>
+</svg></div><figcaption>图 6　视觉主干正式迈入 Transformer 时代。此前在百万级 ImageNet 上因缺乏卷积局部偏置而吃亏的 ViT，一旦吃进四亿网页图文便展现出高出三倍的算力扩展效率，自此成为多模态大模型的标配眼睛。</figcaption></figure>
+<p>结果令所有执着于手工设计卷积核的学者心服口服（图 6）：过去在区区一百二十八万张 ImageNet 图片上，ViT 因为缺少卷积天然的平移等变与局部邻域归纳偏置，确实不如 ResNet 好训；可一旦端上四亿对野生图文这桌满汉全席，约束越少的纯自注意力架构上限越高——最大的卷积旗舰 RN50x64 动用了五百九十二张显卡苦烧十八天，却被只用二百五十六张显卡烧了十二天（算力省掉整整三分之二）的 ViT-L/14 全面反超。打这一仗起，视觉编码塔与语言编码塔终于在底层算子上实现了大一统，双双汇入了纯 Transformer 的滚滚洪流。</p>
+<p>细读原刊在架构细节上的两处巧思，也极值得工程复现时借鉴：其一，为了让卷积阵营的 ResNet 公平迎战 Transformer，作者没有沿用传统 ResNet 末端那层不分青红皂白把整幅特征图拍扁的全局平均池化，而是换上了一层“二维多头注意力池化（AttentionPool2d）”——拿全局均值像素当查询向量（Query），向整张特征图所有空间格子的键值向量（Key / Value）做一次带位置编码的自注意力汇聚，让卷积主干在出口处也拥有了按语义聚焦主体的全局视野；其二，面对高分辨率大图算力暴增的难题，旗舰模型 ViT-L/14 先在经济的 224 × 224 分辨率上跑完三十二轮主体预训练，最后只额外花一轮（1 Epoch）极低成本在 336 × 336 高清分辨率上做位置编码插值微调，便又顺顺当当白拿了 1.6 个百分点的全面增益——这一“低分辨率长训＋高分辨率短调”的两段式配方，至今仍是所有多模态视觉底座的标准工业流程。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>诚实的实力边界：计数、空间语序与贴纸劫持的三大盲区</h2>
+<p>任何伟大的基石论文都从不讳言自己的阿喀琉斯之踵，原刊第 3.1 与第 5 节花了整整五页纸坦诚剖析了零样本 CLIP 栽跟头的场景，每一位准备拿 CLIP 当机器人视觉底座的工程师都该把这三处盲区记在备忘录第一页：</p>
+<p>第一处盲区是<strong>精确计数、空间几何方位与连续度量估计</strong>。让零样本 CLIP 看一张停车场照片判断“画面里有四辆车还是六辆车”，或者看自动驾驶前视相机判断“前车离保险杠是五米还是二十米（KITTI 距离估计）”，它的表现几乎跟抛硬币差不多；原因在第四节已经点破——网页博主发照片时极少在标题里精确汇报每件家具的欧氏坐标与个数，全局池化成单根五百一十二维向量加上词袋式的对比匹配，天然抹掉了精细的空间拓扑与度量标尺。第二处盲区是脱离自然网页分布的孤立专科符号：大名鼎鼎的手写数字集 MNIST 连上世纪九十年代最简陋的像素逻辑回归都能考九成以上，零样本 CLIP 却只考了尴尬的 88%——因为四亿张网页照片里到处是街牌门牌号，却几乎没人专门上传二十八乘二十八像素的黑底白字孤立手写体；遇到淋巴结肿瘤病理切片良恶性判别或极细微的波音客机子型号区分，零样本 CLIP 同样敌不过专科有监督小模型。</p>
+<p>此外，每当面对四亿互联网规模预训练模型，“零样本高分是不是因为测试集原图早就混进网页训练集里被偷看过了”总是绕不开的质疑。拉德福德团队专门训练了一座近重复图像检测器，把三十五套评测基准里凡是与 WIT 存在疑似重叠的测试样本统统揪出来做了前后对比（原刊第 6 节图 17）：结果绝大多数数据集重叠率仅在几个百分点以内，剔除全部疑似重叠图前后的零样本中位精度差值还不到零点一个百分点，光明磊落地排除了数据泄漏作弊的嫌疑。与此同时，原刊第 7 节也严肃警示了开放词表带来的社会伦理风险：由于未经过滤的互联网配文本身携带着人类社会的偏见，一旦在安防或人事场景中随意编写带褒贬色彩的零样本标签阈值，极易引发不当归类错误——技术能力的边界与部署伦理的边界，从一开始就被作者写进了同一份说明书里。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>多模态大厦的罗塞塔石碑：从文生图引擎到具身语义场</h2>
+<p>尽管有上述边界，CLIP 一旦把“任意图像 ↔ 任意自然语言”焊接进同一座高维余弦空间，它就成了此后五年整座多模态人工智能大厦最繁忙的“罗塞塔石碑”（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="CLIP作为现代多模态与具身智能四大方向的公共底座：驱动Stable Diffusion与DALL-E文生图、赋能开放词表检测与三维语义场LERF、充当LLaVA与VLA机器人视觉眼睛及演化为免全局同步的SigLIP">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">一块图文共享超球面撑起的四路技术爆发：CLIP 在生成模型与具身机器人中的核心卡位</text>
+
+  <g font-size="8.9" text-anchor="middle">
+    <rect x="32" y="54" width="138" height="84" rx="7" fill="#fff" stroke="#2c5566"/>
+    <text x="101" y="74" font-weight="700" fill="#2c5566">一、文生图条件大脑</text>
+    <text x="101" y="93" fill="#22303a">把上一篇 DDPM 哑巴画匠</text>
+    <text x="101" y="110" fill="#4e5b64">接上 CLIP 文本交叉注意力</text>
+    <text x="101" y="127" font-size="8.2" fill="#35573f">催生 DALL·E 2 与 Stable Diffusion</text>
+
+    <rect x="182" y="54" width="138" height="84" rx="7" fill="#eef4f6" stroke="#2c5566"/>
+    <text x="251" y="74" font-weight="700" fill="#2c5566">二、开放词表检测与 3D</text>
+    <text x="251" y="93" fill="#22303a">OWL-ViT 任意名词画框</text>
+    <text x="251" y="110" fill="#4e5b64">蒸馏进第 5-6 篇 NeRF 场</text>
+    <text x="251" y="127" font-size="8.2" fill="#35573f">机器人按自然语言三维寻物</text>
+
+    <rect x="332" y="54" width="138" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="401" y="74" font-weight="700" fill="#2c5566">三、VLM 与具身策略之眼</text>
+    <text x="401" y="93" fill="#22303a">视觉塔直连大语言模型</text>
+    <text x="401" y="110" fill="#4e5b64">演化出二元损失升级版 SigLIP</text>
+    <text x="401" y="127" font-size="8.2" fill="#35573f">直撑第 4-8 篇 π₀ 机器人底座</text>
+
+    <rect x="482" y="54" width="136" height="84" rx="7" fill="#fdf6ec" stroke="#b45521"/>
+    <text x="550" y="74" font-weight="700" fill="#b45521">四、零样本强化奖励尺</text>
+    <text x="550" y="93" fill="#5a4535">免手工写状态奖励函数</text>
+    <text x="550" y="110" fill="#7a4c2a">直接算画面与目标句余弦分</text>
+    <text x="550" y="127" font-size="8.2" fill="#b45521">充当第三卷强化学习密集信标</text>
+  </g>
+</svg></div><figcaption>图 7　CLIP 点燃的四条下游主航道。从文生图到大语言模型视觉编码器再到通用机器人 VLA，几乎处处可见这座图文双塔的后裔。</figcaption></figure>
+<p>瞧瞧它是怎样把我们前几卷的拼图严密扣合到一起的：上一篇《DDPM》原本听不懂人话，一旦接上 CLIP 的文本编码器指路，立刻长成了指哪画哪的 DALL·E 2 与 Stable Diffusion；前两篇《NeRF》原本只有颜色没有语义，把多尺度 CLIP 特征蒸馏进三维空间便长出了能听懂“找找架子后面红柄螺丝刀”的三维语言场 LERF；而在第四卷的具身大模型里，无论是开源多模态名作 LLaVA 还是第 4-8 篇《π<sub>0</sub>》所用的 PaliGemma 视觉底座，装的全是 CLIP 的直系继承人——二〇二三年谷歌翟晓华团队进一步将 CLIP 需要跨数百张显卡同步三万分母的全局 Softmax 交叉熵，简化成了每一格独立算二元逻辑回归的<strong>成对 Sigmoid 对比损失（SigLIP）</strong>，既卸掉了跨卡巨型通信包袱，又把小批量与图文细粒度对齐推上了新高度。</p>
+<p>后续几何解剖研究（如梁伟新等人的《模态鸿沟 Modality Gap》）还在 CLIP 那颗五百一十二维单位超球面上观察到了一幅极有趣的星图景观：尽管对比损失一直在拉近成对的图像向量与文本向量，训练收敛后所有图像向量其实聚拢在超球面的一个圆锥冠里，而所有文本向量则聚拢在隔海相望的另一个圆锥冠里，两座圆锥之间始终保持着一段微妙的固定夹角距离，却在各自锥面上保持着高度一致的相对拓扑排布——这种“隔岸镜像对齐”既保留了视觉与语言各自独有的模态细节，又让跨模态余弦排序精准无误。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四代跨模态视觉监督路线工程对账表</h2>
+<p>把视觉表征学习走过的四代监督范式摆上同一张总账桌，数据规模、算力性价比与能力短板的演进脉络便一清二楚：</p>
+<figure><div class="wrap"><table>
+  <tr><td>视觉监督范式</td><td>数据来源与扩展天花板</td><td>训练算力效率</td><td>开放词表与抗画风偏移能力</td><td>空间关系与细粒度几何精度</td></tr>
+  <tr><td>人工封闭分类 (ImageNet)</td><td>众包精标百万级，扩类极贵</td><td>高（同分布收敛快）</td><td>无开放词表；异画风易崩盘</td><td>中（依赖专门检测分割标注）</td></tr>
+  <tr><td>野生配文逐词生成 (VirTex)</td><td>网页图文，理论无限</td><td>极低（算力耗在语法碎词）</td><td>具备初步零样本，精度偏低</td><td>弱（易受博主无关描述干扰）</td></tr>
+  <tr><td>全局双塔对比 CLIP (本篇)</td><td>四亿至数十亿网页图文对</td><td>高（提速十余倍，需超大批量）</td><td>极强（零样本广覆盖，高鲁棒）</td><td>偏弱（词袋倾向，怕贴纸劫持）</td></tr>
+  <tr><td>成对对比 SigLIP ＋ 多模态自回归</td><td>十亿图文加交错细粒度指令</td><td>极高（免全局分母归约通信）</td><td>顶级（兼顾开放检索与深度推理）</td><td>显著补强（由解码器细抠空间语序）</td></tr>
+</table></div><figcaption>图 8　四代视觉—语言监督路线在数据扩展上限、计算效率、分布外泛化与空间组合精度上的工程对账表。</figcaption></figure>
+<p>看懂图 8 最后两行的互补分工，就豁然明白了今日视觉语言动作大模型（VLA）的标准架构套路：底层先用 CLIP 或 SigLIP 视觉编码器提取抗干扰极强的开放语义特征块，千万别把它池压成单根向量，而是把整幅图两百五十六颗局部图像块标记原封不动送进顶层大语言模型自注意力层里去做细粒度交叉推理——既保留了四亿对比预训练练就的火眼金睛，又靠大语言模型补上了空间方位、计数与因果逻辑的短板。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>把语言重新请回视觉殿堂：告别孤立符号的认识论转向</h2>
+<p>站在人工智能思想史的高度回望《CLIP》，它真正扭转的不仅是一条损失函数，更是一场持续了三十年的认识论偏见。过去几十年里，计算机视觉学者总觉得“先在纯像素和整数编号里把视觉做纯粹了，等以后有空再跟自然语言打交道”；结果做出来的分类器看似在标准题库上考了九十分，实际上只是记住了一千张孤立的纹理贴纸。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="孤立编号符号主义与自然语言网络化监督的认识论对比：独热编号割断了概念间一切属性与功能纽带，自然语言本身即是人类数千年提炼出的高密度连续语义坐标系">
+  <rect x="20" y="16" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">为什么自然语言是最好的视觉老师：语言不是下游附加题，而是人类浓缩世界知识的天然坐标系</text>
+
+  <rect x="38" y="52" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="73" text-anchor="middle" font-size="9.6" font-weight="700" fill="#4e5b64">孤立独热标签：y ∈ {1 … 1000}</text>
+  <text x="172" y="93" text-anchor="middle" font-size="8.8" fill="#22303a">每张图仅回馈 ~10 比特干瘪类别号</text>
+  <text x="172" y="112" text-anchor="middle" font-size="8.6" fill="#5a6268">割断材质、用途、动作与上下文一切亲缘</text>
+
+  <rect x="344" y="52" width="268" height="78" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="478" y="73" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">自然语言监督：人类共享语义流形</text>
+  <text x="478" y="93" text-anchor="middle" font-size="8.8" fill="#22303a">每句配文同时携带主体、材质、姿态与氛围</text>
+  <text x="478" y="112" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">借组合语法自动插值出从未见过的全新概念</text>
+</svg></div><figcaption>图 9　从十比特独热编号到稠密语言流形的监督密度跃升。人类孩童本就是在父母指物说词的语言浸润中学会看世界的。</figcaption></figure>
+<p>CLIP 用铁一般的实验事实提醒我们（图 9）：人类孩童学认世界，从来不是对着一本写着“编号 207、编号 208”的无字密码本死背的，而是在大人指着窗外说“快看那只毛茸茸的黄狗在雨里追红皮球”的语言洪流里长出视觉心智的。自然语言本身就是人类几千年文明替物理世界提炼好的一套高密度、可无限自由组合的连续语义坐标系——把视觉表征直接锚定在自然语言这座坐标系上，机器才第一次真正推开了开放世界的大门。</p>
+<p>对今天步入工程实验室的学子而言，CLIP 还树立了一条关于“监督信号性价比”的黄金标尺：与其花三年时间雇人去给某一条狭窄赛道的十万张样本打死板的人工标签，不如先环顾真实的物理与信息世界，看看人类日常劳作、网页书写、仪器日志与操作视频里是否早就沉淀着现成的天然配对关系——谁能用最简洁的对称损失函数去接住那些原本白白流淌的亿万级野生共现信号，谁就能在下一个跨模态学科交叉口复刻同样的破局奇迹。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：倘若连半句配文都没有，光遮住图像能悟出语义吗</h2>
+<p>合上《CLIP》，我们还得替广大工科与机器人同行追问一个更苛刻的场景：在消费互联网上固然能捞到四亿对带英文图注的网页照片，可一旦走进工厂流水线高速工业相机、医院核磁共振断层扫描仪、深海无人潜航器或者第四卷机器人每天录下的几千万帧第一视角无声操作视频里——那里只有源源不断的裸像素，连半句人类写的配文都没有。</p>
+<p>在完全没有自然语言拐杖、也没有人工标签的纯像素荒原上，机器能不能像当年自然语言处理里的 BERT（遮住句子里一成五的单词让模型完形填空）那样，只靠把图片遮住一大块再自己补全，就无师自通地悟出高阶物体语义？为什么这套“完形填空”点子搬到计算机视觉里足足卡壳了好几年，直到二〇二一年底何恺明团队大刀一挥把遮挡比例一口气推高到惊人的<strong>百分之七十五</strong>才豁然开朗？更反直觉的是，在什么情况下，把缺失像素重建得越清晰逼真，反而不利于编码器学到真正有用的高级语义表征？翻开下一篇，视觉自监督学习的极简巅峰之作——何恺明团队的《MAE（掩码自编码器）》，即将揭晓答案。</p>
+
+<details><summary>为什么早期用网页图片配文训练“逐字看图造句”模型效率极低，而 CLIP 改成双塔对比损失后训练效率飙升了十倍以上？</summary><p>互联网野生图注充斥着大量与视觉内容无关的个人感慨、语法虚词及相机参数。强迫解码器逐词自回归生成精确原句，会将绝大部分模型容量与梯度消耗在拟合语言表层句法和噪声细节上；CLIP 改用双塔对称 InfoNCE 对比损失，只要求视觉向量与文本向量在 N=32,768 的大批量余弦矩阵中认出原配并推开错配，免去了逐字生成负担，使梯度高度聚焦于图文共享的高层语义对齐。</p></details>
+<details><summary>仅仅把零样本分类的提示词从裸词 "{label}" 改写成 "a photo of a {label}, a type of pet." 就能显著改变 CLIP 的预测结果，这说明零样本评测测到的是哪种能力？</summary><p>说明零样本 CLIP 测到的并非脱离语言表征而独立存在的纯粹抽象视觉概念不变性，而是“基于互联网图文共现分布的跨模态语境检索与消歧能力”。改写提示词一方面替多义英文单词（如 boxer 兼指拳击手与拳师犬、crane 兼指鹤与起重机）在文本特征空间完成几何消歧，另一方面将孤立字典裸词拉回预训练四亿网页图注最常见的描述句式分布上；其反面代价则是模型同样易受文字贴纸劫持（如贴着 iPod 纸条的青苹果）影响，并对缺乏难负例约束的空间主宾语序较为迟钝。</p></details>
+<details><summary>在标准 ImageNet 验证集上同样考出 76.2% 的零样本 CLIP 与全监督 ResNet，为什么一旦换到素描、折纸或怪异姿态数据集（OOD），两者的表现会天差地别？</summary><p>全监督 ResNet 在单一的 ImageNet-1K 训练集上端到端优化，极易过度拟合该数据集特有的单反摆拍构图、背景虚化与局部纹理捷径，一旦画风或姿态脱离同分布温床便大幅崩盘；零样本 CLIP 从未针对 ImageNet 特有分布做任何梯度更新，其视觉表征必须在四亿张涵盖摄影、插画、网页设计等万千风格的野生图文中普遍成立，因此展现出高出数十个百分点的有效分布外鲁棒性（反之若将 CLIP 在 ImageNet 上强行全量微调，其分布外鲁棒性亦会随之回落）。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">Learning Transferable Visual Models From Natural Language Supervision</a>　Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, Ilya Sutskever · <em>Proceedings of the 38th International Conference on Machine Learning (ICML 2021)</em>, PMLR 139:8748–8763（arXiv:2103.00020）</p>
+<p>对照原刊细读时，第 2 节详述了四亿对 WIT 数据集的均衡检索构建、对比目标相较逐词生成与词袋预测逾十倍的效率飞跃（图 2）以及双塔对称 InfoNCE 训练伪代码（图 3）；第 3.1 节剖析了零样本迁移与提示工程多义消歧机理；第 3.3 节（图 13–15）则揭示了自然分布偏移下的有效鲁棒性优势及微调导致分布外退化的重要发现。</p>
+<p>顺着本篇往后延伸，关于文字贴纸劫持与多模态神经元解剖可参看同团队姐妹篇 Goh et al.（<em>Multimodal Neurons in Artificial Neural Networks</em>, Distill 2021）；针对微调保留鲁棒性的权重空间插值可读 <em>WiSE-FT</em>（Wortsman et al., CVPR 2022）；针对卸除三万大批量全局 Softmax 同步瓶颈的现代工业标准升级，则必读谷歌团队的 <em>SigLIP</em>（Zhai et al., ICCV 2023）。</p>
+<p class="note">文中的四乘四细粒度对比余弦与温度缩放矩阵推演、多义词消歧与贴纸劫持提示敏感度模拟及零样本与微调权重混合的有效鲁棒性轨迹均为助读所建的原理模型，原刊 4 亿 WIT 规模、32,768 批大小、76.2% ImageNet 零样本准确率及各分布外基准表现均按 2021 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

@@ -1,0 +1,625 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-2 · 两张满眼雪花噪点的白纸，大脑没认出任何物体怎么浮出了立体方块？ · Cooperative Stereo Disparity</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="88" cy="214" r="11" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="88" y="240" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">左眼视线簇</text>
+    <circle cx="232" cy="214" r="11" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="232" y="240" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">右眼视线簇</text>
+
+    <g stroke="rgba(243,239,228,.32)" stroke-width="1.2">
+      <line x1="88" y1="203" x2="178" y2="56"/><line x1="88" y1="203" x2="206" y2="74"/><line x1="88" y1="203" x2="232" y2="96"/>
+      <line x1="232" y1="203" x2="142" y2="56"/><line x1="232" y1="203" x2="114" y2="74"/><line x1="232" y1="203" x2="88" y2="96"/>
+    </g>
+
+    <line x1="112" y1="118" x2="208" y2="118" stroke="#ffe4af" stroke-width="3"/>
+    <circle cx="136" cy="118" r="4.5" fill="#ffe4af" stroke="none"/>
+    <circle cx="160" cy="118" r="5" fill="#fff" stroke="none"/>
+    <circle cx="184" cy="118" r="4.5" fill="#ffe4af" stroke="none"/>
+
+    <circle cx="160" cy="88" r="3.5" fill="none" stroke="#f3efe4" stroke-dasharray="2 2"/>
+    <circle cx="160" cy="148" r="3.5" fill="none" stroke="#f3efe4" stroke-dasharray="2 2"/>
+
+    <text x="160" y="42" text-anchor="middle" font-size="10.2" fill="#ffe4af" stroke="none">横向同视差兴奋声援 (+) · 纵向同视线竞争抑制 (−)</text>
+  </g>
+</svg>
+<span class="kicker">5-2　视觉表征与生成</span>
+<h1>两张满眼雪花噪点的白纸，<br>大脑没认出任何物体怎么浮出了立体方块？</h1>
+<p>把一万颗抛硬币随机洒出的黑白噪点印在两张纸上，单闭一只眼看过去除了电视雪花什么都没有；可只要双眼透过立体镜合像凝视两秒钟，一片轮廓锋利的正方形浮雕便凭空跃出纸面悬在半空。面对每条视线上多达十几个一模一样的“假目标”黑点，一九七六年秋天，年轻的大卫·马尔与托马索·波吉奥在《科学》杂志发表了计算视觉的奠基名篇：不靠任何高层物体识别，仅把物质世界的“不透明唯一性”与“表面连续性”翻译成局部神经元之间的声援与否决投票，便让全局三维深度从混沌噪点中自发涌现。</p>
+<small><a href="https://doi.org/10.1126/science.968482" target="_blank" rel="noopener">Cooperative Computation of Stereo Disparity ↗</a><br>David Marr · Tomaso Poggio · <em>Science</em>, Vol. 194, pp. 283–287, 1976</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>随机点立体画砸碎的百年旧识</a>
+<a href="#s1"><span>二</span>马尔计算纲领：把物理常识铸成两条公理</a>
+<a href="#s2"><span>三</span>视差晶格议会：同层声援与视线否决</a>
+<a href="#s3"><span>四</span>为什么叫协同：大脑皮层里的铁磁相变</a>
+<a href="#s4"><span>五</span>透明橱窗与遮挡悬崖分别毁掉了哪条假设</a>
+<a href="#s5"><span>六</span>从黑白像素到多尺度零交叉：三年后的自省</a>
+<a href="#s6"><span>七</span>局部规则化作全局能量：现代立体匹配血脉</a>
+<a href="#s7"><span>八</span>基线平方律与机械臂手腕上的双目盲区</a>
+<a href="#s8"><span>九</span>立体视觉五大物理假设与破局对账表</a>
+<a href="#s9"><span>十</span>自底向上几何派的光荣与边界</a>
+<a href="#s10"><span>十一</span>下一站路标：两条公式写不尽世间万象</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>随机点立体画砸碎的百年旧识</h2>
+<p>在上一篇《感受野》里，休伯尔与维泽尔把微电极插进猫的初级视觉皮层，不仅发现了只对特定倾斜边缘发火的简单细胞与复杂细胞，还顺带揭开了一个关键生理事实：左右两只眼睛传来的神经信号，正是在初级视觉皮层第一次汇合到同一颗双目细胞身上。既然两只眼睛相隔约六厘米，看同一个近处茶杯时，茶杯在左眼视网膜和右眼视网膜上的落点自然会错开一小段水平距离——这段位置差就叫双目视差（Stereo Disparity），越近的东西视差越大，越远的东西视差越小。</p>
+<p>几何三角测量连初中生都会算，真正困扰了心理学家与早期计算机科学家整整一百年的难题，叫作<strong>立体对应问题（Correspondence Problem）：左眼看到的那个点，到底对应右眼画面里的哪一个点？</strong>在一九六〇年之前，几乎所有学者都深信“必须先认出物体、后算立体深度”——也就是左眼先认出“这是一只茶杯把手”，右眼也先认出“这是一只茶杯把手”，两边把名叫“把手”的高层语义标签一对上号，视差自然就出来了。</p>
+<p>一九六〇年，贝尔实验室的雷达工程师贝拉·尤勒斯（Béla Julesz）用一台早期数字计算机印出了两张怪异的方格图，一举把这套流行百年的“先认物后测距”假说砸得粉碎。他在左眼画片里像抛硬币一样随机涂满一万颗黑白各半的噪点；右眼画片原本一字不差地照抄左眼画片，唯独把正中央一块正方形区域里的噪点整体往左横移了四格，空出来的窄缝再补上新的随机噪点。请你闭上右眼单看左眼画片，或者闭上左眼单看右眼画片——里面没有任何线条、没有任何明暗轮廓、更不存在任何叫得出名字的物体，纯粹是两张毫无意义的电视雪花白噪。可一旦把两张雪花图放进双目立体镜（就像许多人童年着迷过的《三维魔眼》立体画册），奇迹发生了：起初一两秒钟眼前还是一片乱麻，突然啪的一声仿佛调准了焦距，一块刀刻般清晰的立体正方形浮雕赫然悬浮在背景雪花前方数厘米处。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 204" role="img" aria-label="开普勒双目视线交叉几何图：左眼4颗黑点与右眼4颗黑点在空中交汇出16个交点，其中仅4个为真实物理表面点，其余12个全为幽灵假目标">
+  <rect x="20" y="16" width="610" height="172" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12.2" font-weight="700" fill="#2c5566">假目标灾难（False-Target Problem）：4 颗同色噪点竟在半空交出 12 只幽灵鬼影</text>
+
+  <g stroke="#b8c4c9" stroke-width="1.1">
+    <line x1="210" y1="162" x2="290" y2="54"/><line x1="210" y1="162" x2="326" y2="54"/><line x1="210" y1="162" x2="362" y2="54"/><line x1="210" y1="162" x2="398" y2="54"/>
+    <line x1="440" y1="162" x2="254" y2="54"/><line x1="440" y1="162" x2="290" y2="54"/><line x1="440" y1="162" x2="326" y2="54"/><line x1="440" y1="162" x2="362" y2="54"/>
+  </g>
+
+  <circle cx="210" cy="164" r="9" fill="#2c5566"/><text x="210" y="182" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5566">左眼光心 L</text>
+  <circle cx="440" cy="164" r="9" fill="#2c5566"/><text x="440" y="182" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5566">右眼光心 R</text>
+
+  <line x1="262" y1="95" x2="388" y2="95" stroke="#2c5566" stroke-width="2.6"/>
+  <circle cx="280" cy="95" r="4.8" fill="#2c5566"/>
+  <circle cx="310" cy="95" r="4.8" fill="#2c5566"/>
+  <circle cx="340" cy="95" r="4.8" fill="#2c5566"/>
+  <circle cx="370" cy="95" r="4.8" fill="#2c5566"/>
+
+  <g fill="#b45521" opacity="0.72">
+    <circle cx="295" cy="75" r="3.4"/><circle cx="325" cy="75" r="3.4"/><circle cx="355" cy="75" r="3.4"/>
+    <circle cx="310" cy="60" r="3.2"/><circle cx="340" cy="60" r="3.2"/>
+    <circle cx="295" cy="112" r="3.4"/><circle cx="325" cy="112" r="3.4"/><circle cx="355" cy="112" r="3.4"/>
+    <circle cx="312" cy="126" r="3.2"/><circle cx="338" cy="126" r="3.2"/>
+  </g>
+
+  <text x="518" y="82" font-size="10" font-weight="700" fill="#2c5566">● 4 颗深蓝实点：真实物面</text>
+  <text x="518" y="106" font-size="10" font-weight="700" fill="#b45521">● 12 颗橙色虚点：假目标鬼影</text>
+  <text x="518" y="128" font-size="9.3" fill="#5a6268">单看任一颗黑点，根本分不清</text>
+  <text x="518" y="144" font-size="9.3" fill="#5a6268">右眼哪颗黑点才是它的真伴侣</text>
+</svg></div><figcaption>图 1　双目视线交叉网格里的“假目标爆炸”。仅同一水平扫描线上的 4 颗同色黑点就会在空间不同深度交出 16 处合法局部匹配，若扩至百点随机图，假匹配数量将以平方级淹没真表面。</figcaption></figure>
+<p>尤勒斯的随机点立体画证明了一桩轰动整个脑科学与人工智能界的铁律：立体深度知觉根本不需要仰仗任何高层语义识别，大脑在认出“那是什么东西”之前，纯粹靠底层像素的几何配对就已经把三维浮雕算出来了。可这恰恰把计算难题逼到了悬崖边（图 1）：在黑白各占一半的随机点扫描线上，左眼看到的任何一颗黑点，往右眼同一行里找过去，平均每隔两格就会撞上一颗一模一样的黑点；假如你在正负十格视差范围内搜寻，每一颗真点周围都挤着大约十颗黑白颜色完全吻合的“假目标幽灵（False Targets）”。没有任何语义线索帮忙，底层的简单神经元究竟施了什么魔法，才能把漫天乱飞的假目标统统扫地出门，只留下那块干干净净的真浮雕？</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>马尔计算纲领：把物理常识铸成两条公理</h2>
+<p>一九七六年十月，年仅三十一岁的麻省理工学院人工智能实验室学者大卫·马尔（David Marr）与德国马普生物控制论研究所的物理学家托马索·波吉奥（Tomaso Poggio）联手在《科学》杂志发表了短短五页的《立体视差的协同计算》。这篇论文不仅解开了尤勒斯随机点之谜，更第一次示范了后来被写入马尔遗著《视觉》、深刻塑造了整整两代计算机视觉学者的<strong>三层计算分析纲领</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="大卫·马尔视觉研究三层方法论在1976双目立体匹配中的完整映射：计算理论层提炼物理约束、表征与算法层构建三维视差迭代网络、硬件实现层对应初级视觉皮层双目神经元">
+  <rect x="20" y="16" width="610" height="150" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#2c5566">马尔三层分析纲领的首秀：先问物理世界凭什么可解，再写算法与电路</text>
+
+  <g font-size="9.7" text-anchor="middle">
+    <rect x="36" y="56" width="176" height="92" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+    <text x="124" y="77" font-weight="700" fill="#2c5566">第一层：计算理论层</text>
+    <text x="124" y="97" fill="#22303a">物理世界为何不是乱麻？</text>
+    <text x="124" y="116" fill="#2c5566" font-weight="700">公理 1 不透明 → 唯一性 R₁</text>
+    <text x="124" y="134" fill="#2c5566" font-weight="700">公理 2 内聚成片 → 连续性 R₂</text>
+
+    <rect x="236" y="56" width="178" height="92" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="325" y="77" font-weight="700" fill="#2c5566">第二层：表征与算法层</text>
+    <text x="325" y="97" fill="#22303a">三维视差状态晶格 C(x, y, d)</text>
+    <text x="325" y="116" fill="#35573f">同视差圆盘邻域局部兴奋 (+ε)</text>
+    <text x="325" y="134" fill="#b45521">左右双视线交叉抑制 (−ω)</text>
+
+    <rect x="438" y="56" width="176" height="92" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.4"/>
+    <text x="526" y="77" font-weight="700" fill="#b45521">第三层：硬件与神经层</text>
+    <text x="526" y="97" fill="#5a4535">既可映射为并行数字芯片阵列</text>
+    <text x="526" y="116" fill="#5a4535">亦对应猫猴 V1 区双目视差细胞</text>
+    <text x="526" y="134" fill="#7a4c2a">短程侧向兴奋与跨层抑制突触</text>
+  </g>
+  <line x1="212" y1="102" x2="236" y2="102" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="414" y1="102" x2="438" y2="102" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 2　从物理公理到神经回路的三级推导。不靠拍脑袋凑启发式补丁，而是先把真实三维固体世界的两条刚性物理性质严格转写为数学消歧约束。</figcaption></figure>
+<p>马尔尖锐地指出，早年人工智能视觉之所以一团糟，是因为大家一上来就忙着凑代码技巧（第二层）或者模仿某根神经纤维（第三层），却忘了先在最高的“计算理论层”问一句最根本的物理问题：既然二维视网膜图像丢掉了深度维、按纯代数看是严重欠定多解的，为什么生物在地球上活得好好的、并没有天天被假目标骗倒？答案不在眼睛里，而在我们生活的这个三维物质世界本身并不是任意随机拼凑的，它天然遵守两条朴素的物理定律：</p>
+<p>第一条物理定律是“物质占据唯一空间位置且绝大多数固体表面不透明”——桌上的木块不会同时悬浮在离你半米和一米的两个平行宇宙里，视线撞上木块表面就被挡住了。翻译成立体匹配算法的第一条刚性规则，就是<strong>唯一性约束（Uniqueness Constraint，记作 R<sub>1</sub>）</strong>：左眼图像里的每一个特征点，在任意时刻至多只能被赋予唯一一个视差值；同理，右眼图像里的每一个特征点，也至多只能同左眼里的唯一一个特征点配对。</p>
+<p>第二条物理定律是“物质具有内聚性，凝聚成连贯光滑的表面，而非漫天飘散的孤立几何粉末”——除了占总视野极小比例的物体轮廓断崖之外，相邻两毫米的木块表面离你的距离几乎是一样的。翻译成算法的第二条刚性规则，就是连续性约束（Continuity Constraint，记作 R<sub>2</sub>）：真实场景的视差值在图像平面上几乎处处平滑连续地分布。你看，单拿一颗孤零零的黑点出来，真目标和假目标在像素亮度上确实毫无二致；可一旦拿这两条物理尺子同时去量，假目标是因为随机巧合散落在不同深度上的“孤魂野鬼”，而真目标则是成群结队铺在同一深度平面上的“正规军团”——真假立判的契机就在这里。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>视差晶格议会：同层声援与视线否决</h2>
+<p>怎样不靠任何高高在上的中央裁判，只靠一群头脑简单的局部神经元互相发脉冲，就能把 R<sub>1</sub> 唯一性与 R<sub>2</sub> 连续性同时执行到位？马尔与波吉奥在内存中搭起了一座三维二进制状态晶格 C<sub>x,y,d</sub><sup>(t)</sup> ∈ {0, 1}：其中 (x, y) 代表左眼像素坐标，d 代表候选水平视差层（即假设左眼 (x, y) 与右眼同一行的 (x + d, y) 是同一个空间点），上标 (t) 代表第 t 轮并行迭代节拍。</p>
+<p>在第零拍起跑时，先把左右两张图直接按位置叠上去做最原始的特征比对：只要左眼 (x, y) 处的像素颜色同右眼 (x + d, y) 处一致（比如同为黑点），就把初始观测 C<sub>x,y,d</sub><sup>(0)</sup> 点亮为 1，否则记为 0。此时晶格里乱成一锅粥——真表面所在的视差层固然亮成一片，其他每一层视差上也密密麻麻亮着一半左右的假目标噪点。接下来，每一颗节点在每一拍同步召开一场“局部邻里议会”，按照原刊公式（1）统计三方选票并经阶跃阈值函数 σ(u)（大于阈值 θ 输出 1，否则归 0）更新自己的亮灭状态：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.1em 0;color:#22303a">C<sub>x,y,d</sub><sup>(t+1)</sup> ＝ σ ( C<sub>x,y,d</sub><sup>(0)</sup> ＋ ε · ∑<sub>S(x,y,d)</sub> C<sub>x',y',d'</sub><sup>(t)</sup> − ω · ∑<sub>O(x,y,d)</sub> C<sub>x',y',d'</sub><sup>(t)</sup> )</p>
+<p>盯着括号里的加号项和减号项细看，你会禁不住为它的几何对称之美击节赞叹：</p>
+<p>中间带正号 +ε 的求和项代表<strong>连续性声援邻域 S(x, y, d)</strong>：它统计的是同一视差层 d 上、围绕当前像素 (x, y) 四周小小圆盘范围内的二维空间邻居（包含水平横向与上下纵向相邻扫描线的同视差同伴）。如果我周围上下左右的邻居都在 d ＝ 3 这一层亮着，大家就互相投出正权重 +ε 的赞成票，把彼此稳稳托在阈值 θ 之上；而散落在其他层的假目标因为只是两行随机黑点偶然撞车，周围凑不齐连片的同层亮灯邻居，赞成票寥寥无几。</p>
+<p>右边带负号 −ω 的求和项则代表双视线唯一性抑制邻域 O(x, y, d)：请注意，这里绝不止抑制“左眼同一个像素 x 在不同深度 d' 上的分身”，还同时沿着斜对角线抑制“抢占了右眼同一个像素 x + d 的所有其他配对 (x', y, d')（满足 x' + d' ＝ x + d 且 d' ≠ d）”。一旦真表面所在的视差层靠着成片邻居的 +ε 声援率先站稳脚跟，它就会顺着左眼视线和右眼视线两条交叉通道同时射出强度为 −ω 的否决脉冲，把同一条视线上所有孤立无援的假目标幽灵在三五个节拍之内成批掐灭。</p>
+<p>这里顺带藏着一道让三维晶格得以落地的几何前提——对极几何校正（Epipolar Rectification）：为什么我们在晶格里只需沿着同一水平行 (x + d, y) 往右搜寻，而不用满世界上下乱找？因为当两只相机光轴严格平行对齐在同一水平基线上时，左眼一条视线在三维空间里拉出的那束射线，投影到右眼感光平面上恰好塌缩成严格水平的一条“极线”。这也提醒每一位装双目相机的机器人工程师：倘若机载铝合金支架受震动松脱，让右眼镜头比左眼镜头微微歪斜了哪怕零点五度（垂直方向偏了两三个像素），左眼的黑点在右眼同高那一行里就再也找不到真伴侣了，整座协同晶格会在一瞬间因垂直失锁而全军覆没。</p>
+
+<figure class="lab" id="lab-coop">
+<div class="opts">
+  <label>并行协同演化迭代拍数 t（0 为初始局部盲配假目标乱麻，5 拍后锁定真浮雕）<strong id="cp-t-val">5</strong><input id="cp-t" aria-label="协同迭代拍数" type="range" min="0" max="8" step="1" value="5"></label>
+  <label>同层连续性兴奋声援权重 ε（对应物理公理 R₂：表面内聚连片）<strong id="cp-e-val">0.55</strong><input id="cp-e" aria-label="连续性兴奋权重" type="range" min="0.00" max="1.10" step="0.05" value="0.55"></label>
+  <label>双视线唯一性竞争抑制权重 ω（对应物理公理 R₁：不透明唯一位置）<strong id="cp-w-val">1.50</strong><input id="cp-w" aria-label="唯一性抑制权重" type="range" min="0.00" max="2.40" step="0.10" value="1.50"></label>
+</div>
+<div class="vis" id="cp-vis"></div>
+<output id="cp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cp-reset">还原</button>
+<figcaption>图 3　随机点立体画扫描剖面上的马尔—波吉奥协同演化（背景真视差 d＝1，中央方块 d＝3）。将步数 t 从 0 推向 6，观察孤立的橙色假目标鬼影如何在同层声援与视线否决中消亡。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("cp-t"),eEl=document.getElementById("cp-e"),wEl=document.getElementById("cp-w");
+  const tV=document.getElementById("cp-t-val"),eV=document.getElementById("cp-e-val"),wV=document.getElementById("cp-w-val");
+  const vis=document.getElementById("cp-vis"),out=document.getElementById("cp-out");
+
+  const NX=28, NY=5, ND=5;
+  const trueD = x => (x>=9 && x<=18) ? 3 : 1;
+
+  function bit(seed){
+    const s=Math.sin(seed*127.1 + 311.7)*43758.5453;
+    return (s - Math.floor(s)) > 0.5 ? 1 : 0;
+  }
+
+  const L=[], R=[];
+  for(let y=0;y<NY;y++){
+    const rL=[], rR=[];
+    for(let x=0;x<NX+ND+2;x++) rR.push(bit(y*71+x*13+5));
+    for(let x=0;x<NX;x++){
+      const d=trueD(x);
+      rL.push(rR[x+d]);
+    }
+    L.push(rL); R.push(rR);
+  }
+
+  const C0=[];
+  for(let y=0;y<NY;y++){
+    const plane=[];
+    for(let x=0;x<NX;x++){
+      const col=[];
+      for(let d=0;d<ND;d++){
+        col.push(L[y][x]===R[y][x+d] ? 1 : 0);
+      }
+      plane.push(col);
+    }
+    C0.push(plane);
+  }
+
+  function runCoop(steps, eps, omg){
+    let cur = C0.map(pl=>pl.map(col=>[...col]));
+    const theta = 1.95;
+    for(let s=0;s<steps;s++){
+      const nxt = C0.map(pl=>pl.map(col=>[...col]));
+      for(let y=0;y<NY;y++){
+        for(let x=0;x<NX;x++){
+          for(let d=0;d<ND;d++){
+            let exc=0;
+            for(let dy=-1;dy<=1;dy++){
+              for(let dx=-2;dx<=2;dx++){
+                if(dx===0 && dy===0) continue;
+                const ny=(y+dy+NY)%NY;
+                const nx=x+dx;
+                if(nx>=0 && nx<NX) exc += cur[ny][nx][d];
+              }
+            }
+            let inh=0;
+            for(let dp=0;dp<ND;dp++){
+              if(dp!==d) inh += cur[y][x][dp];
+              const xp = x + d - dp;
+              if(dp!==d && xp>=0 && xp<NX) inh += cur[y][xp][dp];
+            }
+            const u = C0[y][x][d]*1.15 + eps*exc - omg*inh;
+            nxt[y][x][d] = u >= theta ? 1 : 0;
+          }
+        }
+      }
+      cur = nxt;
+    }
+    return cur;
+  }
+
+  function render(){
+    const T=+tEl.value, eps=+eEl.value, omg=+wEl.value;
+    tV.textContent=T; eV.textContent=eps.toFixed(2); wV.textContent=omg.toFixed(2);
+
+    const state = runCoop(T, eps, omg);
+    const midY = 2;
+
+    let trueOn=0, ghostOn=0, ghostTotal=0;
+    let cells="";
+    const x0=76, dx=19.2, yBase=148, dy=26;
+
+    for(let x=0;x<NX;x++){
+      const td=trueD(x);
+      const gx=x0+x*dx;
+      const gyTrue=yBase - td*dy;
+      cells+=`<rect x="${(gx-7.5).toFixed(1)}" y="${(gyTrue-7.5).toFixed(1)}" width="15" height="15" rx="3" fill="none" stroke="#2c5566" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.55"/>`;
+
+      for(let d=0;d<ND;d++){
+        const on = state[midY][x][d]===1;
+        const gy = yBase - d*dy;
+        if(d!==td) ghostTotal++;
+        if(on){
+          if(d===td){
+            trueOn++;
+            cells+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="5.6" fill="#2c5566"/>`;
+          }else{
+            ghostOn++;
+            cells+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="4.6" fill="#b45521" opacity="0.88"/>`;
+          }
+        }else{
+          cells+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="1.6" fill="#cfc9be"/>`;
+        }
+      }
+    }
+
+    let dLabels="";
+    for(let d=0;d<ND;d++){
+      dLabels+=`<text x="60" y="${(yBase-d*dy+4).toFixed(1)}" text-anchor="end" font-size="9.6" fill="#4e5b64">d＝${d}</text>`;
+    }
+
+    const recall = (trueOn/NX*100);
+    const ghostRate = (ghostOn/ghostTotal*100);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 198" role="img" aria-label="28列像素在5层候选视差d=0到4上的神经元激活晶格：深蓝圆为命中的真实阶梯表面，橙色圆为残存的假目标幽灵">
+      <rect x="20" y="14" width="610" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      ${dLabels}
+      ${cells}
+      <text x="${(x0+4*dx).toFixed(1)}" y="174" text-anchor="middle" font-size="9.3" fill="#5a6268">背景区 (真视差 d＝1)</text>
+      <text x="${(x0+13.5*dx).toFixed(1)}" y="29" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">中央悬浮方块区 (x＝9..18，真视差 d＝3)</text>
+      <text x="${(x0+23*dx).toFixed(1)}" y="174" text-anchor="middle" font-size="9.3" fill="#5a6268">右侧背景区 (d＝1)</text>
+    </svg>`;
+
+    out.textContent=`第 t ＝ ${T} 拍迭代统计：真实立体表面检出率为 ${recall.toFixed(0)}%（深蓝实圆 vs 虚线真值框），空间假目标鬼影残留率为 ${ghostRate.toFixed(1)}%（共残存 ${ghostOn} 颗橙点）。${T===0?"在 t＝0 初始帧，单靠黑白像素对比无法区分真假，多达一半的异层位置亮着刺眼的假目标橙点；":(omg<0.4?"关小唯一性抑制 ω 后，同视线竞争失效，多层的假目标借局部连片重新泛滥；":(eps<0.15?"关小连续性兴奋 ε 后，真表面得不到邻里声援，被视线互相抑制一并误杀熄灭；":"仅凭同层邻里声援 (+ε) 与双视线交叉否决 (−ω)，短短数拍局部交互便将散落的橙色假目标清扫归零，浮现出轮廓分明的三维阶梯方块。"))}`;
+  }
+
+  [tEl,eEl,wEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("cp-reset").addEventListener("click",()=>{tEl.value=5;eEl.value=0.55;wEl.value=1.50;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>为什么叫协同：大脑皮层里的铁磁相变</h2>
+<p>细心的读者会问：标题里为什么要特意用物理学色彩浓厚的“协同计算（Cooperative Computation）”这个词，而不直接叫“迭代滤波”？这正是波吉奥身为理论物理学家带进脑科学的神来之笔。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="原刊图1与图2视差晶格微观连接解剖：单个节点沿同视差平面接收圆盘邻域正兴奋，同时沿左眼视线与右眼视线两条斜交轴向遭受负抑制，以及立体合像的磁滞回线效应">
+  <rect x="20" y="16" width="308" height="152" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="174" y="38" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">原刊图 2：单颗视差节点的微观局部选票连接</text>
+  <line x1="68" y1="146" x2="264" y2="54" stroke="#b45521" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <line x1="264" y1="146" x2="68" y2="54" stroke="#b45521" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <ellipse cx="166" cy="100" rx="68" ry="13" fill="rgba(44,85,102,.16)" stroke="#2c5566" stroke-width="2"/>
+  <circle cx="166" cy="100" r="6" fill="#2c5566"/>
+  <text x="166" y="81" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2c5566">同视差圆盘兴奋区 (+ε)</text>
+  <text x="96" y="154" font-size="9" fill="#b45521">左眼同视线抑制 (−ω)</text>
+  <text x="200" y="154" font-size="9" fill="#b45521">右眼同视线抑制 (−ω)</text>
+
+  <rect x="344" y="16" width="286" height="152" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="487" y="38" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">协同系统标志：立体视觉迟滞（Hysteresis）</text>
+  <path d="M382 136 L448 136 L468 68 L576 68" fill="none" stroke="#2c5566" stroke-width="2.4"/>
+  <path d="M576 68 L416 68 L398 136" fill="none" stroke="#b45521" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <text x="492" y="60" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5566">一旦合像锁定，拉开两图仍不散架</text>
+  <text x="487" y="156" text-anchor="middle" font-size="9.1" fill="#4e5b64">首次合像需小视差慢收敛（蓝），失锁断裂点远宽于合像点（橙）</text>
+</svg></div><figcaption>图 4　微观局部连接与宏观相变迟滞。与铁磁体中相邻自旋对齐涌现宏观磁性同理，马尔—波吉奥网络无需全局指挥官，还自然解释了人类看立体画“难合易守”的心理物理迟滞现象。</figcaption></figure>
+<p>在统计物理里，一块铁磁铁之所以能涌现出整齐划一的宏观南北磁极，靠的并不是磁铁中心坐着一位发号施令的总司令，而是每一颗微观原子自旋只跟身旁几个紧挨着的邻居互相拉一把——当局部正反馈跨过临界温度，无序的热涨落瞬间坍缩成全局有序相变。马尔和波吉奥敏锐地意识到，人类盯着随机点立体画时的主观体验，跟铁磁相变简直是一个模子刻出来的（图 4 东侧）：第一，人眼刚看复杂随机点画时并不是一毫秒立刻出立体的，往往要经历一两秒钟从局部小块开始向四周“拉链式蔓延锁定”的涌现过程，恰对应协同方程的前几拍迭代收敛；第二，心理物理学家芬德与尤勒斯早在实验中测出过奇特的<strong>立体合像迟滞回线（Stereoscopic Hysteresis）</strong>——两张图一开始要是拉得太开（超过两度视差），人眼根本合不上像；可一旦在近距离合像成功浮出了立体方块，你再慢慢把两张图往外拉大到两度以外，那块立体浮雕居然像粘了胶水一样稳稳吸附在半空不散架。用任何单遍前馈滤波器都解释不了这种“历史记忆粘性”，而在马尔—波吉奥协同网络里，一旦同层圆盘邻居全部亮成 1，饱满的局部互助声援 +ε 就筑起了一座深深的稳定吸引子盆地，准确复现了生物立体视觉的抗扰迟滞。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>透明橱窗与遮挡悬崖分别毁掉了哪条假设</h2>
+<p>任何伟大的科学理论，最迷人的地方不仅在于它算对了什么，更在于它把自己的命门亮得明明白白。回到第二节那两条支撑起整座协同大厦的物理公理——唯一性（R<sub>1</sub>）与连续性（R<sub>2</sub>），请工科生合上书本独立思考本篇最核心的那道判别题：在真实物理世界里，当我们透过擦得半干净的透明玻璃表面看东西，以及视线掠过前后两个物体的遮挡边界时，它们分别正面破坏了哪一条假设？会给机器人视觉闯出什么祸？</p>
+<p>把这两处日常景象放进图 4 西侧的视线晶格里一照，破坏机理便纤毫毕现：</p>
+<p>先看透明与半反射表面（例如贴有价签花纹的商场透明玻璃橱窗、纱窗铁丝网，或是第 4-5 篇 ALOHA 桌面上那只半透明塑料调味杯）——<strong>它正面击碎的是第一条假设：唯一性约束（R<sub>1</sub>）。</strong>为什么？因为唯一性约束的物理前提是“表面不透明，一条视线撞上近处表面就到此为止”。可当你透过带雨滴或带反光花纹的玻璃窗往屋里看时，沿着完全相同的同一条视线方向 (x, y)，相机感光元件同时收到了来自两个真实物理深度的清晰纹理：一层是近处 d ＝ 4 的玻璃表面花纹，另一层是玻璃背后远处 d ＝ 1 的屋里茶杯。这两层都是千真万确的物理实体，绝不是随机撞车的假目标。可一旦把它们喂进严守唯一性铁律（大权重 −ω）的马尔—波吉奥网络，灾难就爆发了：同处一条视线上的玻璃层节点和茶杯层节点被迫展开你死我活的相互抑制内战——要么后方的茶杯把前方的玻璃连根掐灭，导致扫地机器人或无人机“看不见透明玻璃门”一头撞碎上去；要么玻璃反光把后方物体掐灭，又或者两层势均力敌在阈值附近剧烈闪烁坍塌。有趣的是，人类自己的视觉皮层在看尤勒斯双层透明随机点画（两层稀疏噪点叠在一起以不同视差移动）时，其实是能够同时看清前后两层透明平面的——这恰恰反证出生物大脑的视线抑制并不是一刀切死全线的无限刚性锁，而是留有跨空间频率与局部稀疏共存的余地。</p>
+<p>再看前后物体的遮挡边界（Occlusion Boundaries，例如近处桌沿挡住了后方地板的一道深度悬崖）——它首先正面击碎的是第二条假设：连续性约束（R<sub>2</sub>），同时还在悬崖侧面撕开了一道冲击唯一性匹配前提的“达·芬奇单眼盲区”。先说连续性的破产：在近处桌面与远处地板交界的那条像素线上，真实视差在零距离内从 d ＝ 4 垂直跳变到 d ＝ 1，根本不平滑连续。倘若协同网络的同层兴奋圆盘 S 开得比较宽，悬崖边上高纹理的前景亮灯军团就会越过边界向旁边辐射强烈的 +ε 声援，把紧挨着桌沿的背景像素强行拉拢到前景深度上来，造成立体视觉工程里臭名昭著的前景膨胀糊边效应（Foreground Fattening）——细长的栏杆被算成粗笨的木桩，零件边缘全糊成圆角。更刁钻的是图 5 展示的第二重几何暗伤——四百年前列奥纳多·达·芬奇画画时就发现的半遮挡孤儿区（Half-Occlusion）：在近处凸起方块的左侧边缘，左眼能斜着瞥见背景墙上一条宽约 Δd 像素的窄缝，而右眼视线恰好被近处方块死死挡住，压根看不见这条窄缝。这意味着左眼这几颗“孤儿像素”在右眼整幅画面里真实配对数为零（还好马尔当年严谨地把唯一性写成了“至多配对一个”而非“必须配对一个”）；任何强迫每个像素都找伴侣、或抑制阈值不够高的立体算法，都会逼着这几颗孤儿像素在右眼背景里乱认假亲戚，在每件物体边缘拖出一条刺眼的飞点鬼影。</p>
+
+<figure class="lab" id="lab-break">
+<div class="controls" id="bk-scene">
+  <button type="button" data-s="step">标准不透明窄阶梯</button>
+  <button type="button" data-s="glass" class="on">透明玻璃橱窗（毁唯一性 R₁）</button>
+  <button type="button" data-s="occ">大落差遮挡悬崖（毁连续性 R₂＋半遮挡）</button>
+</div>
+<div class="opts">
+  <label>同层连续性兴奋圆盘半径 R_exc（像素，越大抗噪越强但越易跨悬崖糊边）<strong id="bk-r-val">3</strong><input id="bk-r" aria-label="兴奋邻域半径" type="range" min="1" max="5" step="1" value="3"></label>
+  <label>视线唯一性刚性抑制强度 ω（越大越排斥双深度共存）<strong id="bk-w-val">1.60</strong><input id="bk-w" aria-label="唯一性抑制强度" type="range" min="0.30" max="2.20" step="0.10" value="1.60"></label>
+</div>
+<div class="vis" id="bk-vis"></div>
+<output id="bk-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bk-reset">还原</button>
+<figcaption>图 5　透明表面与遮挡悬崖破局推演。透明橱窗下调高 ω，可见同一视线上前后双层真表面互相压制漏检；大落差遮挡下调大 R_exc，可见前景膨胀糊边与左侧半遮挡孤儿伪影。</figcaption>
+</figure>
+<script>(()=>{
+  let sc="glass";
+  const rEl=document.getElementById("bk-r"),wEl=document.getElementById("bk-w");
+  const rV=document.getElementById("bk-r-val"),wV=document.getElementById("bk-w-val");
+  const vis=document.getElementById("bk-vis"),out=document.getElementById("bk-out");
+  const btns=[...document.querySelectorAll("#bk-scene button")];
+
+  function render(){
+    const R=+rEl.value, omg=+wEl.value;
+    rV.textContent=R; wV.textContent=omg.toFixed(2);
+
+    const x0=68, dx=19.5, yBase=152, dy=25;
+    const NX=27;
+    let truthSvg="", reconSvg="", badge="";
+
+    if(sc==="glass"){
+      truthSvg+=`<line x1="${x0}" y1="${yBase-1*dy}" x2="${x0+26*dx}" y2="${yBase-1*dy}" stroke="#35573f" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      truthSvg+=`<line x1="${x0+6*dx}" y1="${yBase-4*dy}" x2="${x0+20*dx}" y2="${yBase-4*dy}" stroke="#2c5566" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+
+      let nearKept=0, farKept=0;
+      for(let x=0;x<NX;x++){
+        const gx=x0+x*dx;
+        const inGlass = x>=6 && x<=20;
+        if(!inGlass){
+          reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-1*dy}" r="4.8" fill="#35573f"/>`;
+        }else{
+          const glassDense = (x%3!==1);
+          const supportNear = glassDense ? R*0.42 : R*0.18;
+          const supportFar  = R*0.38;
+          const netNear = 1.2 + supportNear - omg*0.95;
+          const netFar  = 1.2 + supportFar  - omg*(glassDense?1.05:0.55);
+
+          if(netNear>0.75){
+            nearKept++;
+            reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-4*dy}" r="4.8" fill="#2c5566"/>`;
+          }
+          if(netFar>0.75){
+            farKept++;
+            reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-1*dy}" r="4.8" fill="#35573f"/>`;
+          }
+          if(netNear<=0.75 && netFar<=0.75){
+            reconSvg+=`<text x="${gx.toFixed(1)}" y="${yBase-2.5*dy}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">×</text>`;
+          }
+        }
+      }
+      badge = omg>=1.25
+        ? `唯一性内战爆发：橱窗区近处玻璃检出 ${nearKept}/15 点，屋里背景仅存 ${farKept}/15 点（大片被互相否决抹除）`
+        : `放宽视线抑制（ω＝${omg.toFixed(2)}）后前后双层得以共存，但代价是抗随机假目标能力随之下降`;
+      out.textContent=`透明玻璃橱窗场景：x＝6..20 区间内同一视线同时穿过近处玻璃花纹（d＝4 蓝虚线）与屋里背景（d＝1 绿虚线），直接违背唯一性假设 R₁。${omg>=1.25?"由于刚性抑制 ω 较强，两层合法表面在同一视线上互相投出高额反对票，导致玻璃层残缺不全或后方物体成片消失——这正是移动机器人面对商场玻璃门与透明塑料杯时双目深度图破洞撞车的物理根源。":"调低 ω 虽可勉强保留双层深度点云，却会让算法在普通纹理区重新漏进假目标噪点。"}`;
+    }else if(sc==="occ"){
+      truthSvg+=`<line x1="${x0}" y1="${yBase-1*dy}" x2="${x0+10*dx}" y2="${yBase-1*dy}" stroke="#35573f" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      truthSvg+=`<line x1="${x0+11*dx}" y1="${yBase-4*dy}" x2="${x0+20*dx}" y2="${yBase-4*dy}" stroke="#2c5566" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      truthSvg+=`<line x1="${x0+21*dx}" y1="${yBase-1*dy}" x2="${x0+26*dx}" y2="${yBase-1*dy}" stroke="#35573f" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      truthSvg+=`<rect x="${(x0+7.6*dx).toFixed(1)}" y="34" width="${(3*dx).toFixed(1)}" height="126" fill="rgba(180,85,33,.11)"/>`;
+      truthSvg+=`<text x="${(x0+9.1*dx).toFixed(1)}" y="30" text-anchor="middle" font-size="8.9" font-weight="700" fill="#b45521">达·芬奇半遮挡盲区</text>`;
+
+      const bleed = Math.max(0, R-2);
+      for(let x=0;x<NX;x++){
+        const gx=x0+x*dx;
+        if(x>=11-bleed && x<=20+bleed){
+          const isBleed = (x<11 || x>20);
+          reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-4*dy}" r="4.8" fill="${isBleed?"#b45521":"#2c5566"}"/>`;
+        }else if(x>=8 && x<=10){
+          if(omg<1.1){
+            const fakeD = (x%2===0)?2:3;
+            reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-fakeD*dy}" r="4.6" fill="#b45521"/>`;
+          }else{
+            reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-1*dy}" r="3.2" fill="none" stroke="#b45521" stroke-width="1.5"/>`;
+          }
+        }else{
+          reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-1*dy}" r="4.8" fill="#35573f"/>`;
+        }
+      }
+      badge = `悬崖边缘前景膨胀外溢 ${bleed*2} 像素（橙实圆），左侧宽 Δd＝3 的单眼孤儿区无右眼真伴侣`;
+      out.textContent=`大落差遮挡边界场景：x＝11 与 x＝20 处深度从 d＝1 垂直跳至 d＝4，直接违背连续性假设 R₂。当同层兴奋半径 R_exc ＝ ${R} 时，${bleed>0?"前景高视差层通过宽邻域兴奋将悬崖外侧 "+bleed+" 像素的背景误拽至前景高度（橙色前景膨胀糊边）；":"窄邻域虽减轻了前景膨胀糊边，"}同时左侧阴影带（x＝8..10）被前景挡住了右眼视线，左眼孤儿像素在右眼全无真实对应点，强行匹配即滋生悬空飞点伪影。`;
+    }else{
+      truthSvg+=`<line x1="${x0}" y1="${yBase-1*dy}" x2="${x0+9*dx}" y2="${yBase-1*dy}" stroke="#35573f" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      truthSvg+=`<line x1="${x0+10*dx}" y1="${yBase-2*dy}" x2="${x0+18*dx}" y2="${yBase-2*dy}" stroke="#2c5566" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      truthSvg+=`<line x1="${x0+19*dx}" y1="${yBase-1*dy}" x2="${x0+26*dx}" y2="${yBase-1*dy}" stroke="#35573f" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+      for(let x=0;x<NX;x++){
+        const gx=x0+x*dx;
+        const d=(x>=10&&x<=18)?2:1;
+        reconSvg+=`<circle cx="${gx.toFixed(1)}" cy="${yBase-d*dy}" r="4.8" fill="${d===2?"#2c5566":"#35573f"}"/>`;
+      }
+      badge = `不透明缓变固体表面同时满足 R₁ 与 R₂：三维阶梯严密吻合真实几何`;
+      out.textContent=`标准不透明缓变阶梯场景：物体不透明（每条视线仅单一真实深度，满足唯一性 R₁）且视差跳变温和（绝大部分区域连续平滑，满足连续性 R₂），协同网络稳健恢复出完整表面。`;
+    }
+
+    let yAxis="";
+    for(let d=0;d<=4;d++){
+      yAxis+=`<text x="54" y="${yBase-d*dy+4}" text-anchor="end" font-size="9.4" fill="#5a6268">d＝${d}</text>`;
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 198" role="img" aria-label="虚线真实物理表面深度剖面与协同网络重建视差点在透明双层及遮挡悬崖下的对比">
+      <rect x="20" y="14" width="610" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      ${yAxis}
+      ${truthSvg}
+      ${reconSvg}
+      <text x="335" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">${badge}</text>
+    </svg>`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");sc=b.dataset.s;render();}));
+  [rEl,wEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("bk-reset").addEventListener("click",()=>{sc="glass";btns.forEach(x=>x.classList.toggle("on",x.dataset.s==="glass"));rEl.value=3;wEl.value=1.60;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>从黑白像素到多尺度零交叉：三年后的自省</h2>
+<p>真正第一流的科学家从不迷恋自己亲手建起的丰碑。一九七六年这篇协同网络论文发表后轰动一时，可马尔和波吉奥紧接着把这套算法推向真实相机拍出的自然风景照、并同人类眼球运动生理实验逐项对表时，却主动揪出了自己初版模型的两处软肋。</p>
+<p>第一处软肋是“拿原始像素灰度直接比对”太脆弱了：在尤勒斯人工打印的黑白二值方格图里，左眼黑点一定对应右眼黑点；可在真实世界里，左右两只摄像头的曝光增益只要相差百分之五，同一点的灰度值就对不上号。这时第 5-1 篇休伯尔与维泽尔发现的皮层边缘检测器派上了大用场——必须先把左右图像穿过高斯拉普拉斯带通滤波器（∇<sup>2</sup>G），抽取出对光照漂移不敏感的<strong>亮度突变零交叉边缘（Zero-Crossings）</strong>再来做双目配对。第二处软肋是视差搜索量程与眼球聚散运动的矛盾：人类单次定睛凝视时，双目融合区（帕努姆融合区）其实非常窄，面对大视差物体并不是靠一座几百层厚的庞大晶格在脑子里慢吞吞跑几十拍迭代，而是先用模糊的大感受野低频通道粗略抓住大视差轮廓，指挥两只眼球主动内旋对齐（Vergence），再交给精细的高频小感受野通道一锤定音算清毫厘细节。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="三维视差空间晶格C(x,y,d)跨越五十年的三次轮回演进：1976马尔波吉奥局部协同晶格、2008半全局能量优化SGM、以及现代深度三维代价体卷积与RAFT-Stereo迭代网络">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">跨越半个世纪的螺旋回归：三维视差晶格 (x, y, d) 如何统治现代机器立体视觉</text>
+
+  <g font-size="9.6" text-anchor="middle">
+    <rect x="36" y="56" width="176" height="84" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="124" y="77" font-weight="700" fill="#2c5566">1976 马尔—波吉奥晶格</text>
+    <text x="124" y="97" fill="#22303a">首创三维 (x, y, d) 匹配空间</text>
+    <text x="124" y="116" fill="#5a6268">局部兴奋 ＋ 视线交叉抑制迭代</text>
+
+    <rect x="236" y="56" width="178" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="325" y="77" font-weight="700" fill="#2c5566">2005–2008 半全局匹配 SGM</text>
+    <text x="325" y="97" fill="#22303a">视差空间图像 DSI 全局能量</text>
+    <text x="325" y="116" fill="#35573f">分段惩罚 P₁/P₂ 保住遮挡锐利崖</text>
+
+    <rect x="438" y="56" width="176" height="84" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+    <text x="526" y="77" font-weight="700" fill="#b45521">2018–今 深度代价体网络</text>
+    <text x="526" y="97" fill="#5a4535">PSMNet 3D-CNN / RAFT-Stereo</text>
+    <text x="526" y="116" fill="#7a4c2a">在深度特征晶格上跑可学习协同</text>
+  </g>
+  <line x1="212" y1="98" x2="236" y2="98" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="414" y1="98" x2="438" y2="98" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 6　三维 (x, y, d) 视差晶格的半世纪轮回。尽管马尔在 1979 年转向了多尺度零交叉匹配，但他 1976 年首创的三维视差晶格结构，最终成了现代双目芯片与深度立体网络的共同骨架。</figcaption></figure>
+<p>于是在一九七九年，两人发表了第二篇由粗到精的多尺度零交叉立体理论（次年天妒英才，年仅三十五岁的马尔因白血病英年早逝）。更令神经生物学家振奋的是，就在马尔与托马索·波吉奥提出理论后不久，托马索的兄长、约翰斯·霍普金斯大学神经生理学家吉安·波吉奥（Gian Poggio）与费舍尔在清醒猕猴的视觉皮层里真的记录到了四类分工严密的视差调谐神经元——有的专门对注视平面零视差强烈兴奋、有的专门对零视差强烈抑制、还有的分别司职近处负视差与远处正视差，仿佛大自然真的按一九七六年的图纸在灵长类脑海里布好了一座多层视差晶格。而当计算机算力在二十一世纪突飞猛进之后，工程界同样回过头来发现，<strong>马尔一九七六年首创的那座三维 (x, y, d) 视差晶格（现代计算机视觉改称“视差空间图像 DSI”或“三维匹配代价体 3D Cost Volume”）才是真正经得起算力规模化的不朽骨架</strong>（图 6）——无论是今天每一架大疆无人机和实感深度相机硬件芯片里固化的半全局匹配（SGM），还是自动驾驶界刷榜的深度立体网络 PSMNet 与 RAFT-Stereo，骨子里全都是在马尔当年的 (x, y, d) 三维盒子里做跨邻域协同消歧。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>局部规则化作全局能量：现代立体匹配血脉</h2>
+<p>如果把一九七六年公式（1）里的局部神经元投票规则用现代优化语言重写一遍，工科生立刻能打通它与第 7-8 篇霍普菲尔德能量网络以及第一卷第四篇贝尔曼动态规划之间的任督二脉。</p>
+<p>仔细体会一下：同视差邻居互相给 +ε 奖励、异视差竞争者互相给 −ω 惩罚，每一次局部阈值翻转其实都是在把整张视差图 D(x, y) 往一个<strong>全局马尔可夫随机场能量函数 E(D)</strong> 的谷底推：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">E(D) ＝ ∑<sub>p</sub> Φ<sub>data</sub>( p , D<sub>p</sub> ) ＋ ∑<sub>(p,q)∈邻域</sub> Ψ<sub>smooth</sub>( D<sub>p</sub> − D<sub>q</sub> )</p>
+<p>更妙的是，一旦写成能量惩罚项 Ψ<sub>smooth</sub>，第五节头疼不已的“遮挡边界前景膨胀糊边”难题迎刃而解了。二〇〇八年赫希米勒提出的工业界常青树算法<strong>半全局匹配（SGM）</strong>只在连续性惩罚上改了一刀：如果相邻两像素的视差只差 1 格（代表倾斜的桌面缓坡），只收很小一笔温和过路费 P<sub>1</sub>；如果相邻两像素视差猛跳了十格（代表撞上了真正的物体遮挡悬崖），惩罚封顶为一个常数上限 P<sub>2</sub>，绝不跟着视差落差无限涨价，甚至当图像本身恰好有一道强烈颜色边缘时还把 P<sub>2</sub> 主动打折。就靠这一个“有上限的截断连续性先验”，既在平坦区域保住了马尔连续性约束的抗噪威力，又允许能量函数在真正的物体轮廓线上干净利落地断开成陡峭悬崖，再通过八方向动态规划路径聚合在毫秒间算出整幅稠密深度图。</p>
+<p>至于第五节提到的另一处暗伤——遮挡边缘侧面的“达·芬奇单眼盲区”，现代立体芯片同样顺着马尔对称双视线的思路给出了一招极简的左右一致性校验（Left-Right Consistency Check）：先以左眼为主算一张视差图 D<sub>L</sub>(x)，再反过来以右眼为主算一张视差图 D<sub>R</sub>(x')；凡是真实双眼共视的表面点，左找右与右找左必然双向奔赴、满足 D<sub>L</sub>(x) ＝ D<sub>R</sub>(x + D<sub>L</sub>(x))；而落在半遮挡盲区里的左眼孤儿像素哪怕硬在右眼背景里胡乱攀了一门假亲戚，那位右眼背景点自己早就有真正的左眼原配伴侣了，两边一核对立刻露馅，当场把不一致的飞点标为空洞滤除，干脆斩断了边缘伪影。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>基线平方律与机械臂手腕上的双目盲区</h2>
+<p>学透了立体视差的计算原理，当我们真正拿一台双目深度相机装到移动小车或第四卷的机械臂手腕上干活时，还得算清一笔决定生死的三维三角测量误差账。设左右两只镜头的焦距为 f、光心间距（基线长度）为 B，当空间某点离相机的真实距离为 Z 时，它在图像上产生的像素视差恰好成反比 d ＝ f · B ／ Z。两边对距离求一次微分，便跳出了每一位机器人视觉工程师必须刻在脑海里的<strong>双目测距误差平方恶化律</strong>：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.04em;margin:1.05em 0;color:#22303a">| ΔZ | ≈ ( Z<sup>2</sup> ／ ( f · B ) ) · | Δd |</p>
+<p>看清分子上那个冷酷的 Z<sup>2</sup>（距离平方）：哪怕你的协同网络或深度学习立体匹配算法已经精妙到了零点二个像素的亚像素视差精度 |Δd|，只要目标物体离镜头远三倍，折算出来的三维深度误差就会暴涨九倍；反过来，如果想把相机凑到离指尖只有十厘米的超近距离去拍毫米级插孔，视差 d 又会飙升到几百个像素直接冲出视差晶格的搜索上限、且左右两眼视野严重错位形成近距双目盲区。</p>
+<p>再把第五节剖析的物理假设破产叠加上去，你就能豁然贯通第 4-5 篇《ALOHA》与第 4-8 篇《π<sub>0</sub>》里那桩看似反常的硬件决策了：为什么那些干穿扎带、掀半透明塑料酱杯盖、收拾不锈钢湿餐盘的顶尖灵巧操作团队，放着市面上现成的双目结构光深度相机不用，偏偏只绑四只几十美金的普通单目彩色摄像头？一来透明酱杯和反光不锈钢盘子当场击穿了唯一性假设与朗伯漫反射假设，双目算出来的深度点云在杯盖和金属边沿全是大片黑洞与乱飞刺点；二来手腕离指尖太近极易掉进双目重叠盲区，倒不如让神经网络自己在多视角彩色图像里做隐式的几何对齐来得皮实可靠。</p>
+
+<figure class="lab" id="lab-tri">
+<div class="opts">
+  <label>双目相机左右光心基线间距 B（毫米，手腕微相机约 50mm，车载宽基线约 200mm）<strong id="tr-b-val">65 mm</strong><input id="tr-b" aria-label="双目基线间距" type="range" min="30" max="240" step="5" value="65"></label>
+  <label>立体匹配视差估计残差 |Δd|（像素，标准算法约 0.5 像素）<strong id="tr-d-val">0.50 px</strong><input id="tr-d" aria-label="视差像素误差" type="range" min="0.10" max="1.50" step="0.05" value="0.50"></label>
+</div>
+<div class="vis" id="tr-vis"></div>
+<output id="tr-out" aria-live="polite"></output>
+<button type="button" class="reset" id="tr-reset">还原</button>
+<figcaption>图 7　双目立体测距误差随工作距离 Z 呈平方增长的工程边界推演（固定等效焦距 f＝600 像素）。调节基线间距 B 与匹配残差 Δd，对比近距精细抓取黄金区、近端超量程盲区与远距平方发散失准区。</figcaption>
+</figure>
+<script>(()=>{
+  const bEl=document.getElementById("tr-b"),dEl=document.getElementById("tr-d");
+  const bV=document.getElementById("tr-b-val"),dV=document.getElementById("tr-d-val");
+  const vis=document.getElementById("tr-vis"),out=document.getElementById("tr-out");
+
+  const F=600, D_MAX=192;
+
+  function render(){
+    const B=+bEl.value, dd=+dEl.value;
+    bV.textContent=B+" mm"; dV.textContent=dd.toFixed(2)+" px";
+
+    const zMinM = (F*(B/1000))/D_MAX;
+    const errMmAt = zM => (zM*zM / (F*(B/1000))) * dd * 1000;
+
+    const x0=58,x1=412,y0=26,y1=164;
+    const sx=z=>x0+((z-0.15)/3.35)*(x1-x0);
+    const sy=e=>y1-Math.min(1, e/180)*(y1-y0);
+
+    const pts=[];
+    for(let z=Math.max(0.16,zMinM); z<=3.50; z+=0.08){
+      pts.push(`${sx(z).toFixed(1)},${sy(errMmAt(z)).toFixed(1)}`);
+    }
+
+    const blindX = Math.min(x1, Math.max(x0, sx(zMinM)));
+    const e04 = errMmAt(0.45), e25 = errMmAt(2.50);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="双目测距绝对误差毫米值随距离0.15米到3.5米呈抛物线飙升曲线及近端超最大视差盲区带">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <rect x="${x0}" y="${y0}" width="${(blindX-x0).toFixed(1)}" height="${y1-y0}" fill="rgba(180,85,33,.13)"/>
+      <line x1="${x0}" y1="${sy(5).toFixed(1)}" x2="${x1}" y2="${sy(5).toFixed(1)}" stroke="#35573f" stroke-dasharray="3 3"/>
+      <text x="${x1-4}" y="${(sy(5)-5).toFixed(1)}" text-anchor="end" font-size="8.9" fill="#35573f">5mm 桌面抓取安全容差线</text>
+
+      <polyline points="${pts.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.9"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#b45521">盲区＜${(zMinM*100).toFixed(0)}cm</text>
+      <text x="${sx(1.5).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#4e5b64">Z＝1.5 米</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#4e5b64">Z＝3.5 米</text>
+
+      <rect x="430" y="20" width="198" height="160" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="529" y="42" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5566">基线 B＝${B}mm 测距账本</text>
+      <text x="444" y="70" font-size="9.6" fill="#b45521">● 近距盲区下限：<tspan font-weight="700">${(zMinM*100).toFixed(0)} cm</tspan></text>
+      <text x="444" y="96" font-size="9.6" fill="#35573f">● 桌面 0.45m 误差：<tspan font-weight="700">±${e04.toFixed(1)} mm</tspan></text>
+      <text x="444" y="122" font-size="9.6" fill="#22303a">● 室内 2.50m 误差：<tspan font-weight="700">±${e25.toFixed(1)} mm</tspan></text>
+      <text x="444" y="152" font-size="9.1" font-weight="700" fill="#2c5566">${B>140?"宽基线远距稳健，但近处盲区偏大":"短基线近距极准，两米外平方发散"}</text>
+    </svg>`;
+
+    out.textContent=`在基线间距 B ＝ ${B} 毫米、视差残差 ${dd.toFixed(2)} 像素下：距离 0.45 米桌面物体时深度误差仅 ±${e04.toFixed(1)} 毫米，足以引导抓取；但目标退至 2.5 米外时误差按平方律飙升至 ±${e25.toFixed(1)} 毫米，且小于 ${(zMinM*100).toFixed(0)} 厘米的超近贴脸区域会因视差突破搜索上限（192 像素）落入双目失明带。`;
+  }
+
+  [bEl,dEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("tr-reset").addEventListener("click",()=>{bEl.value=65;dEl.value=0.50;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>立体视觉五大物理假设与破局对账表</h2>
+<p>把从马尔一九七六年开创立体匹配以来，几何视觉算法暗中依赖的五条物理世界假设、现实破产场景与现代补救方案汇总成一张工程核查总表：</p>
+<figure><div class="wrap"><table>
+  <tr><td>隐含物理假设</td><td>对应算法约束规则</td><td>正面击穿该假设的现实场景</td><td>引发的深度图病灶</td><td>现代工程补救出路</td></tr>
+  <tr><td>表面不透明单一位置</td><td>唯一性约束 R₁（同视线互斥）</td><td>透明玻璃门、塑料调味杯、铁丝网</td><td>前后两层互相抑制致破洞或闪跳</td><td>多视角纯 RGB 策略或引入语义玻璃先验</td></tr>
+  <tr><td>固体内聚成光滑片</td><td>连续性约束 R₂（同层邻域兴奋）</td><td>前后物体深度剧跳的遮挡轮廓边缘</td><td>前景膨胀糊边，细杆变粗吞没背景</td><td>SGM 封顶惩罚 P₂ 或边缘引导各向异性权重</td></tr>
+  <tr><td>双眼共视同一表面</td><td>左右像素一一配对查找</td><td>近景边缘一侧的达·芬奇单眼盲区</td><td>孤儿像素乱认假伴侣产生飞点光晕</td><td>左右一致性校验（LR Check）直接剔除孤儿</td></tr>
+  <tr><td>朗伯体漫反射同亮度</td><td>左右对应点灰度或特征一致</td><td>高光不锈钢锅、镜面反光地板</td><td>高光点随视角漂移，算出虚假深坑</td><td>学习光照不变深度特征或偏振滤波补光</td></tr>
+  <tr><td>表面富含可辨纹理</td><td>局部候选匹配具备区分度</td><td>纯白粉刷墙面、纯色无纹桌面</td><td>整排视差层得分全同，大面积乱飘</td><td>投射主动红外散斑或借多尺度全局上下文填充</td></tr>
+</table></div><figcaption>图 8　双目立体视觉五大物理假设的适用边界、失效病灶与工程对策一览表。</figcaption></figure>
+<p>对照图 8 这五条边界，工科生便能养成一种极其清醒的“假设审计习惯”：世界上从来不存在无条件好使的感知传感器。每当你往机器人头上装一颗双目相机或激光雷达之前，先别看厂家宣传册上实验室理想标定板测出的亚毫米指标，而是把你的真实作业现场往这五格筛子里过一遍——有没有透明器皿、有没有镜面不锈钢、有没有大白墙和贴脸遮挡，答案早在五十年前马尔写下 R<sub>1</sub> 与 R<sub>2</sub> 的那一刻就已经注定了。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>自底向上几何派的光荣与边界</h2>
+<p>站在整部视觉科学史的高度回望，马尔与波吉奥一九七六年的这篇短文开启了一个辉煌的“自底向上物理几何时代”：它雄辩地证明，只要把真实世界的光学与几何约束提炼到位，不借半点高级语言词汇，纯粹靠局部并行计算就能从二维像素阵列里长出精密的三维表面表征（马尔称之为二点五维素描 2.5D Sketch）。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="机器视觉五十年三次范式摆动：1976马尔自底向上纯物理几何派、1986布鲁克斯行为主义反思派、以及2009至今大规模数据语义先验与可微三维几何合流派">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">机器视觉五十年的钟摆：物理几何约束与经验语义先验的合流</text>
+
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="36" y="56" width="176" height="82" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="124" y="77" font-weight="700" fill="#2c5566">1976 马尔物理几何派</text>
+    <text x="124" y="96" fill="#22303a">不靠认物，凭唯一性与连续性</text>
+    <text x="124" y="114" fill="#5a6268">从随机点自底向上重建三维面</text>
+
+    <rect x="236" y="56" width="178" height="82" rx="7" fill="#fff" stroke="#7c878e"/>
+    <text x="325" y="77" font-weight="700" fill="#4e5b64">1986 具身行为派挑战 (2-3)</text>
+    <text x="325" y="96" fill="#22303a">布鲁克斯指出全三维重建太脆太慢</text>
+    <text x="325" y="114" fill="#5a6268">透明白墙即破功，倡导感知直通动作</text>
+
+    <rect x="438" y="56" width="176" height="82" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+    <text x="526" y="77" font-weight="700" fill="#b45521">现代合流 (5-3～5-10)</text>
+    <text x="526" y="96" fill="#5a4535">海量图像学出玻璃与白墙语义常识</text>
+    <text x="526" y="114" fill="#7a4c2a">再嵌入多视角几何与可微体渲染</text>
+  </g>
+  <line x1="212" y1="97" x2="236" y2="97" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="414" y1="97" x2="438" y2="97" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　马尔纲领的历史回响。纯局部几何解开了双目无语义立体之谜，而在几何约束失灵的透明与无纹理地带，后世的数据驱动语义表征恰好接过了接力棒。</figcaption></figure>
+<p>但也正是马尔自己划出的这两条公理红线，预示了纯手工几何规则的终极天花板：当人类闭上一只眼睛（完全剥夺双目视差），依然能一眼看出桌上摆着一只透明玻璃水杯、看清光滑白瓷盘的凹凸弧度——因为人类在成长岁月里摸过成千上万只杯子，把“玻璃边缘高光折射长什么样”的经验先验深深镌刻进了大脑皮层（图 9 东侧）。同时，十年后同在麻省理工实验室的罗德尼·布鲁克斯（我们在第二卷第三篇读过的《行为分层控制》作者）也从实时机器人控制的角度对马尔发起了著名挑战：移动机器人避障未必要等把整间屋子一草一木的三维深度网格全算清楚再迈腿。这场持续四十年的“三维显式几何重建”与“端到端经验特征表征”之争，没有以谁消灭谁告终，而是走上了更高维度的合流——几何三角约束给出了不随场景改变的物理骨架，而海量视觉数据学习则补上了单靠局部像素永远猜不透的材质、透明与遮挡先验。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：两条公式写不尽世间万象</h2>
+<p>合上马尔与波吉奥这篇晶莹剔透的五页经典，我们不禁要问：为什么在双目测距问题上，人类科学家只写下“唯一性”和“连续性”两条简洁的数学公理就能大获全胜；可一旦把问题换成<strong>“认出照片里是一只柯基犬还是一只柴犬、是一颗熟透的草莓还是一块红橡皮泥”</strong>，此后三十年间无数顶尖学者绞尽脑汁编写手工边缘模板、几何部件规则与局部描述子，却全都撞得头破血流？</p>
+<p>答案其实就藏在物理刚性与生物多样性的鸿沟里：双目三角几何遵守的是放之四海皆准的刚体光学定律，两条公理足以兜住八成固体表面；而自然界万事万物的外观、姿态、光影遮挡与材质变形是一道高维长尾的经验分布题，根本不可能用三五条人工公理穷尽。<strong>既然写不出概括世间万象的先验公式，能不能反过来替计算机修一座按照人类语言概念树精密编排、囊括一千四百万张真实世界照片的“视觉百科全书”，把大规模数据标注本身做成推动科学跃迁的第一引擎？更进一步想：如果今天我们要模仿那座视觉宝库去建一座“机器人动作技能数据库”，到底该按物体分、按动作动词分、还是按物理接触方式来分类？</strong>翻开下一篇，点燃整个现代深度学习革命的导火索——李飞飞与邓嘉团队的《ImageNet》，即将登场。</p>
+
+<details><summary>尤勒斯（Julesz）发明的随机点立体画为什么正面推翻了“必须先认出物体才能感知立体深度”的传统观点，又引出了什么核心计算难题？</summary><p>随机点立体画在单眼观察下纯粹是毫无轮廓、毫无可识别物体的黑白随机雪花噪点，但双眼合像后却能清晰浮现出三维悬浮方块，直接证明立体深度感知可在完全不依赖高层物体语义识别的底层阶段独立完成。与此同时，由于同行内约一半随机点的颜色完全相同，左眼每颗点在右眼视差搜索带内会撞上十余个外观一致的“假目标（False Targets）”，如何不靠语义先验剔除海量假目标成为核心计算难题。</p></details>
+<details><summary>在马尔与波吉奥的协同立体算法中，透明表面和前后遮挡边界分别破坏了哪一条核心物理假设？各自会造成怎样的深度计算后果？</summary><p>（1）透明表面（如带纹理或反光的玻璃橱窗、半透明杯）正面破坏了“唯一性假设（R₁）”：原本基于不透明物质假定每条视线至多只有一个真实深度，而透明场景中同一条视线上同时叠合了近处玻璃与后方物体两层合法表面，强唯一性视线抑制会导致两层互相压制抹除，造成玻璃漏检或背景破洞；（2）遮挡边界正面破坏了“连续性假设（R₂）”：深度在物体轮廓处发生剧烈断崖跳变而非平滑过渡，宽邻域同层兴奋会把背景边缘误拉向前景深度（前景膨胀糊边）；此外遮挡侧边的达·芬奇单眼盲区在另一只眼中无真实对应点，强行配对会滋生边缘飞点伪影。</p></details>
+<details><summary>为什么马尔与波吉奥将这套局部迭代算法称为“协同计算（Cooperative Computation）”？它解释了人类立体视觉的哪项特征？</summary><p>该词借自统计物理中的铁磁相变等协同现象：系统中没有任何全局中央控制器，每颗双目视差节点仅按局部规则接收同视差邻域的兴奋声援与双视线的竞争抑制，却能通过非线性正反馈在数次迭代后自发涌现出全局一致的三维表面解。该机制不仅消除了假目标，还自然复现了人类观看立体图时“初次合像需短暂收敛、一旦锁定后拉开视差仍稳固不散架”的立体视觉迟滞（Hysteresis）记忆效应。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1126/science.968482" target="_blank" rel="noopener">Cooperative Computation of Stereo Disparity</a>　David Marr, Tomaso Poggio · <em>Science</em>, Vol. 194, No. 4262, pp. 283–287, October 15, 1976（DOI: 10.1126/science.968482）</p>
+<p>对照原刊细读时，开篇明确提出了从物理世界不透明性与表面内聚性导出唯一性（R₁）与连续性（R₂）的计算理论分析法；图 1 与图 2 精确绘出了双目视线交叉网格中的同视差圆盘兴奋连接与双视线斜交抑制连接，公式（1）给出了带阶跃阈值的局部迭代更新律；文末则展示了该协同网络在随机点立体画（含多层级与噪声干扰图形）上仅经数轮迭代即滤净假目标、并重现立体视觉迟滞特性的计算机仿真实验。</p>
+<p>顺着本篇前后串联，向前可衔接第 5-1 篇休伯尔与维泽尔对初级视觉皮层双目感受野的生理发现及贝拉·尤勒斯 1960 年随机点立体画实验；向后可对照两人 1979 年改用多尺度拉普拉斯零交叉匹配的续篇、大卫·马尔 1982 年传世专著 <em>Vision</em>，以及继承三维视差晶格思想的工业标准半全局匹配 <em>SGM</em>（Hirschmüller, 2008）与现代深度三维代价体网络。</p>
+<p class="note">文中的 28 列随机点视差晶格实时协同演化、透明橱窗与达·芬奇半遮挡悬崖破局模拟及双目基线平方误差推演均为助读所设的可视化模型，原刊 R₁/R₂ 物理约束、公式（1）兴奋抑制结构及立体迟滞解释均按 1976 年《科学》原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

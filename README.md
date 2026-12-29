@@ -1,7 +1,7 @@
 # 工科生的第一座思想书架：从自动控制到具身智能的 100 篇原典精读
 
 > **把教科书里被抹去的“问题现场”还给工科生。**  
-> 目前已上线精读小书 **49 / 100 篇**（累计约 **53.5 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
+> 目前已上线精读小书 **58 / 100 篇**（累计约 **63.0 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
 
 ### 📖 在线阅读总入口（点开即读，无需下载）
 - **在线交互总书架**：[**https://MrLi-cpp.github.io/engineering-100-papers/**](https://MrLi-cpp.github.io/engineering-100-papers/)
@@ -147,30 +147,30 @@
 - **`4-10` π₀.₇**（Physical Intelligence，2026）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/4%20%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A6%82%E4%BD%95%E6%8A%8A%E7%9F%A5%E8%AF%86%E5%8F%98%E6%88%90%E5%8A%A8%E4%BD%9C/4-10%20Pi%200.7.html) · [原刊链接](https://arxiv.org/abs/2604.15483)  
   *叠坏的那几条毛巾，值得留下来教机器人吗？* —— 把子目标图像、表现信息等作为条件，让策略可按不同方式完成任务。
 
-### 5 · 视觉表征与生成（已上线 1 / 10）
+### 5 · 视觉表征与生成（已上线 10 / 10）
 
 从猫视觉皮层感受野到 ResNet、NeRF、扩散模型与掩码自编码：机器如何从像素洪流中提炼几何结构与通用语义。
 
 - **`5-1` 感受野**（Hubel & Wiesel，1962）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-1%20Visual%20Cortex%20Receptive%20Fields.html) · [原刊链接](https://doi.org/10.1113/jphysiol.1962.sp006837)  
   *照亮整面屏幕却一声不吭，猫的视觉皮层到底在等什么？* —— 用可控制的简单刺激探查神经元对方向和位置的选择性。
-- `5-2` **双目视觉**（Marr & Poggio，1976）— *撰稿中* · [原刊: *Cooperative Computation of Stereo Disparity*](https://doi.org/10.1126/science.968482)  
-  用唯一性和连续性约束让局部匹配彼此支持或抑制。（*想一想：透明表面和遮挡边界分别会破坏哪条假设？*）
-- `5-3` **数据集设计**（Deng 等，2009）— *撰稿中* · [原刊: *ImageNet: A Large-Scale Hierarchical Image Database*](https://doi.org/10.1109/CVPR.2009.5206848)  
-  用词义层级组织图像，把大规模标注本身做成研究贡献。（*想一想：如果换成机器人技能数据集，你会按物体、动作还是接触方式分类？*）
-- `5-4` **AlexNet**（Krizhevsky、Sutskever & Hinton，2012）— *撰稿中* · [原刊: *ImageNet Classification with Deep Convolutional Neural Networks*](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html)  
-  读懂数据、GPU、网络结构和训练技巧如何共同促成跃迁。（*想一想：若只能复现一项消融实验，你最想检验哪个贡献？*）
-- `5-5` **ResNet**（He 等，2015）— *撰稿中* · [原刊: *Deep Residual Learning for Image Recognition*](https://arxiv.org/abs/1512.03385)  
-  让深层网络有一条容易表达恒等映射的路径。（*想一想：模型加深后连训练误差都升高，为什么很难归咎于过拟合？*）
-- `5-6` **NeRF**（Mildenhall 等，2020）— *撰稿中* · [原刊: *NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis*](https://arxiv.org/abs/2003.08934)  
-  把场景写成连续函数，通过可微渲染让多视角图像提供监督。（*想一想：新视角图像逼真，能证明物体表面的位置足够精确吗？*）
-- `5-7` **扩散模型**（Ho、Jain & Abbeel，2020）— *撰稿中* · [原刊: *Denoising Diffusion Probabilistic Models*](https://arxiv.org/abs/2006.11239)  
-  把复杂生成任务拆成一系列带噪水平不同的去噪任务。（*想一想：迁移到控制时，多步去噪会怎样影响闭环延迟？*）
-- `5-8` **CLIP**（Radford 等，2021）— *撰稿中* · [原刊: *Learning Transferable Visual Models From Natural Language Supervision*](https://arxiv.org/abs/2103.00020)  
-  用自然语言和图像的配对关系扩大视觉监督来源。（*想一想：改写一句类别描述就改变预测，说明测到的是哪种能力？*）
-- `5-9` **MAE**（He 等，2021）— *撰稿中* · [原刊: *Masked Autoencoders Are Scalable Vision Learners*](https://arxiv.org/abs/2111.06377)  
-  遮住大部分图像，让模型从有限线索重建缺失内容。（*想一想：更好的像素重建在什么情况下反而不利于学到语义？*）
-- `5-10` **SAM**（Kirillov 等，2023）— *撰稿中* · [原刊: *Segment Anything*](https://arxiv.org/abs/2304.02643)  
-  用提示统一分割接口，让模型参与下一轮数据采集。（*想一想：用户点一下物体，已经替模型解决了多少歧义？*）
+- **`5-2` 双目视觉**（Marr & Poggio，1976）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-2%20Cooperative%20Stereo%20Disparity.html) · [原刊链接](https://doi.org/10.1126/science.968482)  
+  *两张满眼雪花噪点的白纸，大脑没认出任何物体怎么浮出了立体方块？* —— 用唯一性和连续性约束让局部匹配彼此支持或抑制。
+- **`5-3` 数据集设计**（Deng 等，2009）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-3%20ImageNet.html) · [原刊链接](https://doi.org/10.1109/CVPR.2009.5206848)  
+  *全行业都在打磨精巧分类器，为什么他们偏要替世界编一部一千四百万页的视觉词典？* —— 用词义层级组织图像，把大规模标注本身做成研究贡献。
+- **`5-4` AlexNet**（Krizhevsky、Sutskever & Hinton，2012）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-4%20AlexNet.html) · [原刊链接](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html)  
+  *卧室里两张游戏显卡轰鸣六昼夜，六千万参数凭什么把视觉错误率腰斩十个百分点？* —— 读懂数据、GPU、网络结构和训练技巧如何共同促成跃迁。
+- **`5-5` ResNet**（He 等，2015）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-5%20ResNet.html) · [原刊链接](https://arxiv.org/abs/1512.03385)  
+  *五十六层网络连训练集都考不过二十层，一根不花半个参数的短路跳线凭什么打通上千层深度？* —— 让深层网络有一条容易表达恒等映射的路径。
+- **`5-6` NeRF**（Mildenhall 等，2020）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-6%20NeRF.html) · [原刊链接](https://arxiv.org/abs/2003.08934)  
+  *把整座三维现场装进五兆字节的连续函数里，新视角照片逼真就等于表面算准了吗？* —— 把场景写成连续函数，通过可微渲染让多视角图像提供监督。
+- **`5-7` 扩散模型**（Ho、Jain & Abbeel，2020）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-7%20Denoising%20Diffusion%20Probabilistic%20Models.html) · [原刊链接](https://arxiv.org/abs/2006.11239)  
+  *把一步登天的无中生有拆成一千小步扫雪，迁入闭环控制时这串延迟账怎么算？* —— 把复杂生成任务拆成一系列带噪水平不同的去噪任务。
+- **`5-8` CLIP**（Radford 等，2021）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-8%20CLIP.html) · [原刊链接](https://arxiv.org/abs/2103.00020)  
+  *让四亿对野生图文在大矩阵里认领原配，改写半句提示就翻盘测出的究竟是什么？* —— 用自然语言和图像的配对关系扩大视觉监督来源。
+- **`5-9` MAE**（He 等，2021）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-9%20Masked%20Autoencoders.html) · [原刊链接](https://arxiv.org/abs/2111.06377)  
+  *一口气遮掉整幅图四分之三的像素块，把画面补得越逼真就一定越懂语义吗？* —— 遮住大部分图像，让模型从有限线索重建缺失内容。
+- **`5-10` SAM**（Kirillov 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-10%20Segment%20Anything.html) · [原刊链接](https://arxiv.org/abs/2304.02643)  
+  *用提示统一分割接口并滚出十亿掩码飞轮，落下一枚坐标点究竟替模型解开了多少歧义？* —— 用提示统一分割接口，让模型参与下一轮数据采集。
 
 ### 6 · 语言、推理与验证（已上线 1 / 10）
 

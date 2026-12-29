@@ -1,0 +1,588 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-4 · 卧室里两张游戏显卡轰鸣六昼夜，六千万参数凭什么把视觉错误率腰斩十个百分点？ · AlexNet</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="92" width="46" height="72" rx="4" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <text x="43" y="125" text-anchor="middle" font-size="8.2" fill="#ffe4af" stroke="none">224×224</text>
+    <text x="43" y="140" text-anchor="middle" font-size="8" fill="#fff" stroke="none">120 万图</text>
+
+    <rect x="84" y="64" width="128" height="50" rx="6" stroke="#ffe4af" stroke-width="2.1" fill="rgba(255,228,175,.16)"/>
+    <text x="148" y="85" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffe4af" stroke="none">GPU 1 (3GB) · 边缘流</text>
+    <text x="148" y="101" text-anchor="middle" font-size="8" fill="#fff" stroke="none">Conv1 → Conv2 → Conv3..5</text>
+
+    <rect x="84" y="142" width="128" height="50" rx="6" stroke="#f3efe4" stroke-width="2.1" fill="rgba(243,239,228,.12)"/>
+    <text x="148" y="163" text-anchor="middle" font-size="8.8" font-weight="700" fill="#f3efe4" stroke="none">GPU 2 (3GB) · 色彩流</text>
+    <text x="148" y="179" text-anchor="middle" font-size="8" fill="#ffe4af" stroke="none">Conv1 → Conv2 → Conv3..5</text>
+
+    <line x1="66" y1="115" x2="84" y2="89" stroke="#ffe4af"/>
+    <line x1="66" y1="140" x2="84" y2="167" stroke="#f3efe4"/>
+    <line x1="142" y1="114" x2="164" y2="142" stroke="#ffe4af" stroke-dasharray="3 2"/>
+    <line x1="164" y1="114" x2="142" y2="142" stroke="#ffe4af" stroke-dasharray="3 2"/>
+
+    <rect x="230" y="84" width="70" height="88" rx="6" stroke="#ffe4af" fill="rgba(255,228,175,.2)"/>
+    <text x="265" y="110" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffe4af" stroke="none">ReLU 护梯度</text>
+    <text x="265" y="128" text-anchor="middle" font-size="8.5" fill="#fff" stroke="none">Dropout 0.5</text>
+    <text x="265" y="147" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe4af" stroke="none">15.3% 夺冠</text>
+
+    <line x1="212" y1="89" x2="230" y2="115" stroke="#ffe4af"/>
+    <line x1="212" y1="167" x2="230" y2="142" stroke="#f3efe4"/>
+
+    <text x="160" y="226" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">数据 × 显卡算力 × 卷积深度 × 非饱和反向传播的历史交汇</text>
+  </g>
+</svg>
+<span class="kicker">5-4　视觉表征与生成</span>
+<h1>卧室里两张游戏显卡轰鸣六昼夜，<br>六千万参数凭什么把视觉错误率腰斩十个百分点？</h1>
+<p>二〇一二年十月在意大利佛罗伦萨举行的 ImageNet 挑战赛研讨会上，传统手工特征团队为赢下零点二个百分点争得面红耳赤；唯独多伦多大学交上来的那份答卷，一出手就把前五错误率从百分之二十六点二猛砸到百分之十五点三。没有庞大的超算中心，只有博士生卧室机箱里插着的两张各带三吉字节显存的消费级游戏显卡 GTX 580，外加一座尘封二十余年、却被非饱和激活函数 ReLU 与随机失活重新唤醒的八层卷积神经网络。现代深度学习的整场海啸，就是从这两张发烫的游戏显卡上掀起来的。</p>
+<small><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">ImageNet Classification with Deep Convolutional Neural Networks ↗</a><br>Alex Krizhevsky · Ilya Sutskever · Geoffrey E. Hinton · NIPS 2012</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>佛罗伦萨的十一个百分点地震</a>
+<a href="#s1"><span>二</span>四匹骏马同槽：为什么偏偏是一二年</a>
+<a href="#s2"><span>三</span>三吉字节显存逼出的双流解剖与参数倒挂</a>
+<a href="#s3"><span>四</span>把反向传播从泥潭救出：ReLU 的六倍提速</a>
+<a href="#s4"><span>五</span>意外长出的生物皮层：一边管边缘，一边管色彩</a>
+<a href="#s5"><span>六</span>驯服六千万参数怪兽：增广与随机失活</a>
+<a href="#s6"><span>七</span>若只许复现一项消融，最该拿哪根柱子开刀</a>
+<a href="#s7"><span>八</span>四千维语义空间：像素相远而神韵相通</a>
+<a href="#s8"><span>九</span>岁月大浪淘沙：七块积木的存废对账表</a>
+<a href="#s9"><span>十</span>从八层迈向二十层：迎面撞上的退化怪墙</a>
+<a href="#s10"><span>十一</span>下一站路标：连训练误差都飙升，谁能救深层网络</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>佛罗伦萨的十一个百分点地震</h2>
+<p>在工程科学的历史上，绝大多数年份的进步都是按零点几个百分点一寸寸挪动的。二〇一〇年与二〇一一年的前两届 ImageNet 大规模视觉识别挑战赛（ILSVRC）上，全世界做计算机视觉的顶尖实验室悉数到场，大家用的是锤炼了十余年的标准流水线：先用手工设计的局部尺度不变算子（SIFT）或方向梯度直方图（HOG）从图片上刮下一袋子局部特征点，再用费舍尔向量（Fisher Vector）或稀疏编码把它们聚合成一张高维直方图，最后送进线性支持向量机里划超平面。苦战两年下来，全人类的最佳前五错误率从百分之二十八点二艰难挪到了百分之二十五点八——到了二〇一二年秋天，东京大学与牛津大学等强队拼尽浑身解数，也只是把这套传统武艺推到了 26.2%。</p>
+<p>就在佛罗伦萨的颁奖公布现场，排行榜最顶端突然跳出了一个名叫 SuperVision（后世统称 <strong>AlexNet</strong>）的陌生名字，后面的错误率数字让台下所有老派视觉权威以为投影仪印错了小数点：单模型 18.2%，五模型集成 16.4%，结合秋季大库预训练的七模型集成直接杀到了 <strong>15.3%</strong>——一口气甩开亚军整整十点九个百分点。在百万张自然图像的一千类盲测大考里，十一个百分点的断崖式领先不是改良，而是改朝换代。</p>
+<p>更让满座皆惊的是这支三人小队的家底：六十四岁的导师杰弗里·辛顿（Geoffrey Hinton，正是我们在前文提过的一九八六年误差反向传播论文共同作者）苦守神经网络冷板凳近三十年，两位年轻博士生伊利亚·苏茨克维（Ilya Sutskever）与亚历克斯·克里泽夫斯基（Alex Krizhevsky）手里既没有谷歌级别的机房，也没有专用超算；整座横扫千军的六千万参数深层网络，竟然是在亚历克斯自己卧室里的台式机主板上，插着两块在电脑城花几百美金买来的英伟达消费级游戏显卡（GeForce GTX 580），昼夜不停轰鸣了五到六天炼出来的。散会那天晚上，不少做了十几年手工特征算子的资深教授在佛罗伦萨街头的咖啡馆里彻夜难眠——所有人心里都隐约预感到，整个模式识别学科沿袭半个世纪的“人类专家手工设计特征 ＋ 浅层分类器”旧秩序，已经在那块大屏幕前宣告终结了。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>四匹骏马同槽：为什么偏偏是一二年</h2>
+<p>初学人工智能的工科生常常会纳闷：卷积神经网络（CNN）并不是二〇一二年才发明的新鲜玩意儿——早在第 5-1 篇休伯尔与维泽尔揭示猫脑皮层简单细胞与复杂细胞之后，福岛邦彦在一九八〇年就搭出了新认知机，杨立昆（Yann LeCun）更是在一九八九至一九九八年间用反向传播训出了识别邮政编码手写数字的五层卷积网络 LeNet-5。既然核心数学早在二十多年前就齐备了，为什么卷积网络偏偏沉寂了二十年，非要等到二〇一二年才突然引爆世界？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 192" role="img" aria-label="促成2012年AlexNet历史跃迁的四股工程合力：ImageNet百万高清标注数据、GTX 580双GPU手写CUDA并行算力、8层卷积局部平移不变层级结构、以及ReLU护航反向传播配合Dropout抑制过拟合">
+  <rect x="20" y="16" width="610" height="160" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">缺一不可的四轮共振：为什么 1998 年的 LeNet 未能掀起海啸，而 2012 年一举破局</text>
+
+  <g font-size="9.4" text-anchor="middle">
+    <rect x="34" y="56" width="136" height="98" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="102" y="76" font-weight="700" fill="#2c5566">一、海量高维燃料</text>
+    <text x="102" y="96" fill="#22303a">ImageNet (5-3)</text>
+    <text x="102" y="114" fill="#4e5b64">120 万张 224² 真彩图</text>
+    <text x="102" y="132" fill="#35573f">喂饱 6000 万参数容量</text>
+
+    <rect x="182" y="56" width="136" height="98" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="250" y="76" font-weight="700" fill="#2c5566">二、并行硬件破壁</text>
+    <text x="250" y="96" fill="#22303a">2 × GTX 580 游戏卡</text>
+    <text x="250" y="114" fill="#4e5b64">手写底层 CUDA 卷积核</text>
+    <text x="250" y="132" fill="#35573f">把数月CPU工期压进6天</text>
+
+    <rect x="330" y="56" width="136" height="98" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="398" y="76" font-weight="700" fill="#2c5566">三、深层空间结构</text>
+    <text x="398" y="96" fill="#22303a">5 卷积 ＋ 3 全连接</text>
+    <text x="398" y="114" fill="#4e5b64">权重共享抗平移变形</text>
+    <text x="398" y="132" fill="#35573f">逐层拼出边缘→部件→语义</text>
+
+    <rect x="478" y="56" width="138" height="98" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.6"/>
+    <text x="547" y="76" font-weight="700" fill="#b45521">四、优化与正则秘方</text>
+    <text x="547" y="96" fill="#5a4535">ReLU 救活深层反传梯度</text>
+    <text x="547" y="114" fill="#5a4535">Dropout 0.5 斩断共适应</text>
+    <text x="547" y="132" fill="#b45521" font-weight="700">裁剪＋PCA 光照防死记</text>
+  </g>
+</svg></div><figcaption>图 1　数据、算力、架构与训练技巧的四方会师。抽走其中任何一根支柱，八层网络要么在算力上耗时数月夭折，要么在百万样本前梯度窒息或严重过拟合。</figcaption></figure>
+<p>答案就画在图 1 的四轮共振里：在一九九八年，第一缺粮草——手写支票只有黑白三十二乘三十二像素，拿去识别自然界高清万物只有两万张小图的 PASCAL 水塘，六千万参数一放进去三天就背完了全部训练集，测试一塌糊涂；第二缺铁骑——一张二百二十四乘二百二十四的彩色图穿过八层网络要做近十亿次浮点乘加，九十轮一百二十万张图算下来是<strong>十的十七次方量级的浮点运算</strong>，在当年的多核 CPU 上跑一遍要花大半年时间，根本没法试错调参；第三缺反向传播开路先锋——早年神经网络死守双曲正切 tanh 或逻辑斯蒂 Sigmoid 这类两端平坦的饱和激活函数，网络一加深到八层，反向传播的误差梯度还没传回第一层就已经在平坦区衰减殆尽了。直到上一篇《ImageNet》备齐了一百二十万张高清粮草，英伟达为三维射击游戏打造的数千核流处理器显卡恰好成熟，亚历克斯亲手用底层 CUDA 汇编级代码写出了极致压榨显存带宽的二维卷积算子，再加上伊利亚与辛顿拍板换上非饱和激活函数 ReLU 与随机失活 Dropout——数据、硬件、结构与优化四股洪流在二〇一二年的多伦多卧室里撞在了一起，这才撞开了现代人工智能的大门。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>三吉字节显存逼出的双流解剖与参数倒挂</h2>
+<p>把 AlexNet 的八层可学习权重图纸摊在桌上细算一遍参数账与算力账，每一位系统工程师都会读出两处极具启发性的硬件博弈细节。</p>
+<p>第一处细节是被贫穷显存逼出来的跨卡稀疏通信拓扑。二〇一一年市面上能买到的旗舰游戏显卡 GTX 580，每张卡上的显存只有区区三吉字节（3 GB）。要把六千万个参数连同一百二十八张图片在每一层的中间激活特征图与反向传播梯度全塞进去，单张卡当场爆显存。亚历克斯没有把八层网络按前后截成两段（那样一张卡干活时另一张卡只能闲着干等），而是把每一层的特征通道像劈竹子一样横向对半劈开，上半边住一号显卡，下半边住二号显卡。更绝的是他对主板 PCIe 总线通信瓶颈的拿捏：如果每一层卷积算完都让两张卡把全部特征图互相拷一遍，缓慢的跨卡传输带宽立刻会拖死训练速度；于是他硬性规定第一层到第二层、第四层到第五层各自关起门来在自家显卡内部闭环卷积，<strong>唯独在第三层卷积（Conv3）以及最后三层全连接层才打开闸门让两张卡跨总线交换全部通道信息</strong>——这套因地制宜的系统妥协，不仅让双卡并行效率接近满载，还在第五节意外催生出了一段媲美生物大脑皮层的奇妙分化。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 186" role="img" aria-label="AlexNet八层架构的算力与参数量严重倒挂解剖图：前五层卷积层仅占6%参数却承担逾90%浮点乘加运算，后三层全连接层仅占不到10%算力却吞噬了94%共计五千八百余万参数">
+  <rect x="20" y="16" width="610" height="154" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.6" font-weight="700" fill="#2c5566">AlexNet 八层内部令人惊讶的“算力—参数大倒挂”（总计约 6230 万参数 · 7.2 亿次乘加）</text>
+
+  <rect x="42" y="56" width="290" height="62" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="187" y="76" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">前 5 层：空间卷积层 (Conv1 ～ Conv5)</text>
+  <text x="187" y="95" text-anchor="middle" font-size="9.3" fill="#22303a">11×11 步长 4 → 5×5 → 三层 3×3 密集提取</text>
+  <text x="187" y="111" text-anchor="middle" font-size="9.1" font-weight="700" fill="#35573f">参数仅 ~370 万 (占全网 6%) ｜ 算力却占 ＞91%</text>
+
+  <rect x="352" y="56" width="256" height="62" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="480" y="76" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b45521">后 3 层：巨型全连接头 (FC6 ～ FC8)</text>
+  <text x="480" y="95" text-anchor="middle" font-size="9.3" fill="#5a4535">9216→4096 (单层即 3775 万) → 4096 → 1000</text>
+  <text x="480" y="111" text-anchor="middle" font-size="9.1" font-weight="700" fill="#b45521">算力不足 9% ｜ 参数竟吞掉 ~5860 万 (占 94%)</text>
+
+  <line x1="332" y1="87" x2="352" y2="87" stroke="#2c5566" stroke-width="2"/>
+
+  <text x="325" y="142" text-anchor="middle" font-size="9.4" fill="#4e5b64">工程推论 1：卷积靠空间权重共享以极少参数撬动海量局部感知；过拟合重灾区全在右侧三层全连接（故 Dropout 专打 FC6/FC7）</text>
+  <text x="325" y="158" text-anchor="middle" font-size="9.2" fill="#5a6268">工程推论 2：三年后 ResNet (5-5) 直接用“全局平均池化”砍掉 FC6/FC7，省下五千万参数反而更准</text>
+</svg></div><figcaption>图 2　前五层卷积与后三层全连接的参数算力倒挂账本。看清这组比例，就能瞬间明白为什么过拟合重灾区集中在后半截、以及后世为何果断用全局池化取代庞大全连接头。</figcaption></figure>
+<p>第二处细节正是图 2 揭示的<strong>算力与参数大倒挂</strong>。很多初学者以为卷积层很重，动手算一笔乘法却大吃一惊：前面五层卷积层（从第一层九十六个 11×11×3 大步长核，到第二层二百五十六个 5×5 核，再到第三、四、五层连续三道 3×3 密集卷积核）因为每颗卷积核在整张图片上到处滑动共享同一组权重，五层加起来总共只占了三百七十多万参数（不到全网的百分之六），却扛下了全网超过九成的浮点乘加苦力；反观第六层（把第五层池化后的 6×6×256 ＝ 9216 维特征展平硬连到 4096 颗神经元），光这一层一个矩阵乘法就一口吞掉了<strong>三千七百七十五万个参数</strong>，连同第七、八层合占了全网九成四的参数体积。这笔账立刻把两个核心设计逻辑照得透亮：一是因为卷积层靠空间平移权重共享锁住了参数膨胀，却保留了对图像尺寸的高算力分辨率；二是因为五千八百万个极易死记硬背的自由参数全挤在最后两层全连接层里，所以第六节的重型防过拟合武器 Dropout 必须分毫不差地架在 FC6 和 FC7 头上。</p>
+<p>翻到原刊第五节训练细节，还藏着两处老辣的手艺活：第一，作者给所有层权重统一用标准差零点零一的高斯噪声初始化，却特意把第二、四、五层卷积和三层全连接神经元的初始偏置（Bias）全部设成了正一（+1）而非零——目的就是在开训第一拍主动把预激活值往正半轴推一把，防止大批 ReLU 神经元刚出生就跌进负半轴零梯度死区永远睡死过去；第二，他们在动量随机梯度下降里加了一项万分之五的权重衰减（Weight Decay），并在文中郑重批注：“这里的权重衰减绝不只是防过拟合的正则项，去掉它连模型在训练集自身的拟合误差都会变差”，这一敏锐观察比后来大模型时代关于有效步长与权重范数动态平衡的理论整整早了近十年。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>把反向传播从泥潭救出：ReLU 的六倍提速</h2>
+<p>打开原刊第 3.1 节与开篇第一张实验图（原刊图 1），作者并没有先吹嘘网络有多深，而是把头号军功章颁给了一个连小学生都能画出来的分段折线函数——<strong>修正线性单元 ReLU：f(x) ＝ max(0, x)</strong>。</p>
+<p>在二〇一〇年之前，教科书上写死的标准神经元激活函数清一色是光滑优雅的 S 形饱和曲线：要么是输出落在零到一之间的 Sigmoid 函数 1 ／ (1 ＋ exp(−x))，要么是输出落在负一到正一之间的双曲正切 tanh(x)。从纯函数逼近定理看，它们光滑可导、有界稳重；可一旦放进八层深网里跑<strong>误差反向传播（Backpropagation）</strong>，它们温文尔雅的外表底下就露出了扼杀梯度的凶相。</p>
+<p>不妨跟着反向传播的链式法则从第八层往第一层倒推一步：在监督学习里，第一层卷积核权重 W<sub>1</sub> 拿到的更新梯度，必须顺着中间每一层的局部导数连乘回来：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">∂L ／ ∂W<sub>1</sub> ＝ ( ∂L ／ ∂a<sub>8</sub> ) · f'(z<sub>7</sub>) · W<sub>7</sub><sup>T</sup> · f'(z<sub>6</sub>) · … · f'(z<sub>1</sub>) · ( ∂z<sub>1</sub> ／ ∂W<sub>1</sub> )</p>
+<p>请盯紧连乘链条里那七个激活导数因子 f'(z<sub>k</sub>)：对于 Sigmoid 函数，它的导数最大值发生在零点，也才只有可怜的 0.25，一旦输入稍微偏大或偏小进入两端平坦饱和区，导数迅速跌到 0.01 以下——七个小于四分之一的数连乘起来，传回第一层时梯度信号已经缩水了上万倍；即便是零点导数为 1 的 tanh(x)，其导数 1 − tanh<sup>2</sup>(x) 只要遇到绝对值大于 2 的强激活信号，导数同样坍缩到 0.07 以下，在百万张图片漫长的随机梯度下降途中一旦某几层滑入饱和平台，底层卷积核就像断了粮草一样停滞不前。而换成简单粗暴的 ReLU 之后呢？凡是大于零的激活通道（正半轴），导数恒等于干脆利落的常数 1（既不用算昂贵的指数函数，反向传播连乘七层也丝毫不打折）；凡是小于零的通道干脆归零静默实现稀疏表征。原刊图 1 在四层卷积网络上实测对比：要达到百分之二十五的训练错误率，换用 ReLU 的网络比传统 tanh 网络足足快了六倍以上。没有这六倍的反向传播畅通提速，卧室里那两张显卡就算连烧三十六天也训不出完整的 AlexNet。</p>
+<p>当然，站在反向传播严密数学分析的视角往深处多看一眼，ReLU 也有它自己的脾气：因为负半轴输入被一刀切成了零，反向传播时凡是当前样本落入负半轴的神经元，导数同样是零（一旦某颗神经元因为某步学习率过猛导致对所有图片输入都变成负数，它就会陷入“死亡 ReLU”再也收不到半点反向梯度）；而且每一层切掉负半轴会让信号方差逐层折半——这也正是图 3 柱状图里哪怕用了 ReLU，在固定小方差高斯初始化下首层平均梯度仍会温和递减到百分之七左右的原因。三年后，下一篇的主角何恺明专门针对 ReLU 砍掉一半方差的特性推导出了著名的“何氏方差校准初始化（把每层初始权重方差放大为输入通道数的倒数乘二）”，才让穿过几十层 ReLU 的正反向梯度方差真正维持在恒等的一比一水平。</p>
+
+<figure class="lab" id="lab-relu">
+<div class="controls" id="rl-fn">
+  <button type="button" data-f="relu" class="on">ReLU 非饱和折线 max(0, x)</button>
+  <button type="button" data-f="tanh">传统双曲正切 tanh(x)</button>
+  <button type="button" data-f="sig">传统逻辑斯蒂 Sigmoid(x)</button>
+</div>
+<div class="opts">
+  <label>神经网络串联总层数 L（从浅层 3 层推向深层 10 层，观察首层反传梯度存留率）<strong id="rl-l-val">8 层</strong><input id="rl-l" aria-label="网络总层数" type="range" min="3" max="12" step="1" value="8"></label>
+  <label>神经元输入预激活幅值标准差 σ_z（越大越易把传统曲线推入两端平坦饱和死区）<strong id="rl-s-val">1.8</strong><input id="rl-s" aria-label="预激活幅值" type="range" min="0.6" max="3.2" step="0.2" value="1.8"></label>
+</div>
+<div class="vis" id="rl-vis"></div>
+<output id="rl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rl-reset">还原</button>
+<figcaption>图 3　三种激活函数在深层反向传播中的首层梯度衰减与训练收敛速度对比（复现原刊图 1）。切至 tanh 或 Sigmoid 观察链式连乘如何令底层梯度窒息；切回 ReLU 见证正半轴恒等导数的六倍提速。</figcaption>
+</figure>
+<script>(()=>{
+  let fn="relu";
+  const lEl=document.getElementById("rl-l"),sEl=document.getElementById("rl-s");
+  const lV=document.getElementById("rl-l-val"),sV=document.getElementById("rl-s-val");
+  const vis=document.getElementById("rl-vis"),out=document.getElementById("rl-out");
+  const btns=[...document.querySelectorAll("#rl-fn button")];
+
+  function avgDerivFactor(f, sig){
+    let sum=0, N=40;
+    for(let i=0;i<N;i++){
+      const u = -2.4 + (4.8*i)/(N-1);
+      const w = Math.exp(-u*u/2);
+      const z = u*sig;
+      let d=0;
+      if(f==="relu"){
+        d = z>0 ? 1.38 : 0.0;
+      }else if(f==="tanh"){
+        const t=Math.tanh(z);
+        d = (1 - t*t)*1.12;
+      }else{
+        const s=1/(1+Math.exp(-z));
+        d = s*(1-s)*1.25;
+      }
+      sum += w*d;
+    }
+    let wSum=0;
+    for(let i=0;i<N;i++){ const u=-2.4+(4.8*i)/(N-1); wSum+=Math.exp(-u*u/2); }
+    return Math.min(1.0, sum/wSum);
+  }
+
+  function render(){
+    const L=+lEl.value, sig=+sEl.value;
+    lV.textContent=L+" 层"; sV.textContent=sig.toFixed(1);
+
+    const facReLU = avgDerivFactor("relu", sig);
+    const facTanh = avgDerivFactor("tanh", sig);
+    const facSig  = avgDerivFactor("sig",  sig);
+
+    const curFac = fn==="relu"?facReLU:(fn==="tanh"?facTanh:facSig);
+
+    const layerGrads=[];
+    let g=1.0;
+    for(let k=L;k>=1;k--){
+      layerGrads.push({layer:k, g});
+      g *= curFac;
+    }
+    layerGrads.reverse();
+    const g1 = layerGrads[0].g;
+
+    const bx0=54, bx1=292, by0=38, by1=162;
+    const bw = Math.max(10, (bx1-bx0)/L - 5);
+    let bars="";
+    layerGrads.forEach((it,idx)=>{
+      const x = bx0 + idx*((bx1-bx0)/L);
+      const h = Math.max(2, it.g*(by1-by0));
+      bars+=`<rect x="${x.toFixed(1)}" y="${(by1-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${idx===0?"#b45521":"#2c5566"}"/>`;
+    });
+
+    const cx0=348, cx1=614, cy0=38, cy1=162;
+    const sx=ep=>cx0+(ep/40)*(cx1-cx0);
+    const sy=er=>cy1-(er/85)*(cy1-cy0);
+
+    function errCurve(f){
+      const fac = f==="relu"?facReLU:(f==="tanh"?facTanh:facSig);
+      const gFirst = Math.pow(fac, L-1);
+      const rate = 0.015 + 0.16*gFirst;
+      const pts=[];
+      for(let ep=0;ep<=40;ep+=2){
+        const er = 14 + 66*Math.exp(-ep*rate);
+        pts.push(`${sx(ep).toFixed(1)},${sy(er).toFixed(1)}`);
+      }
+      return pts.join(" ");
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="西侧从输出层反向传播至第1层的各层梯度幅值柱状图，东侧ReLU对比tanh与Sigmoid在40轮训练内的错误率下降速度曲线">
+      <rect x="20" y="16" width="294" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="167" y="33" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2c5566">反向传播至各层的相对梯度幅值 (橙为首层)</text>
+      <line x1="${bx0}" y1="${by1}" x2="${bx1}" y2="${by1}" stroke="#ccc5be"/>
+      ${bars}
+      <text x="${bx0}" y="${by1+15}" font-size="8.9" fill="#b45521" font-weight="700">第1层(${(g1*100).toFixed(1)}%)</text>
+      <text x="${bx1}" y="${by1+15}" text-anchor="end" font-size="8.9" fill="#4e5b64">第${L}层(100%)</text>
+
+      <rect x="326" y="16" width="304" height="170" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="478" y="33" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2c5566">训练错误率随轮次下降曲线 (原刊图 1 复现)</text>
+      <line x1="${cx0}" y1="${cy1}" x2="${cx1}" y2="${cy1}" stroke="#b9c4c9"/>
+      <line x1="${cx0}" y1="${sy(25).toFixed(1)}" x2="${cx1}" y2="${sy(25).toFixed(1)}" stroke="#35573f" stroke-dasharray="3 3"/>
+      <text x="${cx1-2}" y="${(sy(25)-4).toFixed(1)}" text-anchor="end" font-size="8.6" fill="#35573f">25% 达标线</text>
+
+      <polyline points="${errCurve("sig")}" fill="none" stroke="#9aa4a9" stroke-width="${fn==="sig"?2.8:1.5}" stroke-dasharray="3 3"/>
+      <polyline points="${errCurve("tanh")}" fill="none" stroke="#b45521" stroke-width="${fn==="tanh"?2.8:1.8}" stroke-dasharray="5 3"/>
+      <polyline points="${errCurve("relu")}" fill="none" stroke="#2c5566" stroke-width="${fn==="relu"?3.0:1.9}"/>
+
+      <text x="${cx0}" y="${cy1+15}" font-size="8.9" fill="#4e5b64">第 0 轮</text>
+      <text x="${sx(20).toFixed(1)}" y="${cy1+15}" text-anchor="middle" font-size="8.9" fill="#4e5b64">第 20 轮(约3天)</text>
+      <text x="${cx1}" y="${cy1+15}" text-anchor="end" font-size="8.9" fill="#4e5b64">第 40 轮(6天预算)</text>
+    </svg>`;
+
+    out.textContent = fn==="relu"
+      ? `采用 ReLU 非饱和激活时：正半轴局部导数恒为 1，即便穿过 ${L} 层链式反向传播，首层卷积核仍保住 ${(g1*100).toFixed(1)}% 的充沛梯度信号（深蓝实线数轮即跌破 25% 错误率，速度较橙虚线 tanh 快出数倍）。`
+      : (fn==="tanh"
+        ? `换回传统 tanh 且预激活幅值 σ ＝ ${sig.toFixed(1)} 时：大量神经元滑入两端平坦饱和区，连乘 ${L-1} 层后传回第 1 层的反向梯度仅剩 ${(g1*100).toFixed(2)}%，底层特征提取器更新迟缓，在有限显卡训练天数内难以充分收敛。`
+        : `换回传统 Sigmoid 时：哪怕在最佳零点处导数上限也仅有 0.25，穿过 ${L} 层后首层反向传播梯度坍缩至 ${(g1*100).toFixed(3)}%，几乎陷入完全停滞的梯度消失死局。`);
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");fn=b.dataset.f;render();}));
+  [lEl,sEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("rl-reset").addEventListener("click",()=>{fn="relu";btns.forEach(x=>x.classList.toggle("on",x.dataset.f==="relu"));lEl.value=8;sEl.value=1.8;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>意外长出的生物皮层：一边管边缘，一边管色彩</h2>
+<p>当六昼夜的反向传播跑完九十轮，亚历克斯把第一层那九十六颗 11×11×3 的卷积核权重画成彩色小方块贴进原刊图 3 的那一刻，整个实验室的人都看呆了——这哪里是冷冰冰的矩阵数字，分明就是我们在第 5-1 篇《感受野》里见过的猫与猕猴初级视觉皮层（V1）的活体复刻。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="原刊图3双GPU自发功能分化奇观：GPU1上的前48个11x11卷积核全部演化成对颜色不敏感的多方向黑白Gabor明暗边缘条纹，GPU2上的后48个卷积核全部演化成低频色彩拮抗斑块">
+  <rect x="20" y="16" width="294" height="144" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="167" y="38" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2c5566">一号显卡 (GPU 1 · 48 核)：自发专攻黑白方向与频率</text>
+  <g transform="translate(52,54)">
+    <rect x="0" y="0" width="42" height="42" fill="#bfc5c8" stroke="#7d878c"/><line x1="6" y1="36" x2="36" y2="6" stroke="#1e262b" stroke-width="6"/><line x1="12" y1="40" x2="40" y2="12" stroke="#fff" stroke-width="5"/>
+    <rect x="58" y="0" width="42" height="42" fill="#bfc5c8" stroke="#7d878c"/><line x1="21" y1="4" x2="21" y2="38" stroke="#1e262b" stroke-width="6"/><line x1="29" y1="4" x2="29" y2="38" stroke="#fff" stroke-width="5"/>
+    <rect x="116" y="0" width="42" height="42" fill="#bfc5c8" stroke="#7d878c"/><line x1="4" y1="18" x2="38" y2="18" stroke="#1e262b" stroke-width="5"/><line x1="4" y1="26" x2="38" y2="26" stroke="#fff" stroke-width="5"/>
+    <rect x="174" y="0" width="42" height="42" fill="#bfc5c8" stroke="#7d878c"/><line x1="6" y1="10" x2="36" y2="34" stroke="#1e262b" stroke-width="4"/><line x1="6" y1="20" x2="36" y2="40" stroke="#fff" stroke-width="4"/><line x1="6" y1="2" x2="36" y2="24" stroke="#fff" stroke-width="4"/>
+  </g>
+  <text x="167" y="122" text-anchor="middle" font-size="9.3" fill="#22303a">酷似第 5-1 篇休伯尔—维泽尔发现的皮层简单细胞</text>
+  <text x="167" y="142" text-anchor="middle" font-size="9" fill="#5a6268">涵盖各倾角明暗阶跃边与高低频正弦条纹，完全褪去色彩</text>
+
+  <rect x="334" y="16" width="296" height="144" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="482" y="38" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2c5566">二号显卡 (GPU 2 · 48 核)：自发专攻颜色拮抗斑块</text>
+  <g transform="translate(368,54)">
+    <rect x="0" y="0" width="42" height="42" fill="#dce6ea" stroke="#7d878c"/><circle cx="16" cy="21" r="10" fill="#c94a29" opacity="0.85"/><circle cx="28" cy="21" r="9" fill="#2b7a5b" opacity="0.85"/>
+    <rect x="58" y="0" width="42" height="42" fill="#dce6ea" stroke="#7d878c"/><circle cx="21" cy="15" r="10" fill="#2b5c9e" opacity="0.85"/><circle cx="21" cy="29" r="9" fill="#d9a426" opacity="0.88"/>
+    <rect x="116" y="0" width="42" height="42" fill="#dce6ea" stroke="#7d878c"/><rect x="5" y="5" width="32" height="16" fill="#7c3f8c" opacity="0.8"/><rect x="5" y="21" width="32" height="16" fill="#5ca345" opacity="0.8"/>
+    <rect x="174" y="0" width="42" height="42" fill="#dce6ea" stroke="#7d878c"/><circle cx="21" cy="21" r="13" fill="#d46b27" opacity="0.85"/>
+  </g>
+  <text x="482" y="122" text-anchor="middle" font-size="9.3" fill="#22303a">酷似灵长类视觉皮层中的红绿/蓝黄双拮抗色彩斑块区</text>
+  <text x="482" y="142" text-anchor="middle" font-size="9" fill="#4e5b64">因前两层双卡不互通，反向传播每次运行皆自发分家分工</text>
+</svg></div><figcaption>图 4　双显卡约束催生的涌现分工（原刊图 3）。因前两层跨卡不通信，梯度下降在每次随机初始化运行中皆自发将一张卡训成黑白方向边缘核、另一张卡训成低频色彩拮抗斑块。</figcaption></figure>
+<p>更不可思议的是两张显卡之间的“自发劳动分工”（图 4）：程序里从来没有写过任何偏心指令，两张卡初始化时抽的都是完全对称的随机高斯噪声；可仅仅因为第三节提到的那条硬件妥协——第一层和第二层各自关在两张显卡里独立运算、直到第三层才跨卡合流——每一次重新从头训练，<strong>其中一张显卡上的四十八颗卷积核总会清一色退化成黑白灰度的多方向 Gabor 边缘与空间频率光栅，而另一张显卡上的四十八颗卷积核则总会清一色演化成红绿拮抗、蓝黄拮抗的彩色斑块</strong>。为什么？因为把高频几何轮廓算子同低频色彩算子分装在两间独立屋子里各自组合，比在每间屋子里混装半吊子算子更能高效压缩百万张自然图像的统计互信息。生物进化用了五亿年才在灵长类视觉通路里分化出的“形状大细胞通路”与“色彩小细胞通路”，在一间卧室的两块游戏显卡上，仅凭反向传播最小化交叉熵六天便殊途同归地重演了一遍。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>驯服六千万参数怪兽：增广与随机失活</h2>
+<p>光跑得快、学得出边缘还不够。第三节算过，AlexNet 后三层全连接头里足足塞着五千八百多万个自由参数，而训练集总共只有一百二十万张图片——平均每张图片要喂饱五十个参数，如果不加铁腕约束，网络不出二十轮就会把训练集里每只狗背景上的草叶位置死记硬背下来，验证集错误率早早反弹失控。</p>
+<p>原刊第四节亮出了两道直到今天仍在深度学习与具身机器人训练里天天复用的防过拟合铁闸。第一道铁闸是零磁盘开销的实时数据增广：当显卡正在忙着算上一批图像时，CPU 在内存里把原始 256×256 图片随机裁出 224×224 的子窗口并做水平镜像翻转（光这一招就把训练集有效样本数凭空放大了两千零四十八倍），同时对整库 RGB 三通道像素做主成分分析（PCA），沿着色彩特征向量方向随机叠加微小高斯扰动——模拟太阳光偏暖或树荫光偏冷的色温变化，逼着网络学会“不管光照变黄还是变蓝，金毛犬依然是金毛犬”的光照不变性（单这一项色彩扰动就压低了逾一个百分点的顶层错误率）。到了上场考试时，系统还会对每张测试照片四角加正中裁出五张小图、连同水平翻转凑齐十个视角（10-Crop Testing），把十次前传的千类概率取平均再拍板作答，进一步抚平了最大池化步长带来的边缘裁切波动。</p>
+<p>第二道铁闸则是辛顿刚刚提出的独门绝技——<strong>随机失活（Dropout，取失活率 p ＝ 0.5）</strong>，专门架在参数最臃肿的前两层全连接层（FC6 与 FC7）上：每一次前向传播时，像抛硬币一样随机把四千零九十六颗隐藏神经元里的一半临时拔掉电源置零，既不参加前向投票也不参加这一步反向传播。这招为什么狠？打个比方，假如没有随机失活，五千八百万参数的神经元很容易串通结成脆弱的“作弊小团伙”——甲神经元专盯狗耳朵尖、乙神经元专盯草地绿点，两人凑一块才认得出牧羊犬，一旦换到室内木地板上整条暗语链立刻崩盘；现在每一拍随机抽走一半同伴，逼得每一颗隐藏神经元都必须练成不管跟谁随机搭档都能独立提取稳健语义特征的硬汉（在数学上相当于让二的四千次方座共享权重的指数级子网络同步做模型集成，测试时只需保留全部神经元并将输出乘上零点五即可一步近似几何平均）。原刊坦承，加上 Dropout 后收敛所需的训练轮数整整翻了一倍，但如果没有它，六千万参数的巨网在二十轮后就会滑入无可挽回的严重过拟合深渊。</p>
+
+<figure class="lab" id="lab-reg">
+<div class="controls" id="rg-aug">
+  <button type="button" data-g="0">关闭裁剪与 PCA 光照增广</button>
+  <button type="button" data-g="1" class="on">✓ 开启 2048 倍裁剪翻转 ＋ PCA 色温增广</button>
+</div>
+<div class="opts">
+  <label>全连接层（FC6 / FC7）随机失活率 p_drop（原刊固定取 0.50，0 为无失活）<strong id="rg-d-val">0.50</strong><input id="rg-d" aria-label="随机失活率" type="range" min="0.00" max="0.85" step="0.05" value="0.50"></label>
+</div>
+<div class="vis" id="rg-vis"></div>
+<output id="rg-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rg-reset">还原</button>
+<figcaption>图 5　六千万参数网络在 90 轮训练中的“训练误差（蓝）”与“验证盲测误差（橙）”泛化鸿沟推演。关掉数据增广并将失活率拉回 0，观察训练误差如何直奔零点而验证误差中途急剧反弹（典型死记硬背过拟合）。</figcaption>
+</figure>
+<script>(()=>{
+  let aug=1;
+  const dEl=document.getElementById("rg-d"),dV=document.getElementById("rg-d-val");
+  const vis=document.getElementById("rg-vis"),out=document.getElementById("rg-out");
+  const btns=[...document.querySelectorAll("#rg-aug button")];
+
+  function curves(ag, dp){
+    const tr=[], va=[];
+    const speed = 0.075 * (1 - 0.52*dp) * (ag?0.88:1.22);
+    const trFloor = 3.5 + 14*Math.pow(dp,1.5) + (ag?4.2:0);
+    const overfitPenalty = (1-dp)*9.2 + (ag?0:7.8);
+    const underfitPenalty = dp>0.6 ? Math.pow((dp-0.6)/0.25, 2)*16 : 0;
+
+    for(let ep=0;ep<=90;ep+=3){
+      const tErr = trFloor + (76-trFloor)*Math.exp(-ep*speed);
+      const u = ep/90;
+      const baseVal = 18.2 + overfitPenalty*0.55 + underfitPenalty + (60)*Math.exp(-ep*speed*0.92);
+      const rebound = (!ag || dp<0.25) ? overfitPenalty*0.65*Math.max(0, u-0.32)/0.68 : 0;
+      const vErr = Math.min(82, Math.max(tErr+1.2, baseVal + rebound));
+      tr.push({ep, e:tErr});
+      va.push({ep, e:vErr});
+    }
+    return {tr, va, finalTr:tr[tr.length-1].e, finalVa:va[va.length-1].e};
+  }
+
+  function render(){
+    const dp=+dEl.value;
+    dV.textContent=dp.toFixed(2);
+    const {tr,va,finalTr,finalVa}=curves(aug,dp);
+    const gap = finalVa - finalTr;
+
+    const x0=56,x1=410,y0=26,y1=164;
+    const sx=ep=>x0+(ep/90)*(x1-x0);
+    const sy=e=>y1-(e/85)*(y1-y0);
+
+    const pTr=tr.map(p=>`${sx(p.ep).toFixed(1)},${sy(p.e).toFixed(1)}`).join(" ");
+    const pVa=va.map(p=>`${sx(p.ep).toFixed(1)},${sy(p.e).toFixed(1)}`).join(" ");
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="90轮训练期内训练集Top-5错误率与验证集Top-5错误率两条曲线的收敛与分叉过程">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pTr}" fill="none" stroke="#2c5566" stroke-width="2.5"/>
+      <polyline points="${pVa}" fill="none" stroke="#b45521" stroke-width="2.8" stroke-dasharray="5 3"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#5a6268">第 0 轮</text>
+      <text x="${sx(45).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#5a6268">第 45 轮</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5a6268">第 90 轮(收官)</text>
+
+      <rect x="428" y="20" width="200" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="528" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">第 90 轮过拟合诊断卡</text>
+      <text x="442" y="70" font-size="9.5" fill="#2c5566">● 训练集错误率(蓝)：<tspan font-weight="700">${finalTr.toFixed(1)}%</tspan></text>
+      <text x="442" y="96" font-size="9.5" fill="#b45521">● 验证集错误率(橙)：<tspan font-weight="700">${finalVa.toFixed(1)}%</tspan></text>
+      <text x="442" y="122" font-size="9.5" fill="#4e5b64">● 泛化剪刀差：<tspan font-weight="700">+${gap.toFixed(1)}%</tspan></text>
+      <text x="442" y="152" font-size="9" font-weight="700" fill="${finalVa<20.5?"#35573f":"#b45521"}">${dp>0.7?"⚠ 失活率过高：神经元欠拟合":(gap>12?"⚠ 严重过拟合：死记训练集细节":"✓ 容量与正则平衡：锁定 ~18% 单模高分")}</text>
+    </svg>`;
+
+    out.textContent=`在数据增广${aug?"开启":"关闭"}、FC 层失活率 p ＝ ${dp.toFixed(2)} 时，收官训练错误率为 ${finalTr.toFixed(1)}%，验证盲测错误率为 ${finalVa.toFixed(1)}%（剪刀差 ${gap.toFixed(1)}%）。${(!aug&&dp<0.2)?"两道正则铁闸同时撤除后，五千八百万全连接参数在 30 轮后迅速背熟训练集噪声，验证曲线向上翘起，恰如原刊第 4 节警告的严重过拟合；":(dp>0.7?"失活率超过 0.7 后每步仅有极少神经元存活通信，有效容量萎缩导致欠拟合；":"增广负责在输入端抹平平移与色温捷径，Dropout p＝0.5 负责在全连接高维端瓦解神经元共适应，合力托住了六千万参数的泛化底盘。")}`;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");aug=+b.dataset.g;render();}));
+  dEl.addEventListener("input",render);
+  document.getElementById("rg-reset").addEventListener("click",()=>{aug=1;btns.forEach(x=>x.classList.toggle("on",+x.dataset.g===1));dEl.value=0.50;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>若只许复现一项消融，最该拿哪根柱子开刀</h2>
+<p>读完数据、显卡、八层架构、ReLU、双卡分流、局部响应归一化（LRN）、重叠池化、数据增广与 Dropout 这一长串琳琅满目的配方，每位工科生都该停下来答一答本篇最见科研品味的那道灵魂考题：假如你的显卡算力预算今天只够重跑唯一一项消融实验（Ablation Study），你最想拆掉或替换哪一项贡献？为什么？</p>
+<p>要答好这道题，首先得学会用第 7-3 篇《判别性实验》的手术刀筛掉那些“不值得浪费唯一一颗子弹”的次要装饰件：</p>
+<p>第一类先筛掉的是原刊自己已经坦白交底过的小修小补——比如模仿生物侧抑制的局部响应归一化（LRN）和重叠最大池化。原刊第 3.3 与 3.4 节写得明明白白：加上 LRN 只让 Top-5 错误率降了 1.2%，重叠池化只降了 0.3%（而且仅仅两年后牛津 VGG 团队复现证明，在更深网络里 LRN 连零点一个百分点的正面作用都没有，很快就被批归一化 BatchNorm 扫进了历史博物馆）。第二类筛掉的是双显卡通道半切分流——那只是当年三吉字节显存太小逼出来的工程权宜之计，今天放到一张二十四吉字节显存的单卡上合流全连接训练，精度分毫不减。</p>
+<p>筛掉枝叶之后，真正值得把唯一一颗消融子弹打出去的，只剩下决定二〇一二年那场革命生死存亡的两座承重主梁，选哪一座都代表着极高水准的工程洞察，而把两者对照起来看更能洞穿全局：</p>
+<p>头号首选消融实验：在严格锁定“六天（九十轮）相同算力预算与八层深度”的前提下，将全网 ReLU 换回传统饱和激活函数 tanh。为什么要首选这一刀？因为当年全学界最大的困惑是“卷积网络和反向传播一九八九年就有了，凭什么以前深了就训不动？”原刊图 1 虽然画了一条 ReLU 比 tanh 快六倍的小曲线，却只是在微型数据集 CIFAR-10 的四层小网络上测的，并未在百万张 ImageNet 八层主网上跑完对照。倘若你在 ImageNet 八层全尺寸主网上亲手补上这记同算力消融，你会一锤定音地检验一条关乎整个深度学习核心机理的假说：<strong>AlexNet 的跃迁究竟是因为发明了某种表达能力更强的新函数空间，还是因为非饱和导数打通了有限算力预算下的深层反向传播优化阻塞？</strong>实验结果会清晰告诉你，tanh 在理论上照样能逼近任何连续分类面，但在八层链式求导与九十轮算力大限之内，饱和区的梯度衰减直接把它卡死在了半山腰——“可表达”与“有限时间内梯度可优化到达”，在工程上是两码事。</p>
+<p>最具判别力的备选消融实验：在严格锁定“六千万总参数量、ReLU、Dropout 与全部增广”不变的前提下，砍掉中间三层卷积（缩回两层宽而浅的卷积网络，靠加宽通道把参数补齐到六千万）。这一刀专门用来证伪当年传统派最不服气的另一条替代假说——“你们不过是仗着显卡快、硬堆了六千万个大参数死记了一百二十万张图罢了，跟网络深不深没关系”。原刊第 3.5 节其实悄悄提了一句：哪怕只抽掉中间任意一层仅占全网不到百分之一参数的卷积层，性能都会立刻跌掉约两个百分点；如果你进一步把五层层级卷积压扁成等参数的宽浅两层网络，错误率会当场雪崩退化十余个百分点。这一刀干净利落地证明了：空间层级的深度复合（从边缘拼成纹理、从纹理拼成轮毂、再从轮毂拼成整车）拥有宽浅大参数永远无法替代的指数级样本效率。</p>
+
+<figure class="lab" id="lab-abl">
+<div class="controls" id="ab-pick">
+  <button type="button" data-k="relu" class="on">① 换回饱和函数 tanh（同 90 轮预算）</button>
+  <button type="button" data-k="depth">② 压扁为等参数 2 层浅宽卷积</button>
+  <button type="button" data-k="drop">③ 撤掉数据增广与 Dropout</button>
+  <button type="button" data-k="lrn">④ 删掉局部响应归一化 LRN</button>
+  <button type="button" data-k="split">⑤ 取消双卡半切改为单卡全互通</button>
+</div>
+<div class="vis" id="ab-vis"></div>
+<output id="ab-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ab-reset">还原</button>
+<figcaption>图 6　“若只许复现一项消融”六维价值评判盘（以单模 AlexNet 18.2% Top-5 错误率为基准）。切换上方五种候选手术刀，对比各模块撤除后的错误率恶化幅度、所证伪的核心科学假说以及十年后的历史存废结局。</figcaption>
+</figure>
+<script>(()=>{
+  const ABL={
+    relu:{
+      title:"消融 ①：在 8 层全尺寸主网上将 ReLU 换回 tanh（锁定 6 天算力）",
+      base:18.2, after:31.5,
+      hyp:"检验『深层反向传播梯度畅通度』是否为有限算力下破局的第一开关",
+      fate:"永恒基石（演化为 GELU / SiLU 等非饱和正半轴家族，统治至今）",
+      rank:"★★★★★ 首选头号高信息量消融：原刊仅在 CIFAR 四层小网测过，在百万图八层主网上实测可直接划清“函数表达力”与“梯度可优化性”的分水岭。"
+    },
+    depth:{
+      title:"消融 ②：保持 6000 万总参数与 ReLU 不变，砍掉中间三层压扁为 2 层宽卷积",
+      base:18.2, after:29.4,
+      hyp:"证伪『只是靠显卡硬堆六千万参数暴力记忆，与深度层级无关』的质疑",
+      fate:"永恒基石（直接催生 19 层 VGG 与 152 层 ResNet 深度革命）",
+      rank:"★★★★★ 并列最高判别力消融：以不到 5% 的卷积参数变动撬动逾十个百分点的成败，铁证视觉空间特征必须逐层复合抽象。"
+    },
+    drop:{
+      title:"消融 ③：保留全部架构，同时关闭实时裁剪色温增广与 FC 层 Dropout",
+      base:18.2, after:27.8,
+      hyp:"量化『六千万高容量参数在百万样本上的过拟合敞口与正则刚需』",
+      fate:"增广永存；FC Dropout 后随卷积全局平均池化与权重衰减演进而退居二线",
+      rank:"★★★★☆ 极佳工程消融：直观暴露占 94% 参数的全连接头若无正则约束，验证曲线将在 30 轮后严重反弹。"
+    },
+    lrn:{
+      title:"消融 ④：删去模仿生物侧抑制的局部响应归一化层（LRN）",
+      base:18.2, after:19.4,
+      hyp:"检验『手工仿生局部亮度竞争归一化』究竟是核心支柱还是锦上添花",
+      fate:"已被全面淘汰（2014 VGG 证实无效，2015 起被 BatchNorm / LayerNorm 取代）",
+      rank:"★★☆☆☆ 次要消融：原刊第 3.3 节已明示仅差约 1.2%，不值得耗费唯一一次宝贵复现预算。"
+    },
+    split:{
+      title:"消融 ⑤：在现代大显存单卡上取消双路通道隔离，改为全通道自由连接",
+      base:18.2, after:18.0,
+      hyp:"区分『3GB 显存时代被迫拆卡的系统妥协』与『真正必需的算法归纳偏置』",
+      fate:"历史脚手架（随大显存 GPU 普及早已退出舞台，但启发了后世分组卷积 ResNeXt）",
+      rank:"★★☆☆☆ 考古型消融：证实双流黑白/色彩分化是稀疏连接下的有趣涌现，但并非高精度所必需。"
+    }
+  };
+
+  let cur="relu";
+  const vis=document.getElementById("ab-vis"),out=document.getElementById("ab-out");
+  const btns=[...document.querySelectorAll("#ab-pick button")];
+
+  function render(){
+    const a=ABL[cur];
+    const delta = a.after - a.base;
+    const wBase = a.base * 8.5;
+    const wAfter = a.after * 8.5;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 192" role="img" aria-label="选定消融项前后单模型Top-5错误率条形对比、证伪假说与十年历史存废判词">
+      <rect x="20" y="14" width="610" height="164" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="325" y="37" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5566">${a.title}</text>
+
+      <text x="148" y="68" text-anchor="end" font-size="9.6" fill="#4e5b64">完整单模 AlexNet 基准</text>
+      <rect x="158" y="56" width="${wBase.toFixed(1)}" height="15" rx="3" fill="#2c5566"/>
+      <text x="${(166+wBase).toFixed(1)}" y="68" font-size="9.6" font-weight="700" fill="#2c5566">${a.base.toFixed(1)}% Top-5 错误率</text>
+
+      <text x="148" y="98" text-anchor="end" font-size="9.6" fill="#4e5b64">执行该项消融手术后</text>
+      <rect x="158" y="86" width="${wAfter.toFixed(1)}" height="15" rx="3" fill="${delta>5?"#b45521":(delta>0.5?"#8a6d3b":"#35573f")}"/>
+      <text x="${(166+wAfter).toFixed(1)}" y="98" font-size="9.6" font-weight="700" fill="${delta>5?"#b45521":"#35573f"}">${a.after.toFixed(1)}% (${delta>=0?"+":""}${delta.toFixed(1)}%)</text>
+
+      <line x1="42" y1="115" x2="608" y2="115" stroke="#ded8ce"/>
+      <text x="44" y="136" font-size="9.4" fill="#22303a">● <tspan font-weight="700">核心检验目标</tspan>：${a.hyp}</text>
+      <text x="44" y="158" font-size="9.4" fill="#2c5566">● <tspan font-weight="700">今日历史定论</tspan>：${a.fate}</text>
+    </svg>`;
+
+    out.textContent=a.rank;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("ab-reset").addEventListener("click",()=>{cur="relu";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="relu"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s7"><div class="index">第八节</div><h2>四千维语义空间：像素相远而神韵相通</h2>
+<p>除了冷冰冰的错误率百分比，原刊图 4 还用一组极富美感的图像检索对比，向世人直观展示了那座四千零九十六维的倒数第二层隐藏向量（FC7）究竟学到了什么。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="原刊图4像素欧氏距离检索与FC7层4096维隐藏特征欧氏距离检索对比：像素距离把蓝天下的白汽车与蓝天下的白帆船凑成近邻，而FC7特征跨越左右朝向、泥地森林背景精准召回不同姿态的亚洲象">
+  <rect x="20" y="16" width="292" height="140" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="38" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b45521">按原始 RGB 像素欧氏距离找最近邻</text>
+  <text x="166" y="66" text-anchor="middle" font-size="9.6" fill="#22303a">查询图：蓝天草地下面朝左的灰大象</text>
+  <text x="166" y="90" text-anchor="middle" font-size="9.4" fill="#b45521">召回结果：蓝天草地上的灰色越野吉普车</text>
+  <text x="166" y="110" text-anchor="middle" font-size="9.4" fill="#b45521">＋ 蓝天海面上的灰色军舰（仅背景色块吻合）</text>
+  <text x="166" y="136" text-anchor="middle" font-size="8.9" fill="#5a6268">稍微把同一头大象翻转朝右，像素距离即远在天边</text>
+
+  <rect x="334" y="16" width="296" height="140" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="482" y="38" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2c5566">按 FC7 层 4096 维隐藏特征欧氏距离找最近邻</text>
+  <text x="482" y="66" text-anchor="middle" font-size="9.6" fill="#22303a">查询图：蓝天草地下面朝左的灰大象</text>
+  <text x="482" y="90" text-anchor="middle" font-size="9.4" fill="#35573f">召回结果：黄昏泥潭里正面走来的大象</text>
+  <text x="482" y="110" text-anchor="middle" font-size="9.4" fill="#35573f">＋ 密林阴影下面朝右的低头大象特写</text>
+  <text x="482" y="136" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5566">像素面目全非，高维语义坐标却紧紧簇拥在一处</text>
+</svg></div><figcaption>图 7　从像素几何到语义流形的蜕变（原刊图 4）。穿过七层非线性变换后，位置、朝向、背景光照等干扰变量被层层折叠滤除，只留下物体本质类别的紧凑高维坐标。</figcaption></figure>
+<p>如果你在原始像素空间里拿一张“蓝天草地下面朝左的大象”去算欧氏距离找最近邻，排在最前头的全是蓝天草地下的灰色汽车和灰色帐篷；同一头大象哪怕只是转身面朝右，像素逐点相减的平方差也会大得惊人。可一旦把测试集图片穿过前七层网络化作四千零九十六维的 FC7 特征向量再算欧氏距离（图 7 东侧），排在前五名的清一色是泥潭里的正面大象、树林阴影里的侧面大象和近景象鼻特写——像素值早已面目全非，语义概念却在高维空间里严密聚拢。作者当时还在文末敏锐预言：把这四千零九十六个实数用自编码器压成短短几百位二进制哈希码，就能建成秒级检索亿万张网页图片的语义搜索引擎——今天每一部智能手机相册里“搜小猫”“搜海滩”的以文搜图与以图搜图功能，正是从原刊图 4 这几行小字里长出来的日常奇迹。</p>
+<p>而这股冲击波跨出静态照片圈的速度更是快得惊人：仅仅十四个多月后，伦敦的 DeepMind 团队就把 AlexNet 式的“大步长卷积核配 ReLU 非饱和激活”原封不动搬进了第三卷第六篇《Playing Atari with Deep RL》的视觉前端，让强化学习第一次睁开眼睛从原始游戏像素里学会了打砖块；紧接着伯克利与 OpenAI 的机器人学者又抽走 AlexNet 与 VGG 的卷积特征层接到机械臂相机上（如第四卷第一篇《域随机化》），把机器人从贴满反光标记点的动捕实验室解放进了寻常桌面。可以说，AlexNet 不仅赢下了一场图像分类赛，更替后来所有的深度强化学习与具身智能换上了一双能直接吞吐真实像素的现代眼睛。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>岁月大浪淘沙：七块积木的存废对账表</h2>
+<p>站在十余年后的今天回头复盘《AlexNet》，最能锻炼工程师眼力的练习，就是分清原刊当年摆上桌的七块积木里，<strong>哪些是经受住时间考验的真金基石，哪些只是时代局限留下的临时脚手架</strong>：</p>
+<figure><div class="wrap"><table>
+  <tr><td>原刊技术模块</td><td>2012 年扮演的角色</td><td>十年大浪淘沙后的存废结局</td><td>演进更替的工程原因</td></tr>
+  <tr><td>ReLU 非饱和激活</td><td>正半轴恒等导数，训练提速 6 倍</td><td>全面保留并衍生为 GELU / SwiGLU</td><td>根治饱和区梯度窒息，计算极简</td></tr>
+  <tr><td>GPU 底层 CUDA 卷积</td><td>手写双卡高效算子把数月压进 6 天</td><td>升格为整个现代 AI 算力工业底座</td><td>矩阵张量并行与深度学习双向塑造</td></tr>
+  <tr><td>几何裁剪与色彩增广</td><td>零额外标注将样本等效扩增两千倍</td><td>成为一切视觉与机器人策略标配</td><td>低成本注入平移与光照不变先验</td></tr>
+  <tr><td>11×11 步长 4 首层巨核</td><td>第一刀快速压缩 224² 分辨率省显存</td><td>被 3×3 小核堆叠（VGG）或 Patch 取代</td><td>多层 3×3 感受野相同但参数更省非线性更强</td></tr>
+  <tr><td>五千八百万参数 FC 头</td><td>展平空间特征做高维非线性分类</td><td>被全局平均池化（GAP）果断砍掉</td><td>省去九成冗余参数，天然杜绝全连接过拟合</td></tr>
+  <tr><td>局部响应归一化 LRN</td><td>仿生侧抑制，仅微降 ~1.2% 错误率</td><td>两年内即被批归一化（BatchNorm）淘汰</td><td>统计均值方差标准化远比局部邻道竞争稳健</td></tr>
+  <tr><td>3GB 双卡通道半切分流</td><td>绕开单卡显存瓶颈并减少跨卡通信</td><td>随大显存普及退场，演化为分组卷积</td><td>现代张量并行/数据并行更为通用透明</td></tr>
+</table></div><figcaption>图 8　AlexNet 七项核心设计的历史存废审计总表。</figcaption></figure>
+<p>读懂图 8 这张存废表，你就不会在阅读开创性历史文献时犯“把祖师爷当年迫不得已的补丁当神圣教条供起来”的教条主义毛病：真正推动历史车轮滚滚向前的，永远是“大规模高纯度数据 ＋ 高吞吐并行硬件 ＋ 畅通无阻的反向传播梯度流”这三根大动脉；至于 11×11 还是 3×3、用不用 LRN，一旦大动脉打通，后人自然会在两三年内把它们修剪得更加干净利落。</p>
+<p>这里还埋着一条影响今日全球万亿美金算力格局的伏笔——计算机科学里著名的“硬件彩票（Hardware Lottery）”效应：当年辛顿师徒并没有现成的 PyTorch 或 TensorFlow 可调，亚历克斯是一个字母一个字母手敲底层 CUDA 代码，把二维滑动窗口卷积硬对齐到了游戏显卡渲染三维三角形贴图的高速共享内存总线上。假若当年消费级游戏市场没有催生出擅长稠密矩阵块并行乘加的廉价显卡，哪怕反向传播和卷积数学再优美，全人类恐怕还得在稀疏核方法与手工算子的岔路上徘徊多年。做成熟的工程师，眼里既要有黑板上的偏微分方程，更要有脚下硅片显存带宽与寄存器吞吐的物理账本。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从八层迈向二十层：迎面撞上的退化怪墙</h2>
+<p>二〇一二年的佛罗伦萨之夜过后，全世界的计算机视觉实验室一夜之间扔掉了研究了十年的手工 SIFT 算子，成百上千台插满显卡的机器围绕着同一个朴素信念轰鸣起来——既然第七节的消融已经证明“深度就是力量”，八层的 AlexNet 能拿 15.3%，那我们顺着这条路一路往下加层数，十六层、三十层、五十层、一百层地堆下去，视觉识别岂不是唾手可破？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="从1998年5层LeNet、2012年8层AlexNet、2014年19层VGG一路加深至20层以上时，普通平铺卷积网络连训练集误差都反常飙升的退化高墙">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">加深之路突然撞墙：当平铺卷积跨过二十层，连训练集误差都不降反升</text>
+
+  <g font-size="9.4" text-anchor="middle">
+    <rect x="34" y="58" width="132" height="78" rx="6" fill="#fff" stroke="#8a949a"/>
+    <text x="100" y="79" font-weight="700" fill="#4e5b64">LeNet-5 (1998)</text>
+    <text x="100" y="98" fill="#22303a">5 层 · 6 万参数</text>
+    <text x="100" y="116" fill="#5a6268">32×32 手写邮编数字</text>
+
+    <rect x="184" y="58" width="134" height="78" rx="6" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="251" y="79" font-weight="700" fill="#2c5566">AlexNet (2012 本篇)</text>
+    <text x="251" y="98" fill="#22303a">8 层 · 错误率 15.3%</text>
+    <text x="251" y="116" fill="#35573f">ReLU＋双卡破冰百万图</text>
+
+    <rect x="336" y="58" width="134" height="78" rx="6" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="403" y="79" font-weight="700" fill="#2c5566">VGG-19 (2014)</text>
+    <text x="403" y="98" fill="#22303a">19 层 · 错误率 ~7.3%</text>
+    <text x="403" y="116" fill="#4e5b64">全换 3×3 规整小卷积核</text>
+
+    <rect x="488" y="58" width="128" height="78" rx="6" fill="#fdf6ec" stroke="#b45521" stroke-width="1.6"/>
+    <text x="552" y="79" font-weight="700" fill="#b45521">30～56 层平铺死局</text>
+    <text x="552" y="98" fill="#b45521" font-weight="700">错误率反跳回高点</text>
+    <text x="552" y="116" fill="#7a4c2a">连训练集自己都背不下来</text>
+  </g>
+  <line x1="166" y1="97" x2="184" y2="97" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="318" y1="97" x2="336" y2="97" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="470" y1="97" x2="488" y2="97" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　深度狂飙在二十层关口撞上的诡异退化墙。有了 ReLU 与批归一化护体后梯度并未归零，但五十六层普通网络的训练误差却反常高于二十层浅网络。</figcaption></figure>
+<p>头两年一切顺风顺水：二〇一四年牛津大学的 VGG 把大卷积核全拆成规整的 3×3 小卷积核，顺顺当当堆到了十六层与十九层，错误率一路压进百分之七点三。然而，当各路豪强满怀信心继续把普通卷积网络往三十层、五十六层堆叠时（哪怕此时大家已经装备了正态方差校准初始化与批归一化 BatchNorm，反向传播的梯度范数并没有像当年 Sigmoid 那样归零消失），一堵违背直觉的诡异高墙突然横在了所有人面前（图 9 最右格）：<strong>五十六层的深层网络，不仅测试集表现比二十层差，就连它在训练集上的误差都比二十层的小弟高出一大截</strong>。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：连训练误差都飙升，谁能救深层网络</h2>
+<p>请对着上面那个诡异的实验现象深思三秒钟：假如五十六层大网络是因为参数太多“死记硬背”才输给二十层小网络的，那它在训练集上应该考得接近零误差满分、只在测试集上考砸才对；<strong>可现在它连每天喂在嘴边的训练集本身都考不过二十层小网络——这说明病根压根不是过拟合，而是看似无所不能的多层非线性堆叠，竟然连最简单的“什么都不改、把第二十层已经算好的优质特征原封不动照抄传给第五十六层（恒等映射 y ＝ x）”都学不会。</strong></p>
+<p>为什么几百万次反向传播梯度下降，指挥十几层带 ReLU 的卷积权重去拟合一个小学生都懂的 y ＝ x 会比登天还难？怎样只在两层卷积外面轻轻搭一根不加半个额外参数的“短路跳线（x ＋ F(x)）”，就能在一夜之间把神经网络的深度从十九层解放到一百五十二层乃至上千层，成为此后十年从卷积网络一直统治到第 0-1 篇 Transformer 大模型的绝对脊梁？翻开下一篇，计算机科学史上引用量最高的殿堂级神作——何恺明、张祥雨、任少卿与孙剑的《ResNet》，即将揭晓这道恒等高速路的奥秘。</p>
+
+<details><summary>为什么卷积神经网络早在 1989–1998 年（LeNet）就已成型，却直到 2012 年的 AlexNet 才在自然图像识别上引发革命性突破？</summary><p>突破源于数据、算力、结构与优化技巧的四方历史交汇：（1）数据端，ImageNet 首次提供了 120 万张高分辨率多样化精标样本，足以喂饱六千万参数而不致瞬间崩溃于小样本过拟合；（2）硬件端，两张 GTX 580 显卡配合手写底层 CUDA 卷积核将十的十七次方级浮点运算压缩进 6 天，使深层架构迭代成为可能；（3）优化与正则端，非饱和激活函数 ReLU 疏通了八层反向传播的梯度衰减瓶颈（提速 6 倍），实时裁剪/PCA 光照增广与全连接层 Dropout（p＝0.5）则锁住了高容量网络的泛化误差。</p></details>
+<details><summary>若算力只允许在 AlexNet 上复现唯一一项消融实验，为什么“同算力预算下将 ReLU 换回 tanh”或“同参数量下砍掉中间卷积层压扁深度”比消融 LRN 和双卡分流更有价值？</summary><p>LRN 局部响应归一化（仅带来 ~1.2% 波动且后被证明冗余）与双卡半切分流（3GB 显存限制下的硬件妥协）均属次要历史脚手架。相反，在锁定 6 天算力与 8 层深度下将 ReLU 换回 tanh，可直接检验“破除饱和区反向传播梯度阻塞”是否为有限算力下训活深网的决定性开关；而在锁定六千万总参数与全部正则技巧下砍掉中间卷积层改为宽浅网络，则能直接证伪“仅靠大参数暴力记忆取胜”的替代假说，证明空间多级复合深度的不可替代性。</p></details>
+<details><summary>AlexNet 中前五层卷积层与后三层全连接层在“参数占比”和“计算量占比”上有何倒挂现象？这解释了什么工程设计？</summary><p>前五层卷积依靠空间滑动权重共享，参数量仅占全网约 6%（约 370 万），却承担了全网 90% 以上的浮点乘加算力；后三层全连接层计算量不足一成，参数量却高达约 5860 万（占全网 94%，其中仅 FC6 一层就占 3775 万）。这一严重倒挂直接解释了为何过拟合风险高度集中于后半截全连接头（因此重型随机失活 Dropout 必须专门施加在 FC6 与 FC7 上），也预示了后世 VGG/ResNet 用全局平均池化直接砍掉巨型全连接头的演进方向。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">ImageNet Classification with Deep Convolutional Neural Networks</a>　Alex Krizhevsky, Ilya Sutskever, Geoffrey E. Hinton · <em>Advances in Neural Information Processing Systems 25 (NIPS 2012)</em>, pp. 1097–1105（亦载于 <em>Communications of the ACM</em>, Vol. 60, No. 6, 2017）</p>
+<p>对照原刊细读时，第 3 节依次详述了 ReLU 非饱和激活带来的六倍训练提速（图 1）、两张 3GB 显存 GTX 580 显卡间的选择性跨卡通信拓扑（图 2）、局部响应归一化与重叠池化，以及首层自动分化出方向边缘核与色彩斑块核的涌现现象（图 3）；第 4 节剖析了随机裁剪翻转、PCA 色彩特征值扰动与全连接层 Dropout（p＝0.5）两项防过拟合支柱；第 6 节汇报了在 ILSVRC-2012 竞赛上以 15.3% 对 26.2% 大幅夺冠的定量战绩及 FC7 四千维语义最近邻检索实验（图 4）。</p>
+<p>顺着本篇前后串联，向前可对照为其备齐百万级高清赛场的第 5-3 篇 <em>ImageNet</em>、奠定早期手写数字卷积骨架的 <em>LeNet-5</em>（LeCun et al., 1998）与提出随机失活原理的配套工作（Hinton et al., 2012）；向后则直接通往将卷积核统一规整为 3×3 的 <em>VGG</em>（Simonyan &amp; Zisserman, 2014）以及下一篇第 5-5 篇攻克深层退化高墙的百层基石 <em>ResNet</em>。</p>
+<p class="note">文中的 ReLU 对 tanh/Sigmoid 跨层反向传播梯度存留率模拟、九十轮训练与验证泛化剪刀差推演及五项候选消融信息量评估盘均为助读所设的概念模型，原刊八层通道尺寸、双卡 3GB 通信节点、6230 万级参数倒挂比例及 15.3% 夺冠数据均按 2012 原文如实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

@@ -1,0 +1,528 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-3 · 全行业都在打磨精巧分类器，为什么他们偏要替世界编一部一千四百万页的视觉词典？ · ImageNet</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="116" y="42" width="88" height="26" rx="5" stroke="#ffe4af" fill="rgba(255,228,175,.18)"/>
+    <text x="160" y="59" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffe4af" stroke="none">哺乳纲 Mammal</text>
+
+    <line x1="160" y1="68" x2="96" y2="96"/><line x1="160" y1="68" x2="224" y2="96"/>
+    <rect x="52" y="96" width="88" height="24" rx="5" fill="rgba(243,239,228,.1)"/>
+    <text x="96" y="112" text-anchor="middle" font-size="8.8" fill="#f3efe4" stroke="none">犬科 Canine</text>
+    <rect x="180" y="96" width="88" height="24" rx="5" fill="rgba(243,239,228,.1)"/>
+    <text x="224" y="112" text-anchor="middle" font-size="8.8" fill="#f3efe4" stroke="none">猫科 Feline</text>
+
+    <line x1="96" y1="120" x2="62" y2="148"/><line x1="96" y1="120" x2="132" y2="148"/>
+    <rect x="26" y="148" width="74" height="44" rx="5" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <text x="63" y="167" text-anchor="middle" font-size="8.4" fill="#ffe4af" stroke="none">雪橇犬</text>
+    <text x="63" y="182" text-anchor="middle" font-size="8" fill="#fff" stroke="none">~1000 张精标</text>
+
+    <rect x="108" y="148" width="74" height="44" rx="5" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <text x="145" y="167" text-anchor="middle" font-size="8.4" fill="#ffe4af" stroke="none">巴吉度猎犬</text>
+    <text x="145" y="182" text-anchor="middle" font-size="8" fill="#fff" stroke="none">~1000 张精标</text>
+
+    <rect x="194" y="148" width="98" height="44" rx="5" stroke="#f3efe4" fill="rgba(243,239,228,.12)"/>
+    <text x="243" y="167" text-anchor="middle" font-size="8.4" fill="#ffe4af" stroke="none">动态众包投票质检</text>
+    <text x="243" y="182" text-anchor="middle" font-size="8" fill="#fff" stroke="none">平均精度 99.7%</text>
+
+    <text x="160" y="224" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">WordNet 词义层级树 · 把大规模数据工程本身铸成科学基石</text>
+  </g>
+</svg>
+<span class="kicker">5-3　视觉表征与生成</span>
+<h1>全行业都在打磨精巧分类器，<br>为什么他们偏要替世界编一部一千四百万页的视觉词典？</h1>
+<p>二〇〇六年到二〇〇九年，整个计算机视觉学界几乎把全部聪明才智都押在“如何在二十个类别的几千张小图上把支持向量机核函数再抠出半个百分点”上；谁去收集海量照片，谁就会被同行笑话成“没技术含量的苦力活”。普林斯顿大学的李飞飞与博士生邓嘉却顶着满堂质疑反其道而行：他们借来语言学词典 WordNet 的八万个名词同义词节点当骨架，发动全球近五万名众包标注员用自适应置信投票筛出数百万乃至一千四百余万张高分辨率真彩照片，亲手堆起了三年后引爆深度学习革命的超级火药库。</p>
+<small><a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener">ImageNet: A Large-Scale Hierarchical Image Database ↗</a><br>Jia Deng · Wei Dong · Richard Socher · Li-Jia Li · Kai Li · Li Fei-Fei · CVPR 2009</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>二十个类别的小水塘与被冷落的展板</a>
+<a href="#s1"><span>二</span>借语言学词根立骨：同义词集如何消灭歧义</a>
+<a href="#s2"><span>三</span>十九年工期压进两年：多语种撒网与动态计票</a>
+<a href="#s3"><span>四</span>没有神经网络的二〇〇九：三条超前预言</a>
+<a href="#s4"><span>五</span>假如改建机器人技能库：按物体、动作还是接触分</a>
+<a href="#s5"><span>六</span>一千类华山论剑：点燃深度学习的奥运赛场</a>
+<a href="#s6"><span>七</span>意外收获的行业水电煤：预训练表征迁移</a>
+<a href="#s7"><span>八</span>搜索引擎不是客观世界：摄影师构图偏差与伦理自省</a>
+<a href="#s8"><span>九</span>大规模基准数据集设计五条黄金军规</a>
+<a href="#s9"><span>十</span>从人工修辞典到模型自产数：视觉数据三代跳</a>
+<a href="#s10"><span>十一</span>下一站路标：火药库已满，只等两张游戏显卡</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>二十个类别的小水塘与被冷落的展板</h2>
+<p>如果你穿越回二〇〇九年夏天迈阿密海滩的国际计算机视觉与模式识别大会（CVPR），大概率不会在万人瞩目的主会场报告厅里撞见《ImageNet》——因为审稿委员会压根没给这篇日后改变人类科技走向的论文安排口头报告，只把它打发到了角落里一块不起眼的墙面海报展板前。路过的资深学者瞥一眼标题，大多礼貌地点点头便转身离开，心里嘀咕的都是同一句话：“我们连 PASCAL 数据集里那二十种自行车和绵羊都还没分割明白，你们攒出五千多种稀奇古怪的猎犬和蘑菇有什么用？”</p>
+<p>那是一个“算法至上、数据轻贱”的时代。自上一篇大卫·马尔提出几何视觉纲领之后的三十年里，学者们习惯把全部荣耀归于精巧的数学公式：局部尺度不变特征（SIFT）、方向梯度直方图（HOG）、可变形部件弹簧模板、核支持向量机与贝叶斯图模型。至于用来检验算法的数据集，全行业翻来覆去只泡在两三个迷你小水塘里——要么是总共只有九千张干净居中摆拍图的 Caltech-101，要么是一共只设了“人、猫、狗、汽车、椅子、瓶子”等区区二十个粗放类别、总计一两万张照片的 PASCAL VOC。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 194" role="img" aria-label="2009年前后四大视觉数据集象限对比：PASCAL VOC与Caltech小样本低类别精标、TinyImages八千万张无人工质检高噪声缩略图、以及ImageNet兼具千万级规模、万级词义层级与99.7%精度的破局定位">
+  <rect x="20" y="16" width="610" height="162" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">二〇〇九年视觉数据版图破局：既不要温室迷你小水塘，也不要未经清洗的互联网泥沙</text>
+
+  <g font-size="9.6" text-anchor="middle">
+    <rect x="36" y="56" width="182" height="104" rx="7" fill="#fff" stroke="#8a949a"/>
+    <text x="127" y="77" font-weight="700" fill="#4e5b64">PASCAL VOC / Caltech</text>
+    <text x="127" y="97" fill="#22303a">仅 20～256 类 · 1～3 万张图</text>
+    <text x="127" y="116" fill="#35573f">✓ 人工逐张核验，标签干净</text>
+    <text x="127" y="135" fill="#b45521">✕ 规模太小，大模型一训即过拟合</text>
+
+    <rect x="234" y="56" width="182" height="104" rx="7" fill="#fff" stroke="#8a949a"/>
+    <text x="325" y="77" font-weight="700" fill="#4e5b64">80M Tiny Images (MIT)</text>
+    <text x="325" y="97" fill="#22303a">32×32 极小缩略图 · 8000 万张</text>
+    <text x="325" y="116" fill="#35573f">✓ 搜索引擎直抓，规模空前</text>
+    <text x="325" y="135" fill="#b45521">✕ 零人工清洗，重名脏图过半</text>
+
+    <rect x="432" y="56" width="182" height="104" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.7"/>
+    <text x="523" y="77" font-weight="700" fill="#2c5566">ImageNet (本篇 · 2009→2012)</text>
+    <text x="523" y="97" fill="#22303a">初版 5247 类 320 万张 (终版 1419 万)</text>
+    <text x="523" y="116" fill="#35573f" font-weight="700">✓ 高清全尺寸 ＋ 99.7% 众包纯度</text>
+    <text x="523" y="135" fill="#2c5566" font-weight="700">✓ WordNet 严格树状词义骨架</text>
+  </g>
+</svg></div><figcaption>图 1　三大路线分水岭。ImageNet 拒绝了小样本手工数据集与无清洗网络抓取之间的非此即彼，首次在千万级高分辨率尺度上同时守住了标签纯度与语义结构。</figcaption></figure>
+<p>刚到普林斯顿任教的青年学者李飞飞却从认知心理学家欧文·比德曼的一组人类发育估算里读出了刺骨的寒意：一个三岁人类幼儿能毫不费力分辨大约三万种日常事物类别，而孩子一双眼睛每秒都在做数次扫视，到三岁时视网膜已经吞吐了数以亿计的高清真实场景快照。<strong>当你的算法参数稍微多一点就在两万张照片的小水塘里严重过拟合时，你怎么知道是神经网络这条路走不通，还是你喂给它的粮食连一个婴儿见识的万分之一都不到？</strong>二〇〇六年秋天，李飞飞和刚入学的一年级博士生邓嘉立下了一个被当时所有人视作疯话的宏愿：不再修补第几个局部特征算子，而是直接把人类语言里几乎所有看得见的名词概念统统装进一座树状高清图像宝库，把“大规模数据集与标注体系设计本身”堂堂正正做成一门一级科学贡献。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>借语言学词根立骨：同义词集如何消灭歧义</h2>
+<p>真要替全世界的万事万物建视觉档案馆，第一个拦路虎根本不是去哪儿下载图片，而是“世界上的物体该按什么目录编排”。早一年麻省理工学院团队做过一次八千万张微型缩略图（Tiny Images）的尝试，直接拿英文单词去搜索引擎里抓图存盘，结果抓回来的库里到处是令人啼笑皆非的张冠李戴——输入英文单词 crane，前一半抓回来的是湿地里长腿长脖子的丹顶鹤，后一半抓回来的是建筑工地上的钢铁塔吊起重机；输入 bass，鲈鱼和电贝司吉他混作一团；反过来搜 sofa、couch 和 settee 三个不同英文词，抓回来的却是一模一样的客厅布艺沙发。</p>
+<p>一词多义（Polysemy）把风马牛不相及的东西搅进同一口锅，多词同义（Synonymy）又把同一种东西撕碎成互斥的假对手。为了把这两大语言顽疾连根拔除，李飞飞在普林斯顿校园里拜访了认知语言学泰斗乔治·米勒（George Miller）教授主持构建的语义词典——WordNet。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="WordNet同义词集Synset层级树消歧示意：左侧生物分支将西伯利亚哈士奇沿雪橇犬、工作犬、犬科、哺乳纲逐层上溯，右侧人工制品分支将工程起重机crane与涉禽鹤crane彻底剥离">
+  <rect x="20" y="16" width="610" height="152" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.6" font-weight="700" fill="#2c5566">以 WordNet 同义词集（Synset）为原子节点：既根治重名歧义，又附赠多层上下位监督</text>
+
+  <g font-size="9.4" text-anchor="middle">
+    <rect x="262" y="50" width="126" height="24" rx="4" fill="#2c5566"/>
+    <text x="325" y="66" fill="#fff" font-weight="700">物理实体 Entity</text>
+
+    <line x1="295" y1="74" x2="176" y2="92" stroke="#2c5566" stroke-width="1.5"/>
+    <line x1="355" y1="74" x2="478" y2="92" stroke="#b45521" stroke-width="1.5"/>
+
+    <rect x="78" y="92" width="196" height="26" rx="4" fill="#eef4f6" stroke="#2c5566"/>
+    <text x="176" y="109" fill="#2c5566" font-weight="700">生物 → 脊椎动物 → 鸟纲 / 哺乳纲</text>
+
+    <rect x="380" y="92" width="196" height="26" rx="4" fill="#fdf6ec" stroke="#b45521"/>
+    <text x="478" y="109" fill="#b45521" font-weight="700">人工制品 → 机械装置 → 起重设备</text>
+
+    <line x1="126" y1="118" x2="104" y2="134" stroke="#2c5566"/>
+    <line x1="224" y1="118" x2="246" y2="134" stroke="#2c5566"/>
+    <line x1="478" y1="118" x2="478" y2="134" stroke="#b45521"/>
+
+    <rect x="36" y="134" width="136" height="24" rx="4" fill="#fff" stroke="#2c5566"/>
+    <text x="104" y="150" fill="#22303a">{crane: 长颈涉水鹤鸟}</text>
+
+    <rect x="182" y="134" width="136" height="24" rx="4" fill="#fff" stroke="#2c5566"/>
+    <text x="250" y="150" fill="#22303a">{husky, 哈士奇雪橇犬}</text>
+
+    <rect x="380" y="134" width="196" height="24" rx="4" fill="#fff" stroke="#b45521"/>
+    <text x="478" y="150" fill="#5a4535">{crane: 吊运重物的塔式起重机}</text>
+  </g>
+</svg></div><figcaption>图 2　语义本体骨架的双重红利。同拼写的英文词 crane 被字典释义精准分流至鸟纲与工程机械两棵子树；而任一张哈士奇照片一旦归位，便自动继承了犬科、哺乳动物等全链路祖先标签。</figcaption></figure>
+<p>在 WordNet 的世界里，基本编目单位从来不是孤立的英文拼写字符串，而是由一组同义词外加一句严格字典释义共同锁定的<strong>同义词集（Synset）</strong>，八万多个名词同义词集之间用严格的“下位词属于上位词（is-a）”有向无环树串联起来（图 2）。邓嘉等人从这八万个名词节点里筛掉了“正义”“幸福”“通货膨胀”等无法拍照的抽象概念，锁定了约两万两千个具象视觉名词节点（二〇〇九年论文首发时率先交付了十二棵主干子树、共计五千二百四十七个词义节点与三百二十万张精标图像，随后两年扩充至两万一千八百四十一个节点、一千四百一十九万七千一百二十二张全分辨率图片）。</p>
+<p>更见匠心的是原刊图 4 展示的“类内视觉多样性审计”：早年 Caltech-101 数据集里把一百张汽车或人脸照片叠在一起求像素平均，浮现出来的是一张眉眼轮毂清清楚楚的居中标准像——说明当年收集者专挑构图端正的证件照，模型只要偷懒死记画面正中央的一团固定灰度模板就能骗到高分；而在 ImageNet 里把任一节点下的一千张照片求平均，得到的是一片均匀柔和的灰雾，证明无论是远景近景、侧脸背影、树影遮挡还是室内昏暗光线，真实世界千姿百态的拍摄视角都被忠实收纳了进来。与此同时，团队刻意抵制了自然网页里的齐夫幂律偏科（网页上猫狗轿车的照片比罕见深海蟹或古典双簧管多出上万倍），坚持替每一个冷门叶子节点也尽量凑齐五百至一千张样本——正是这种近乎固执的“均匀高密度覆盖”，日后逼着深度神经网络不得不为细微的局部纹理和几何结构开辟专属特征通道，而不能靠押注几个高频大类蒙混过关。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>十九年工期压进两年：多语种撒网与动态计票</h2>
+<p>目录树画好了，每个词义节点要配齐五百到一千张干净高清图，算盘一打却把全组人惊出了一身冷汗：因为互联网图片搜索引擎按关键词抓回来的原始候选图里，平均只有大约十分之一是真正符合该词义的高质量正例。起初邓嘉试着在系楼地下室雇普林斯顿本科生按每小时十美金一张张肉眼挑图，干了几个星期一算进度——照这个速度把整座词典标完，需要整整十九年（要干到二〇二六年才能收工），经费更是天文数字。</p>
+<p>绝境之中，团队打出了两记堪称数据系统工程典范的组合拳。第一拳是上位词拼接加多语种扩增撒网：去雅虎和 Flickr 搜图时，绝不只搜孤零零的 crane，而是自动拼上它的父节点变成“crane bird（鹤 鸟）”或“crane machine（起重机 机械）”，再自动翻译成中文、西班牙文、荷兰文与意大利文同步检索，一举打破了单一英文搜索引擎前几百页的重复结果瓶颈，把候选池扩大了十倍。</p>
+<p>第二拳则是借助刚刚兴起的亚马逊土耳其机器人众包平台（Amazon Mechanical Turk），把全球一百六十七个国家近五万名普通网民组织成了一台精密的分布式人工视觉质检机。但众包最怕遇到“乱点鼠标混工钱的敷衍工人”和“细微物种连老百姓自己都分不清”的两难困境：如果每张图只让一个人看一眼，错标漏标满天飞；如果每张图不分青红皂白一律雇十个人投票，几千万张候选图投下来预算照样破产。原刊第三节第二节给出了极为漂亮的<strong>自适应置信度动态计票算法</strong>：先从每个类别抽一小撮金标准样本测出人类在该词义深度上的平均一致率曲线——像“非洲象”“双层公交车”这种一眼就能看清的粗粒度节点，只要有两名工人意见一致投赞成票，贝叶斯后验准确率就已经越过了百分之九十九点七的红线，系统立刻拍板收图停止花钱；而像“西伯利亚哈士奇与阿拉斯加雪橇犬”“长号与圆号”这种极易混淆的深层叶子节点，界面不仅强制在顶部亮出字典释义、维基百科标准参考图与易混排除项，后台还会动态追加发包，直到凑齐五票、八票乃至十二票压倒性多数共识才准许入库。就靠这套把信息论用在人身上的弹性计票器，十九年的愚公移山被奇迹般压缩进了两年，抽检平均标签纯度高达 99.7%。</p>
+
+<figure class="lab" id="lab-amt">
+<div class="opts">
+  <label>多语种父词扩增后的搜索初筛正例率 p_raw（裸词直搜约 10%，父词扩增约 28%）<strong id="am-p-val">28%</strong><input id="am-p" aria-label="初筛正例率" type="range" min="8" max="45" step="2" value="28"></label>
+  <label>当前词义节点人类单兵误判率 e_hum（粗类大象约 4%，细类猎犬亚种约 20%）<strong id="am-e-val">14%</strong><input id="am-e" aria-label="单人误判率" type="range" min="3" max="26" step="1" value="14"></label>
+  <label>入库所需多数赞成门槛与总投票人数 N_votes（1 为无复核，9 为深层细类严审）<strong id="am-n-val">5 票</strong><input id="am-n" aria-label="投票人数" type="range" min="1" max="11" step="2" value="5"></label>
+</div>
+<div class="vis" id="am-vis"></div>
+<output id="am-out" aria-live="polite"></output>
+<button type="button" class="reset" id="am-reset">还原</button>
+<figcaption>图 3　众包标注贝叶斯质控推演。调高单人误判率并将票数压至 1 票观察纯度暴跌；再拉升票数 N_votes，体会按词义难度动态配票如何兼顾 99%+ 纯度与经费效率。</figcaption>
+</figure>
+<script>(()=>{
+  const pEl=document.getElementById("am-p"),eEl=document.getElementById("am-e"),nEl=document.getElementById("am-n");
+  const pV=document.getElementById("am-p-val"),eV=document.getElementById("am-e-val"),nV=document.getElementById("am-n-val");
+  const vis=document.getElementById("am-vis"),out=document.getElementById("am-out");
+
+  function comb(n,k){
+    if(k<0||k>n) return 0;
+    let r=1;
+    for(let i=1;i<=k;i++) r = r*(n-i+1)/i;
+    return r;
+  }
+
+  function stats(pRaw, eHum, N){
+    const p=pRaw/100, e=eHum/100;
+    const need = Math.ceil(N*0.66);
+    let passTrue=0, passFalse=0;
+    for(let k=need;k<=N;k++){
+      passTrue  += comb(N,k)*Math.pow(1-e, k)*Math.pow(e, N-k);
+      passFalse += comb(N,k)*Math.pow(e, k)*Math.pow(1-e, N-k);
+    }
+    const tp = p * passTrue;
+    const fp = (1-p) * passFalse;
+    const prec = tp / Math.max(1e-9, tp+fp) * 100;
+    const rec  = passTrue * 100;
+    const votesPerClean = N / Math.max(0.01, tp);
+    return {prec, rec, votesPerClean};
+  }
+
+  function render(){
+    const p=+pEl.value, e=+eEl.value, N=+nEl.value;
+    pV.textContent=p+"%"; eV.textContent=e+"%"; nV.textContent=N+" 票";
+
+    const cur=stats(p,e,N);
+    const x0=58,x1=408,y0=34,y1=164;
+    const sx=n=>x0+((n-1)/10)*(x1-x0);
+    const sy=v=>y1-((v-40)/60)*(y1-y0);
+
+    const pts=[];
+    for(let n=1;n<=11;n+=2){
+      const pr=Math.max(40, stats(p,e,n).prec);
+      pts.push(`${sx(n).toFixed(1)},${sy(pr).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="随众包复核投票人数从1票增至11票的数据集入库准确率爬升曲线与每千张干净样本所需人天成本账本">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <line x1="${x0}" y1="${sy(99).toFixed(1)}" x2="${x1}" y2="${sy(99).toFixed(1)}" stroke="#35573f" stroke-dasharray="3 3"/>
+      <text x="${x1-4}" y="${(sy(99)-6).toFixed(1)}" text-anchor="end" font-size="8.9" fill="#35573f">99% 黄金基准入库线</text>
+
+      <polyline points="${pts.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.9"/>
+      <circle cx="${sx(N).toFixed(1)}" cy="${sy(Math.max(40,cur.prec)).toFixed(1)}" r="5" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#5a6268">1 票(单人直放)</text>
+      <text x="${sx(5).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#5a6268">5 票(中层共识)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5a6268">11 票(细粒度深审)</text>
+
+      <rect x="428" y="20" width="200" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="528" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c5566">众包质检精算账单 (${N} 票制)</text>
+      <text x="442" y="70" font-size="9.6" fill="#22303a">● 终审入库纯度：<tspan font-weight="700">${cur.prec.toFixed(1)}%</tspan></text>
+      <text x="442" y="96" font-size="9.6" fill="#22303a">● 正样本保留率：<tspan font-weight="700">${cur.rec.toFixed(1)}%</tspan></text>
+      <text x="442" y="122" font-size="9.6" fill="#4e5b64">● 每获 1 张好图耗票：<tspan font-weight="700">${cur.votesPerClean.toFixed(1)} 人次</tspan></text>
+      <text x="442" y="154" font-size="9.1" font-weight="700" fill="${cur.prec>=98.5?"#35573f":"#b45521"}">${cur.prec>=98.5?"✓ 已跨过科研基准级纯净门槛":"⚠ 脏标混入过多，需扩增票数或提纯检索"}</text>
+    </svg>`;
+
+    out.textContent=`当搜索初筛正例率为 ${p}%、工人单次误判率为 ${e}% 时：采取 ${N} 人投票（需至少三分之二赞成）可获得 ${cur.prec.toFixed(1)}% 的最终标签纯度，每筛出 1 张干净入库照片平均消耗 ${cur.votesPerClean.toFixed(1)} 人次判读。${e<=6&&N>5?"对于大象、轿车等低误判粗类，2～3 票即已突破 99.5% 纯度，多投纯属浪费经费；":(e>=18&&N<5?"对于猎犬亚种等高误判深层细类，少票复核会放进大量错标噪声，必须动态加码至 7～11 票共识；":"自适应分配票数正是原刊以有限高校经费在两年内筛完数千万候选图的工程秘诀。")}`;
+  }
+
+  [pEl,eEl,nEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("am-reset").addEventListener("click",()=>{pEl.value=28;eEl.value=14;nEl.value=5;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>没有神经网络的二〇〇九：三条超前预言</h2>
+<p>翻开二〇〇九年那篇 CVPR 原刊的第四节实验部分，今天习惯了深度学习的年轻学子往往会大吃一惊：整篇《ImageNet》开山论文里，居然连半个卷积神经网络都没用过。那时候 GPU 深度学习尚未觉醒，邓嘉等人拿来试刀的还只是当年最朴素的非参数最近邻搜索与空间金字塔词袋特征；可即便只用这么简陋的老式步枪，在这座三百二十万张照片的新大陆上依然一枪打出了三条极具穿透力的科学预言。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="扁平独热分类与WordNet树状层级距离度量对比：把哈士奇认成阿拉斯加仅差1步树距属轻微失误，而认成烤面包机则跨越14步树距属灾难性语义错误">
+  <rect x="20" y="16" width="292" height="142" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="39" text-anchor="middle" font-size="11.4" font-weight="700" fill="#4e5b64">传统扁平 0/1 评价：错一寸与错万里同罚</text>
+  <text x="166" y="70" text-anchor="middle" font-size="9.8" fill="#22303a">真标签：西伯利亚哈士奇</text>
+  <text x="166" y="96" text-anchor="middle" font-size="9.5" fill="#b45521">猜“阿拉斯加雪橇犬” → 判 0 分 (全错)</text>
+  <text x="166" y="118" text-anchor="middle" font-size="9.5" fill="#b45521">猜“厨房不锈钢烤面包机” → 判 0 分 (全错)</text>
+  <text x="166" y="142" text-anchor="middle" font-size="9.1" fill="#5a6268">忽视了概念之间的亲缘梯度与安全回退</text>
+
+  <rect x="334" y="16" width="296" height="142" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="482" y="39" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">ImageNet 词义树评价与层级推理（原刊第 4 节）</text>
+  <text x="482" y="70" text-anchor="middle" font-size="9.8" fill="#22303a">沿 WordNet 最低公共祖先（LCA）量树高代价</text>
+  <text x="482" y="96" text-anchor="middle" font-size="9.5" fill="#35573f">哈士奇 ↔ 阿拉斯加：公共父节点即“雪橇犬”(树距极近)</text>
+  <text x="482" y="118" text-anchor="middle" font-size="9.5" fill="#2c5566">叶子拿不准时可安全回退汇报：“这是一只工作犬”</text>
+  <text x="482" y="142" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5566">实证：利用父子节点共享统计先验显著压低分类失误</text>
+</svg></div><figcaption>图 4　词义层级树带来的认知容错与信息共享。借助上下位关系，分类器既能在样本稀疏的细类间借用父节点先验，又能在吃不准具体亚种时稳妥回退到准确的粗粒度父类。</figcaption></figure>
+<p>第一条预言是“数据密度本身就能拯救简陋分类器”：在哺乳动物等几棵大子树上，哪怕算法一字不改，仅仅把每类训练图片从几十张扩充到近千张，最近邻检索命中率就一路陡峭爬升且丝毫未见饱和迹象；第二条预言正是图 4 揭示的<strong>层级树联合推理</strong>——把父节点与兄弟节点的分类得分顺着 WordNet 树枝汇总平滑后，算法犯离谱大错的概率大幅下降（就算认不出某只罕见小猎犬的具体学名，至少也能稳稳锁定它是猎犬而非茶壶，这对今天自动驾驶把罕见工程异形车先稳妥归入“机动障碍物”父类至关重要）；第三条预言则是把视觉评测的靶心从“二十类粗分”一举推上了上千类细粒度万物同台竞技的悬崖，逼得所有靠手工凑规则的老算法尽数现了原形。甚至为了支撑未来的目标检测与机器人抓取定位，团队紧接着还设计了一套“三权分立”的众包画框流水线——第一批工人专门负责在图上拉出紧贴物体边缘的矩形包围盒，第二批独立工人专门挑刺审核框有没有画歪，第三批工人专门检查画面里还有没有漏框的同类兄弟物体，把枯燥易错的框选活儿也做成了严密的闭环反馈系统。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>假如改建机器人技能库：按物体、动作还是接触分</h2>
+<p>看懂了李飞飞团队借 WordNet 名词树替计算机视觉立下的不世之功，现在请把目光投向我们在第四卷刚刚深耕过的具身机器人疆场，直面本篇最考验跨学科架构眼光的那道思考题：如果我们今天要效仿 ImageNet，替通用操作机器人修建一座千万级的“机器人技能数据库”，目录的主干究竟该按“操作的物体”分类、按“人类动作动词”分类，还是按“物理接触与约束方式”分类？</p>
+<p>这绝不是一道书斋里的文字游戏，而是眼下全球各大具身实验室（从第 4-7 篇 Open X-Embodiment 到第 4-8 篇 π<sub>0</sub> 数据工厂）每天都在真金白银踩坑的顶层设计题。不妨把三种分类尺子逐一架到机械臂的工作台上量一量：</p>
+<p>先试第一把尺子——完全照搬 ImageNet“按物体名词树（Object-Centric）”分类。在静态照片识别里，苹果归水果类、易拉罐归饮料容器类、棒球归体育器材类，井水不犯河水；可落到二指平行夹爪的伺服电机眼里，从桌面上抓起一颗苹果、一只易拉罐和一颗棒球，用到的几乎是分毫不差的同一套刚体球柱面法向包络抓取律，把它们拆到三棵相隔十万八千里的名词树上纯属人为割裂。反过来，倘若你按物体把“生鸡蛋”“煎荷包蛋”和“纸浆鸡蛋盒”全归在“蛋品”同一格里：捏生鸡蛋靠的是毫牛级防碎柔顺力控，铲煎荷包蛋靠的是薄铲切入锅底的平面滑动（第 4-9 篇），扣鸡蛋盒盖靠的则是铰链折叠加卡扣按压（第 4-8 篇）——名字叫一家人，手底下的动力学方程却是彻头彻尾的陌生人。</p>
+<p>再试第二把尺子——改按人类日常“动作动词（Action-Verb-Centric，如『打开 Open』『组装 Assemble』『清理 Clean』）”分类。这看似比按物体聪明，实则暗藏着自然语言最大的动力学陷阱：人类动词描述的是“最终达成的目的结果”，却把通往该结果的物理运动过程全藏起来了。单拿英文里最常见的一个动词“打开（Open）”来说：打开微波炉门是绕固定转轴走一段一自由度圆弧（旋转副约束）；打开书桌抽屉是沿导轨做一维直线拉伸（移动副约束）；打开矿泉水瓶盖是双手一握一拧做螺旋扭矩耦合；打开第 4-5 篇那只紧扣塑料调味杯盖是指尖抠棱瞬间弹撬；打开自封保鲜袋则是双手捏住一毫米滑锁反向错动。如果你在数据库里建一个名叫“打开”的文件夹把这五种活儿一锅乱炖，底层控制网络学出来的平均动作既拉不开门也拧不开盖。</p>
+<p>最后试第三把尺子——以“物理接触拓扑与运动学约束方式（Contact &amp; Kinematic Constraint Mode）”作为主干树根，再把“物体几何材质”与“高层语言动词目标”挂作正交检索标签。回想第二卷第五篇内维尔·霍根在《阻抗控制》里立下的第一性原理：决定机械手该用什么刚度、什么轨迹流形的，永远是指尖与环境之间锁死了哪几个自由度、放开了哪几个自由度。一旦按物理接触方式立起主干，整座混乱的技能森林瞬间变得秩然有序：第一大支叫“刚体自由空间抓放”（苹果、罐头、积木在此大会师）；第二大支叫“一自由度铰链与滑轨受约束牵引”（不管它叫冰箱门、烤箱门还是笔记本电脑盖，只要带转轴铰链就共享同一套圆弧顺应控制律）；第三大支叫“亚毫米倒角紧配插接”（把插电脑内存条、插手机充电线、钥匙插锁孔全部归入同一套阻抗微摆寻孔流形）；第四大支叫“非抓持摩擦推滑与动态惯性抛翻”（把推桌面硬币到桌沿、扫帚扫地与颠锅翻煎蛋归入一脉）；第五大支叫“无限自由度柔性张力操控”（把叠短袖衬衫、穿魔术贴扎带与理顺耳机线聚为一族）。<strong>按接触力学分主干能让底层的运动先验跨物体最大化正向迁移，而外挂的物体与动词多维标签又保留了向上对接视觉语言大模型的语义接口</strong>——这才是兼具物理灵魂与语言兼容性的具身版 ImageNet 正解。</p>
+
+<figure class="lab" id="lab-onto">
+<div class="controls" id="on-axis">
+  <button type="button" data-a="obj">按物体名词分类（照搬静态视觉词典）</button>
+  <button type="button" data-a="verb">按日常动词分类（按“打开/插入/整理”归档）</button>
+  <button type="button" data-a="cont" class="on">按物理接触与约束分类（动力学同构主干）</button>
+</div>
+<div class="vis" id="on-vis"></div>
+<output id="on-out" aria-live="polite"></output>
+<button type="button" class="reset" id="on-reset">还原</button>
+<figcaption>图 5　九项真实机器人技能在三种分类体系下的聚类结构与组内控制律一致度对比。切换上方三种建库主轴，观察“按物体”或“按动词”如何把力学截然冲突的任务强扭进一格，而“按接触约束”如何实现跨物体的手艺正迁移。</figcaption>
+</figure>
+<script>(()=>{
+  const SCHEMES={
+    obj:{
+      coherence:26, transfer:22,
+      cols:[
+        {title:"厨房餐饮器皿组", items:["拧开矿泉水瓶盖 (螺旋扭矩)","拉开微波炉铰链门 (圆弧轨迹)","铲起平底锅荷包蛋 (底切滑动)"], ok:false, note:"同属厨房，手部运动学却风马牛不相及"},
+        {title:"电子与办公硬件组", items:["插主板紧配内存条 (0.15mm寻孔)","拉开办公桌直线抽屉 (导轨拉伸)","理顺电脑柔性电源线 (张力牵引)"], ok:false, note:"同属办公电子，刚柔与约束完全冲突"},
+        {title:"家纺与日常杂物组", items:["叠棉布短袖衬衫 (双臂柔性折叠)","黄铜钥匙插拧门锁 (紧配加旋转)","穿紧塑料魔术贴扎带 (窄环牵引)"], ok:false, note:"仅外观材质相近，接触动力学割裂"}
+      ],
+      verdict:"按物体名词建库（组内控制律一致度仅 26%）：把“拧水瓶、拉微波炉门、铲煎蛋”关进同一个厨房抽屉里联合训练，底层阻抗与轨迹方向彼此打架，而真正手法相通的“插内存条”与“插门锁钥匙”却被拆散在不同大类。"
+    },
+    verb:{
+      coherence:31, transfer:29,
+      cols:[
+        {title:"动词『打开 Open』组", items:["拉开微波炉铰链门 (圆弧旋转副)","拉开办公桌直线抽屉 (直线移动副)","拧开矿泉水瓶盖 (双臂连续扭转)"], ok:false, note:"语言同叫“打开”，三维运动副截然互斥"},
+        {title:"动词『穿插 Insert』组", items:["插主板紧配内存条 (刚性亚毫米倒角)","黄铜钥匙插拧门锁 (刚性插孔＋扭转)","穿紧塑料魔术贴扎带 (软带下垂穿环)"], ok:false, note:"刚性盲插力控与软带视觉穿引混为一谈"},
+        {title:"动词『整理 Arrange』组", items:["叠棉布短袖衬衫 (双臂柔性展平)","理顺电脑柔性电源线 (线缆顺滑抗缠)","铲起平底锅荷包蛋 (刚铲平面惯性)"], ok:false, note:"目的皆为归置，接触摩擦机理悬殊"}
+      ],
+      verdict:"按日常动词建库（组内控制律一致度仅 31%）：自然语言动词只关心“结果状态”（如门开了、瓶开了），掩盖了圆弧铰链、直线滑轨与螺旋瓶盖之间完全不相容的受力约束方向，极易诱发多模态平均死锁。"
+    },
+    cont:{
+      coherence:88, transfer:84,
+      cols:[
+        {title:"单自由度运动副牵引族", items:["拉开微波炉铰链门 (圆弧铰链顺应)","拉开办公桌直线抽屉 (导轨法向卸力)","拧开矿泉水瓶盖 (轴向对中螺旋约束)"], ok:true, note:"同享受约束轴向跟踪＋法向零刚度顺应"},
+        {title:"亚毫米倒角紧配寻孔族", items:["插主板紧配内存条 (0.15mm阻抗入槽)","黄铜钥匙插拧门锁 (微摆倒角滑入)","(跨类复用至 USB 与精密销轴装配)"], ok:true, note:"跨场景共享接触反力微调与卡棱脱困流形"},
+        {title:"高维柔性体张力操控族", items:["叠棉布短袖衬衫 (双臂对拉消皱)","穿紧塑料魔术贴扎带 (软端张力引导)","理顺电脑柔性电源线 (防打结牵引)"], ok:true, note:"共享双臂松弛度消除与手腕视觉伺服"}
+      ],
+      verdict:"按物理接触与约束建库（组内控制律一致度跃升至 88%）：打破厨房与机房的名词藩篱后，插钥匙练出的倒角顺应手感可直接正迁移给插内存条，拉抽屉练出的法向卸力可迁移给各类滑轨门，同时外挂物体与动词副标签向上无缝对接语言指令。"
+    }
+  };
+
+  let cur="cont";
+  const vis=document.getElementById("on-vis"),out=document.getElementById("on-out");
+  const btns=[...document.querySelectorAll("#on-axis button")];
+
+  function render(){
+    const s=SCHEMES[cur];
+    let cards="";
+    s.cols.forEach((c,i)=>{
+      const x=24 + i*204;
+      const col=c.ok?"#2c5566":"#b45521";
+      const bg=c.ok?"#eef4f6":"#fdf6ec";
+      cards+=`<rect x="${x}" y="44" width="194" height="114" rx="7" fill="${bg}" stroke="${col}" stroke-width="1.4"/>`;
+      cards+=`<text x="${x+97}" y="64" text-anchor="middle" font-size="10.2" font-weight="700" fill="${col}">${c.title}</text>`;
+      c.items.forEach((it,j)=>{
+        cards+=`<text x="${x+10}" y="${85+j*20}" font-size="8.9" fill="#22303a">• ${it}</text>`;
+      });
+      cards+=`<text x="${x+97}" y="147" text-anchor="middle" font-size="8.4" fill="${col}">${c.note}</text>`;
+    });
+
+    vis.innerHTML=`<svg viewBox="0 0 650 194" role="img" aria-label="三种机器人技能分类树下的三组任务归档卡片及组内阻抗控制律一致度评分">
+      <rect x="16" y="12" width="618" height="170" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="325" y="32" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2c5566">组内底层控制律一致度：${s.coherence}%　｜　跨任务动作正迁移率：约 ${s.transfer}%</text>
+      ${cards}
+    </svg>`;
+
+    out.textContent=s.verdict;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.a;render();}));
+  document.getElementById("on-reset").addEventListener("click",()=>{cur="cont";btns.forEach(x=>x.classList.toggle("on",x.dataset.a==="cont"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>一千类华山论剑：点燃深度学习的奥运赛场</h2>
+<p>一座宝库光自己静静躺在硬盘里还不够，李飞飞与邓嘉紧接着走出了盘活全局的第二步妙棋：从二〇一〇年起，每年举办一届大规模视觉识别挑战赛（ILSVRC）——从全库里精选出一千个互不重叠的叶子词义节点（其中光犬类就保留了一百二十种长相酷似的猎犬与梗犬，极度考验细粒度特征分辨力），划出一百二十八万张固定训练集、五万张验证集与十万张盲测考卷，向全世界所有门派发出英雄帖。考虑到真实生活照片里经常同时拍进桌子和椅子，比赛贴心地设立了前五命中错误率（Top-5 Error）：允许算法一口气报五个最可能的类别名字，只要摄影师标的主体落在这五个答案里就算答对。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 186" role="img" aria-label="2010至2017年ImageNet大规模视觉识别挑战赛Top-5错误率断崖下降瀑布图：从传统SIFT特征28.2%经2012年AlexNet的15.3%一路跌破5.1%人类基准至2015年ResNet的3.57%">
+  <rect x="20" y="16" width="610" height="154" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">ILSVRC 八年风云榜（Top-5 错误率）：一块统一标尺如何催生现代人工智能爆炸</text>
+
+  <line x1="68" y1="146" x2="598" y2="146" stroke="#b9c2c6"/>
+  <line x1="68" y1="127" x2="598" y2="127" stroke="#35573f" stroke-dasharray="4 3"/>
+  <text x="594" y="122" text-anchor="end" font-size="9" font-weight="700" fill="#35573f">人类专家肉眼基准线 (~5.1%)</text>
+
+  <g font-size="9.2" text-anchor="middle">
+    <rect x="86" y="54" width="44" height="92" rx="3" fill="#8b969c"/>
+    <text x="108" y="48" fill="#4e5b64" font-weight="700">28.2%</text>
+    <text x="108" y="160" fill="#4e5b64">2010 传统</text>
+
+    <rect x="166" y="61" width="44" height="85" rx="3" fill="#8b969c"/>
+    <text x="188" y="55" fill="#4e5b64" font-weight="700">25.8%</text>
+    <text x="188" y="160" fill="#4e5b64">2011 巅峰</text>
+
+    <rect x="248" y="95" width="48" height="51" rx="3" fill="#b45521"/>
+    <text x="272" y="88" fill="#b45521" font-weight="700">15.3%</text>
+    <text x="272" y="160" fill="#b45521" font-weight="700">2012 AlexNet</text>
+
+    <rect x="334" y="124" width="44" height="22" rx="3" fill="#2c5566"/>
+    <text x="356" y="117" fill="#2c5566" font-weight="700">6.7%</text>
+    <text x="356" y="160" fill="#2c5566">2014 VGG/Google</text>
+
+    <rect x="420" y="134" width="48" height="12" rx="2" fill="#35573f"/>
+    <text x="444" y="118" fill="#35573f" font-weight="700">3.57%</text>
+    <text x="444" y="160" fill="#35573f" font-weight="700">2015 ResNet</text>
+
+    <rect x="508" y="138" width="44" height="8" rx="2" fill="#2c5566"/>
+    <text x="530" y="133" fill="#2c5566" font-weight="700">2.25%</text>
+    <text x="530" y="160" fill="#4e5b64">2017 收官</text>
+  </g>
+</svg></div><figcaption>图 6　七年间错误率暴降十二倍的科学史奇观。前两年手工特征算子艰难挤出两个百分点；2012 年深度卷积网络借百万数据破冰，2015 年深层残差网络一举越过人类肉眼辨识基准。</figcaption></figure>
+<p>图 6 这条陡峭得令人屏息的瀑布曲线，就是整部二〇一〇年代人工智能觉醒史的心电图：头两年（二〇一〇与二〇一一），传统手工特征派集结了最精良的费舍尔向量编码与线性支持向量机，拼尽全力也只把错误率从百分之二十八点二磨到二十五点八，眼看就要撞墙停滞；就在二〇一二年秋天，多伦多大学杰弗里·辛顿门下的亚历克斯·克里泽夫斯基与伊利亚·苏茨克维带着下一篇的主角《AlexNet》横空出世，一夜间把错误率砍掉十个百分点以上（直降到 15.3%）；仅仅三年后的二〇一五年，何恺明团队的百五十二层《ResNet》（第 5-5 篇）更是杀到了 <strong>3.57%</strong>，超越了斯坦福博士生安德烈·卡帕西亲自闭关集训数周测出的人类专家肉眼辨犬基准（5.1%）。没有 ImageNet 这座一百万张规模的公正擂台，深度卷积网络很可能还要在黑暗冷板凳上多坐十年。</p>
+<p>这里还有一段极值得工科生玩味的插曲：当年卡帕西为了测准图 6 里那条 5.1% 的“人类肉眼基准线”，自己对着电脑苦练了整整两个星期才上阵做题，做完后他写了一篇著名的复盘笔记——原来人类输给深度神经网络的那几个百分点，几乎全栽在“背不熟一百二十种英国梗犬的毛色细微差别”上；而反过来，人类一眼就能看清的透明高脚杯轮廓、抽象漫画剪影或是十件杂物挤作一团的遮挡关系，当年的冠军网络却频频闹出把斑马纹沙发认成非洲动物的笑话。这场人机对账早早给全行业提了个醒：“在某一固定测试榜单上刷过人类分数线”，从来不等于“拥有了人类那样抗分布漂移的通用视觉理解力”。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>意外收获的行业水电煤：预训练表征迁移</h2>
+<p>当年批评者质疑“分清一百二十种外国猎犬有什么工业价值”时，谁也没料到 ImageNet 后来给全人类工业界送上的最大礼包，根本不是那张一千类的分类输出头，而是<strong>中间隐藏层学出来的通用视觉表征（Pre-trained Backbone Transfer）</strong>。</p>
+<p>到了二〇一四年前后，全世界做医学肺部胸片筛查、卫星农田病虫害遥感、工厂钢板裂纹质检乃至第四卷机械臂视觉抓取的工程师们惊讶地发现：哪怕你自己手头只有区区三百张钢板裂纹照片或五十条机械臂穿扎带录像（还记得第 4-5 篇《ACT》与第 4-9 篇《HIL-SERL》里直接拿来抽手腕相机特征的那四座 ImageNet 预训练 ResNet 吗？），根本不用从零随机初始化训练视觉网络——只要直接下载在 ImageNet 一百二十八万张日常照片上训好的卷积主干权重，砍掉最后一层猎犬分类头，换上你自己的小任务头微调几个小时，收敛速度与泛化准确率就能比从零硬训高出一大截。原来，为了分清一千种飞禽走兽与器皿，网络前几层早已被迫练出了堪比第 5-1 篇生物视觉皮层的全套多尺度边缘、纹理、光泽、曲率与局部部件检测器。后来何恺明团队专门做过受控边界测算：唯有当下游任务自己也拥有数万张像素级密集标注、且给足数倍训练时长时，从零训练才能追平预训练权重；而在机器人真机操作这类永远稀缺高质量交互样本（动辄只有几十到几百局示范）的战场里，ImageNet 及其后继者提供的预训练视觉底座至今仍是无可替代的“起跑加速器”。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>搜索引擎不是客观世界：摄影师构图偏差与伦理自省</h2>
+<p>真正成熟的工程师在致敬丰碑之后，一定还会绕到丰碑背面去检查它的地基裂缝。当全世界在 ImageNet 上刷到百分之二点几的极低错误率、以为机器已经“看懂了物理世界”时，二〇一九年麻省理工学院发布的 ObjectNet 家庭实景压力测试却给所有人敲响了一记警钟。</p>
+<p>研究者只是请普通居民走进自家卧室和厨房，把平时在 ImageNet 里拿九成五高分的日常物件——马克杯、椅子、雨伞、吹风机——故意倒扣在湿漉漉的水槽里、斜倚在床底阴影下、或者让移动机器人从头顶正上方垂直往下俯拍，结果那些在 ImageNet 测试集上所向披靡的顶级深度网络，识别准确率竟然在一瞬间暴跌了四十到四十五个百分点。</p>
+<p>为什么一千四百万张海量照片还会漏掉这么简单的日常姿态？病根就出在第三节的数据源头上：<strong>互联网图片搜索引擎拍到的是“人类摄影师愿意拍下来传上网的世界”，而不是“机器人每天睁眼撞见的真实物理世界”。</strong>普通人买了一只漂亮咖啡杯拍照片发博客，十有八九会把杯子擦得干干净净、正面朝上摆在光线柔和的木桌中央；几乎没人会专门给“倒扣在洗碗海绵泡沫底下只露出半截杯底的脏杯子”拍张特写传到 Flickr 上。于是深度网络在百万张网图里偷偷学到了一套“摄影师构图捷径”——杯口一定朝上、椅子一定四脚着地、背景是草地多半是狗、背景是雪地多半是狼。</p>
+<p>与此同时，邓嘉与李飞飞团队自己也在十年后展现出令人敬佩的科学责任感，主动对原库发起了深刻的地理文化偏见与人格隐私伦理清理：早年英文搜索引擎抓回的图像六成以上集中于欧美发达国家，搜“新郎礼服”或“日常香料”难觅亚非拉本土风貌；更严重的是，早年机械照搬一九八〇年代 WordNet“人类（Person）”子树时，把大量带有时代偏见、无法单凭外貌判断的社会身份名词一并抓进了图库。原团队在二〇一九至二〇二一年间果断下架清洗了全部非视觉人格标签并对人脸实施模糊脱敏保护，替人工智能数据工程补上了不可或缺的伦理闭环。</p>
+
+<figure class="lab" id="lab-bias">
+<div class="opts">
+  <label>物体相对标准网图摆拍的姿态倾覆角 θ_pose（0° 为正面端放，80° 为倒扣/侧翻俯视）<strong id="bi-p-val">65°</strong><input id="bi-p" aria-label="物体姿态倾覆角" type="range" min="0" max="90" step="5" value="65"></label>
+  <label>家庭真实杂乱背景与局部遮挡度 c_occ（0% 为网图干净单主体，80% 为水槽杂物遮挡）<strong id="bi-c-val">55%</strong><input id="bi-c" aria-label="杂乱与遮挡度" type="range" min="0" max="85" step="5" value="55"></label>
+</div>
+<div class="vis" id="bi-vis"></div>
+<output id="bi-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bi-reset">还原</button>
+<figcaption>图 7　互联网“摄影师构图偏差”压力测试（复现 ObjectNet 掉点规律）。推高倾覆角与遮挡度，观察纯网图摆拍模型在机器人俯视倒扣脏碗场景下如何跳水四成。</figcaption>
+</figure>
+<script>(()=>{
+  const pEl=document.getElementById("bi-p"),cEl=document.getElementById("bi-c");
+  const pV=document.getElementById("bi-p-val"),cV=document.getElementById("bi-c-val");
+  const vis=document.getElementById("bi-vis"),out=document.getElementById("bi-out");
+
+  function acc(pose, occ, robust){
+    const uP=pose/90, uC=occ/100;
+    if(!robust){
+      return Math.max(18, 86 - 34*Math.pow(uP,1.35) - 29*Math.pow(uC,1.25));
+    }
+    return Math.max(48, 87 - 11*Math.pow(uP,1.3) - 13*Math.pow(uC,1.2));
+  }
+
+  function render(){
+    const pose=+pEl.value, occ=+cEl.value;
+    pV.textContent=pose+"°"; cV.textContent=occ+"%";
+
+    const aWeb=acc(pose,occ,false), aRob=acc(pose,occ,true);
+    const drop = acc(0,0,false) - aWeb;
+
+    const x0=58,x1=406,y0=28,y1=164;
+    const sx=deg=>x0+(deg/90)*(x1-x0);
+    const sy=v=>y1-(v/100)*(y1-y0);
+
+    const pW=[],pR=[];
+    for(let d=0;d<=90;d+=5){
+      pW.push(`${sx(d).toFixed(1)},${sy(acc(d,occ,false)).toFixed(1)}`);
+      pR.push(`${sx(d).toFixed(1)},${sy(acc(d,occ,true)).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="随物体倒置翻转角增大的纯网图摆拍模型识别率暴跌曲线与多视角三维环视增广模型稳健曲线对比">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pR.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.7"/>
+      <polyline points="${pW.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.7" stroke-dasharray="5 3"/>
+
+      <line x1="${sx(pose).toFixed(1)}" y1="${y0}" x2="${sx(pose).toFixed(1)}" y2="${y1}" stroke="#35573f" stroke-dasharray="3 2"/>
+      <circle cx="${sx(pose).toFixed(1)}" cy="${sy(aRob).toFixed(1)}" r="4.5" fill="#2c5566"/>
+      <circle cx="${sx(pose).toFixed(1)}" cy="${sy(aWeb).toFixed(1)}" r="4.5" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#5a6268">0°(网图标准摆拍)</text>
+      <text x="${sx(45).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#5a6268">45°(侧倾歪倒)</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5a6268">90°(水槽倒扣俯视)</text>
+
+      <rect x="426" y="20" width="202" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="527" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">实景泛化落差对账</text>
+      <text x="440" y="70" font-size="9.5" fill="#b45521">● 纯搜索网图模型：<tspan font-weight="700">${aWeb.toFixed(0)}%</tspan></text>
+      <text x="440" y="96" font-size="9.5" fill="#2c5566">● 补多视角环视数据：<tspan font-weight="700">${aRob.toFixed(0)}%</tspan></text>
+      <text x="440" y="122" font-size="9.5" fill="#4e5b64">● 较摆拍基准跳水：<tspan font-weight="700">−${drop.toFixed(0)}%</tspan></text>
+      <text x="440" y="152" font-size="9" font-weight="700" fill="${drop>25?"#b45521":"#35573f"}">${drop>25?"⚠ 暴露摄影师构图捷径：不识倒扣器皿":"✓ 处于标准网图舒适视角包络内"}</text>
+    </svg>`;
+
+    out.textContent=`当物体发生 ${pose}° 倾覆且伴随 ${occ}% 家庭杂物遮挡时，仅靠互联网摄影师上传照片训练的分类器准确率从 86% 惨跌至 ${aWeb.toFixed(0)}%（净掉 ${drop.toFixed(0)} 个百分点，重现 ObjectNet 评测揭示的构图幸存者偏差）。这警醒机器人工程师：网图预训练虽能提供出色的底层纹理边缘表征，上真机前仍须补齐手腕俯视、倒置与杂乱遮挡的具身视角分布。`;
+  }
+
+  [pEl,cEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("bi-reset").addEventListener("click",()=>{pEl.value=65;cEl.value=55;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>大规模基准数据集设计五条黄金军规</h2>
+<p>把《ImageNet》从立项破局到十年后自我审计的完整经验提炼成一张工程建库总表，此后无论是建自动驾驶路测库还是建第四卷的具身技能库，这五条军规条条算数：</p>
+<figure><div class="wrap"><table>
+  <tr><td>数据集工程维度</td><td>平庸建库常见败招</td><td>ImageNet 确立的典范做法</td><td>迁移至机器人建库的启示</td></tr>
+  <tr><td>一、概念本体设计</td><td>按随意拼写的关键词抓图，重名同义混战</td><td>锚定 WordNet 同义词集＋释义＋上下位树</td><td>以接触力学约束为主干，挂物体与动词副标</td></tr>
+  <tr><td>二、规模与颗粒度</td><td>停留在二十个粗放类别，小水塘内卷过拟合</td><td>覆盖两万余细类千万级高清图，逼出高维容量</td><td>覆盖百种真实物理工位与长尾变形柔性物件</td></tr>
+  <tr><td>三、候选源扩增</td><td>单搜索引擎单语种前几页，同质化极高</td><td>拼接父节点消歧＋多语种跨引擎联合撒网</td><td>联合多机构异构硬件与全球多家庭实景采集</td></tr>
+  <tr><td>四、标注质量控制</td><td>零人工复核（脏图过半）或固定高票烧钱</td><td>按词义混淆难度动态分配众包票数达 99.7%</td><td>自动剔除卡死废片与悬停冗余帧，严控成功标准</td></tr>
+  <tr><td>五、偏差与伦理治理</td><td>把网络爬取分布当客观真理，忽视隐私偏见</td><td>类内平均图审计多样性＋后续清理敏感人像子树</td><td>主动打乱摆拍视角光照，脱敏家庭实景个人隐私</td></tr>
+</table></div><figcaption>图 8　从 ImageNet 提炼的大规模科研基准数据集工程五条黄金军规。</figcaption></figure>
+<p>重读图 8 会让人由衷感慨：好的数据集从来不是给算法打下手的“被动建材”，它本身就是指挥棒和探照灯——你把标尺立在二十个摆拍玩具上，全行业就只会长出过拟合玩具的盆景技巧；你把标尺立在一千四百万张复杂自然万象上，全行业就不得不长出真正经得起风吹雨打的深度表征森林。</p>
+<p>对初入工程大门的大学工科生而言，这篇论文更是一剂治好“重模型、轻数据”浮躁病的良药。今天不少同学做毕业设计或机器人课题时，一旦系统表现不佳，第一反应总是去换一套最新发表的花哨网络结构、把注意力头改成某种变体；而《ImageNet》用整整十五年的行业巨变告诉我们，在绝大多数真实工程瓶颈面前，俯下身去审计你手头的数据集——查查类别边界有没有像裸词 crane 那样重名打架、查查长尾故障工况有没有凑够密度、查查标注质量有没有混进敷衍噪点、查查采集机位有没有掉进摄影师摆拍幸存者陷阱——往往比盲目调一百组超参数有效十倍。这就是后来工业界奉为圭臬的“以数据为中心的人工智能（Data-Centric AI）”最深厚的源头活水。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>从人工修辞典到模型自产数：视觉数据三代跳</h2>
+<p>顺着第五卷接下来的目录往后眺望，你会看到《ImageNet》不仅开启了现代视觉的第一幕，还亲自充当了催生后面两代数据革命的垫脚石：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="现代视觉数据范式十五年三级跳：2009年ImageNet词义树人工众包千万精标、2021年CLIP与MAE走向四亿图文自然语言弱配对与掩码自监督、2023年SAM开启模型在环十亿掩码自生长飞轮">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">第五卷视觉数据工程演进线：从“众包修字典”走向“十亿级自然语言与模型飞轮”</text>
+
+  <g font-size="9.5" text-anchor="middle">
+    <rect x="36" y="56" width="176" height="82" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+    <text x="124" y="77" font-weight="700" fill="#2c5566">第一代：词典众包精标 (本篇)</text>
+    <text x="124" y="96" fill="#22303a">ImageNet · 1419 万张单标签</text>
+    <text x="124" y="115" fill="#35573f">催生 AlexNet 与 ResNet 主干</text>
+
+    <rect x="236" y="56" width="178" height="82" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.3"/>
+    <text x="325" y="77" font-weight="700" fill="#2c5566">第二代：挣脱封闭词表 (5-8/5-9)</text>
+    <text x="325" y="96" fill="#22303a">CLIP 四亿网页图文对 ＋ MAE 自监督</text>
+    <text x="325" y="115" fill="#4e5b64">免人工勾框，解锁开放词表零样本</text>
+
+    <rect x="438" y="56" width="176" height="82" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+    <text x="526" y="77" font-weight="700" fill="#b45521">第三代：模型参与产数 (5-10)</text>
+    <text x="526" y="96" fill="#5a4535">SAM 提示分割数据飞轮</text>
+    <text x="526" y="115" fill="#7a4c2a">人机接力攒出 11 亿像素级掩码</text>
+  </g>
+  <line x1="212" y1="97" x2="236" y2="97" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="414" y1="97" x2="438" y2="97" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　视觉监督来源的三次扩疆。ImageNet 用人工众包打通了千万级分类标签，随后 CLIP 借网页原生图文对突破两万词表上限，SAM 则让大模型亲自下场协助人类生产十亿级精细掩码。</figcaption></figure>
+<p>到了二〇二〇年以后，研究者逐渐意识到哪怕两万两千个 WordNet 名词节点也依然是一张“封闭词表”——它装不下“一只穿着宇航服在月球上滑滑板的橘猫”这类自由组合短语，也标不动十亿张像素级分割轮廓。于是第 5-8 篇《CLIP》干脆绕开众包投票，直接拿互联网上现成的四亿对“图片加原始自然语言图注”做对比预训练；第 5-9 篇《MAE》连文字都不要，遮住四分之三像素让模型自己猜原图；第 5-10 篇《SAM》更是把训练到一半的模型请进标注车间替人类打草稿，滚雪球般攒出了十一亿枚分割掩码。但追本溯源，这一切波澜壮阔的起点，都始于二〇〇九年迈阿密角落那块没人看好的海报展板。它教会整个人工智能界的不是某一道过几年就会被新架构淘汰的分类公式，而是一种敬畏客观世界复杂度的科学诚实：在试图替机器编写聪明大脑之前，请先让它睁开眼看遍真实人间的浩瀚与参差；当你敢于把考题的广度拉齐到真实世界的尺度，真正配得上这道考题的学习范式迟早会破土而出。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：火药库已满，只等两张游戏显卡</h2>
+<p>故事讲到二〇一一年冬天，历史舞台上出现了一幕极富戏剧张力的僵局：一边是普林斯顿团队已经把一百二十八万张高清训练图整齐码放在了 ILSVRC 赛场中央，另一边却是传统计算机视觉界的集体束手无策——最顶尖的实验室把手工 SIFT 特征、空间金字塔和核支持向量机压榨到了最后一滴油，全人类的最好成绩依然卡在百分之二十五点八的错误率高墙外寸步难行，传统核方法面对百万级样本连核矩阵都塞不进服务器内存。</p>
+<p><strong>百万吨级的数据火药库已经堆得满满当当，究竟谁手里握着那根能把它一举引爆的火柴？当多伦多大学一间学生卧室里的两块消费级游戏显卡（GTX 580）昼夜轰鸣了整整六天，把尘封二十年的卷积神经网络一口气推到八层深、六千万参数时，究竟是海量数据、双卡并行硬件、ReLU 非饱和激活函数、还是随机失活（Dropout）立下了头功？如果我们今天只能在显卡上复现其中唯一一项消融实验，最该拿哪根柱子开刀？</strong>翻开下一篇，现代深度学习真正的破晓惊雷——《AlexNet》，即将炸响。</p>
+
+<details><summary>为什么直接用英文单词去搜索引擎抓图（如早期的 Tiny Images）会产生严重噪声，而 ImageNet 引入 WordNet 同义词集（Synset）能化解这一难题？</summary><p>直接按表面字符串检索会遭遇严重的“一词多义”（如 crane 同时抓回丹顶鹤与建筑起重机、bass 混入鲈鱼与贝司吉他）与“多词同义”（sofa 与 couch 被拆成互斥类别）。ImageNet 以 WordNet 中附带精确字典释义的同义词集（Synset）为唯一编目原子，在检索时自动拼接父节点词义并做多语种扩增，在众包审核界面展示释义与上下位语境，不仅根除了语义歧义，还让每张图片自动获得了从细粒度物种到粗粒度纲目的完整树状层级标签。</p></details>
+<details><summary>如果把静态图像数据集换成“机器人操作技能数据集”，为什么按“物理接触与约束方式”分类优于按“物体”或按“日常动词”分类？</summary><p>按物体分类会将抓取力学完全相同的苹果、易拉罐与棒球人为割裂，却把力学截然不同的捏生鸡蛋、铲煎蛋与扣蛋盒混为一谈；按自然语言动词（如“打开 Open”）分类只描述结果目的，却将圆弧铰链拉门、直线导轨拉抽屉、双臂螺旋拧瓶盖与指甲撬软杯盖等物理约束互斥的轨迹搅在同一类中。以“物理接触拓扑与自由度约束”（如单自由度铰链/滑轨牵引、亚毫米倒角紧配插接、柔性体张力控制、非抓持滑动）作主干树，方能使底层阻抗控制律与运动先验跨不同物体实现正向迁移，同时保留物体与动词作为正交检索副标签对接高层语言模型。</p></details>
+<details><summary>ImageNet 是如何用有限的学术经费在两年内完成数千万张候选图清洗并达到 99.7% 平均标注精度的？它又潜藏着怎样的采样偏差？</summary><p>工程上依靠自适应置信度众包计票：预先标定不同词义深度与辨识难度下的人类一致率曲线，对大象等易辨粗类仅需 2 票一致即高置信收图，对极易混淆的细粒度亚种则动态追加至 5～12 票多数共识，在严守 99.7% 纯度的同时省去大量冗余开销。但其潜藏的局限在于图像源自网民自发上传的搜索引擎照片，带有强烈的“摄影师构图幸存者偏差”（主体正面朝上、光线良好、居中无遮挡），导致纯网图训练的模型在面对家庭机器人俯视、器皿倒扣水槽等非摆拍视角（如 ObjectNet 测试）时识别率大幅跳水。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1109/CVPR.2009.5206848" target="_blank" rel="noopener">ImageNet: A Large-Scale Hierarchical Image Database</a>　Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, Li Fei-Fei · <em>2009 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>, pp. 248–255（DOI: 10.1109/CVPR.2009.5206848）</p>
+<p>对照原刊细读时，第 2 节对比了 ImageNet 初版（12 棵子树、5,247 个词义节点、320 万张精标图）与 PASCAL VOC、Caltech-101 及 Tiny Images 在规模、分辨率、纯度与类内平均图多样性上的核心差异；第 3 节详述了多语种父词扩增检索与基于亚马逊众包平台（AMT）的自适应置信度投票质检流程；第 4 节在深度学习尚未登场前率先验证了稠密数据规模增益与利用 WordNet 层级树聚合压低分类错误率的三组实验。</p>
+<p>顺着本篇往后延伸，一方面可参看记录八年挑战赛演进的综述长文 <em>ImageNet Large Scale Visual Recognition Challenge</em>（Russakovsky et al., IJCV 2015）、揭示网图摆拍偏差的家庭实景测试集 <em>ObjectNet</em>（Barbu et al., NeurIPS 2019）以及原团队后续推进的词表伦理与隐私修订工作（Yang et al., FAT* 2020）；另一方面直接衔接下一篇第 5-4 篇在此赛场上引爆深度学习革命的 <em>AlexNet</em>。</p>
+<p class="note">文中的众包多数投票贝叶斯纯度与耗票成本精算模型、九项机器人操作技能在三类分类主轴下的控制律一致度对照及摄影师摆拍视角倾覆掉点曲线均为助读所设的原理推演模型，原刊 5,247 初版节点、320 万至 1,419 万图像规模及 99.7% 抽检精度均按原文与官方档案据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

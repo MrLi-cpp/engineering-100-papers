@@ -1,0 +1,555 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-5 · 五十六层网络连训练集都考不过二十层，一根不花半个参数的短路跳线凭什么打通上千层深度？ · ResNet</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="126" y1="42" x2="126" y2="66" stroke="#ffe4af" stroke-width="2.6"/>
+    <text x="114" y="56" text-anchor="end" font-size="10" fill="#ffe4af" stroke="none">输入 x</text>
+
+    <rect x="72" y="66" width="108" height="32" rx="6" fill="rgba(243,239,228,.12)"/>
+    <text x="126" y="86" text-anchor="middle" font-size="9.2" fill="#fff" stroke="none">权重层 Conv ＋ BN ＋ ReLU</text>
+
+    <line x1="126" y1="98" x2="126" y2="116"/>
+
+    <rect x="72" y="116" width="108" height="32" rx="6" fill="rgba(243,239,228,.12)"/>
+    <text x="126" y="136" text-anchor="middle" font-size="9.2" fill="#fff" stroke="none">权重层 Conv ＋ BN 拟合 F(x)</text>
+
+    <path d="M126 54 L236 54 C264 54, 264 178, 236 178 L140 178" stroke="#ffe4af" stroke-width="3"/>
+    <text x="270" y="114" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffe4af" stroke="none">恒等跳线</text>
+    <text x="270" y="130" text-anchor="middle" font-size="9" fill="#fff" stroke="none">+ x (零参数)</text>
+
+    <line x1="126" y1="148" x2="126" y2="164"/>
+    <circle cx="126" cy="178" r="14" stroke="#ffe4af" stroke-width="2.4" fill="rgba(255,228,175,.22)"/>
+    <text x="126" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="#ffe4af" stroke="none">+</text>
+
+    <line x1="126" y1="192" x2="126" y2="216" stroke="#ffe4af" stroke-width="2.6"/>
+    <text x="160" y="234" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">y ＝ F(x) ＋ x · 反向传播恒等加法高速路直通百层</text>
+  </g>
+</svg>
+<span class="kicker">5-5　视觉表征与生成</span>
+<h1>五十六层网络连训练集都考不过二十层，<br>一根不花半个参数的短路跳线凭什么打通上千层深度？</h1>
+<p>二〇一四年底，当全世界顺着 AlexNet 与 VGG 的胜利惯性把卷积网络堆过二十层大关时，却一头撞上了一桩违背教科书常识的怪案：即便装齐了批归一化与方差校准初始化，令反向传播梯度不再归零消失，五十六层深网的表现依然惨败给二十层浅网——而且连它在训练集上的拟合误差都反常飙高。微软亚洲研究院的何恺明、张祥雨、任少卿与孙剑一眼看穿了“非线性层极难拼出恒等映射”的病根，只在每隔两三层外面并联了一根零参数的直接相加铜线 y ＝ F(x) ＋ x，一夜之间将神经网络推上一百五十二层乃至上千层，铸就了统治此后十年视觉与大语言模型的共同脊梁。</p>
+<small><a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">Deep Residual Learning for Image Recognition ↗</a><br>Kaiming He · Xiangyu Zhang · Shaoqing Ren · Jian Sun · CVPR 2016 Best Paper (arXiv:1512.03385)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>五十六层输给二十层：轰动学界的退化奇案</a>
+<a href="#s1"><span>二</span>连训练误差都升高，为什么绝不能赖给过拟合</a>
+<a href="#s2"><span>三</span>换个坐标学差值：归零比凑恒等容易万倍</a>
+<a href="#s3"><span>四</span>反向传播的加法高速路：打破雅可比连乘魔咒</a>
+<a href="#s4"><span>五</span>为什么跳线上多乘一个零点九五都会坏事</a>
+<a href="#s5"><span>六</span>瓶颈三明治结构：百五十二层为何比十九层更省算力</a>
+<a href="#s6"><span>七</span>剪断一层也不瘫痪：二的五十次方条隐式并联路</a>
+<a href="#s7"><span>八</span>把残差块看作常微分方程：从欧拉步迈向流匹配</a>
+<a href="#s8"><span>九</span>五代深度架构与反向传播特性对账表</a>
+<a href="#s9"><span>十</span>五冠王横扫千军与统治 Transformer 的十年</a>
+<a href="#s10"><span>十一</span>下一站路标：认清了二维万物，怎样凭照片重建三维光场</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>五十六层输给二十层：轰动学界的退化奇案</h2>
+<p>在上一篇《AlexNet》敲开八层深度大门之后的两三年里，“网络越深、视觉抽象能力越强”几乎成了整个深度学习界颠扑不破的信仰。二〇一四年，牛津大学的 VGG 把卷积核统一收窄成精致的 `3×3` 方块一路叠到十九层，谷歌的 GoogLeNet 叠到二十二层，ImageNet 赛场上的前五错误率顺顺当当从百分之十五点三压进了百分之六点七。按照这条直线外推，所有人都摩拳擦掌准备迎接五十层和一百层网络的丰收。</p>
+<p>然而，当研究者真的把三十层、五十六层的普通平铺卷积网络（Plain Network）放进显卡开训时，屏幕上跳出来的损失曲线却让所有人倒吸了一口凉气。在标准数据集 CIFAR-10 上（原刊图 1），二十层的普通卷积网络训练得顺风顺水，测试错误率稳定在百分之九左右；可把完全相同的 3×3 卷积模块原样多叠三十六层变成五十六层之后，新网络的测试错误率不仅没有下降，反而倒退回到了百分之十三以上。换到百万张大图的 ImageNet 主战场上（原刊图 4 左），三十四层的普通平铺网络同样全面败给了只有它一半深的十八层小兄弟。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 192" role="img" aria-label="原刊图1与图4核心对比：西侧普通平铺网络从20层加深到56层时训练误差与测试误差双双反常恶化，东侧加入恒等残差跳线后56层残差网络在训练与测试上全面击败20层网络">
+  <rect x="20" y="16" width="294" height="160" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.4"/>
+  <text x="167" y="38" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b45521">普通平铺网络（Plain）：越深反而训得越差</text>
+  <line x1="56" y1="146" x2="286" y2="146" stroke="#ccbba8"/>
+  <polyline points="62,62 114,96 168,122 224,132 280,134" fill="none" stroke="#2c5566" stroke-width="2.3"/>
+  <polyline points="62,56 114,82 168,104 224,112 280,114" fill="none" stroke="#b45521" stroke-width="2.6"/>
+  <text x="276" y="107" text-anchor="end" font-size="9.2" font-weight="700" fill="#b45521">56 层训练误差 (反常偏高)</text>
+  <text x="276" y="143" text-anchor="end" font-size="9.2" font-weight="700" fill="#2c5566">20 层训练误差 (更低更准)</text>
+  <text x="167" y="165" text-anchor="middle" font-size="9" fill="#7a4c2a">诡异病灶：加了 36 层容量，连训练集自己都考砸了</text>
+
+  <rect x="334" y="16" width="296" height="160" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="482" y="38" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2c5566">残差网络（ResNet）：接上 +x 后深度红利酣畅释放</text>
+  <line x1="370" y1="146" x2="600" y2="146" stroke="#b9c4c9"/>
+  <polyline points="376,62 428,95 482,120 538,130 594,132" fill="none" stroke="#6c7d86" stroke-width="2" stroke-dasharray="4 3"/>
+  <polyline points="376,58 428,88 482,126 538,139 594,142" fill="none" stroke="#2c5566" stroke-width="2.8"/>
+  <text x="590" y="122" text-anchor="end" font-size="9.2" fill="#4e5b64">20 层 ResNet</text>
+  <text x="590" y="138" text-anchor="end" font-size="9.2" font-weight="700" fill="#35573f">56 层 ResNet (顺利反超)</text>
+  <text x="482" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="#2c5566">零新增参数、零新增乘加，一路畅通推至 152 层</text>
+</svg></div><figcaption>图 1　原刊开篇揭示的“深层退化（Degradation）”现象与残差破局。西侧五十六层普通网络的训练集误差全线高于二十层；东侧仅添上恒等短路线便恢复了“越深越强”的理想秩序。</figcaption></figure>
+<p>最初有人怀疑：“是不是又像早年 Sigmoid 时代那样，五十多层反向传播把梯度连乘成了零（梯度消失），或者连乘爆了表（梯度爆炸）？”微软亚洲研究院的何恺明、张祥雨、任少卿与孙剑立刻调出每一层的反向梯度范数现场查验，当场排除了这个老借口——因为此时的网络早已标配了何氏方差校准初始化（He Initialization）与刚刚问世的批归一化（Batch Normalization），每一层的前向信号方差和反向传播梯度幅值全都处在健康的正常量级，压根没有归零也没有爆炸。不妨把这两件护甲的账算清楚：早几个月何恺明自己刚刚推导出，既然 ReLU 会砍掉负半轴一半的激活能量，只要把每层卷积核权重的初始方差严格设为输入连接数 n 的倒数乘二（即 2／n），前向激活方差与反向梯度方差就能一层不差地接力传下去；紧接着谷歌提出的批归一化又在每一层卷积出口强行把小批次激活拉回零均值、单位方差。按理说，传统意义上“数值连乘变成零或无穷大”的梯度消失与爆炸已经被治得服服帖帖了。可即便梯度范数活蹦乱跳，深层网络却依旧越加层数越笨拙，他们将这桩前所未见的怪病正式命名为<strong>深层退化问题（Degradation Problem）</strong>。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>连训练误差都升高，为什么绝不能赖给过拟合</h2>
+<p>每当听说“把模型做大做深之后效果反而变差了”，十个初学者里有九个会脱口而出三个字：“过拟合！”这恰恰撞上了研读本篇时最能锤炼基本功的那道核心辨析题：模型加深之后，连它在训练集上的训练误差（Training Error）都一道升高了，为什么绝对不能把这笔账归咎于过拟合？</p>
+<p>不妨回到机器学习最严格的诊断定义上把话说透。什么叫过拟合（Overfitting）？就像我们在上一篇《AlexNet》图 5 里亲眼见过的那样：过拟合是指模型自由度太高、把训练考卷上的偶然噪点连同标准答案一起死记硬背了下来——它的典型临床症状必然是“训练集误差极低（甚至一路趋近于零），而未见过的测试集误差高企反弹”，也就是平时在家里做原题拿一百分、一遇盲测做新题只拿六十分。可现在你低头看一眼图 1 西侧那两条实测曲线：五十六层普通网络并不是在测试集上掉链子，它是<strong>在天天背诵的训练集原题上，从第一轮一直到最后一轮都考不过二十层小网络</strong>——连家里的原题都只考了七十分，哪有资格谈什么“死记硬背过拟合”？</p>
+<p>为了把病根逼到墙角，何恺明团队在原刊开篇做了一个漂亮得如同欧几里得几何证明般的构造性思想实验（Existence by Construction）：</p>
+<p>假设你手里已经有一座训练好了的二十层浅网络，它在训练集上的错误率是百分之八。现在我让你造一座五十六层的深网络：你只需要把前二十层的权重原封不动照抄过来，然后在顶上续接三十六层什么都不干、只把输入原样复制给输出的“恒等映射层（Identity Mapping，即 y ＝ x）”。请问：这座拼出来的五十六层大网络，它在训练集上的理论最优错误率至多是多少？显然至多也是百分之八，绝不可能比二十层母网更差——因为二十层能表示的函数集合，在数学上是五十六层函数空间的严格真子集。</p>
+<p>既然五十六层参数空间里明明稳稳躺着一个“至少跟二十层一样好”的现成解，为什么跑了几十万步随机梯度下降加反向传播却死活摸不到它？唯一的科学推论只能是优化无能（Optimization Difficulty）而非容量过剩：在现有的局部梯度优化器手底下，想指挥连续三十六层带非线性激活 ReLU 的卷积核权重协同配合、严密凑出一个不走样的恒等变换 H(x) ＝ x，在优化地形上竟是一桩难如登天的苦差事。多叠上去的那三十六层非但没能帮忙提炼更高阶特征，反而像三十六块磨砂毛玻璃一样把前二十层好不容易算清楚的特征搅糊了。</p>
+
+<figure class="lab" id="lab-deg">
+<div class="controls" id="dg-case">
+  <button type="button" data-c="over">经典过拟合症（死记硬背无正则）</button>
+  <button type="button" data-c="plain" class="on">平铺深网退化症（恒等映射难优化）</button>
+  <button type="button" data-c="res">残差网络 ResNet（恒等高速路破局）</button>
+</div>
+<div class="opts">
+  <label>网络堆叠总深度 L（从 18 层一路加深至 110 层，对比训练误差与测试误差走向）<strong id="dg-l-val">56 层</strong><input id="dg-l" aria-label="堆叠总深度" type="range" min="18" max="110" step="2" value="56"></label>
+</div>
+<div class="vis" id="dg-vis"></div>
+<output id="dg-out" aria-live="polite"></output>
+<button type="button" class="reset" id="dg-reset">还原</button>
+<figcaption>图 2　过拟合与深层优化退化的双曲线鉴别推演。过拟合表现为训练误差探底而测试误差反向张口；平铺退化则表现为训练与测试误差随加深同步上扬，直接证伪过拟合假说。</figcaption>
+</figure>
+<script>(()=>{
+  let cs="plain";
+  const lEl=document.getElementById("dg-l"),lV=document.getElementById("dg-l-val");
+  const vis=document.getElementById("dg-vis"),out=document.getElementById("dg-out");
+  const btns=[...document.querySelectorAll("#dg-case button")];
+
+  function errAt(L, mode){
+    const u=(L-18)/92;
+    if(mode==="over"){
+      const tr = Math.max(0.8, 9.2*Math.exp(-u*2.8));
+      const te = 10.5 - 1.8*Math.sin(u*1.2) + 14.5*Math.pow(u, 1.45);
+      return {tr, te};
+    }
+    if(mode==="plain"){
+      const tr = 7.4 + 13.5*Math.pow(Math.max(0, u-0.06), 1.35);
+      const te = tr + 3.1 + 1.2*u;
+      return {tr, te};
+    }
+    const tr = 7.2 - 3.3*(1 - Math.exp(-u*2.4));
+    const te = tr + 2.6 - 0.3*u;
+    return {tr, te};
+  }
+
+  function render(){
+    const L=+lEl.value;
+    lV.textContent=L+" 层";
+    const cur=errAt(L, cs);
+    const ref20=errAt(20, cs);
+
+    const x0=58,x1=406,y0=28,y1=164;
+    const sx=l=>x0+((l-18)/92)*(x1-x0);
+    const sy=e=>y1-(e/28)*(y1-y0);
+
+    const pTr=[],pTe=[];
+    for(let l=18;l<=110;l+=4){
+      const e=errAt(l,cs);
+      pTr.push(`${sx(l).toFixed(1)},${sy(e.tr).toFixed(1)}`);
+      pTe.push(`${sx(l).toFixed(1)},${sy(e.te).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="随网络深度从18层增加到110层时训练集错误率实线与测试集错误率虚线的对比走势">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pTr.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.8"/>
+      <polyline points="${pTe.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.7" stroke-dasharray="5 3"/>
+
+      <line x1="${sx(L).toFixed(1)}" y1="${y0}" x2="${sx(L).toFixed(1)}" y2="${y1}" stroke="#35573f" stroke-dasharray="3 2"/>
+      <circle cx="${sx(L).toFixed(1)}" cy="${sy(cur.tr).toFixed(1)}" r="4.6" fill="#2c5566"/>
+      <circle cx="${sx(L).toFixed(1)}" cy="${sy(cur.te).toFixed(1)}" r="4.6" fill="#b45521"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" fill="#5a6268">18 层(浅网)</text>
+      <text x="${sx(56).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#5a6268">56 层</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5a6268">110 层(超深网)</text>
+
+      <rect x="426" y="20" width="202" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="527" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">L ＝ ${L} 层病理解剖卡</text>
+      <text x="440" y="70" font-size="9.5" fill="#2c5566">● 训练集误差(蓝实)：<tspan font-weight="700">${cur.tr.toFixed(1)}%</tspan></text>
+      <text x="440" y="96" font-size="9.5" fill="#b45521">● 测试集误差(橙虚)：<tspan font-weight="700">${cur.te.toFixed(1)}%</tspan></text>
+      <text x="440" y="122" font-size="9.3" fill="#4e5b64">● 较 20 层训练差值：<tspan font-weight="700">${(cur.tr-ref20.tr)>=0?"+":""}${(cur.tr-ref20.tr).toFixed(1)}%</tspan></text>
+      <text x="440" y="152" font-size="8.9" font-weight="700" fill="${cs==="res"?"#35573f":"#b45521"}">${cs==="over"?"特征：训练趋零而测试暴涨 → 真过拟合":(cs==="plain"?"特征：训练误差自身恶化 → 优化退化非过拟合":"特征：恒等保底，训练测试随深度双降")}</text>
+    </svg>`;
+
+    out.textContent = cs==="over"
+      ? `经典过拟合情形：加深至 ${L} 层时，模型凭借过剩参数将训练集误差压低至 ${cur.tr.toFixed(1)}%，唯有测试集误差逆势升至 ${cur.te.toFixed(1)}%（蓝降橙升，剪刀口张开）。`
+      : (cs==="plain"
+        ? `平铺网络深层退化情形：从 20 层加深至 ${L} 层后，连模型在训练集上的误差都从 ${ref20.tr.toFixed(1)}% 恶化到了 ${cur.tr.toFixed(1)}%（蓝线与橙线同步向上抬头）——既然连训练题本身都没拟合好，便绝不可能是过拟合，而是深层非线性堆叠丧失了逼近恒等映射的梯度可达性。`
+        : `引入残差恒等跳线后：若新增层暂无更优特征可提，只需将残差分支权重收敛至零即可退回恒等映射保底，使 ${L} 层网络得以稳稳在浅层解基础上继续向下挖掘，训练与测试误差双双刷新低点。`);
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cs=b.dataset.c;render();}));
+  lEl.addEventListener("input",render);
+  document.getElementById("dg-reset").addEventListener("click",()=>{cs="plain";btns.forEach(x=>x.classList.toggle("on",x.dataset.c==="plain"));lEl.value=56;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>换个坐标学差值：归零比凑恒等容易万倍</h2>
+<p>既然病根是“让两三层非线性卷积硬凑出恒等映射 H(x) ＝ x 太难”，何恺明团队开出的药方简练到了极致——既然直接学目标全量 H(x) 费劲，那就<strong>改学目标与输入之间的微弱差值（残差 Residual）F(x) ∶＝ H(x) − x</strong>，再在模块出口处拉一根无任何参数的旁路跳线（Shortcut Connection），把原始输入 x 原封不动加回来：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.06em;margin:1.05em 0;color:#22303a">模块输出：y ＝ F( x , { W<sub>i</sub> } ) ＋ x</p>
+<p>初看这只是把减号移项变成了加号，两个式子在代数表达空间上完全等价；可一旦落到随机梯度下降的优化地形上，难度却发生了天翻地覆的逆转（这个灵感与数值分析里经典的“多重网格残差预处理”及图像处理里的残差矢量量化一脉相承）：</p>
+<p>在没有跳线的普通平铺块里，如果你希望这一层什么都别改、老老实实输出 y ＝ x，优化器必须在高维非凸空间里小心翼翼地调整成千上万个卷积核参数 W<sub>i</sub>，还要跨过把负半轴一刀砍断的 ReLU 折角，去拼凑出一座精细的对角单位算子——稍微偏一点信号就失真了；而在接了 + x 跳线的残差块里，如果最优解恰好就是恒等映射（或者极其接近恒等映射的一记微小修补），优化器需要干什么？只需要借着常规权重衰减顺水推舟把卷积权重 W<sub>i</sub> 往零点（0）推就行了。让一堆初始化本来就在零点附近的权重保持接近零，比让它们在非线性丛林里凭空搭出一座单位阵桥梁容易了一万倍。原刊图 7 专门测量了训练收敛后各层输出激活的标准差，给出了漂亮的实证：残差网络每一层 F(x) 吐出来的响应幅值确实远小于普通平铺网络——证明深层残差块真正在干的活儿，不再是每过一层就把整幅特征推倒重来，而是像一位细腻的玉雕师傅，在主干铜线端过来的现成作品 x 上一刀刀做温和的微调抛光。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="原刊三种跳线维度匹配方案A零填充、方案B仅跨阶段1x1投影、方案C全层1x1投影对比：零参数方案A与仅跨阶投影方案B即已彻底消除退化，证明魔力源自恒等通路而非跳线新增参数">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">当通道翻倍（64→128）跳线怎么接？原刊 A / B / C 三方案受控对决</text>
+
+  <g font-size="9.3" text-anchor="middle">
+    <rect x="36" y="54" width="176" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="124" y="74" font-weight="700" fill="#2c5566">方案 A：纯零填充跳线</text>
+    <text x="124" y="93" fill="#22303a">步长 2 隔点取样 ＋ 多出通道补 0</text>
+    <text x="124" y="111" fill="#35573f" font-weight="700">真正零新增参数 · 退化即刻消失</text>
+    <text x="124" y="128" font-size="8.7" fill="#4e5b64">（CIFAR 百层实验主力验证方案）</text>
+
+    <rect x="236" y="54" width="178" height="84" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="325" y="74" font-weight="700" fill="#2c5566">方案 B：仅变维处 1×1 投影</text>
+    <text x="325" y="93" fill="#22303a">同维层走裸铜线，仅翻倍处用 Wₛx</text>
+    <text x="325" y="111" fill="#35573f" font-weight="700">工业标准首选 · 比 A 略赢 ~0.3%</text>
+    <text x="325" y="128" font-size="8.7" fill="#4e5b64">（全网仅 3～4 处跳线含轻量矩阵）</text>
+
+    <rect x="438" y="54" width="176" height="84" rx="7" fill="#fdf6ec" stroke="#b45521"/>
+    <text x="526" y="74" font-weight="700" fill="#b45521">方案 C：每根跳线全挂矩阵</text>
+    <text x="526" y="93" fill="#5a4535">所有恒等线均换成可学习 Wₛx</text>
+    <text x="526" y="111" fill="#b45521">参数算力暴增，却仅微变 ~0.2%</text>
+    <text x="526" y="128" font-size="8.7" fill="#7a4c2a">被作者主动舍弃（证伪参数致胜论）</text>
+  </g>
+</svg></div><figcaption>图 3　原刊表 3 三种跨维跳线消融。完全不加一个参数的方案 A 就已经治好了深层退化，有力证明残差网络的突破来自恒等拓扑通路，而非跳线偷塞了额外参数。</figcaption></figure>
+<p>细心的工程师看到 y ＝ F(x) ＋ x 一定会追问一句实操细节：两个张量要想逐元素相加，长宽尺寸和通道个数必须一模一样；可卷积网络每隔几个阶段就要把特征图长宽减半、同时把通道数翻倍（比如从六十四维扩到一百二十八维），这时候输入 x 和输出 F(x) 形状对不上，跳线怎么加？何恺明团队在原刊表 3 里老老实实摆出了图 3 的 A、B、C 三套对照方案：方案 A 最纯粹，新增的那六十四维通道直接填零凑数，连半个额外参数都不准加；方案 B 只在全网那三四处通道翻倍的关口放一层 1×1 线性投影矩阵对齐维度，其余几十层照旧走纯裸铜线；方案 C 则财大气粗地给全网每一根跳线都挂上可学习的 1×1 投影矩阵。实测结果一锤定音：零参数的方案 A 就已经干净利落地消灭了五十六层退化，而参数暴增的方案 C 比起清爽的方案 B 几乎拉不开差距，被作者当场宣布放弃——再一次用铁的事实堵死了“靠多加参数取胜”的怀疑。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>反向传播的加法高速路：打破雅可比连乘魔咒</h2>
+<p>如果只从前向传播“容易凑出恒等映射”来看残差连接，还只看懂了它威力的一半；当我们拿起微积分链式法则，把误差反向传播（Backpropagation）顺着一百五十二层残差网络从尾到头展开一遍时，才会真正看见那条让百层乃至千层大模型得以畅快呼吸的“梯度加法超级高速路”（这也是何恺明等人在二〇一六年紧随其后的续篇《深度残差网络中的恒等映射》里完成的严格数学定论）。</p>
+<p>不妨亲手写两行最干净的链式求导（以全预激活残差递推式 x<sub>l+1</sub> ＝ x<sub>l</sub> ＋ F(x<sub>l</sub>, W<sub>l</sub>) 为例）：从浅层第 l 层一路递推加到最深层第 L 层，任意深层特征其实就是浅层特征加上沿途所有残差微调量的累加和：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.0em 0;color:#22303a">前向跨层直通：x<sub>L</sub> ＝ x<sub>l</sub> ＋ ∑<sub>i＝l … L−1</sub> F( x<sub>i</sub> , W<sub>i</sub> )</p>
+<p>现在，把顶层损失函数 L 对浅层第 l 层输入 x<sub>l</sub> 求反向传播偏导数，对比一下普通平铺网络与残差网络的天壤之别：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:1.05em 0;color:#22303a">普通平铺反传（纯连乘）：∂L ／ ∂x<sub>l</sub> ＝ ( ∂L ／ ∂x<sub>L</sub> ) · ∏<sub>i＝l … L−1</sub> J<sub>i</sub><br>残差网络反传（加法保底）：∂L ／ ∂x<sub>l</sub> ＝ ( ∂L ／ ∂x<sub>L</sub> ) · ( I ＋ ∂ ／ ∂x<sub>l</sub> ∑<sub>i＝l … L−1</sub> F( x<sub>i</sub> , W<sub>i</sub> ) )</p>
+<p>请死死盯住下面那行括号最前头昂然挺立的单位矩阵 I（标量视角下的常数 +1）。在上面那行普通平铺网络里，第一百五十层的损失梯度想传回第一层，必须硬着头皮连乘一百四十九个单层雅可比矩阵 J<sub>i</sub>——就算用了批归一化把每个矩阵的平均奇异值稳在 1 附近，随机矩阵连乘一百五十次之后也会发生严重的“奇异值谱分裂与梯度破碎（Shattered Gradients）”：极少数特征方向的梯度指数级暴涨，其余九成九方向的梯度指数级萎缩成毫无意义的数值白噪，导致损失地形布满锯齿峡谷。而在下面那行残差公式里，括号被拆成了两项之和：第一项 (∂L / ∂x<sub>L</sub>) · I 根本不经过中间任何一层权重矩阵 W<sub>i</sub> 的乘法盘剥，直接顺着那根旁路铜线把第一百五十层最新鲜、最纯粹的误差信号无损包邮送达第一层；第二项才是穿过中间各残差层的复合导数修正项，而且在整个小批次样本上，后面那串复杂偏导数几乎不可能处处恰好等于负单位阵 −I 把第一项抵消归零。用一句话概括反向传播史上的这次伟大解放：<strong>ResNet 把跨越百层的链式法则从“一损俱损的乘法独木桥”，改造成了“单位阵保底直通的加法高架桥”。</strong></p>
+<p>两年后，两项轰动学界的后续可视化研究更是把这条“加法高架桥”背后的物理图像拍得清清楚楚。第一项是巴尔杜齐等人揭示的“破碎梯度现象”：在有批归一化护体的五十层普通平铺网络里，虽然梯度的平均大小没有归零，但稍微把输入图片像素挪动一丝一毫，传回底层的梯度方向就会像电视雪花白噪一样剧烈乱跳、丧失空间相关性，随机梯度下降踩在上面就像在碎玻璃碴上摸黑下山；而只要接上残差跳线，梯度的空间平滑相关性瞬间恢复如初。第二项则是马里兰大学李浩团队著名的“神经网络损失地形三维测绘”：当他们把五十六层普通平铺网络的参数空间投影成三维等高线山脉时，映入眼帘的是乱石穿空、沟壑纵横的险恶迷宫，处处是困死优化器的局部尖峰与鞍点；而把同一座五十六层网络的残差跳线开关一合上，整片狰狞的崇山峻岭仿佛被一只无形大手瞬间抚平，化作了一只宽阔圆润、直通谷底的光滑大碗——这就是 + I 恒等反向传播赋予优化地形的几何奇迹。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>为什么跳线上多乘一个零点九五都会坏事</h2>
+<p>紧跟着第四节的反向传播公式，还能顺手解开一个当年困扰了无数人的架构公案：其实在 ResNet 问世前几个月，施密德胡伯团队就已经借鉴长短期记忆网络（LSTM）提出了带可学习门控开关的“高速路网络（Highway Networks）”——把跳线写成 y ＝ T(x)·F(x) ＋ (1 − T(x))·x，让一颗介于零和一之间的门控系数 1 − T(x) 动态决定放多少原始输入过去。按常理说，带可调节阀门的跳线比死板写死系数为 1 的裸铜线更灵活、表达力更广，为什么最终一统天下的是裸铜线 ResNet，而带门控的百层网络反而训不好？</p>
+<p>把跳线上的恒等系数 1 换成任意一个哪怕高达 0.95 的衰减常数 λ（即 x<sub>l+1</sub> ＝ λ·x<sub>l</sub> ＋ F(x<sub>l</sub>)），放进刚才的一百五十层反向传播公式里一算就真相大白了：刚才那个金身不坏的单位阵 + I，瞬间变成了指数连乘项 λ<sup>L−l</sup> · I。算一算 0.95 的一百五十次方是多少？是微不足道的万分之四点五；反过来如果 λ 取 1.05，一百五十次方立刻狂飙到一千四百八十倍当场梯度爆炸。门控阀门看似聪明，一旦在初始化或训练中途把门稍微关小了百分之五，百层反向传播的直通高速路就照样断流。何恺明团队在后续消融中把跳线上的常数缩放、门控开关、1×1 卷积投影与随机失活试了个遍，最终得出了那条字字千钧的极简设计铁律：<strong>跳线通道必须保持百分之百纯净的单位恒等映射（系数严格等于 1，不挂任何权重、不挂任何非线性激活），任何画蛇添足的阻拦都会损害百层反向传播的信息畅通。</strong></p>
+<p>顺着这条铁律往反方向再问一句：既然残差块越清爽越好，能不能把残差支路 F(x) 进一步缩减到只包“单独一层线性卷积”（即写成 y ＝ W<sub>1</sub>·x ＋ x）？原刊第 3.2 节专门点破了这个陷阱——绝对不行。因为一旦支路里没有夹心非线性激活函数，W<sub>1</sub>·x ＋ x 在代数上就退化成了单一矩阵乘法 (W<sub>1</sub> ＋ I)·x，跟没加跳线的普通单层线性变换毫无二致，实测也完全观测不到任何性能增益。<strong>每一座有效的残差拱桥内部，至少要包裹两层权重并夹住一道非线性折角（即 W<sub>2</sub> · ReLU( W<sub>1</sub>·x )）</strong>，才能在不触碰主干直线高速路的前提下，赋予支路真正弯曲局部特征流形的非线性雕刻力。</p>
+
+<figure class="lab" id="lab-grad">
+<div class="controls" id="gd-arch">
+  <button type="button" data-a="res" class="on">纯净恒等跳线 (λ ＝ 1.00 · ResNet)</button>
+  <button type="button" data-a="gate">带微弱衰减门控跳线 (λ ＝ 0.95)</button>
+  <button type="button" data-a="plain">无跳线普通平铺连乘 (Plain)</button>
+</div>
+<div class="opts">
+  <label>网络总堆叠层数 L（一路推向 152 层，追踪顶层梯度反传回首层的有效信噪存留度）<strong id="gd-l-val">110 层</strong><input id="gd-l" aria-label="总层数" type="range" min="12" max="152" step="4" value="110"></label>
+  <label>残差分支单层雅可比扰动标准差 σ_J（平铺网络依赖主路连乘，残差网络仅作微扰叠加）<strong id="gd-s-val">0.22</strong><input id="gd-s" aria-label="雅可比扰动幅值" type="range" min="0.08" max="0.45" step="0.02" value="0.22"></label>
+</div>
+<div class="vis" id="gd-vis"></div>
+<output id="gd-out" aria-live="polite"></output>
+<button type="button" class="reset" id="gd-reset">还原</button>
+<figcaption>图 4　百层反向传播首层有效梯度信噪比对比。门控 λ＝0.95 仅 5% 的单层折损在百层连乘后坍缩至千分之一以下；纯净恒等跳线 λ＝1.00 则凭 +I 直通项跨越 152 层稳守梯度。</figcaption>
+</figure>
+<script>(()=>{
+  let arch="res";
+  const lEl=document.getElementById("gd-l"),sEl=document.getElementById("gd-s");
+  const lV=document.getElementById("gd-l-val"),sV=document.getElementById("gd-s-val");
+  const vis=document.getElementById("gd-vis"),out=document.getElementById("gd-out");
+  const btns=[...document.querySelectorAll("#gd-arch button")];
+
+  function signalAtLayer(k, L, md, sig){
+    const hops = L - k;
+    if(md==="res"){
+      const direct = 1.0;
+      const noise = Math.sqrt(hops)*sig*0.35;
+      return direct / (1 + noise*0.35);
+    }
+    if(md==="gate"){
+      return Math.pow(0.95, hops);
+    }
+    const perHop = Math.max(0.76, 0.965 - sig*0.28);
+    return Math.pow(perHop, hops);
+  }
+
+  function render(){
+    const L=+lEl.value, sig=+sEl.value;
+    lV.textContent=L+" 层"; sV.textContent=sig.toFixed(2);
+
+    const x0=58,x1=412,y0=26,y1=164;
+    const sx=k=>x0+((k-1)/Math.max(1,L-1))*(x1-x0);
+    const sy=v=>y1-Math.min(1.02, v)*(y1-y0);
+
+    function poly(md){
+      const pts=[];
+      const step=Math.max(1, Math.floor(L/36));
+      for(let k=1;k<=L;k+=step){
+        pts.push(`${sx(k).toFixed(1)},${sy(signalAtLayer(k,L,md,sig)).toFixed(1)}`);
+      }
+      if((L-1)%step!==0) pts.push(`${sx(L).toFixed(1)},${sy(1).toFixed(1)}`);
+      return pts.join(" ");
+    }
+
+    const g1Res  = signalAtLayer(1,L,"res",sig)*100;
+    const g1Gate = signalAtLayer(1,L,"gate",sig)*100;
+    const g1Pln  = signalAtLayer(1,L,"plain",sig)*100;
+    const curG1  = arch==="res"?g1Res:(arch==="gate"?g1Gate:g1Pln);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="从第L层输出反向传播回第1层输入沿途各层的有效梯度连贯度曲线：纯净恒等跳线、0.95门控衰减跳线与平铺连乘对比">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${poly("plain")}" fill="none" stroke="#9aa4a9" stroke-width="${arch==="plain"?2.9:1.6}" stroke-dasharray="3 3"/>
+      <polyline points="${poly("gate")}" fill="none" stroke="#b45521" stroke-width="${arch==="gate"?2.9:1.9}" stroke-dasharray="5 3"/>
+      <polyline points="${poly("res")}" fill="none" stroke="#2c5566" stroke-width="${arch==="res"?3.1:2.0}"/>
+
+      <circle cx="${x0}" cy="${sy(curG1/100).toFixed(1)}" r="5" fill="${arch==="res"?"#2c5566":"#b45521"}"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.2" font-weight="700" fill="#2c5566">第 1 层 (首层接收端)</text>
+      <text x="${(x0+x1)/2}" y="${y1+16}" text-anchor="middle" font-size="9.2" fill="#5a6268">← 误差反向传播方向 ←</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.2" fill="#5a6268">第 ${L} 层 (损失起点)</text>
+
+      <rect x="430" y="20" width="198" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="529" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">跨越 ${L} 层反传回第 1 层存留度</text>
+      <text x="444" y="70" font-size="9.5" fill="#2c5566">● 纯净恒等 λ=1：<tspan font-weight="700">${g1Res.toFixed(1)}%</tspan></text>
+      <text x="444" y="96" font-size="9.5" fill="#b45521">● 门控折损 λ=0.95：<tspan font-weight="700">${g1Gate<0.1?g1Gate.toFixed(3):g1Gate.toFixed(1)}%</tspan></text>
+      <text x="444" y="122" font-size="9.5" fill="#5a6268">● 平铺矩阵连乘：<tspan font-weight="700">${g1Pln<0.1?g1Pln.toFixed(3):g1Pln.toFixed(1)}%</tspan></text>
+      <text x="444" y="152" font-size="9" font-weight="700" fill="${curG1>30?"#35573f":"#b45521"}">${arch==="res"?"✓ +I 铜线无损直达，千层亦不窒息":(arch==="gate"?"⚠ 0.95^L 指数衰减，深层高速路断流":"⚠ 百次雅可比连乘谱分裂，梯度破碎")}</text>
+    </svg>`;
+
+    out.textContent = arch==="res"
+      ? `纯净恒等跳线（λ ＝ 1.00）：无论深度推至 ${L} 层还是更深，雅可比括号里的单位阵 +I 始终为顶层误差提供一条零乘法折损的加法直通车，首层有效梯度连贯度保持在 ${g1Res.toFixed(1)}%。`
+      : (arch==="gate"
+        ? `带微弱门控折损（λ ＝ 0.95）：每层虽仅扣留 5% 信号，穿过 ${L} 层后主干直通项便按 0.95^${L-1} 坍缩至仅剩 ${g1Gate.toFixed(3)}%，直观印证了何恺明团队“跳线上绝不可挂非单位缩放或门控”的数学判词。`
+        : `无跳线普通平铺连乘：顶层梯度被迫穿过 ${L-1} 道随机雅可比矩阵连乘，奇异值谱急剧分化破碎，有效对齐信号在首层仅余 ${g1Pln.toFixed(3)}%。`);
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");arch=b.dataset.a;render();}));
+  [lEl,sEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("gd-reset").addEventListener("click",()=>{arch="res";btns.forEach(x=>x.classList.toggle("on",x.dataset.a==="res"));lEl.value=110;sEl.value=0.22;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>瓶颈三明治结构：百五十二层为何比十九层更省算力</h2>
+<p>算法上打通了百层梯度，工程落地时还得过显卡算力这一关：如果每一层都老老实实摆两百五十六个通道的 3×3 卷积，堆到一百五十二层时计算量岂不是要涨十倍？何恺明团队在原刊图 5 右侧祭出了第二件精巧绝伦的工业设计——三层瓶颈残差块（Bottleneck Building Block），外加干净利落的全局平均池化（Global Average Pooling）收尾。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="浅层双3x3基础残差块与深层1x1降维-3x3空间卷积-1x1升维三明治瓶颈残差块对比，以及ResNet-152总浮点算力11.3G反低于19层VGG-19的19.6G对照">
+  <rect x="20" y="16" width="194" height="150" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="117" y="38" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4e5b64">基础块 (ResNet-18 / 34)</text>
+  <rect x="52" y="56" width="130" height="24" rx="4" fill="#fff" stroke="#2c5566"/><text x="117" y="72" text-anchor="middle" font-size="9.2" fill="#22303a">3×3 卷积 (64 通道)</text>
+  <rect x="52" y="92" width="130" height="24" rx="4" fill="#fff" stroke="#2c5566"/><text x="117" y="108" text-anchor="middle" font-size="9.2" fill="#22303a">3×3 卷积 (64 通道)</text>
+  <text x="117" y="144" text-anchor="middle" font-size="8.9" fill="#5a6268">适合中浅层，高通道下直接算较重</text>
+
+  <rect x="228" y="16" width="204" height="150" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="330" y="38" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2c5566">瓶颈三明治块 (ResNet-50/101/152)</text>
+  <rect x="256" y="49" width="148" height="21" rx="4" fill="#fff" stroke="#2c5566"/><text x="330" y="63" text-anchor="middle" font-size="8.9" fill="#2c5566">1×1 压缩降维：256 → 64 维</text>
+  <rect x="274" y="77" width="112" height="22" rx="4" fill="#2c5566"/><text x="330" y="92" text-anchor="middle" font-size="8.9" font-weight="700" fill="#fff">3×3 窄腰卷积：仅 64×64</text>
+  <rect x="256" y="106" width="148" height="21" rx="4" fill="#fff" stroke="#2c5566"/><text x="330" y="120" text-anchor="middle" font-size="8.9" fill="#2c5566">1×1 恢复升维：64 → 256 维</text>
+  <text x="330" y="148" text-anchor="middle" font-size="8.9" font-weight="700" fill="#35573f">参数与算力骤降，外接 +x 高维主干</text>
+
+  <rect x="446" y="16" width="184" height="150" rx="9" fill="#fdf6ec" stroke="#b45521" stroke-width="1.4"/>
+  <text x="538" y="38" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45521">深度翻 8 倍，算力反更省</text>
+  <text x="538" y="68" text-anchor="middle" font-size="9.5" fill="#5a4535">VGG-19 (仅 19 层)：</text>
+  <text x="538" y="86" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b45521">196 亿次乘加 · 1.38 亿参数</text>
+  <text x="538" y="114" text-anchor="middle" font-size="9.5" fill="#22303a">ResNet-152 (深达 152 层)：</text>
+  <text x="538" y="132" text-anchor="middle" font-size="9.6" font-weight="700" fill="#35573f">仅 113 亿次乘加 · ~6000 万参数</text>
+  <text x="538" y="152" text-anchor="middle" font-size="8.7" fill="#5a6268">砍掉 FC6/7 巨型头，算力全花在刀刃</text>
+</svg></div><figcaption>图 5　瓶颈（Bottleneck）精算术。两头用廉价的 1×1 卷积掐腰降维再还原，让昂贵的 3×3 空间卷积只在四分之一窄通道上运行，使 152 层巨网比 19 层 VGG 还要轻快四成。</figcaption></figure>
+<p>看一眼图 5 中间那块两头宽、中间细的三明治积木：主干铜线上流淌的是宽达二百五十六维的丰厚特征，一进残差支路，先用一层极便宜的 1×1 逐点卷积把通道数捏扁四倍压成六十四维，在六十四维的细腰上做完昂贵的 3×3 空间邻域卷积（乘加运算量瞬间缩水为原来的十六分之一），最后再用一层 1×1 卷积把通道吹回二百五十六维同主干 + x 汇合；到了网络最末端，直接把上一篇 AlexNet 吞掉五千八百万参数的臃肿全连接层连根砍掉，改对每张 7×7 特征图求一个全局平均值直连一千类线性头。一增一减之间，<strong>深达一百五十二层的旗舰版 ResNet-152，单张图总浮点运算量（113 亿次）竟然比只有十九层的老前辈 VGG-19（196 亿次）还要少四成以上，总参数量也缩减了一半多</strong>——既深不见底，又轻盈迅猛。</p>
+<p>顺着这股打通任督二脉的锐气，作者在原刊第四节末尾还顺手做了一次近乎行为艺术的极限压力测试：在五万张小图的 CIFAR-10 上一口气堆了一座<strong>一千二百零二层（1202 层）</strong>的超深残差网络。结果令人莞尔又深思：这一千二百零二层巨网的反向传播依旧畅通无阻，训练集误差轻轻松松降到了零点一以下（充分证明优化退化已被制服）；唯独它在测试集上的错误率（7.93%）比一百一十层版本（6.43%）稍微高了一点五——你看，直到在一千二百层、一千九百四十万参数面对区区五万张小图且未加任何 Dropout 的极端悬殊配比下，真正的“过拟合”才终于姗姗来迟地露出了真面目，与开篇五十六层连训练集都考不好的“优化退化”形成了教科书般的首尾呼应。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>剪断一层也不瘫痪：二的五十次方条隐式并联路</h2>
+<p>当全世界都在用 ResNet 刷榜时，康奈尔大学的安德烈亚斯·维特（Andreas Veit）等人在二〇一六年做了一个大胆的“活体脑切除实验”，意外揭开了残差网络另一个令人拍案称奇的物理侧面。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="三个串联残差块展开为2的3次方共8条长短不一的并联信息通路，以及随机删去中间任意一层时VGG瞬间崩溃至99%错误率而ResNet几乎毫发无损的鲁棒性对比">
+  <rect x="20" y="16" width="334" height="140" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="187" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#2c5566">把 3 个残差块展开：实为 2³ ＝ 8 条长短并联路径集成</text>
+  <line x1="44" y1="98" x2="326" y2="98" stroke="#2c5566" stroke-width="2.6"/>
+  <path d="M74 98 C86 58, 122 58, 134 98" fill="none" stroke="#35573f" stroke-width="1.8"/>
+  <path d="M156 98 C168 58, 204 58, 216 98" fill="none" stroke="#35573f" stroke-width="1.8"/>
+  <path d="M238 98 C250 58, 286 58, 298 98" fill="none" stroke="#35573f" stroke-width="1.8"/>
+  <text x="104" y="58" text-anchor="middle" font-size="8.8" fill="#35573f">F₁</text>
+  <text x="186" y="58" text-anchor="middle" font-size="8.8" fill="#35573f">F₂</text>
+  <text x="268" y="58" text-anchor="middle" font-size="8.8" fill="#35573f">F₃</text>
+  <text x="187" y="124" text-anchor="middle" font-size="9.1" fill="#22303a">每块皆可走“直通铜线”或“拱桥 Fᵢ”，50 块即含 2⁵⁰ 条通路</text>
+  <text x="187" y="142" text-anchor="middle" font-size="8.8" fill="#5a6268">绝大多数有效反向传播梯度集中在穿过 10～34 块的中短路径上</text>
+
+  <rect x="370" y="16" width="260" height="140" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="500" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#2c5566">测试期随机剪除中间 1 层（Lesion）</text>
+  <text x="500" y="68" text-anchor="middle" font-size="9.6" fill="#b45521">VGG 平铺单链：剪断 1 层即全网断路</text>
+  <text x="500" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45521">错误率瞬间飙至 ~99% (盲猜瘫痪)</text>
+  <text x="500" y="114" text-anchor="middle" font-size="9.6" fill="#2c5566">ResNet 并联路网：剪掉中间任 1 块 Fᵢ</text>
+  <text x="500" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#35573f">错误率仅微晃 ＜0.5% (其余半数通路照跑)</text>
+</svg></div><figcaption>图 6　残差网络的指数级隐式路径集成视角（Veit et al., 2016）。平铺网络是单根串联保险丝，一处断则全盘灭；残差网络则是二的 n 次方条长短路径交织的并联公路网。</figcaption></figure>
+<p>如果你把一座训练好的十九层 VGG 网络拿过来，在测试推理时偷偷把中间第八层抽掉（直接把第七层的输出喂给第九层），下一层神经元收到的特征坐标系全乱了套，整座网络当场瘫痪成瞎猜（错误率飙到百分之九十九）；可当你把一座一百一十层的训练好 ResNet 拿过来，在测试时不重新微调半个参数，直接拿剪刀随机剪掉中间某一个残差块 F<sub>i</sub>（只留主干铜线直通），整座网络的分类错误率竟然只轻微晃动了不到零点五个百分点。看一眼图 6 西侧的展开图就恍然大悟了：每一个残差块 x ＋ F(x) 都是一个二选一分岔口（既可以走直通主路，也可以拐上拱桥 F<sub>i</sub>），五十个残差块串在一起，在拓扑上等价于二的五十次方条长短不一的深浅子网络并联集成在同一套权重里。剪掉其中一座拱桥 F<sub>i</sub>，不过是关掉了其中一半支路，剩下二的四十九次方条通路照样沿着共享主干坐标系稳稳把信号送到终点。</p>
+<p>这一发现还直接催生了今天训练深层视觉变换器（ViT）与 ConvNeXt 时不可或缺的现代正则化利器——<strong>随机深度（Stochastic Depth，常称 DropPath）</strong>：既然测试时临时抽掉几块残差支路天塌不下来，那在训练每一小批图片时，干脆像上一篇 Dropout 拔神经元插头一样，按一定概率随机把整座残差支路 F<sub>i</sub> 短路跳过、只留主干 + x 通行。这样既把千层超深网络的平均训练耗时砍短了一大截，又治好了第六节提到的千层网络过拟合微瑕，让一千二百层网络在测试集上也一举反超了百层前辈。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>把残差块看作常微分方程：从欧拉步迈向流匹配</h2>
+<p>站在我们整套百篇小书跨学科融会贯通的高度再往深处望一眼，请把残差递推式 x<sub>l+1</sub> ＝ x<sub>l</sub> ＋ F(x<sub>l</sub>, W<sub>l</sub>) 同第四卷第八篇《π<sub>0</sub>》以及第三节的微积分数值解法放在一起端详三秒钟——你认出这位老朋友了吗？</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.05em;margin:1.05em 0;color:#22303a">残差层递推：x<sub>l+1</sub> ＝ x<sub>l</sub> ＋ 1 · F( x<sub>l</sub> , θ<sub>l</sub> )　↔　常微分方程前向欧拉积分：x( t ＋ Δt ) ＝ x(t) ＋ Δt · v( x(t) , t )</p>
+<p>分毫不差。<strong>一座 L 层深的残差神经网络，在动力系统数学家眼里，本来就是用步长 Δt ＝ 1 的前向欧拉法去离散求解一条连续特征演化常微分方程 dx/dt ＝ v(x, t)。</strong>在没有残差跳线的旧式平铺网络 x<sub>l+1</sub> ＝ H(x<sub>l</sub>) 里，每一层都可以把高维空间任意撕裂、折叠、翻转到面目全非的新坐标系里，三十层折下来早就拧成了打不开的拓扑死结；而加上 + x 之后，每一层残差项 F(x<sub>l</sub>) 都化作了当前特征点脚下的一支平滑微小的切向速度矢量，整座百层网络不过是牵着输入图像点沿着一条光滑连续的轨迹流线，不慌不忙地滑向线性可分的终点盆地。二〇一八年斩获 NeurIPS 最佳论文奖的《神经常微分方程（Neural ODE）》，乃至今天统治图像视频生成与机器人控制的矫正流匹配（Rectified Flow / π<sub>0</sub>），全都是从何恺明这行简简单单的 x ＋ F(x) 里破茧而出的直系后裔。</p>
+<p>也正是这种温和渐进的空间精细雕刻特性，让中轻量级残差网络（如 ResNet-10、ResNet-18 与 ResNet-34）在十年后的第四卷机器人实验室里依旧长盛不衰。不少同学在读第 4-5 篇《ACT》和第 4-9 篇《HIL-SERL》时曾好奇：明明视觉变换器（ViT）在大规模图文榜单上早就风头无两，为什么干穿扎带、插主板内存条的机器人手腕相机前端，依然偏爱用 ResNet-18 或 ResNet-10？原因就在于 ViT 一上来先把图像切成十六乘十六像素的大方砖，在小样本下极易丢失半毫米级的边缘亚像素平移感；而带逐级滑动卷积与恒等残差跳线的 ResNet 天然具备严格的局部平移等变性，哪怕只有五十条示范或一小时真机强化学习，手腕画面里金手指挪动半个像素的细微信号也能顺着残差主干毫发无损地传进策略头。</p>
+
+<figure class="lab" id="lab-ode">
+<div class="opts">
+  <label>连续残差微调演化推进层数 l（从第 0 层输入纠缠双环一步步沿平滑速度场解耦至第 24 层）<strong id="od-l-val">18 层</strong><input id="od-l" aria-label="演化推进层数" type="range" min="0" max="24" step="1" value="18"></label>
+  <label>单层残差扰动步幅尺度 η（模拟 F(x) 相对主干 x 的微调比例，原刊实测天然偏小约 0.15）<strong id="od-h-val">0.15</strong><input id="od-h" aria-label="残差步幅尺度" type="range" min="0.05" max="0.55" step="0.05" value="0.15"></label>
+</div>
+<div class="vis" id="od-vis"></div>
+<output id="od-out" aria-live="polite"></output>
+<button type="button" class="reset" id="od-reset">还原</button>
+<figcaption>图 7　残差网络的前向欧拉动力系统视角。将层数 l 从 0 推向 24，观察嵌套双环样本如何在每层微小 +F(x) 切向微移牵引下平滑解耦至线性可分两侧。</figcaption>
+</figure>
+<script>(()=>{
+  const lEl=document.getElementById("od-l"),hEl=document.getElementById("od-h");
+  const lV=document.getElementById("od-l-val"),hV=document.getElementById("od-h-val");
+  const vis=document.getElementById("od-vis"),out=document.getElementById("od-out");
+
+  const SEEDS=[];
+  for(let i=0;i<22;i++){
+    const a=(i/22)*Math.PI*2;
+    SEEDS.push({cls:0, x:Math.cos(a)*0.38, y:Math.sin(a)*0.38});
+    SEEDS.push({cls:1, x:Math.cos(a)*0.86, y:Math.sin(a)*0.86});
+  }
+
+  function stepPt(p, cls, eta, stepIdx){
+    const r = Math.sqrt(p.x*p.x + p.y*p.y);
+    const targetX = cls===0 ? -1.05 : 1.05;
+    const targetY = p.y * 0.88;
+    const osc = eta>0.35 ? Math.sin(stepIdx*2.4)*(eta-0.3)*1.6 : 0;
+    const fx = (targetX - p.x)*0.55 + (0.62 - r)*(cls===0?-0.45:0.45) + osc;
+    const fy = (targetY - p.y)*0.35 + (cls===0?0.06:-0.06)*Math.cos(p.x*2);
+    return {x: p.x + eta*fx, y: p.y + eta*fy};
+  }
+
+  function render(){
+    const L=+lEl.value, eta=+hEl.value;
+    lV.textContent=L+" 层"; hV.textContent=eta.toFixed(2);
+
+    const cx=222, cy=101, sc=72;
+    const toX=x=>cx+x*sc, toY=y=>cy-y*sc;
+
+    let trails="", dots="", sepOk=0;
+    SEEDS.forEach((s,idx)=>{
+      let p={x:s.x, y:s.y};
+      const path=[`${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`];
+      for(let l=0;l<L;l++){
+        p=stepPt(p, s.cls, eta, l);
+        path.push(`${toX(p.x).toFixed(1)},${toY(p.y).toFixed(1)}`);
+      }
+      if((s.cls===0 && p.x<-0.05) || (s.cls===1 && p.x>0.05)) sepOk++;
+      if(idx%3===0 && L>0){
+        trails+=`<polyline points="${path.join(" ")}" fill="none" stroke="${s.cls===0?"#2c5566":"#b45521"}" stroke-width="1" opacity="0.32"/>`;
+      }
+      dots+=`<circle cx="${toX(p.x).toFixed(1)}" cy="${toY(p.y).toFixed(1)}" r="3.6" fill="${s.cls===0?"#2c5566":"#b45521"}"/>`;
+    });
+
+    const linAcc = (sepOk/SEEDS.length*100);
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="二维特征空间中内外嵌套同心圆两类数据点穿过L层残差微步演化逐渐左右分离的流线轨迹图">
+      <rect x="22" y="16" width="398" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <line x1="${cx}" y1="24" x2="${cx}" y2="178" stroke="#35573f" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="${cx+6}" y="34" font-size="8.8" fill="#35573f">末层线性分类超平面</text>
+      ${trails}
+      ${dots}
+
+      <rect x="436" y="20" width="192" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="532" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">第 ${L} 层流形解耦状态</text>
+      <text x="450" y="72" font-size="9.5" fill="#22303a">● 线性超平面可分率：<tspan font-weight="700">${linAcc.toFixed(0)}%</tspan></text>
+      <text x="450" y="98" font-size="9.5" fill="#4e5b64">● 单层相对微移比：<tspan font-weight="700">‖F‖/‖x‖≈${eta.toFixed(2)}</tspan></text>
+      <text x="450" y="128" font-size="8.9" fill="#2c5566">深蓝内环与橙色外环无需暴力折叠，</text>
+      <text x="450" y="145" font-size="8.9" fill="#2c5566">沿连续欧拉流线温和滑向两侧</text>
+      <text x="450" y="166" font-size="9" font-weight="700" fill="${linAcc>=95&&eta<=0.35?"#35573f":"#b45521"}">${L<4?"尚在浅层纠缠态，线性不可分":(eta>0.4?"⚠ 步幅过猛：欧拉折线出现震荡":"✓ 微步连续形变，平滑达成线性可分")}</text>
+    </svg>`;
+
+    out.textContent=`在第 ${L} 层残差演化处（单步微调尺度 η ＝ ${eta.toFixed(2)}），两簇原本同心嵌套的非线性样本线性可分率达到 ${linAcc.toFixed(0)}%。这一动力系统视角直观解释了原刊图 7 的著名测量：每一层残差支路 F(x) 只需贡献幅度很小的平滑速度修正，百层累积起来便足以解开极端复杂的视觉流形，同时完全避免了单层剧烈非线性折叠造成的优化峡谷。`;
+  }
+
+  [lEl,hEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("od-reset").addEventListener("click",()=>{lEl.value=18;hEl.value=0.15;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s8"><div class="index">第九节</div><h2>五代深度架构与反向传播特性对账表</h2>
+<p>把从早期饱和网络到千层预激活残差网络的五代架构放在一起核对反向传播机理与算力效率，深度学习跨越深度天堑的整条逻辑链便豁然开朗：</p>
+<figure><div class="wrap"><table>
+  <tr><td>网络世代</td><td>代表层数与算力</td><td>前向层间映射律</td><td>反向传播梯度回传表达式</td><td>随深度继续扩展时的命运</td></tr>
+  <tr><td>早期 Sigmoid 网</td><td>3～5 层</td><td>x_l+1 ＝ σ(W·x_l)</td><td>连乘 ≤0.25 的饱和导数因子</td><td>过 5 层即严重梯度消失停滞</td></tr>
+  <tr><td>AlexNet / VGG</td><td>8～19 层 (196亿乘加)</td><td>x_l+1 ＝ ReLU(BN(W·x_l))</td><td>正半轴连乘雅可比矩阵 ∏ J_i</td><td>过 20 层遭遇优化退化，训练反差</td></tr>
+  <tr><td>门控高速路 Highway</td><td>20～50 层</td><td>T·F(x) ＋ (1−T)·x</td><td>主路带门控连乘 ∏ (1−T_i)</td><td>门控稍小于 1 即在百层指数断流</td></tr>
+  <tr><td>原版 ResNet (本篇)</td><td>50～152 层 (113亿乘加)</td><td>ReLU( x_l ＋ F(x_l) )</td><td>近似加法高速路 (块间经 ReLU)</td><td>横扫 152 层夺冠，上千层微有阻滞</td></tr>
+  <tr><td>全预激活 ResNet-v2</td><td>152～1001 层以上</td><td>x_l+1 ＝ x_l ＋ F(BN(ReLU(x_l)))</td><td>严格无损 (∂L/∂x_L)·(I ＋ ∂∑F)</td><td>单位阵 +I 贯通首尾，直抵千层与大模型</td></tr>
+</table></div><figcaption>图 8　五代神经网络的前向映射、反向传播梯度方程与深度上限全面对账表。</figcaption></figure>
+<p>特别请留意图 8 最后两行的精进：在二〇一五年十二月首发原刊里，残差相加 + x 之后还跟了一道 ReLU 才进入下一层；仅仅三个月后，何恺明团队又把那道 ReLU 和 BN 统统挪进了残差支路 F 的内部（即第五行的全预激活 Pre-Activation 形式，正是后来第 0-1 篇 Transformer 进化为 Pre-LN 标准大模型骨架的直接原型），让主干铜线从第一层一直通到第一千零一层连半个截断折角都不碰，真真正正把 + I 恒等高速路修到了数学上的极致。</p>
+<p>回看图 8 这五代架构的更迭，一位工科生最值得带走的心法是“做减法的勇气”。当五十六层平铺网络训不动时，平庸的工程直觉往往是往系统里继续加更复杂的二阶海森矩阵优化器、加更花哨的辅助监督分支或者加一堆门控开关；而何恺明团队做的唯一一件事，却是给原本拥挤不堪的非线性串联管道搭了一根连半个参数都没有的裸铜线，把复杂的“全量重塑问题”化简成了轻松的“零点附近微扰学习”。工程史上那些最耐看的传世设计，十有八九都是这样把复杂留给现象、把极简留给结构。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>五冠王横扫千军与统治 Transformer 的十年</h2>
+<p>二〇一五年十二月的赛场战报，成了计算机视觉史上前无古人的一场大满贯横扫：凭借一百五十二层的 ResNet，何恺明团队不仅在 ImageNet 分类赛上以 3.57% 的前五错误率首次越过人类肉眼基准线摘金，还顺手包揽了 ImageNet 目标检测第一名、ImageNet 目标定位第一名、微软 COCO 目标检测第一名（把 Faster R-CNN 的特征主干从 VGG-16 换成 ResNet-101，检测精度相对暴涨了百分之二十八）以及 COCO 实例分割第一名。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="残差恒等跳线+x统治此后十年人工智能全版图的演化树：从2015视觉主干ResNet到2017年Transformer每个子层的x+Attention与x+FFN，再到扩散U-Net/DiT与具身VLA基座">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="39" text-anchor="middle" font-size="11.8" font-weight="700" fill="#2c5566">一根跳线撑起整个大模型时代：从 2015 ResNet 到今日一切基础模型的共同底座</text>
+
+  <rect x="36" y="64" width="144" height="70" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+  <text x="108" y="88" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">ResNet (2015)</text>
+  <text x="108" y="107" text-anchor="middle" font-size="9.2" fill="#22303a">y ＝ x ＋ F(x)</text>
+  <text x="108" y="123" text-anchor="middle" font-size="8.8" fill="#35573f">CVPR 最佳论文 · 引用超二十万</text>
+
+  <g font-size="9.2" text-anchor="middle">
+    <rect x="212" y="56" width="132" height="84" rx="6" fill="#fff" stroke="#2c5566"/>
+    <text x="278" y="77" font-weight="700" fill="#2c5566">Transformer (0-1)</text>
+    <text x="278" y="96" fill="#22303a">x ＋ SelfAttn(LN(x))</text>
+    <text x="278" y="114" fill="#22303a">x ＋ FFN(LN(x))</text>
+    <text x="278" y="130" font-size="8.6" fill="#4e5b64">无残差则超 4 层即崩溃</text>
+
+    <rect x="356" y="56" width="130" height="84" rx="6" fill="#fff" stroke="#2c5566"/>
+    <text x="421" y="77" font-weight="700" fill="#2c5566">扩散与生成 (5-7/5-9)</text>
+    <text x="421" y="96" fill="#22303a">DDPM 残差 U-Net</text>
+    <text x="421" y="114" fill="#22303a">MAE / ViT 视觉变换器</text>
+    <text x="421" y="130" font-size="8.6" fill="#4e5b64">支撑百步精细迭代去噪</text>
+
+    <rect x="498" y="56" width="118" height="84" rx="6" fill="#fdf6ec" stroke="#b45521"/>
+    <text x="557" y="77" font-weight="700" fill="#b45521">科学智能与具身</text>
+    <text x="557" y="96" fill="#5a4535">AlphaGo Zero (3-7)</text>
+    <text x="557" y="114" fill="#5a4535">AlphaFold 2 / π₀ (4-8)</text>
+    <text x="557" y="130" font-size="8.6" fill="#7a4c2a">一切深层表征标配脊梁</text>
+  </g>
+  <line x1="180" y1="99" x2="212" y2="99" stroke="#2c5566" stroke-width="1.8"/>
+</svg></div><figcaption>图 9　跨越模态的绝对统治力。卷积核后来虽与自注意力平分秋色，但何恺明确立的“恒等残差跳线 +x”却一字不改地搬进了每一座 GPT、ViT、AlphaFold 与具身大模型内部。</figcaption></figure>
+<p>然而《ResNet》之所以能在短短十年间累积超过二十万次学术引用、登顶二十一世纪全人类所有学科论文引用榜首，真正的格局还远在卷积视觉之外（图 9）。回想我们在开卷第 0-1 篇精读过的《Attention Is All You Need》：很多人只记住了多头自注意力，却忽略了每一个注意力层和前馈层外面死死裹着的那句 Add &amp; Norm（即 x ＋ Sublayer(x)）——后人做过严格消融，如果把 Transformer 里的残差跳线抽掉，哪怕你有最强的自注意力，叠过四到六层之后注意力矩阵就会迅速坍缩成秩一死水，百层 GPT 与千亿多模态大模型根本无从谈起。更有意思的是，二〇一七年初版 Transformer 把层归一化（LayerNorm）摆在了残差相加之后的主干线上，结果一加深到二十四层以上就频繁梯度失稳、非得靠漫长的学习率预热小心伺候不可；直到大语言模型界重新翻开何恺明二〇一六年那篇全预激活残差续作，把层归一化从主干铜线上挪进支路内部（改成 Pre-LN：x ＋ Sublayer(LN(x))），才真正还了主干单位阵 +I 一条从头通到尾的净土，一口气撑起了今天上百层深的 GPT、Llama 与具身视觉语言底座。再回看第三卷第七篇击败全人类的《AlphaGo Zero》（把初版普通卷积换成四十块残差塔，棋力当场跃升数百弈洛分），以及第七卷预测生命蛋白质折叠的《AlphaFold 2》——<strong>卷积与注意力在舞台中央轮番唱主角，而默默托住整座现代深度学习摩天大楼不倒的钢筋混凝土主梁，始终是这一根朴素无华的 + x。</strong></p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：认清了二维万物，怎样凭照片重建三维光场</h2>
+<p>合上《ResNet》，第五卷前半程从生物视觉感受野（5-1）、双目视差几何（5-2）、千万级语义词典（5-3）到八层破冰（5-4）与百层残差高速路（5-5）的“二维图像识别判别主线”已经登峰造极。此时的神经网络看一眼平面照片，认猎犬、框行人、分语义早已不在话下。</p>
+<p>可对于一台要走进真实三维房间里绕着桌子抓取水杯的机器人，或者一位想在虚拟空间里自由漫步的工程师来说，光在二维平面照片上贴一个“这是推土机模型”的分类标签远远不够——我们迫切想知道：<strong>如果只拿着手机绕着桌上的推土机随手拍几十张二维照片，能不能不靠激光扫描仪、不建传统三角网格，直接用一座多层感知机把整片三维空间里每一粒坐标点 (x, y, z) 向各个视线方向 (θ, φ) 散射的体积密度与色彩光芒，写成一道连续可微的隐式场函数，从而在任意从未拍过的新机位渲染出连半透明玻璃反光都栩栩如生的照片？更值得深思的是：新视角合成出来的二维画面逼真得像单反实拍一样，就一定能证明它算出来的三维物体表面几何位置足够精确、可以直接拿给机械臂去闭眼抓取吗？</strong>翻开下一篇，掀起三维神经渲染风暴的代表作《NeRF》，即将开启第五卷“从识别走向三维与生成”的下半场。</p>
+
+<details><summary>把普通平铺网络从 20 层加深到 56 层后表现反而变差，既然连训练集误差都一道升高了，为什么绝对不能将其归咎于“过拟合”？</summary><p>按严格定义，“过拟合”是指高容量模型过度记忆了训练集噪声，其标志必然是“训练集误差显著降低（趋向零）、仅测试集误差升高”。而 56 层普通网络的实测曲线显示，它在整个训练周期内的“训练集误差本身”就持续高于 20 层浅网络。倘若在训练好的 20 层网络顶上直接拼上 36 层恒等映射（y＝x），所得 56 层网络的训练误差理应不高于 20 层；如今梯度下降连该平凡解都找不到，证明病根并非参数过剩导致过拟合，而是多层非线性权重堆叠在优化地形上极难拟合恒等变换（即深层优化退化问题）。</p></details>
+<details><summary>从误差反向传播（链式法则）的角度看，残差跳线 y ＝ x ＋ F(x) 是如何打通百层乃至千层深度梯度流的？为什么跳线上不能随便乘一个 0.95 的衰减系数或门控？</summary><p>将残差递推从浅层 l 累加至深层 L 可得 x_L ＝ x_l ＋ ∑ F(x_i)，按链式法则求导即得 ∂L/∂x_l ＝ (∂L/∂x_L)·(I ＋ ∂/∂x_l ∑ F)。括号中的单位阵 I 提供了一条完全不经过任何中间层权重矩阵连乘的“加法直通高速路”，使顶层误差可无损直达首层，正面避开了平铺网络百次雅可比连乘（∏ J_i）引发的奇异值谱分裂与梯度破碎。若在跳线上乘上哪怕 0.95 的常数或小于 1 的门控阀门，跨越 150 层后直通项将衰减至约万分之四点五，加法高速路再次退化为指数衰减断流，因此跳线必须保持系数严格为 1 的纯净恒等映射。</p></details>
+<details><summary>为什么深达 152 层的 ResNet-152，其单次前向计算量（113 亿次乘加）反而比只有 19 层的 VGG-19（196 亿次乘加）还要低四成？</summary><p>一是因为 ResNet-50/101/152 采用了“两头宽、中间细”的三层瓶颈（Bottleneck）结构：先用廉价的 1×1 卷积将 256 维通道压缩 4 倍至 64 维，让计算最密集的 3×3 空间卷积仅在 64 维窄通道上运行（算力缩减至十六分之一），再用 1×1 卷积还原至 256 维与主干相加；二是因为末端采用无参数的全局平均池化（GAP）直接替代了 VGG/AlexNet 中吞噬上亿参数与大量内存带宽的巨型全连接层。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">Deep Residual Learning for Image Recognition</a>　Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun · <em>2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2016 Best Paper)</em>, pp. 770–778（2015 年 12 月首发于 arXiv:1512.03385）</p>
+<p>对照原刊细读时，第 1 节与图 1、图 4 通过 20/56 层与 18/34 层训练误差反转实验严密界定了深层退化问题并排除了过拟合与简单梯度消失两种旧解释；第 3 节提出了残差块 y＝F(x)+x、零参数恒等跳线与维度匹配投影方案，以及支撑百层高效率运算的 1×1–3×3–1×1 瓶颈结构；第 4 节汇报了 ResNet-152 在 ImageNet 与 COCO 五大榜单横扫夺冠的实测数据，以及在 CIFAR-10 上探索逾千层（1202 层）网络与层响应低方差特性（图 7）的深入分析。</p>
+<p>顺着本篇往后精读，强烈建议紧接着翻阅原团队三个月后从反向传播单位阵雅可比直通角度证明“全预激活纯净恒等跳线”最优性的姊妹篇 <em>Identity Mappings in Deep Residual Networks</em>（He et al., ECCV 2016），揭示残差网络隐式多路径集成特性的 <em>Residual Networks Behave Like Ensembles of Relatively Shallow Networks</em>（Veit et al., NIPS 2016），将其连续化为微分方程的 <em>Neural ODEs</em>（Chen et al., NeurIPS 2018），以及直接沿用残差骨架的第 0-1 篇 <em>Transformer</em>。</p>
+<p class="note">文中的过拟合对深层优化退化双曲线鉴别器、百层反向传播纯净单位阵与 0.95 门控衰减信噪比对比及二维同心环前向欧拉流线解耦演示均为助读所设的原理推演模型，原刊 20/56 层与 18/34 层对照、113 亿次乘加算力账及 3.57% 夺冠指标均按原文如实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

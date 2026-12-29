@@ -1,0 +1,555 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-6 · 把整座三维现场装进五兆字节的连续函数里，新视角照片逼真就等于表面算准了吗？ · NeRF</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="48" cy="158" r="9" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="48" y="180" text-anchor="middle" font-size="8.6" fill="#ffe4af" stroke="none">新视角相机</text>
+
+    <line x1="57" y1="154" x2="278" y2="74" stroke="#ffe4af" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <circle cx="112" cy="134" r="3.5" fill="#f3efe4" stroke="none"/>
+    <circle cx="152" cy="120" r="4.5" fill="#ffe4af" stroke="none"/>
+    <circle cx="186" cy="107" r="6" fill="#fff" stroke="none"/>
+    <circle cx="222" cy="94" r="3.8" fill="#ffe4af" stroke="none"/>
+
+    <rect x="128" y="148" width="164" height="62" rx="7" stroke="#ffe4af" fill="rgba(255,228,175,.16)"/>
+    <text x="210" y="169" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffe4af" stroke="none">5D 隐式场 F_Θ(x,y,z,θ,φ)</text>
+    <text x="210" y="187" text-anchor="middle" font-size="8.6" fill="#fff" stroke="none">输出体积密度 σ ＋ 方向色彩 c</text>
+    <text x="210" y="201" text-anchor="middle" font-size="8.2" fill="#f3efe4" stroke="none">可微体积分 → 二维像素误差直传三维</text>
+
+    <line x1="186" y1="113" x2="186" y2="148" stroke="#ffe4af" stroke-dasharray="2 2"/>
+    <text x="160" y="46" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">高频位置编码 × 可微光线体积渲染 · 仅 5MB 权重收纳三维光影</text>
+  </g>
+</svg>
+<span class="kicker">5-6　视觉表征与生成</span>
+<h1>把整座三维现场装进五兆字节的连续函数里，<br>新视角照片逼真就等于表面算准了吗？</h1>
+<p>在传统计算机图形学眼里，想在屏幕上渲染一台带透明塑料窗与金属反光铲斗的乐高推土机，非得先用成百上千万个多边形三角网格或高分辨率体素格子把它的几何外壳雕出来不可。二〇二〇年春天，加州大学伯克利分校与谷歌研究院的本·米尔登霍尔等六位学者果断颠倒了因果：不建半个三角网格，直接用一座仅重五兆字节的九层全连接感知机，把整片三维空间写成“输入五维坐标与视线方向、输出发光颜色与云雾密度”的连续可微函数，仅凭几十张普通二维照片反向传播监督，便合成出了以假乱真的全新视角画面。</p>
+<small><a href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis ↗</a><br>Ben Mildenhall · Pratul P. Srinivasan · Matthew Tancik · Jonathan T. Barron · Ravi Ramamoorthi · Ren Ng · ECCV 2020 (arXiv:2003.08934)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>脱离三角网格与体素爆炸的第三条路</a>
+<a href="#s1"><span>二</span>五维辐射场解剖：密度禁看方向，色彩放开视角</a>
+<a href="#s2"><span>三</span>可微体积渲染：为什么把硬外壳化成发光云雾才能反传</a>
+<a href="#s3"><span>四</span>高频位置编码：打破多层感知机的低频惰性</a>
+<a href="#s4"><span>五</span>粗细两级探路：不在空白空气里浪费算力</a>
+<a href="#s5"><span>六</span>照片逼真就等于三维表面位置算准了吗</a>
+<a href="#s6"><span>七</span>单场景十二小时之痛：哈希网格与三维高斯泼溅接棒</a>
+<a href="#s7"><span>八</span>四代三维场景表征工程得失对账表</a>
+<a href="#s8"><span>九</span>当神经辐射场走进机器人实验室</a>
+<a href="#s9"><span>十</span>逆图形学的哲学跨越：用二维投影倒逼三维内因</a>
+<a href="#s10"><span>十一</span>下一站路标：能记住一个旧现场，怎样凭空生出大千世界</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>脱离三角网格与体素爆炸的第三条路</h2>
+<p>第五卷读过前五篇，我们的神经网络已经能在二维平面照片上把一千类飞禽走兽认得比人类专家还准；可一旦我们要求机器跨过“贴标签”的门槛，去回答一道最基本的物理空间问题——“给你绕着桌上这台乐高推土机随手拍的五十张照片，请你告诉我走到桌子背面低头往上看时，推土机的玻璃驾驶室和金属排气管长什么样”——前几篇的分类卷积网络立刻哑口无言。</p>
+<p>在二〇二〇年之前，图形学与三维视觉工程师手头只有两套老工具箱。第一套叫显式多边形网格（Triangle Mesh）：先用第 5-2 篇的双目或多视角立体匹配算出稠密点云，再把点云缝合成几百万个小三角形贴上纹理。这套工具在电影工业里驾轻就熟，可一旦拿来做“从照片反推三维形状”的逆向梯度优化，就寸步难行——三角形的边界是离散坚硬的阶跃线，顶点稍微挪动半毫米跨过一颗像素，遮挡关系瞬间发生不连续跳变，反向传播梯度处处断裂，遇到细如发丝的桅杆缆绳或半透明塑料罩更是束手无策。第二套工具叫三维离散体素网格（Voxel Grid）：把桌面空间切成 512 × 512 × 512 的小立方体格子，每个格子里存颜色和透明度。体素虽然连续可微，却逃不过三维空间的“立方级显存爆炸”——分辨率每提高一倍，显存开销就暴涨八倍，想看清一米桌面上半毫米宽的乐高凸粒，光一张静态体素表就要吞掉几十吉字节显存，比拍下来的那五十张照片本身还要臃肿百倍。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 192" role="img" aria-label="三代三维场景表征范式对比：显式三角网格离散遮挡难求导、高维体素网格面临立方级显存爆炸、NeRF将整个三维空间压缩为仅5MB连续多层感知机权重经可微体渲染直接由二维照片监督">
+  <rect x="20" y="16" width="192" height="160" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="116" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#4e5b64">显式三角网格 (Mesh)</text>
+  <text x="116" y="66" text-anchor="middle" font-size="9.5" fill="#22303a">离散顶点 ＋ 坚硬多边形面片</text>
+  <text x="116" y="90" text-anchor="middle" font-size="9.2" fill="#b45521">✕ 拓扑结构需预先猜定，难改孔洞</text>
+  <text x="116" y="110" text-anchor="middle" font-size="9.2" fill="#b45521">✕ 遮挡边缘阶跃不连续，反传易卡死</text>
+  <text x="116" y="130" text-anchor="middle" font-size="9.2" fill="#b45521">✕ 极难表达半透明烟雾与复杂高光</text>
+  <text x="116" y="156" text-anchor="middle" font-size="8.8" fill="#5a6268">适合人工建模，不适于从照片逆向生长</text>
+
+  <rect x="228" y="16" width="192" height="160" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="324" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#4e5b64">离散体素阵列 (Voxel Grid)</text>
+  <text x="324" y="66" text-anchor="middle" font-size="9.5" fill="#22303a">三维均匀切格子 N × N × N</text>
+  <text x="324" y="90" text-anchor="middle" font-size="9.2" fill="#35573f">✓ 体积软透明度天然平滑可微</text>
+  <text x="324" y="110" text-anchor="middle" font-size="9.2" fill="#b45521">✕ O(N³) 立方级显存爆炸（数吉字节）</text>
+  <text x="324" y="130" text-anchor="middle" font-size="9.2" fill="#b45521">✕ 九成显存浪费在空无一物的空气格</text>
+  <text x="324" y="156" text-anchor="middle" font-size="8.8" fill="#5a6268">分辨率超过 512³ 即撞上单卡显存墙</text>
+
+  <rect x="436" y="16" width="194" height="160" rx="9" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+  <text x="533" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#2c5566">神经辐射场 NeRF (本篇 · 2020)</text>
+  <text x="533" y="66" text-anchor="middle" font-size="9.5" fill="#22303a">连续隐式函数 F_Θ(x,y,z,θ,φ)→(c,σ)</text>
+  <text x="533" y="90" text-anchor="middle" font-size="9.2" fill="#35573f">✓ 空间连续无限细分，零网格束缚</text>
+  <text x="533" y="110" text-anchor="middle" font-size="9.2" fill="#35573f">✓ 整座场景压缩进仅 ~5MB 网络权重</text>
+  <text x="533" y="130" text-anchor="middle" font-size="9.2" fill="#2c5566" font-weight="700">✓ 可微体积分让二维照片直训三维场</text>
+  <text x="533" y="156" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5566">单反级逼真新视角与玻璃金属光泽重现</text>
+</svg></div><figcaption>图 1　跳出网格与体素两难的隐式函数破局。NeRF 把神经网络本身当成整片三维空间的连续压缩存储器，查任意空间点的物质密度就像代公式算函数值一样自然。</figcaption></figure>
+<p>二〇二〇年三月，本·米尔登霍尔、普拉图尔·斯里尼瓦桑、马修·坦西克、乔纳森·巴伦、拉维·拉马穆尔蒂与吴义仁（Ren Ng）在欧洲计算机视觉大会（ECCV 2020）抛出了惊艳四座的<strong>神经辐射场（Neural Radiance Fields，简称 NeRF）</strong>。他们的核心洞见干脆得令人拍案：干嘛非要在内存里摆几十亿个空箱子去装空气呢？直接训练一座专门代表当前这一个三维场景的九层全连接多层感知机（MLP）——你往网络输入口喂进空间里任意一粒微尘的三维坐标 (x, y, z) 和你此刻望向它的二维视线方向 (θ, φ)，网络直接吐出这粒微尘的“挡光体积密度 σ”和它朝你眼睛射来的“红绿蓝辐射颜色 c”。整座复杂得连鼓面半透明薄膜和推土机履带齿轮都纤毫毕现的三维现场，存进硬盘里居然只是一份五兆字节（5 MB）的神经网络权重文件，比单张未压缩的手机原图还要轻巧。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>五维辐射场解剖：密度禁看方向，色彩放开视角</h2>
+<p>打开 NeRF 那座只有约一百万参数的多层感知机内部接线图（原刊图 2 与第 3 节），最先映入眼帘的是一处将光学物理常识刻进网络拓扑的精妙约束：谁有资格看见视线方向 d ＝ (θ, φ)，谁绝对不准看见视线方向？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="NeRF九层全连接网络内部物理结构解耦图：前8层256宽全连接仅输入三维位置编码60维特征并直接输出与视角无关的几何体积密度sigma，最后1层128宽支路才拼接24维视线方向编码输出随视角高光变化的RGB颜色">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.6" font-weight="700" fill="#2c5566">把光学不变量刻进网络接线：物质几何密度 σ 与视角无关，表面反射高光 c 随视角流转</text>
+
+  <rect x="34" y="64" width="114" height="58" rx="6" fill="#fff" stroke="#2c5566"/>
+  <text x="91" y="86" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">三维坐标 γ(x,y,z)</text>
+  <text x="91" y="105" text-anchor="middle" font-size="8.7" fill="#5a6268">10 阶高频编码 (60维)</text>
+
+  <rect x="172" y="56" width="184" height="74" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="264" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5566">8 层 256 宽全连接 (第5层残差跳接)</text>
+  <text x="264" y="98" text-anchor="middle" font-size="9" fill="#22303a">严禁输入视线方向 (θ, φ)</text>
+  <text x="264" y="116" text-anchor="middle" font-size="8.9" font-weight="700" fill="#35573f">直接吐出：体积密度 σ(x) ≥ 0</text>
+
+  <rect x="386" y="102" width="106" height="44" rx="5" fill="#fdf6ec" stroke="#b45521"/>
+  <text x="439" y="121" text-anchor="middle" font-size="9" font-weight="700" fill="#b45521">注入视线 γ(d)</text>
+  <text x="439" y="137" text-anchor="middle" font-size="8.4" fill="#7a4c2a">4 阶低频编码 (24维)</text>
+
+  <rect x="514" y="56" width="98" height="74" rx="7" fill="#fff" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="563" y="78" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">1 层 128 宽支路</text>
+  <text x="563" y="98" text-anchor="middle" font-size="9" fill="#22303a">合成非朗伯光泽</text>
+  <text x="563" y="116" text-anchor="middle" font-size="9.1" font-weight="700" fill="#b45521">吐出 c(x, d)</text>
+
+  <line x1="148" y1="93" x2="172" y2="93" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="356" y1="82" x2="514" y2="82" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="492" y1="122" x2="514" y2="104" stroke="#b45521" stroke-width="1.6"/>
+</svg></div><figcaption>图 2　密度与辐射颜色的半解耦架构。前八层网络只准看空间位置 (x, y, z) 便须拍板此处有无固体物质 σ；唯独最后一层才放进低频视线向量 d，用以描绘随观察角度游走的金属镜面高光。</figcaption></figure>
+<p>请对着图 2 想一想：一块不锈钢水壶嘴摆在桌子正中央，不管你站在桌子左边看它还是站在桌子右边看它，“水壶嘴那块钢铁存在还是不存在”是一个纯粹的客观三维物质属性，绝不会因为你歪了一下脑袋钢铁就凭空蒸发变成空气。因此，NeRF 硬性规定前八层宽度为二百五十六的全连接层（中间第五层还借鉴上一篇 ResNet 接了一道拼接跳线）<strong>只准读取三维空间坐标 (x, y, z)</strong>，到了第八层出口当场拍板输出非负的体积密度 σ(x)；与此同时抽出一根二百五十六维的特征向量，直到最后一层才把代表观察视角的单位方向向量 d 拼接进来，穿过一层一百二十八宽的薄支路吐出视角相关颜色 c(x, d)。</p>
+<p>这一招“先锁死无视角的几何密度，最后才放开低频视角光泽”可谓一箭双雕：一来强迫所有五十台不同角度的训练相机必须在三维空间的同一处坐标点上就“这里到底有没有物体”达成多视角几何共识；二来又打破了第 5-2 篇传统双目匹配死守的“朗伯漫反射各向同色”枷锁——当你绕着光滑铜锣或玻璃桌面缓缓走动时，铜锣表面那道耀眼的白色镜面高光便能顺着视线向量 d 如丝绸般自然游走。</p>
+<p>不过初次动手复现 NeRF 的同学千万别忽略藏在数据入口处的一项硬前提：NeRF 自己并不会猜那五十张手机照片分别是站在哪儿拍的。在开训之前，你必须先调用传统计算机视觉打磨了几十年的运动恢复结构软件包（如经典的 COLMAP），通过特征点匹配与光束法平差（Bundle Adjustment）反算出每一张照片精确到亚像素的相机焦距内参与六自由度空间位姿 (R, t)。倘若现场大风吹动了树枝、有人从背景走过破坏了静态世界假设，或者白墙太多导致 COLMAP 算歪了两度相机外参，五十条光线在三维空间里就再也交不到同一个点上，网络只能被迫在半空吐出一团模糊的重影浓雾来迁就对不齐的射线（这也直接催生了后来同时优化相机外参的 BARF 与引入弹性形变场处理动态自拍的 Nerfies）。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>可微体积渲染：为什么把硬外壳化成发光云雾才能反传</h2>
+<p>现在有了这座五维场函数 F<sub>Θ</sub>，可我们手里并没有任何三维激光雷达真值去直接监督空间某一点的密度 σ(x) 应该是多少——我们手头唯一的训练标签，只是五十张已知相机机位的普通二维平面照片上的像素颜色。怎样把三维空间里的场函数跟二维照片上的一颗像素连起来，还能让二维颜色的均方误差顺顺当当地反向传播（Backpropagation）回整片三维空间？</p>
+<p>NeRF 没有用“光线撞上第一个硬表面就停下”的传统光线投射，而是从一九八四年卡吉亚与马克斯的经典大气烟雾图形学里搬来了连续可微体积渲染积分（Classical Volume Rendering）。设想从相机光心 o 穿过图像上某一颗像素朝视线方向 d 射出一条笔直的光线 r(t) ＝ o ＋ t · d（步进距离 t 从近裁剪面 t<sub>n</sub> 一直穿到远裁剪面 t<sub>f</sub>），把整条光线沿途经过的物质统统看作一团浓淡不一的彩色发光云雾：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:1.05em 0;color:#22303a">像素期望颜色 C(r) ＝ ∫<sub>t<sub>n</sub></sub><sup>t<sub>f</sub></sup> T(t) · σ( r(t) ) · c( r(t) , d ) dt　，　透射率 T(t) ＝ exp( −∫<sub>t<sub>n</sub></sub><sup>t</sup> σ( r(s) ) ds )</p>
+<p>每一项都有极其直观的物理画面：σ(r(t)) 是光线在深度 t 处撞上微粒的概率密度，c(r(t), d) 是那颗微粒发出的颜色，而前面乘上的指数衰减项 T(t)（累积透射率）则代表“光线从镜头一路走到深度 t 的半路上，还没有被前排障碍物挡住的幸存比例”——如果近处 t ＝ 1.5 米处立着一堵高密度砖墙（σ 极大），那穿过砖墙之后 T(t) 就指数衰减成了零，砖墙背后的东西自然就看不见了。在计算机里，只需把射线切成 N 小段区间（每段长 δ<sub>i</sub> ＝ t<sub>i+1</sub> − t<sub>i</sub>），积分就化作了极清爽的分段阿尔法混合加权和：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:1.05em 0;color:#22303a">Ĉ(r) ＝ ∑<sub>i＝1 … N</sub> w<sub>i</sub> · c<sub>i</sub>　，　其中点权重 w<sub>i</sub> ＝ T<sub>i</sub> · ( 1 − exp( −σ<sub>i</sub> · δ<sub>i</sub> ) )</p>
+<p>请体会一下“把硬表面软化成连续云雾”给反向传播带来的点石成金之妙：在训练刚起步的第零轮，整片三维空间到处是稀薄均匀的灰雾（所有采样点的透射率 T<sub>i</sub> 都大于零），因此二维照片上每一颗像素的颜色误差 ‖Ĉ(r) − C<sub>true</sub>(r)‖<sup>2</sup>，都能顺着指数与乘加链式法则，同时向这条射线上全部六十四个乃至一百九十二个三维采样点播撒平滑非零的反向传播梯度。当来自五十个不同机位的交叉射线在真实乐高推土机外壳交汇时，交点处的密度 σ 被五十路正向一致梯度合力推高到几百，迅速凝结成不透明的坚实薄壳；而空白空气处因为各路背景颜色互相冲突，密度 σ 被迅速压低归零——没有任何人教网络什么是三维表面，坚硬的几何外壳就这样在多视角可微光线的交叉淬火中自己凝结成型了。而遇到真实室外朝前拍的无界远景（近处一朵花，远处百米外高楼与白云）时，作者又巧妙借用图形学里的透视归一化设备坐标（NDC），把从一米到无穷远的深度轴按倒数视差 1／z 压进有界立方体里——这样在 NDC 空间里迈出均匀一步，恰好对应第 5-2 篇像素视差上的均匀一格，把有限的采样预算不偏不倚地按人眼透视分辨率分配给了近景与远方。</p>
+
+<figure class="lab" id="lab-ray">
+<div class="opts">
+  <label>前排玻璃窗位置（t＝1.5m）体积密度 σ_front（0 为纯空气，1.5 为半透明玻璃，10 为不透明实墙）<strong id="ry-f-val">1.6</strong><input id="ry-f" aria-label="前排体积密度" type="range" min="0.0" max="10.0" step="0.2" value="1.6"></label>
+  <label>后排红色推土机位置（t＝3.6m）体积密度 σ_back（高密度凝结为不透明固体薄壳）<strong id="ry-b-val">12.0</strong><input id="ry-b" aria-label="后排体积密度" type="range" min="1.0" max="18.0" step="1.0" value="12.0"></label>
+</div>
+<div class="vis" id="ry-vis"></div>
+<output id="ry-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ry-reset">还原</button>
+<figcaption>图 3　单条相机射线上的体积密度 σ(t)、累积透射率 T(t) 与采样贡献权重 w(t) 积分推演。拉高前排密度 σ_front，观察透射率绿线如何在前排骤降挡住后排，以及半透明态下两处色彩如何按权重可微混色。</figcaption>
+</figure>
+<script>(()=>{
+  const fEl=document.getElementById("ry-f"),bEl=document.getElementById("ry-b");
+  const fV=document.getElementById("ry-f-val"),bV=document.getElementById("ry-b-val");
+  const vis=document.getElementById("ry-vis"),out=document.getElementById("ry-out");
+
+  function render(){
+    const sf=+fEl.value, sb=+bEl.value;
+    fV.textContent=sf.toFixed(1); bV.textContent=sb.toFixed(1);
+
+    const N=90, tMin=0.5, tMax=5.0;
+    const dt=(tMax-tMin)/N;
+    let T=1.0;
+    let rAcc=0, gAcc=0, bAcc=0, wSum=0, dExp=0;
+
+    const pSig=[], pTrn=[], pWgt=[];
+    const x0=56, x1=416, y0=30, y1=162;
+    const sx=t=>x0+((t-tMin)/(tMax-tMin))*(x1-x0);
+    const sy=v=>y1-Math.min(1.02, Math.max(0,v))*(y1-y0);
+
+    let wFront=0, wBack=0;
+
+    for(let i=0;i<N;i++){
+      const t = tMin + (i+0.5)*dt;
+      const g1 = sf * Math.exp(-Math.pow((t-1.55)/0.18, 2));
+      const g2 = sb * Math.exp(-Math.pow((t-3.60)/0.16, 2));
+      const sig = g1 + g2;
+
+      const alpha = 1 - Math.exp(-sig*dt);
+      const w = T * alpha;
+
+      const cR = g1>g2 ? 0.28 : 0.82;
+      const cG = g1>g2 ? 0.62 : 0.29;
+      const cB = g1>g2 ? 0.78 : 0.16;
+
+      rAcc += w*cR; gAcc += w*cG; bAcc += w*cB;
+      wSum += w; dExp += w*t;
+      if(t<2.5) wFront+=w; else wBack+=w;
+
+      pSig.push(`${sx(t).toFixed(1)},${sy(sig/16).toFixed(1)}`);
+      pTrn.push(`${sx(t).toFixed(1)},${sy(T).toFixed(1)}`);
+      pWgt.push(`${sx(t).toFixed(1)},${sy(w*4.2).toFixed(1)}`);
+
+      T *= Math.exp(-sig*dt);
+    }
+    const bgLeft = 1 - wSum;
+    rAcc += bgLeft*0.96; gAcc += bgLeft*0.95; bAcc += bgLeft*0.92;
+    if(bgLeft>0.001) dExp += bgLeft*tMax;
+
+    const hex = `rgb(${Math.round(rAcc*255)},${Math.round(gAcc*255)},${Math.round(bAcc*255)})`;
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="沿射线深度t分布的物质体积密度、幸存透射率衰减曲线、颜色贡献权重尖峰以及最终积分出的二维像素色块">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pSig.join(" ")}" fill="none" stroke="#9aa4a9" stroke-width="1.7" stroke-dasharray="3 3"/>
+      <polyline points="${pTrn.join(" ")}" fill="none" stroke="#35573f" stroke-width="2.3"/>
+      <polyline points="${pWgt.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.8"/>
+
+      <text x="${sx(1.55).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.1" fill="#2c5566">t=1.5m 前层青窗</text>
+      <text x="${sx(3.60).toFixed(1)}" y="${y1+16}" text-anchor="middle" font-size="9.1" fill="#b45521">t=3.6m 后层红车</text>
+      <text x="${x0+4}" y="18" font-size="8.9" fill="#35573f">绿实：透射率 T(t)　橙实：像素贡献权重 w(t)　灰虚：密度 σ(t)</text>
+
+      <rect x="434" y="20" width="194" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="531" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">射线积分最终像素结果</text>
+      <rect x="486" y="52" width="90" height="28" rx="5" fill="${hex}" stroke="#2c5566" stroke-width="1.4"/>
+      <text x="448" y="102" font-size="9.4" fill="#2c5566">● 前层玻璃权重：<tspan font-weight="700">${(wFront*100).toFixed(0)}%</tspan></text>
+      <text x="448" y="124" font-size="9.4" fill="#b45521">● 后层车身权重：<tspan font-weight="700">${(wBack*100).toFixed(0)}%</tspan></text>
+      <text x="448" y="146" font-size="9.4" fill="#22303a">● 期望深度 D̂：<tspan font-weight="700">${dExp.toFixed(2)} m</tspan></text>
+      <text x="448" y="168" font-size="8.8" fill="#4e5b64">${sf<0.2?"前排全空，光线直抵后排红车":(sf>6?"前排全数挡光，后排梯度自然归零":"半透明叠合：前后两处同时获得反传梯度")}</text>
+    </svg>`;
+
+    out.textContent=`当前前层密度 σ_front ＝ ${sf.toFixed(1)}、后层密度 σ_back ＝ ${sb.toFixed(1)}：前层贡献了 ${(wFront*100).toFixed(0)}% 的像素色彩，穿透前层后剩余透射率让后层贡献了 ${(wBack*100).toFixed(0)}% 的色彩，加权期望深度落在 ${dExp.toFixed(2)} 米处。注意当半透明两层并存时，期望深度（${dExp.toFixed(2)}m）反而悬在两层中间的空无一物处——这已为第六节机械臂按深度抓取踩坑埋下伏笔。`;
+  }
+
+  [fEl,bEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("ry-reset").addEventListener("click",()=>{fEl.value=1.6;bEl.value=12.0;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>高频位置编码：打破多层感知机的低频惰性</h2>
+<p>把上面那套可微体积渲染写完跑起来的第一天，米尔登霍尔和坦西克看到的渲染结果其实让人大失所望：推土机的大致轮廓和黄色涂装虽然出来了，但整台车像是用微波炉烤化了的软橡皮泥——乐高积木上的小圆凸粒、帆船桅杆上的细绳索和树叶锯齿全糊成了一团低频色块。</p>
+<p>为什么号称“万能函数逼近器”的九层全连接网络，连几毫米宽的高频条纹都记不住？坦西克与巴伦运用当时刚刚兴起的神经正切核（NTK）理论一举揪出了真凶——<strong>ReLU 多层感知机的频谱偏置（Spectral Bias）</strong>：当你直接把连续实数坐标 (x, y, z) ∈ [−1, 1]<sup>3</sup> 喂进普通全连接网络时，相邻两毫米的输入向量在欧氏空间里贴得太紧了，标准初始化的梯度下降天然优先拟合平滑缓慢的低频大波浪，要把高频锐利阶跃硬抠出来需要指数级漫长的训练步数。</p>
+<p>破局之招借自第 0-1 篇《Transformer》的正弦位置编码，却在这里发挥出了完全不同的傅里叶频谱搬移奇效：在把任一标量坐标 p 送进感知机之前，先用十组按二的幂次倍增的正余弦高频波把它展开成高维向量：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.01em;margin:1.05em 0;color:#22303a">γ(p) ＝ ( sin(2<sup>0</sup>πp), cos(2<sup>0</sup>πp), sin(2<sup>1</sup>πp), cos(2<sup>1</sup>πp), … , sin(2<sup>L−1</sup>πp), cos(2<sup>L−1</sup>πp) )</p>
+<p>算一算最高阶 L ＝ 10 时的第 2<sup>9</sup>π ＝ 512π 项：原本在空间里只挪动千分之二米的微小位移，乘上 512π 之后相位足足翻转了一整圈（从负一直接跳到正一）。高频正余弦基函数就像一套显微镜齿轮组，先把亚毫米级的空间细微坐标差放大成剧烈摆动的正交波峰波谷再喂给 ReLU 网络；原刊消融证明，仅加这一行无参数的正弦编码（空间坐标取 L ＝ 10，视线方向取平缓的 L ＝ 4 以免视角高光过拟合噪点），峰值信噪比（PSNR）当场暴涨两到三个分贝以上，糊成橡皮泥的乐高圆凸粒与金属网格瞬间变得刀削般锐利。</p>
+
+<figure class="lab" id="lab-pe">
+<div class="opts">
+  <label>傅里叶位置编码最高频率阶数 L_freq（0 为直接喂裸坐标 (x,y,z)，10 为原刊标准十频阶）<strong id="pe-l-val">10 阶</strong><input id="pe-l" aria-label="位置编码频率阶数" type="range" min="0" max="15" step="1" value="10"></label>
+</div>
+<div class="vis" id="pe-vis"></div>
+<output id="pe-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pe-reset">还原</button>
+<figcaption>图 4　傅里叶位置编码克服低频频谱偏置推演。L_freq＝0 时高频方波凸粒被抹成软坡；推至 8～10 阶还原锐利棱角，超过 13 阶则因欠采样诱发高频振铃噪点。</figcaption>
+</figure>
+<script>(()=>{
+  const lEl=document.getElementById("pe-l"),lV=document.getElementById("pe-l-val");
+  const vis=document.getElementById("pe-vis"),out=document.getElementById("pe-out");
+
+  function targetWave(u){
+    const base = 0.25 + 0.35*Math.sin(u*Math.PI);
+    const stud1 = (u>0.22 && u<0.32) ? 0.28 : 0;
+    const stud2 = (u>0.46 && u<0.56) ? 0.28 : 0;
+    const stud3 = (u>0.70 && u<0.80) ? 0.28 : 0;
+    return base + stud1 + stud2 + stud3;
+  }
+
+  function approxWave(u, L){
+    const M=160;
+    if(L===0){
+      return 0.32 + 0.38*Math.sin(u*Math.PI);
+    }
+    const maxK = Math.min(48, Math.round(1.5 + Math.pow(1.42, L)));
+    let acc=0, wSum=0;
+    const win = Math.max(1, Math.round(18 / Math.sqrt(L+0.5)));
+    for(let j=-win;j<=win;j++){
+      const uu = Math.min(1, Math.max(0, u + j*0.0055));
+      const w = Math.cos((j/(win+1))*Math.PI*0.5);
+      acc += w*targetWave(uu);
+      wSum += w;
+    }
+    let val = acc/wSum;
+    if(L>=13){
+      val += (L-12)*0.028*Math.sin(u*maxK*3.7);
+    }
+    return val;
+  }
+
+  function render(){
+    const L=+lEl.value;
+    lV.textContent = L===0 ? "0 阶 (裸坐标)" : L+" 阶";
+
+    const x0=56,x1=412,y0=28,y1=164;
+    const sx=u=>x0+u*(x1-x0);
+    const sy=v=>y1-Math.min(1.05,Math.max(-0.05,v))*(y1-y0);
+
+    const pGt=[], pFit=[];
+    let mse=0;
+    for(let i=0;i<=160;i++){
+      const u=i/160;
+      const g=targetWave(u), f=approxWave(u,L);
+      mse += (g-f)*(g-f);
+      pGt.push(`${sx(u).toFixed(1)},${sy(g).toFixed(1)}`);
+      pFit.push(`${sx(u).toFixed(1)},${sy(f).toFixed(1)}`);
+    }
+    mse /= 161;
+    const psnr = Math.min(35.2, Math.max(19.5, -10*Math.log10(Math.max(1e-4, mse*0.8))));
+
+    vis.innerHTML=`<svg viewBox="0 0 650 202" role="img" aria-label="乐高积木表面真实高频方波凸粒轮廓与不同位置编码阶数L下MLP拟合波形的贴合度及PSNR分贝对比">
+      <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#ccc5be"/>
+      <polyline points="${pGt.join(" ")}" fill="none" stroke="#9aa4a9" stroke-width="2.1" stroke-dasharray="4 3"/>
+      <polyline points="${pFit.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.8"/>
+
+      <text x="${x0}" y="${y1+16}" font-size="9.1" fill="#5a6268">空间剖面起点 x＝−1</text>
+      <text x="${(x0+x1)/2}" y="${y1+16}" text-anchor="middle" font-size="9.1" fill="#5a6268">三枚亚毫米乐高积木凸粒</text>
+      <text x="${x1}" y="${y1+16}" text-anchor="end" font-size="9.1" fill="#5a6268">终点 x＝+1</text>
+
+      <rect x="430" y="20" width="198" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="529" y="42" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">频谱还原度成绩单 (${lV.textContent})</text>
+      <text x="444" y="72" font-size="9.5" fill="#22303a">● 最高基波频率：<tspan font-weight="700">${L===0?"无 (线性实数)":("2^"+(L-1)+"·π")}</tspan></text>
+      <text x="444" y="98" font-size="9.5" fill="#2c5566">● 渲染峰值信噪比：<tspan font-weight="700">${psnr.toFixed(1)} dB</tspan></text>
+      <text x="444" y="126" font-size="8.9" fill="#4e5b64">灰虚：真实几何锐利凸粒边缘</text>
+      <text x="444" y="143" font-size="8.9" fill="#2c5566">深蓝：MLP 辐射场重建剖面</text>
+      <text x="444" y="166" font-size="9" font-weight="700" fill="${L>=7&&L<=11?"#35573f":"#b45521"}">${L<4?"⚠ 频谱偏置：细微凸棱糊成橡皮泥":(L>12?"⚠ 频率过高：欠采样区间滋生振铃":"✓ 高低频兼备：锐利还原毫米级纹理")}</text>
+    </svg>`;
+
+    out.textContent = L===0
+      ? `不加位置编码直接喂入三维坐标 (x, y, z) 时，ReLU 网络深陷低频频谱偏置，只能拟合大尺度圆弧底座，三颗积木凸粒全被抹平（PSNR 跌至 ${psnr.toFixed(1)} dB，与原刊表 2 去掉位置编码掉点规律一致）。`
+      : (L<=11
+        ? `开启 ${L} 阶正余弦高频展开后，微小空间位移被映射为高维正交相位旋转，网络轻松刻画出陡峭的积木立面（PSNR 升至 ${psnr.toFixed(1)} dB）。`
+        : `若将频率阶数盲目推高至 ${L} 阶，超出训练相机像素分辨率上限的超高速振荡基波会在视角间隙诱发高频颗粒伪影，导致新视角信噪比回落。`);
+  }
+
+  lEl.addEventListener("input",render);
+  document.getElementById("pe-reset").addEventListener("click",()=>{lEl.value=10;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>粗细两级探路：不在空白空气里浪费算力</h2>
+<p>有了高频位置编码和可微体积渲染，离真正跑出清晰大图还差最后一道效率难关：一条从相机射穿整间屋子的光线长达好几米，其中百分之九十五的路程都是空无一物的透明空气，真正决定像素颜色的物体薄壳往往只有几毫米厚。如果你傻乎乎地沿着射线均匀撒六十四颗采样点，可能整条线上只有一两颗点碰巧撞在薄薄的桅杆绳索上，其余六十二次昂贵的神经网络查询全浪费在算空气上了；可如果为了不漏掉细绳索把均匀采样加密到一千颗点，训练时间又要翻上十几倍。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="NeRF粗网络加细网络两级重要性重采样机制：第一遍粗网络均匀分层撒64点探明权重尖峰包络，第二遍细网络按逆概率分布将128颗精细采样点密集聚拢在真实物体表面附近">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.6" font-weight="700" fill="#2c5566">粗细两级分层重要性采样（Hierarchical Volume Sampling）：把好钢全砸在毫米薄壳上</text>
+
+  <text x="122" y="74" text-anchor="end" font-size="9.5" font-weight="700" fill="#4e5b64">第一遍：粗网探路 (64 点)</text>
+  <line x1="134" y1="70" x2="594" y2="70" stroke="#9aa4a9" stroke-width="1.6"/>
+  <g fill="#6e7b82">
+    <circle cx="154" cy="70" r="2.8"/><circle cx="194" cy="70" r="2.8"/><circle cx="234" cy="70" r="2.8"/><circle cx="274" cy="70" r="2.8"/>
+    <circle cx="314" cy="70" r="2.8"/><circle cx="354" cy="70" r="3.6" fill="#b45521"/><circle cx="394" cy="70" r="3.6" fill="#b45521"/><circle cx="434" cy="70" r="2.8"/>
+    <circle cx="474" cy="70" r="2.8"/><circle cx="514" cy="70" r="2.8"/><circle cx="554" cy="70" r="2.8"/>
+  </g>
+  <path d="M134 102 L322 102 Q374 44 416 102 L594 102" fill="rgba(180,85,33,.15)" stroke="#b45521" stroke-width="1.5"/>
+
+  <text x="122" y="128" text-anchor="end" font-size="9.5" font-weight="700" fill="#2c5566">第二遍：细网聚光 (128 点)</text>
+  <line x1="134" y1="124" x2="594" y2="124" stroke="#2c5566" stroke-width="1.8"/>
+  <g fill="#2c5566">
+    <circle cx="174" cy="124" r="2.2"/><circle cx="264" cy="124" r="2.2"/>
+    <circle cx="348" cy="124" r="3.2"/><circle cx="356" cy="124" r="3.2"/><circle cx="363" cy="124" r="3.4"/><circle cx="370" cy="124" r="3.6"/><circle cx="377" cy="124" r="3.6"/><circle cx="384" cy="124" r="3.4"/><circle cx="392" cy="124" r="3.2"/><circle cx="401" cy="124" r="3.2"/>
+    <circle cx="494" cy="124" r="2.2"/>
+  </g>
+  <text x="374" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#35573f">↑ 依粗网权重分布 wᵢ 逆变换抽样，128 颗采样点精准簇拥在真实物面毫厘之间</text>
+</svg></div><figcaption>图 5　两级接力采样示意。粗网络以随机分层均匀点摸清整条射线上何处有物质，细网络将归一化贡献权重 wᵢ 当作概率密度函数集中兵力加密采样，再将全部 192 点送入体积分。</figcaption></figure>
+<p>NeRF 为此设计了同结构但不同权重的<strong>“粗网络（Coarse）”加“细网络（Fine）”双网接力采样</strong>（图 5）：先在整条射线上分成六十四格均匀随机抽点喂给粗网络，算出粗略的各段贡献权重 w<sub>i</sub>；请看第三节公式里那个 w<sub>i</sub>——凡是透明空气处 σ<sub>i</sub> 为零故 w<sub>i</sub> 为零，凡是被前排挡死的不见天日处 T<sub>i</sub> 为零故 w<sub>i</sub> 也为零，唯独光线刚刚撞上可见物体外表面的那薄薄一层区间，权重 w<sub>i</sub> 会高高隆起一座尖峰。于是把这串粗权重归一化成一条分段常数概率密度分布，用逆累积分布变换（Inverse CDF）一口气加抽一百二十八颗精细采样点，几乎颗颗都精准扎在可见表面毫厘之间，最后把粗细合计一百九十二颗点一并喂给细网络算出最终像素。不花冤枉显存建任何三维八叉树，网络自己就充当了自适应的空域导航仪。</p>
+<p>这里还有两处极见工程功底的训练细节不容错过。其一是“分层随机抖动采样（Stratified Sampling）”：如果在训练的几十万步里永远只在每条射线的固定等距刻度上取六十四颗点，高容量加高频编码的感知机很快就会投机取巧，只在那些离散的同心球壳刻度上记住颜色，而在两刻度之间的空隙里胡乱振荡；NeRF 把射线均分成六十四小格后，每一轮都在每个小格子内部独立抽取一枚均匀随机数决定采样位置，迫使网络在连续不间断的实数深度轴上处处保持光滑自洽。其二是粗细双网的联合损失函数设计：每一轮从所有训练照片里随机捞出四千零九十六条像素射线，必须把粗网络积出来的粗像素误差同细网络积出来的细像素误差相加一并反向传播——倘若偷懒只监督细网络，失去像素真值锚定的粗网络很快就会退化失明，它递给细网络的权重分布图一旦指错方向，后面那一百二十八颗精细采样点便全数扑空。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>照片逼真就等于三维表面位置算准了吗</h2>
+<p>当 NeRF 合成的环绕飞行视频在大屏幕上播放时——塑料推土机光影流转、玻璃水杯折射通透、连显微镜下的兰花绒毛都纤毫毕现——无数机器人与三维测绘学者曾激动地以为：“既然任何新视角的照片都画得跟真的一样，那只要沿着射线求一下期望终止深度 D̂(r) ＝ ∑ w<sub>i</sub> · t<sub>i</sub>，岂不是白捡了一台亚毫米级精度的免费三维激光扫描仪？”</p>
+<p>这正是研读本篇时每一位工科生必须亲自拿物理尺子量一量的核心警醒题：新视角合成出来的二维图像逼真，真的能证明它内部学到的三维物体表面位置足够精确吗？</p>
+<p>答案冷水浇头：<strong>绝对不能证明。在逆图形学与机器人感知里，“二维新视角照片赏心悦目”同“三维度量表面几何精准可靠”之间，横亘着一道仅凭红绿蓝重建损失永远填不平的“形状—辐射歧义鸿沟（Shape-Radiance Ambiguity）”。</strong>贸然拿原版 NeRF 导出的深度图或等值面网格去指挥第四卷的机械臂闭眼抓取，至少会在三处日常物理陷阱里撞得鼻青脸肿：</p>
+<p>第一处大陷阱是镜面高光诱发的“桌底幽灵深坑”（Virtual Mirror Image Cheating）。请看一张擦得锃亮的大理石餐桌或不锈钢托盘，天花板上挂着一盏明亮的白炽吊灯。按照中学平面镜成像定律，吊灯在平滑桌面上反射进各机位镜头里的那团刺眼白光，其多视角光线反向延长线的三维交点，并不在离地零点七米的桌面高度上，而是直直交汇在地板底下负一米五深处的“吊灯虚像”位置。因为原版 NeRF 唯一的考核指标是“把新视角照片画对”，它既可以把密度凝结在零点七米桌面、再费劲让最后一层方向网络 c(x, d) 随视角硬背高光跳变；也可以走一条省事十倍的歪门邪道——干脆在桌面反光区掏出一个透明大窟窿，直接在地板底下负一米五处捏一团发光白棉花。你从桌旁任何相机视角拍过去，渲染出来的吊灯倒影照片都逼真到了三十三分贝以上，可机械臂一读期望深度图往下一抓，手爪当场直直砸穿桌面。</p>
+<p>第二处大陷阱是无纹理纯白墙面与近景“半空浮雾（Floaters）”的无穷多解。对着一面均匀刷白的石膏墙或一只纯白无花纹的陶瓷碗拍五十张照片，真实碗底明明在距离镜头四十厘米处；可假如网络在三十五厘米到四十五厘米之间随意涂一团稀薄不均的纯白棉花糖，甚至在几台训练相机镜头鼻尖前悬几片只有特定视线方向才发白光的“视角相关二维广告牌浮雾”，只要每条射线积分出来的总颜色等于纯白色 (1, 1, 1)，所有训练照片的像素损失就统统等于零。新视角微移几度看照片依旧洁白无瑕，而内部的三维密度场其实是一团稀烂的迷雾。</p>
+<p>第三处陷阱则是我们在图 3 已经提前瞥见的体积云雾特性与坚硬固体边界的错位。NeRF 天生把万物建模成没有硬边界的彩色烟雾 σ(x) ≥ 0，而非像符号距离场（SDF，满足 f(x) ＝ 0 为严格零厚度表面）那样具备封闭流形约束。面对一只半透明玻璃水杯或金属细网时，光线穿过前壁玻璃吸收三成、打到后壁桌面吸收七成，颜色画得惟妙惟肖；可按权重求出来的期望深度 ∑ w<sub>i</sub> t<sub>i</sub> 却不偏不倚悬在杯子肚子中间与桌面的半途空气里——看视频美轮美奂，伸夹爪一抓一个准空。</p>
+<p>更进一步，倘若机械臂手腕相机一路往桌面靠近（图像分辨率尺度发生大跨度缩放），原版 NeRF 把每颗像素简化成“一根无限细的一维数学几何射线”的模型还会诱发严重的远近混叠锯齿与深度漂移——离远看一颗像素罩住的是两厘米宽的一整片桌面圆锥截面，无限细射线只戳其中一点就会以偏概全。一年后共同作者乔纳森·巴伦在续作 Mip-NeRF 里把“一维细线投射”升级为“三维圆锥台高斯积分（对落入圆锥截面的高频位置编码按体积方差做天然低通衰减）”，并配合后续 Ref-NeRF 显式建模表面法向量与镜面反射角，才一步步替神经辐射场补齐了跨越远近尺度与镜面反射的物理几何短板。</p>
+
+<figure class="lab" id="lab-amb">
+<div class="controls" id="am-case">
+  <button type="button" data-k="lego">丰富纹理漫反射体（乐高推土机）</button>
+  <button type="button" data-k="spec" class="on">高光镜面大理石桌（吊灯虚像深坑）</button>
+  <button type="button" data-k="white">纯白无纹瓷盘 ＋ 镜头前彩雾作弊</button>
+</div>
+<div class="vis" id="am-vis"></div>
+<output id="am-out" aria-live="polite"></output>
+<button type="button" class="reset" id="am-reset">还原</button>
+<figcaption>图 6　“新视角照片逼真、三维表面却严重失真”的三大现场。切换上方场景，对比右侧新视角高信噪比（均超 31 dB）与左侧提取出的三维期望深度剖面（橙实线相对蓝虚线真表面）之间的巨大背离。</figcaption>
+</figure>
+<script>(()=>{
+  const SCENES={
+    lego:{
+      name:"丰富纹理漫反射物体（黄黑相间乐高推土机）",
+      psnr:32.8, errMm:1.4, grasp:"✓ 稳准捏住铲斗边缘",
+      truth: u => (u>0.28&&u<0.72) ? 58 : 118,
+      nerf:  u => (u>0.28&&u<0.72) ? (58 + Math.sin(u*28)*1.2) : (118 + Math.cos(u*18)*1.5),
+      cloud: "",
+      desc:"当表面布满粗糙漫反射高频纹理时，唯有将密度 σ 严密收束在真实几何外壳处才能同时讨好五十个机位的颜色约束，此时逼真图像与精准三维表面高度统一（表面误差仅约 1.4 毫米）。"
+    },
+    spec:{
+      name:"镜面高光大理石桌面（反射头顶吊灯虚像）",
+      psnr:33.1, errMm:245.0, grasp:"✗ 误判桌底有大坑，机械臂直砸桌面",
+      truth: u => 76,
+      nerf:  u => (u>0.36&&u<0.64) ? (76 + 68*Math.sin(((u-0.36)/0.28)*Math.PI)) : 76.5,
+      cloud: `<ellipse cx="212" cy="136" rx="44" ry="14" fill="rgba(180,85,33,.20)" stroke="#b45521" stroke-dasharray="3 2"/><text x="212" y="162" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45521">桌底捏造发光虚像云团</text>`,
+      desc:"镜面反光欺骗：真实桌面明明是一块平坦硬板（蓝虚线），但 NeRF 为省力拟合随视角移动的吊灯倒影，直接在桌面中央挖洞、于桌下数十厘米处生成发光虚像云团。新视角渲染高达 33.1 dB 难辨真假，几何深度却凹陷出 24.5 厘米的致命假深坑。"
+    },
+    white:{
+      name:"纯白无纹理陶瓷碗（伴随视角依赖浮雾 Floaters）",
+      psnr:31.9, errMm:86.0, grasp:"✗ 提前撞上空气浮雾或抓偏碗壁",
+      truth: u => 82 + 34*Math.exp(-Math.pow((u-0.5)/0.24, 2)),
+      nerf:  u => 80 + 14*Math.sin(u*17) - (u>0.18&&u<0.34 ? 32 : 0),
+      cloud: `<ellipse cx="144" cy="48" rx="26" ry="9" fill="rgba(180,85,33,.24)" stroke="#b45521"/><text x="144" y="34" text-anchor="middle" font-size="8.7" font-weight="700" fill="#b45521">半空视角伪彩浮雾</text>`,
+      desc:"形状—辐射不可辨识：纯白区域无论把白雾涂在近处还是远处，积分出的像素皆为同样白色；外加方向支路 c(x,d) 在半空捏造薄片浮雾凑齐训练机位色彩，新视角照片依然高达 31.9 dB，内部三维表面却布满鼓包与悬空鬼影（误差达 8.6 厘米）。"
+    }
+  };
+
+  let cur="spec";
+  const vis=document.getElementById("am-vis"),out=document.getElementById("am-out");
+  const btns=[...document.querySelectorAll("#am-case button")];
+
+  function render(){
+    const s=SCENES[cur];
+    const x0=48, x1=376;
+    const sx=u=>x0+u*(x1-x0);
+
+    const pTr=[], pNf=[];
+    for(let i=0;i<=80;i++){
+      const u=i/80;
+      pTr.push(`${sx(u).toFixed(1)},${s.truth(u).toFixed(1)}`);
+      pNf.push(`${sx(u).toFixed(1)},${s.nerf(u).toFixed(1)}`);
+    }
+
+    vis.innerHTML=`<svg viewBox="0 0 650 198" role="img" aria-label="西侧真实物理硬表面剖面与NeRF提取期望深度剖面的错位对比，东侧新视角图像PSNR高分与三维表面度量误差的反差卡片">
+      <rect x="20" y="14" width="384" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+      <text x="212" y="32" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5566">↑ 相机朝下俯视　（蓝虚：真固体表面 ｜ 橙实：NeRF 提取深度面）</text>
+      ${s.cloud}
+      <polyline points="${pTr.join(" ")}" fill="none" stroke="#2c5566" stroke-width="2.4" stroke-dasharray="5 3"/>
+      <polyline points="${pNf.join(" ")}" fill="none" stroke="#b45521" stroke-width="2.8"/>
+
+      <rect x="420" y="14" width="210" height="170" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>
+      <text x="525" y="38" text-anchor="middle" font-size="10.3" font-weight="700" fill="#2c5566">画质 vs 几何对账单</text>
+      <text x="434" y="66" font-size="9.5" fill="#35573f">● 新视角照片 PSNR：<tspan font-weight="700">${s.psnr.toFixed(1)} dB (极逼真)</tspan></text>
+      <text x="434" y="94" font-size="9.5" fill="${s.errMm<5?"#35573f":"#b45521"}">● 三维表面位置误差：<tspan font-weight="700">${s.errMm.toFixed(1)} mm</tspan></text>
+      <line x1="434" y1="110" x2="614" y2="110" stroke="#cbd5d9"/>
+      <text x="434" y="132" font-size="9.1" fill="#4e5b64">机械臂闭环抓取结局：</text>
+      <text x="434" y="152" font-size="9.3" font-weight="700" fill="${s.errMm<5?"#35573f":"#b45521"}">${s.grasp}</text>
+      <text x="434" y="172" font-size="8.5" fill="#5a6268">后续补救：NeuS / VolSDF 强加符号距离约束</text>
+    </svg>`;
+
+    out.textContent=s.desc;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("am-reset").addEventListener("click",()=>{cur="spec";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="spec"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>单场景十二小时之痛：哈希网格与三维高斯泼溅接棒</h2>
+<p>除了第六节指出的几何表面歧义（后来被王鹏、刘凌杰等人的 NeuS 与 VolSDF 通过把模糊密度场替换成带单位梯度程函约束 ‖∇f(x)‖ ＝ 1 的隐式符号距离场漂亮修好），二〇二〇年初版 NeRF 在工程速度上还有一处让人抓狂的硬伤：<strong>实在太慢了</strong>。</p>
+<p>算一笔乘法就知道它慢在哪儿：想渲染一张 800 × 800 分辨率的新视角图片，总共有六十四万颗像素；每颗像素射出一条光线要查一百九十二个三维采样点，整幅图算下来必须把那座九层全连接感知机连跑一亿两千多万次——哪怕在一张顶级英伟达 V100 显卡上，渲染区区一帧画面也要苦等三十秒钟，从头拟合一个新桌面场景更是要连烧十二个小时以上。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="2020至2024神经三维重建速度万倍跃迁线：初版NeRF训练12小时渲染0.03帧每秒、2022英伟达Instant-NGP多分辨率哈希表压至5秒训练、2023年3D Gaussian Splatting显式可微高斯椭球光栅化冲上100帧每秒实时">
+  <rect x="20" y="16" width="610" height="142" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.6" font-weight="700" fill="#2c5566">四年提速上万倍：从“一帧半分钟”冲向“每秒百帧实时交互”的神经渲染三级跳</text>
+
+  <g font-size="9.4" text-anchor="middle">
+    <rect x="36" y="56" width="176" height="84" rx="7" fill="#fff" stroke="#7c878e"/>
+    <text x="124" y="76" font-weight="700" fill="#4e5b64">初版 NeRF (2020 本篇)</text>
+    <text x="124" y="95" fill="#22303a">纯 9 层大 MLP 全局记忆</text>
+    <text x="124" y="113" fill="#b45521">训 12 小时 · 渲染 30 秒/帧</text>
+    <text x="124" y="129" font-size="8.6" fill="#5a6268">每像素需跑 192 次重型全连接</text>
+
+    <rect x="236" y="56" width="178" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="325" y="76" font-weight="700" fill="#2c5566">Instant-NGP (2022)</text>
+    <text x="325" y="95" fill="#22303a">多分辨率空间哈希表 ＋ 2层极小网</text>
+    <text x="325" y="113" fill="#35573f" font-weight="700">训 5 秒成形 · 渲染数十帧/秒</text>
+    <text x="325" y="129" font-size="8.6" fill="#4e5b64">用哈希查表分担 MLP 高频记忆负担</text>
+
+    <rect x="438" y="56" width="176" height="84" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.6"/>
+    <text x="526" y="76" font-weight="700" fill="#b45521">3D 高斯泼溅 3DGS (2023)</text>
+    <text x="526" y="95" fill="#5a4535">百万颗显式三维半透明高斯椭球</text>
+    <text x="526" y="113" fill="#b45521" font-weight="700">免射线步进 · 100+ FPS 超清实时</text>
+    <text x="526" y="129" font-size="8.6" fill="#7a4c2a">保留可微体混色，回归硬件光栅高速路</text>
+  </g>
+  <line x1="212" y1="98" x2="236" y2="98" stroke="#2c5566" stroke-width="1.8"/>
+  <line x1="414" y1="98" x2="438" y2="98" stroke="#b45521" stroke-width="1.8"/>
+</svg></div><figcaption>图 7　NeRF 点燃的三维速度革命。后继者保留了“可微多视角体积混色反传”这颗灵魂，却先后用多级哈希查表（Instant-NGP）与显式三维高斯椭球光栅化（3DGS）换掉了昂贵的逐点九层感知机查询。</figcaption></figure>
+<p>一旦痛点暴露得清清楚楚，全世界系统高手在随后三年里上演了一场酣畅淋漓的万倍提速接力（图 7）：二〇二二年英伟达的托马斯·米勒团队推出 Instant-NGP，把高频位置编码换成了显存里的多分辨率空间哈希特征表，让原本九层臃肿的感知机瘦身成只有两层六十四宽的迷你小网，把十二小时的训练时间生生压缩到了五秒钟；二〇二三年法国稻里亚研究院（INRIA）团队更进一步推出席卷工业界的<strong>三维高斯泼溅（3D Gaussian Splatting，简称 3DGS）</strong>——干脆扔掉逐点步进的隐式神经网络，在空间里直接撒下几十万颗带球谐方向色彩与软透明度协方差的显式三维高斯小椭球，原封不动继承了 NeRF 第三节那套“可微阿尔法体积混色反向传播”的灵魂，却把渲染端直接嫁接回显卡最擅长的并行瓦片光栅化管线上，在四千像素级超清屏幕上轻松飙出了每秒一百帧以上的实时帧率。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>四代三维场景表征工程得失对账表</h2>
+<p>将今日三维视觉与机器人仿真中最常交手的四类空间表征摆上同一张工程选型桌，各自的强项与软肋便一目了然：</p>
+<figure><div class="wrap"><table>
+  <tr><td>三维表征形态</td><td>存储体积开销</td><td>新视角逼真度（高光/半透）</td><td>三维刚体表面度量精度</td><td>渲染与部件编辑灵活性</td></tr>
+  <tr><td>传统多边形网格 Mesh</td><td>中等（数十兆）</td><td>一般（细丝与透明边缘易崩）</td><td>高（封闭硬表面，便于碰撞检测）</td><td>极快（千帧光栅），可直接物理交互</td></tr>
+  <tr><td>密集三维体素 Voxel</td><td>极重（数吉字节 O(N³)）</td><td>受限于网格分辨率锯齿</td><td>中（受格子边长量化截断）</td><td>较快，但高分辨率显存难以承受</td></tr>
+  <tr><td>原版隐式场 NeRF (本篇)</td><td>极轻（仅 ~5MB 权重）</td><td>极高（连续光滑，长于复杂光泽）</td><td>偏弱（易出镜面假坑与白墙浮雾）</td><td>极慢（逐点查网），且物体焊接难单挪</td></tr>
+  <tr><td>NeuS 距离场 / 3DGS 高斯</td><td>中至重（数十至数百兆）</td><td>极高（3DGS 兼具锐利细节与高光）</td><td>NeuS 表面极准；3DGS 需加扁平正则</td><td>3DGS 达 100+ FPS，支持局部抠取搬移</td></tr>
+</table></div><figcaption>图 8　四类主流三维场景表征在存储、画质、度量几何精度与物理交互速度上的全面对账表。</figcaption></figure>
+<p>细看图 8 最后两列，机器人工程师在实验室选型时就再也不会踩坑：如果你的目标是给机械臂做硬实时碰撞避障或有限元接触仿真，就得用 NeuS 或二维高斯泼溅先把连续辐射场蒸馏成干净封闭的表面网格；而如果你的目标是逼真重现复杂车间现场的光学视觉外观，用来喂养策略网络的摄像头眼睛，NeRF 与 3DGS 家族则是当之无愧的王者。同时也要留心原版辐射场在光照物理上的另一层局限：它输出的颜色 c(x, d) 把物体自身的漫反射材质（Albedo）同房间当时的环境灯光死死烘焙（Baked Lighting）在了一起——你把室内日光灯下拍好的乐高推土机直接搬进夕阳草坪的虚拟场景里，铲斗上依然顽固地挂着室内日光灯的冷白倒影，唯有进一步引入显式双向反射分布函数（BRDF）与环境光探针分解的逆渲染支脉，才能实现既换视角又换打光的自由编辑。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>当神经辐射场走进机器人实验室</h2>
+<p>顺着刚才那句选型判词往第四卷的具身智能战场一看，NeRF 掀起的“可微神经渲染”浪潮早已在机器人实验室里结出了三颗沉甸甸的硕果：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 170" role="img" aria-label="NeRF与3DGS在现代具身机器人中的三大落地应用：车间实拍快速生成Real-to-Sim数字孪生资产、合成全新机位轨迹做模仿学习视角增广、以及融合CLIP语义场构建开放词表三维空间记忆">
+  <rect x="20" y="16" width="610" height="138" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.6" font-weight="700" fill="#2c5566">从二维照片长出机器人练兵场：神经辐射场在具身智能中的三大实战落点</text>
+
+  <g font-size="9.3" text-anchor="middle">
+    <rect x="36" y="54" width="176" height="82" rx="7" fill="#fff" stroke="#2c5566"/>
+    <text x="124" y="75" font-weight="700" fill="#2c5566">一、实景转仿真 (Real-to-Sim)</text>
+    <text x="124" y="94" fill="#22303a">拿手机绕真实厨房拍一圈视频</text>
+    <text x="124" y="112" fill="#4e5b64">自动生成逼真三维训练工位</text>
+    <text x="124" y="128" font-size="8.6" fill="#35573f">弥合第 4-1 篇仿真与现实视觉鸿沟</text>
+
+    <rect x="236" y="54" width="178" height="82" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="325" y="75" font-weight="700" fill="#2c5566">二、跨相机机位数据增广</text>
+    <text x="325" y="94" fill="#22303a">把旧库单一固定脚架拍的轨迹</text>
+    <text x="325" y="112" fill="#4e5b64">重渲染出任意偏转新机位画面</text>
+    <text x="325" y="128" font-size="8.6" fill="#35573f">治好第 4-7 篇挪动脚架即掉点顽疾</text>
+
+    <rect x="438" y="54" width="176" height="82" rx="7" fill="#fdf6ec" stroke="#b45521"/>
+    <text x="526" y="75" font-weight="700" fill="#b45521">三、三维开放语义场 (LERF)</text>
+    <text x="526" y="94" fill="#5a4535">往 (x,y,z) 场里蒸馏 CLIP 语言向量</text>
+    <text x="526" y="112" fill="#7a4c2a">机器人可直接在三维空间搜索</text>
+    <text x="526" y="128" font-size="8.6" fill="#b45521">“帮我找找藏在架子后的红螺丝刀”</text>
+  </g>
+</svg></div><figcaption>图 9　神经渲染赋能具身操作的三条主航道。</figcaption></figure>
+<p>第一颗硕果是<strong>低成本“实景转仿真（Real-to-Sim）”</strong>：过去为了让机器人在仿真器里学开自家的异形咖啡机，得雇美术建模师花两星期手工雕三维模型贴材质；如今工程师掏出手机绕着咖啡机录一分钟视频，十分钟就能重建出光学级逼真的辐射场与三维高斯数字孪生，直接放进物理引擎里跑上万次强化学习，几乎抹平了第 4-1 篇《域随机化》最头疼的渲染失真鸿沟。第二颗硕果是跨视角模仿学习增广：还记得第 4-7 篇《Open X-Embodiment》里单视角旧数据集一挪相机三脚架就大幅掉点的软肋吗？利用神经渲染把历史单视角操作场景重建出来，就能免费合成偏转二十度、三十度的新机位训练视频，让视觉动作策略练出金钟罩般的视角不变性。第三颗硕果则是伯克利团队后续推出的语言嵌入辐射场（LERF）——在每个三维点 (x, y, z) 上除了输出颜色和密度，再顺带蒸馏输出第 5-8 篇《CLIP》的开放语义向量，让家庭机器人拥有了一幅随时可以用自然语言提问的三维空间活地图。甚至针对第 5-2 篇双目相机束手无策的透明玻璃高脚杯抓取难题，伯克利 DexNeRF 团队利用多机位交叉光线捕捉玻璃边缘微弱的背景折射畸变与高光包络，再卡一道高阈值密度截断剔除半透明虚雾，成功指挥真机机械臂在阳光下稳稳捏起了透明红酒杯——把第六节剖析的物理弱点反手化作了超越传统结构光深度相机的独门利器。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>逆图形学的哲学跨越：用二维投影倒逼三维内因</h2>
+<p>退后一步审视《NeRF》在整部视觉科学史上的坐标，你会看到它完成了一次极富哲学意味的闭环：三百年前牛顿与惠更斯写下了光在三维介质里传播吸收的正向积分方程；前五篇的卷积网络一直在练“看二维果、猜类别名”的捷径；而《NeRF》第一次把经典的物理正向光学积分原封不动塞进了神经网络的损失函数前向通道里，逼着一座小小的多层感知机在没有任何三维真值手把手教导的情况下，单靠五十张二维影子去反推出产生这些影子的唯一自洽三维内因。</p>
+<p>这里同样藏着给所有工科生的宝贵方法论启示：当你所研究的物理领域（无论是流体力学、声波衍射、机械动力学还是光学传输）已经拥有人类几百年攒下的精确正向积分或微分定律时，千万别用黑箱神经网络去硬背那些已知物理定律——<strong>把未知的三维现场分布交给神经网络去表征，把已知的物理传输积分写成无参数的可微算子接在后面</strong>，两者的结合往往能爆发出纯物理方法与纯黑箱网络都望尘莫及的惊人样本效率。这也正是“物理引导的机器学习（Physics-Informed Machine Learning）”最健康、最耐用的范式：不强求人类用纸笔解出整间屋子每一粒微尘的解析散射场，也不放任神经网络在违背能量守恒与几何遮挡律的荒野里胡猜，而是让严谨的可微物理方程替高容量神经网络掌舵引航。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：能记住一个旧现场，怎样凭空生出大千世界</h2>
+<p>合上《NeRF》，我们也必须看清它那五兆字节权重背后的天然使命边界：<strong>一座训练好的 NeRF 感知机，只是一张刻录了“某一个特定静态现场”的三维全息光盘。</strong>你拿乐高推土机的五十张照片喂给它，这五兆权重里就只住着这一台推土机；如果你对它说“请帮我凭空画一只从未在这个世界上存在过的、穿着燕尾服拉大提琴的水獭”，既没有跨场景先验、又不是概率生成模型的原版 NeRF 根本无从下手。</p>
+<p>从“忠实重现一个拍过的三维旧现场”，迈向“从一团纯粹的高斯白噪声里无中生有地创造出万千逼真新图像、新视频乃至新机器人动作轨迹”——这正是第五卷下半场最激动人心的范式跃迁。为什么过去让生成对抗网络（GAN）一步到位直接把白噪声变成高清照片总是频繁崩盘坍缩，而二〇二〇年夏天伯克利的三位年轻学者把“往照片里分一千步慢慢撒胡椒面加噪”的热力学扩散过程倒过来走，让神经网络每一步只负责擦掉薄薄一层高斯微噪，就能一举开启整个现代生成式人工智能（从图像视频生成到第 4-4 篇扩散策略）的黄金时代？当这套需要连走几十上百步的迭代去噪引擎迁移到第四卷的机器人实时闭环控制里时，多步去噪又会怎样牵动控制回路的延迟命脉？翻开下一篇，现代生成模型的奠基柱石——霍乔纳森与阿比尔团队的《DDPM（去噪扩散概率模型）》，即将揭幕。</p>
+
+<details><summary>NeRF 的神经网络里连一个三维多边形网格或激光点云标签都没有，它是如何仅靠几十张二维平面照片反向传播学出三维立体结构的？</summary><p>NeRF 将三维场景表示为连续函数 F_Θ(x,y,z,θ,φ)→(c,σ)，并将经典大气光学的连续可微体积渲染积分直接接入网络输出端。训练初期全空间充满半透明雾状密度，使得二维照片上每颗像素的颜色均方误差都能沿相机射线平滑反向传播至沿途全部采样点；当来自数十个不同视角的射线在真实物体表面交叉汇合时，唯有在真实三维交点处提高密度 σ 并赋予自洽色彩才能同时令所有视角照片误差最小，空白处则因多视角背景冲突被压低密度至零，从而由二维投影自发凝结出三维几何。</p></details>
+<details><summary>如果 NeRF 在从未拍过的新视角下合成出的二维照片极其逼真（PSNR 很高），这能否证明它算出的三维物体表面位置已经足够精确、可直接供机械臂抓取？</summary><p>不能证明。由于仅受二维色彩重建误差监督，系统存在固有的“形状—辐射歧义（Shape-Radiance Ambiguity）”：（1）在镜面高光区（如光滑桌面反射头顶灯光），网络常在桌面掏洞并于桌底深处捏造发光虚像云团来省力拟合多视角倒影，照片虽极逼真，提取出的深度图却凹陷出数十厘米假深坑；（2）在无纹理纯白墙面或器皿区，不同深度的白雾积分颜色相同，且方向色彩支路可在相机前捏造半空浮雾（Floaters）欺骗训练视角；（3）半透明体积密度缺乏硬表面零水平集约束，期望深度常落在前后两层之间的空隙中。用于精密抓取前需引入符号距离场（如 NeuS）等几何正则。</p></details>
+<details><summary>为什么直接把三维实数坐标 (x, y, z) 喂进 ReLU 多层感知机会渲染出模糊的“软橡皮泥”画面，而加入无参数的正余弦位置编码就能重现毫厘细节？</summary><p>标准 ReLU 多层感知机存在显著的“低频频谱偏置（Spectral Bias）”，对欧氏距离极近的相邻坐标天然倾向于输出平缓光滑的低频插值，极难在常规训练步数内拟合陡峭的高频边缘与细微纹理。先用最高达 2⁹π 的多阶正余弦函数 γ(p) 将标量坐标展开到高维周期相位空间，可把亚毫米级的微小空间位移放大为剧烈的正交波形变化，使感知机得以轻松刻画锐利的高频几何与纹理。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2003.08934" target="_blank" rel="noopener">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a>　Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, Ren Ng · <em>European Conference on Computer Vision (ECCV 2020 Oral / Best Paper Honorable Mention)</em>, Vol. 12346, pp. 405–421（亦载于 <em>Communications of the ACM</em>, 2021）</p>
+<p>对照原刊细读时，第 3–4 节给出了五维辐射场函数定义、密度与方向色彩分离的九层感知机结构（图 2）以及分段可微体积渲染离散求积公式；第 5 节详述了突破低频频谱偏置的高频正余弦位置编码与粗细双网络分层重要性采样（图 3–4），并通过表 1–2 的系统消融证实了视角相关颜色、位置编码与分层采样三项要素各自的定量增益。</p>
+<p>顺着本篇往后延伸，针对“照片逼真但几何表面不准”的补强可精读引入隐式符号距离场（SDF）的 <em>NeuS</em>（Wang et al., NeurIPS 2021）与 <em>VolSDF</em>（Yariv et al., NeurIPS 2021）；针对“单场景训练与渲染过慢”的万倍提速突破可对照多分辨率哈希编码 <em>Instant-NGP</em>（Müller et al., SIGGRAPH 2022）以及开启百帧实时显式可微光栅化的 <em>3D Gaussian Splatting</em>（Kerbl et al., SIGGRAPH 2023）。</p>
+<p class="note">文中的双层半透明介质光线透射率与贡献权重积分器、位置编码频率阶数对高频方波凸粒的频谱还原模拟及镜面虚像深坑与纯白浮雾几何失真对比均为助读所建的原理推演模型，原刊 5MB 权重体量、64＋128 两级采样及 L＝10/L＝4 频率配置均按 2020 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

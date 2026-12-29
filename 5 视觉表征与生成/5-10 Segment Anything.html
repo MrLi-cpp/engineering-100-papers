@@ -1,0 +1,535 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-10 · 用提示统一分割接口并滚出十亿掩码飞轮，落下一枚坐标点究竟替模型解开了多少歧义？ · SAM</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="64" width="128" height="122" rx="10" stroke="#f3efe4" stroke-opacity=".55" fill="rgba(243,239,228,.07)"/>
+    <rect x="46" y="84" width="90" height="76" rx="8" stroke="#f3efe4" stroke-dasharray="4 3" fill="rgba(243,239,228,.09)"/>
+    <circle cx="88" cy="118" r="18" stroke="#ffe4af" stroke-width="2.2" fill="rgba(255,228,175,.22)"/>
+    <circle cx="88" cy="118" r="3.8" fill="#fff" stroke="none"/>
+    <line x1="88" y1="108" x2="88" y2="128" stroke="#ffe4af" stroke-width="1.4"/>
+    <line x1="78" y1="118" x2="98" y2="118" stroke="#ffe4af" stroke-width="1.4"/>
+    <text x="92" y="202" text-anchor="middle" font-size="8.4" fill="#ffe4af" stroke="none">单颗坐标点 → 三层嵌套有效掩码</text>
+
+    <rect x="184" y="66" width="112" height="34" rx="6" stroke="#ffe4af" fill="rgba(255,228,175,.15)"/>
+    <text x="240" y="87" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffe4af" stroke="none">掩码 1：局部徽章 (IoU .94)</text>
+
+    <rect x="184" y="108" width="112" height="34" rx="6" stroke="#f3efe4" fill="rgba(243,239,228,.1)"/>
+    <text x="240" y="129" text-anchor="middle" font-size="8.5" fill="#fff" stroke="none">掩码 2：上半身夹克 (IoU .96)</text>
+
+    <rect x="184" y="150" width="112" height="34" rx="6" stroke="#f3efe4" stroke-dasharray="3 2"/>
+    <text x="240" y="171" text-anchor="middle" font-size="8.5" fill="#f3efe4" stroke="none">掩码 3：整名登山者 (IoU .92)</text>
+
+    <line x1="106" y1="118" x2="184" y2="83" stroke="#ffe4af" stroke-dasharray="2 2"/>
+    <line x1="136" y1="122" x2="184" y2="125" stroke="#f3efe4" stroke-dasharray="2 2"/>
+    <line x1="156" y1="150" x2="184" y2="167" stroke="#f3efe4" stroke-dasharray="2 2"/>
+    <text x="160" y="42" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">可提示分割接口 × 50ms 摊销解码 × 11 亿掩码数据飞轮 SA-1B</text>
+  </g>
+</svg>
+<span class="kicker">5-10　视觉表征与生成</span>
+<h1>用提示统一分割接口并滚出十亿掩码飞轮，<br>落下一枚坐标点究竟替模型解开了多少歧义？</h1>
+<p>当大语言模型早已凭一句提示词纵横千万种下游任务时，计算机视觉里的像素级图像分割却还困在语义分割、实例分割、全景分割与专科抠图各自为政的小作坊里——因为互联网网页上到处是现成的文章与配文照片，却唯独没有十亿张描好像素多边形边缘的现成掩码。二〇二三年四月，Meta 基础人工智能研究院的亚历山大·基里洛夫等十二位学者借“可提示分割任务＋摊销实时模型＋三阶段人机在环数据引擎”三位一体破局，不仅让模型自己帮人类采集出了十一亿张高质量掩码，更一举将开放世界的像素手术刀交到了每个人的指尖。</p>
+<small><a href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">Segment Anything (SAM) ↗</a><br>Alexander Kirillov · Eric Mintun · Nikhila Ravi · Hanzi Mao · Piotr Dollár · Ross Girshick et al. · ICCV 2023 (arXiv:2304.02643)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>像素分割的战国困局：网页上没有现成的十亿多边形</a>
+<a href="#s1"><span>二</span>单颗提示点的信息账本：解开了多少歧义，又留下了什么</a>
+<a href="#s2"><span>三</span>重编码一次摊销、轻解码五十毫秒：巨兽如何跑进浏览器</a>
+<a href="#s3"><span>四</span>十一亿掩码炼成记：三阶段模型在环数据飞轮如何自举</a>
+<a href="#s4"><span>五</span>二十三项零样本大考：单点机器分与人类盲评为何分叉</a>
+<a href="#s5"><span>六</span>不标一条文本掩码也能听懂人话：巧借共享球面的嫁接术</a>
+<a href="#s6"><span>七</span>从单帧手术刀到时空记忆与具身抓取：SAM 2 与三维点云</a>
+<a href="#s7"><span>八</span>四代图像分割技术路线工程对账表</a>
+<a href="#s8"><span>九</span>数据工程范式升维：模型与数据集互为因果的飞轮时代</a>
+<a href="#s9"><span>十</span>第五卷收官回望：从猫脑一条亮线到十亿掩码的六十四年</a>
+<a href="#s10"><span>十一</span>下一卷路标：当宏伟大厦落成，底层数学齿轮靠什么转动</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>像素分割的战国困局：网页上没有现成的十亿多边形</h2>
+<p>在第五卷最后两篇的接力点上，不妨先把二〇二二年春天的多模态版图摊开来看：在自然语言界，GPT 系列早已靠“预测下一个词”统一了翻译、摘要与问答，用户给一句提示（Prompt）就能零样本开干；在图文检索界，第 5-8 篇《CLIP》吃下互联网四亿对野生图文，也迈进了开放词表时代；而在纯视觉自监督界，上一篇《MAE》更锻造出了富含全图精细空间特征的六亿参数 ViT-Huge 主干。唯独到了计算机视觉最接地气、也最吃功夫的像素级图像分割（Image Segmentation）领地，整个行业依旧停留在各自画地为牢的手工作坊时代——做自动驾驶的训一套只认识车和车道线的语义分割网，做细胞计数的研究生训一套只认细胞核的医疗 U-Net，做影视后期抠图的又另训一套前景遮罩网，谁也帮不了谁。</p>
+<p>为什么分割领域迟迟长不出像 GPT 或 CLIP 那样一统江湖的基础大模型？亚历山大·基里洛夫（Alexander Kirillov）、埃里克·明顿、尼基拉·拉维与罗斯·吉尔希克团队一眼看穿了挡在面前的两座大山：第一座是接口之山——传统分割网络把类别词表焊死在输出通道里，根本不具备接受任意外部空间或语义提示的通用接口；第二座更是让人绝望的数据之山——互联网上固然有几百亿网页文本和几十亿带标题图片等着你免费抓取，却绝没有任何一个网站自带几十亿张沿发丝和齿轮边缘一笔一画描好的像素掩码。按当年 MS-COCO 众包标准，熟练工人精描一张物体多边形平均要耗费八十秒钟，想靠纯人工描出十亿张掩码，哪怕雇一千名全职标注员不吃不喝连干九十年也描不完。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="SAM构建视觉分割基础大模型的三位一体闭环：可提示分割任务定义通用零样本接口、摊销式重编码轻解码架构支撑50毫秒实时交互、三阶段模型在环数据引擎滚动产出11亿掩码SA-1B反哺模型进化">
+  <rect x="20" y="14" width="610" height="154" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="36" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">没有野生网页数据就自己造飞轮：SAM 奠定分割基座的“任务—模型—数据”铁三角</text>
+
+  <rect x="36" y="54" width="178" height="96" rx="7" fill="#fff" stroke="#2c5566"/>
+  <text x="125" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">1. 任务：可提示分割</text>
+  <text x="125" y="95" text-anchor="middle" font-size="8.7" fill="#22303a">输入：单点 / 框 / 粗掩码 / 词</text>
+  <text x="125" y="113" text-anchor="middle" font-size="8.7" fill="#4e5b64">铁律：即便提示存在歧义</text>
+  <text x="125" y="131" text-anchor="middle" font-size="8.6" font-weight="700" fill="#35573f">亦须输出至少一张合理有效掩码</text>
+
+  <rect x="236" y="54" width="178" height="96" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="325" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">2. 模型：摊销实时编解码</text>
+  <text x="325" y="95" text-anchor="middle" font-size="8.7" fill="#22303a">MAE ViT-H 重编码每图仅算一次</text>
+  <text x="325" y="113" text-anchor="middle" font-size="8.7" fill="#2c5566" font-weight="700">浏览器端 50ms 极速交互解码</text>
+  <text x="325" y="131" text-anchor="middle" font-size="8.6" fill="#4e5b64">单点同吐 3 层嵌套掩码破歧义</text>
+
+  <rect x="436" y="54" width="178" height="96" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="525" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b45521">3. 数据引擎：SA-1B 飞轮</text>
+  <text x="525" y="95" text-anchor="middle" font-size="8.7" fill="#5a4535">辅助手动 → 半自动 → 全自动</text>
+  <text x="525" y="113" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45521">1100 万高清图 · 11 亿张掩码</text>
+  <text x="525" y="131" text-anchor="middle" font-size="8.5" fill="#7a4c2a">规模较此前最大分割库暴涨 400 倍</text>
+
+  <line x1="214" y1="102" x2="236" y2="102" stroke="#2c5566" stroke-width="1.7"/>
+  <line x1="414" y1="102" x2="436" y2="102" stroke="#b45521" stroke-width="1.7"/>
+</svg></div><figcaption>图 1　SAM 的系统级破局设计。任务定义要求包容提示歧义，50 毫秒实时模型让标注员在环飞速采集成为可能，滚出的 11 亿掩码反过来喂饱通用零样本能力。</figcaption></figure>
+<p>既然网页上没有现成矿藏，那就造一台能陪着人类一起挖矿、越挖越快的“自举采矿机”。原刊图 1 亮出的任务（Task）—模型（Model）—数据引擎（Data Engine）闭环堪称现代人工智能系统工程的教科书（图 1）：先把分割重定义为“不管给你一颗坐标点、一个方框还是一句短语，都必须在五十毫秒内吐出合理像素掩码”的可提示分割任务；再专门为此设计重编码与轻解码完全分离的实时架构，直接嵌进标注员的网页浏览器里，把人工描一张掩码的时间从八十秒砍到十四秒，并一步步过渡到全自动无人收割，最终在十一百万张超清授权照片上攒出了史无前例的十一亿张像素级掩码（SA-1B）——<strong>分割一切模型（Segment Anything Model，简称 SAM）</strong>由此诞生。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>单颗提示点的信息账本：解开了多少歧义，又留下了什么</h2>
+<p>在拆解网络层与数据飞轮之前，我们必须先拿信息论与射影几何的放大镜，算清一道贯穿整篇《SAM》灵魂的底层几何账：面对一张 1024 × 1024 分辨率、桌面上横七竖八摆满上百件零件与杂物的复杂照片，当人类用户（或上层视觉规划器）在画面某处轻轻给出一颗前景二维坐标点 p ＝ (u*, v*) 时，这一枚小小的二维坐标，究竟已经替分割模型消除了多少歧义？又留下了哪一重单凭一颗点永远算不清的歧义？</p>
+<p>先把“已解决的功劳账”一笔笔算清楚——别小看这两个区区十比特的整数坐标 (u*, v*)，它落地的一瞬间，已经替神经网络卸下了三座原本最沉重的大山：</p>
+<p>第一座被卸下的大山是全图百万像素的“空间搜索位置歧义（Spatial Location Entropy）”。在一张百万像素的照片上，未经提示的全景检测器必须在全图一百多万个像素格（约二十比特二维空间位置熵）和成千上万种候选锚框里大海捞针，猜用户此刻到底关心桌角那把螺丝刀还是架子顶上那只水杯。一旦前景坐标 (u*, v*) 给定，全图空间搜索瞬间坍缩为一根铁打的几何拓扑约束：“无论目标长什么样，它所占据的二维连通像素集合 M 必须覆盖 (u*, v*) 这一格”——九成九与该坐标不相连的背景杂物当场出局。</p>
+<p>第二座被卸下的大山是脱离封闭字典的“开放实体指代与同名双胞胎消歧”。设想工作台上并排撒着十四颗一模一样的不锈钢六角螺母，或者海底潜航器拍到了一株连生物学家都叫不出学名的奇异海绵：遇到前者，你用第 5-8 篇《CLIP》写一句英文“不锈钢螺母”根本指不清要抓十四颗里的哪一颗；遇到后者，所有依赖一千类封闭标签的传统分割网更是直接失明。而一颗二维坐标点完全绕开了人类语言词表的束缚——它不需要知道那株海绵叫什么名字，也不怕十四颗螺母长得一模一样，指哪打哪地锁死了唯一的那件物理实例，并同时把该坐标处的局部色彩、材质纹理与闭合轮廓梯度锚定为正前景极性。</p>
+<p>然而账算到这儿千万别高兴得太早。恰恰因为一颗几何点在欧氏空间里是零维（0-Dimensional）的——它只有中心位置 (u*, v*)，却没有任何半径、面积或尺度跨度信息（Δw ＝ 0, Δh ＝ 0）——它注定留下了一道从数学根源上就不可辨识的盲区：<strong>部分—整体尺度层级歧义（Part-Whole Scale Hierarchy Ambiguity）</strong>。</p>
+<p>请想象这颗坐标点 (u*, v*) 稳稳落在了登山者胸前红色冲锋衣拉链头的那枚圆形金属徽章正中央：请问用户心里想抠出来的，究竟是（尺度一：子部件）那枚直径三厘米的圆形金属徽章，还是（尺度二：部件）登山者身上穿的整件红色冲锋衣外套，抑或是（尺度三：完整个体）连头盔、登山裤与雪地靴算在一起的整名登山者？这三个候选区域呈严格的几何包含嵌套关系 M<sub>徽章</sub> ⊂ M<sub>外套</sub> ⊂ M<sub>整人</sub>，三个区域全都百分之百包含坐标点 (u*, v*)，而且在现实标注任务里三个答案全都完全合法。</p>
+<p>假如你按传统网络的死规矩，逼着模型面对单颗提示点只准输出唯一一张概率图：训练时一会儿拿“只标了徽章”的真值罚它，一会儿拿“标了整个人”的真值罚它，交叉熵损失求出来的最优折中解，必然是一团徽章最亮、外套半灰不白、裤腿糊成一团雾气的无效平均废片。基里洛夫团队为此在解码器出口下了一步妙棋：单给一颗模糊提示点时，解码器绝不强行三选一，而是一口气并行吐出三张分别对应“子部件、部件、完整物体”的清晰嵌套掩码，外加三枚各自预估的交并比置信度分（IoU Score）；在训练反向传播时，只挑三张里同当前真值误差最小的那一张回传梯度（赢家通吃最小损失分配，Winner-Takes-All Loss），从根子上免除了多尺度真值互相扯后腿的平均模糊。而一旦用户再补上哪怕一丁点尺度线索——比如在登山裤上追加第二颗正前景点、或者在外套上追加一颗负背景排除点、又或者直接拉出一个带长宽跨度的四自由度外接矩形框［u<sub>1</sub>, v<sub>1</sub>, u<sub>2</sub>, v<sub>2</sub>］——残余的那一两比特尺度层级熵当场归零，解码器便心领神会地切换至第四条专属单掩码通道，干净利落地交出唯一确定的精确轮廓。</p>
+
+<figure class="lab" id="lab-amb">
+<div class="controls" id="ab-mode">
+  <button type="button" data-k="p1" class="on">单颗正前景点（落于胸前徽章：空间已定，三层尺度并存）</button>
+  <button type="button" data-k="p2">双正前景点（徽章＋登山靴各一点：跨度锁定整个人）</button>
+  <button type="button" data-k="pn">一正一负点（徽章正点＋裤腿排除负点：锁定上半身夹克）</button>
+  <button type="button" data-k="box">外接矩形框提示（四维坐标自带尺度包络：一步零歧义）</button>
+</div>
+<div class="vis" id="ab-vis"></div>
+<output id="ab-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ab-reset">还原</button>
+<figcaption>图 2　提示几何自由度与“空间定位熵 / 尺度层级熵”消解账本。切换四种提示组合，观察左侧嵌套目标（徽章 ⊂ 夹克 ⊂ 整人）上的三路候选掩码分支如何随尺度线索补齐而收敛为唯一解。</figcaption>
+</figure>
+<script>(()=>{
+  const MODES={
+    p1:{
+      title:"单颗正前景点 p₁=(u*, v*) [2 自由度]",
+      locEnt:0.0, scaleEnt:1.56,
+      ious:[0.93, 0.96, 0.91],
+      active:[true, true, true],
+      winText:"三张嵌套掩码全部合法，并列呈交由最高 IoU 或上层采用",
+      marks:'<circle cx="132" cy="96" r="5" fill="#35573f" stroke="#fff" stroke-width="1.6"/>',
+      desc:"单点输入的信息对账：全图百万像素（约 20 比特）的“去哪儿找目标”空间定位歧义与同名实例歧义已被瞬间清零；但因 0 维坐标不含任何半径跨度信息，徽章（IoU 0.93）、夹克（0.96）与整名登山者（0.91）三层嵌套尺度仍保有约 1.56 比特层级不确定性——SAM 借三掩码并行输出加最小损失反传，避免了把三层糊成一团灰雾。"
+    },
+    p2:{
+      title:"两颗跨部件正点 p₁(徽章) ＋ p₂(靴子) [4 自由度]",
+      locEnt:0.0, scaleEnt:0.08,
+      ious:[0.04, 0.11, 0.97],
+      active:[false, false, true],
+      winText:"✓ 唯一锁定层级 3：整名登山者（IoU 0.97）",
+      marks:'<circle cx="132" cy="96" r="5" fill="#35573f" stroke="#fff" stroke-width="1.6"/><circle cx="146" cy="156" r="5" fill="#35573f" stroke="#fff" stroke-width="1.6"/>',
+      desc:"追加第二颗落在靴子上的正前景点后：两点间的欧氏跨度规定了最小连通外延——既包含胸前徽章又包含脚下靴子的最小闭合语义实体唯有“整名登山者”，子部件与夹克分支置信度骤降归零，尺度层级歧义顺利消解。"
+    },
+    pn:{
+      title:"一正点 p₁(徽章) ＋ 一背景排除点 p₂⁻(裤腿) [4 自由度]",
+      locEnt:0.0, scaleEnt:0.22,
+      ious:[0.42, 0.95, 0.03],
+      active:[false, true, false],
+      winText:"✓ 精准截断层级 3，锁定层级 2：上半身夹克（IoU 0.95）",
+      marks:'<circle cx="132" cy="96" r="5" fill="#35573f" stroke="#fff" stroke-width="1.6"/><circle cx="146" cy="144" r="5" fill="#b45521" stroke="#fff" stroke-width="1.6"/>',
+      desc:"在裤腿处给出一颗红色背景排除负点后：“整名登山者”因违背负点禁令当场出局，语义边界在腰线处精准收束于上半身夹克（仅花 50 毫秒增量解码即可完成多轮交互修边）。"
+    },
+    box:{
+      title:"四维外接矩形框 [u₁, v₁, u₂, v₂] [中心 + 宽高尺度]",
+      locEnt:0.0, scaleEnt:0.04,
+      ious:[0.05, 0.98, 0.08],
+      active:[false, true, false],
+      winText:"✓ 一步到位锁定唯一目标：上半身夹克（IoU 0.98）",
+      marks:'<rect x="92" y="64" width="80" height="62" rx="3" fill="none" stroke="#b45521" stroke-width="2" stroke-dasharray="5 3"/>',
+      desc:"外接矩形框同时给出了左上角与右下角两对坐标，既框定了空间中心，又直接规定了目标的宽度与高度包络，空间定位熵与部分—整体尺度熵一次性双双归零——这也是第七节工业机器人最爱用“开放词表检测框＋SAM”级联抠图的根本几何原因。"
+    }
+  };
+
+  let cur="p1";
+  const vis=document.getElementById("ab-vis"), out=document.getElementById("ab-out");
+  const btns=[...document.querySelectorAll("#ab-mode button")];
+
+  function render(){
+    const m=MODES[cur];
+
+    // Draw nested hiker silhouette on west side (x=20..246)
+    const fWhole = m.active[2] ? "rgba(44,85,102,.22)" : "rgba(154,164,169,.12)";
+    const sWhole = m.active[2] ? "#2c5566" : "#b8bfc2";
+    const fJkt   = m.active[1] ? "rgba(53,87,63,.28)"  : "rgba(154,164,169,.12)";
+    const sJkt   = m.active[1] ? "#35573f" : "#b8bfc2";
+    const fBdg   = m.active[0] ? "rgba(180,85,33,.36)" : "rgba(154,164,169,.15)";
+    const sBdg   = m.active[0] ? "#b45521" : "#b8bfc2";
+
+    const tiers=[
+      {lbl:"候选 1 (子部件：圆形徽章)", iou:m.ious[0], on:m.active[0], col:"#b45521"},
+      {lbl:"候选 2 (部件：冲锋衣夹克)", iou:m.ious[1], on:m.active[1], col:"#35573f"},
+      {lbl:"候选 3 (整体：整名登山者)", iou:m.ious[2], on:m.active[2], col:"#2c5566"}
+    ];
+    let bars="";
+    for(let i=0;i<3;i++){
+      const y=48+i*31;
+      const bw=Math.round(tiers[i].iou*148);
+      const c=tiers[i].on ? tiers[i].col : "#9aa4a9";
+      bars += '<text x="268" y="'+(y+12)+'" font-size="8.4" font-weight="'+(tiers[i].on?"700":"400")+'" fill="#22303a">'+tiers[i].lbl+'</text>'
+        +'<rect x="404" y="'+y+'" width="154" height="16" rx="3" fill="#e6e2d8"/>'
+        +'<rect x="404" y="'+y+'" width="'+bw+'" height="16" rx="3" fill="'+c+'"/>'
+        +'<text x="'+(410+bw)+'" y="'+(y+12)+'" font-size="8.4" font-weight="700" fill="'+c+'">IoU '+tiers[i].iou.toFixed(2)+'</text>';
+    }
+
+    const wScaleEnt = Math.round((m.scaleEnt/1.6)*148);
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="西侧展示登山者整体、冲锋衣夹克与胸前徽章三层嵌套几何轮廓及提示点框落点，东侧展示三路并行掩码预测IoU得分及剩余尺度层级歧义熵">'
+      +'<rect x="18" y="12" width="226" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="131" y="29" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5566">画面嵌套层级（绿正点 / 橙负点或框）</text>'
+      // Whole hiker (head + torso + legs)
+      +'<circle cx="132" cy="50" r="13" fill="'+fWhole+'" stroke="'+sWhole+'" stroke-width="1.6"/>'
+      +'<rect x="112" y="122" width="16" height="44" rx="5" fill="'+fWhole+'" stroke="'+sWhole+'" stroke-width="1.6"/>'
+      +'<rect x="136" y="122" width="16" height="44" rx="5" fill="'+fWhole+'" stroke="'+sWhole+'" stroke-width="1.6"/>'
+      // Jacket torso
+      +'<rect x="98" y="68" width="68" height="54" rx="8" fill="'+fJkt+'" stroke="'+sJkt+'" stroke-width="1.8"/>'
+      // Chest badge
+      +'<circle cx="132" cy="96" r="12" fill="'+fBdg+'" stroke="'+sBdg+'" stroke-width="1.9"/>'
+      +m.marks
+      +'<text x="131" y="180" text-anchor="middle" font-size="8.2" fill="#5a6268">百万像素空间定位歧义：20 bit → 0 bit</text>'
+
+      +'<rect x="256" y="12" width="376" height="174" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="444" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">'+m.title+'</text>'
+      +bars
+      +'<line x1="268" y1="142" x2="618" y2="142" stroke="#cbd5d9"/>'
+      +'<text x="268" y="159" font-size="8.5" fill="#4e5b64">残余尺度层级歧义熵：</text>'
+      +'<rect x="366" y="148" width="154" height="13" rx="3" fill="#dfe6e9"/>'
+      +'<rect x="366" y="148" width="'+wScaleEnt+'" height="13" rx="3" fill="'+(m.scaleEnt>0.5?"#b45521":"#35573f")+'"/>'
+      +'<text x="528" y="159" font-size="8.5" font-weight="700" fill="'+(m.scaleEnt>0.5?"#b45521":"#35573f")+'">'+m.scaleEnt.toFixed(2)+' bit</text>'
+      +'<text x="268" y="176" font-size="8.6" font-weight="700" fill="#2c5566">'+m.winText+'</text>'
+      +'</svg>';
+
+    out.textContent=m.desc;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("ab-reset").addEventListener("click",()=>{cur="p1";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="p1"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>重编码一次摊销、轻解码五十毫秒：巨兽如何跑进浏览器</h2>
+<p>看懂了多掩码防歧义设计，接下来面对的是一道实打实的系统延迟铁门槛：如果要把 SAM 嵌进网页标注工具里让人类标注员指哪抠哪、流畅修边，每给出一颗新提示点的响应延迟绝不能超过人类视觉感知的五十毫秒上限；可要看清发丝和远景小螺钉，输入分辨率又必须拉高到 1024 × 1024、主干还得用六亿三千万参数的重型 MAE ViT-Huge——跑一遍这头巨兽在顶级显卡上也要一百五十毫秒，在普通办公电脑浏览器里更是要卡上好几秒，这账怎么平？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="SAM重编码一次摊销加轻解码毫秒级交互架构图：1024平方高清图先经云端MAE预训练ViT-H提取一次64x64x256特征图并缓存，随后任意点框文粗掩码提示经轻量编码器进入仅两层的双向交叉注意力解码器在50毫秒内产出三路掩码与IoU分">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">计算摊销的艺术：六亿参数重主干每张图只跑一次，不足四百万参数的轻解码器在浏览器内五十毫秒循环响应</text>
+
+  <rect x="34" y="56" width="166" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="117" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">1. 图像编码器 (每图算 1 次)</text>
+  <text x="117" y="95" text-anchor="middle" font-size="8.6" fill="#22303a">MAE 预训练 ViT-H/16 (6.3亿)</text>
+  <text x="117" y="112" text-anchor="middle" font-size="8.5" fill="#4e5b64">1024² 输入 → 64×64×256 特征</text>
+  <text x="117" y="129" text-anchor="middle" font-size="8.3" font-weight="700" fill="#35573f">耗时 ~150ms，算完即静态缓存</text>
+
+  <rect x="224" y="56" width="166" height="84" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="307" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">2. 多模态提示编码器</text>
+  <text x="307" y="95" text-anchor="middle" font-size="8.6" fill="#22303a">点 / 框 → 高频傅里叶位置编码</text>
+  <text x="307" y="112" text-anchor="middle" font-size="8.5" fill="#22303a">文本 → CLIP 向量；掩码 → 卷积</text>
+  <text x="307" y="129" text-anchor="middle" font-size="8.3" fill="#5a6268">零延迟代数查表与极薄投影</text>
+
+  <rect x="414" y="56" width="198" height="84" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="513" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45521">3. 轻量掩码解码器 (&lt;400万参数)</text>
+  <text x="513" y="95" text-anchor="middle" font-size="8.6" fill="#5a4535">2 层双向交叉注意力 (提示↔图像)</text>
+  <text x="513" y="112" text-anchor="middle" font-size="8.6" fill="#5a4535">转置卷积上采样 ＋ 动态超网络点积</text>
+  <text x="513" y="129" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b45521">CPU 浏览器仅 ~50ms 吐 3 掩码+IoU</text>
+
+  <line x1="200" y1="98" x2="224" y2="98" stroke="#2c5566" stroke-width="1.7"/>
+  <line x1="390" y1="98" x2="414" y2="98" stroke="#b45521" stroke-width="1.7"/>
+</svg></div><figcaption>图 3　SAM 的解耦摊销架构。把与提示无关的重型视觉特征提取同与提示强耦合的轻量解码一刀切开，是实时交互与十亿级网格自动标注得以成立的工程基石。</figcaption></figure>
+<p>SAM 给出的工程解法叫作计算摊销（Amortized Computation）（图 3，原刊第 3 节）：</p>
+<p>第一步，把上一篇《MAE》预训练好的 ViT-Huge 拿来改造上阵（为了吃下 1024 × 1024 大图而不被全局平方级注意力撑爆显存，借鉴第六节提过的 ViTDet，大部分层改用 14 × 14 局部窗口注意力，每隔几层穿插四座全局注意力层打通全图），绝对不准任何提示信息混进这座重型图像编码器。正因为它跟提示无关，打开一张新照片时只需在后台显卡上跑一次一百五十毫秒的前向推理，把算出来的 64 × 64 × 256 稠密图像嵌入缓存好——此后不管用户在这张图上连续选点十次，还是像第四节全自动引擎那样一口气在这张图上撒一千零二十四颗网格点抠全图万物，重型编码器都纹丝不动，零重复开销。</p>
+<p>第二步，把提示编码器与掩码解码器瘦身到极致（加起来还不到四百万参数，不足重主干的百分之一）。稀疏的点与框直接套用第 5-6 篇《NeRF》那套随机傅里叶高频位置编码加上“前景点 / 背景点 / 左上框角 / 右下框角”的可学习类型向量；自由文本直接调用第 5-8 篇《CLIP》的现成文本编码器；上一轮产出的粗略掩码则经两层轻量卷积降采样后直接逐元素加回图像特征上。最后进入仅有两层厚度的双向 Transformer 掩码解码器：每一层里不仅让提示标记去向图像特征做交叉注意力，还反过来让 64 × 64 的图像空间特征向提示标记做反向交叉注意力——这意味着图像特征本身也会根据当前指在徽章还是指在靴子上动态重塑局部边界对比度，再经两层转置卷积上采样四倍，同输出标记生成的微型多层感知机权重做空间内积（外加二十比一的 Focal Loss 与 Dice Loss 联合监督），哪怕导出到普通笔记本电脑的 CPU 网页端运行，一次完整解码也只需区区五十毫秒。</p>
+<p>更值得借鉴的是它“在训练中直接模拟真人十一轮纠错”的动态训练策略：既然图像特征在训练时也只需算一次，团队干脆对每张真值掩码在内存里一口气连跑十一轮轻量解码循环——第一轮随机抽一颗前景点或带噪方框让解码器先猜一版粗掩码；接下来八轮每一轮都比对上一版预测掩码与真值的差集，如果在假阴性漏检区就自动补一颗正前景点，如果在假阳性越界区就自动补一颗负背景点，并把上一版预测对数图一并当作稠密掩码提示喂回下一轮；最后两轮甚至不加新点，专门锤炼解码器靠自身上一轮粗掩码自我润色修边的内功。</p>
+
+<figure class="lab" id="lab-lat">
+<div class="opts">
+  <label>单张高清图像上的连续交互或自动提示查询次数 M（1 次为抠取单物，64 次为多物密集分割）<strong id="lt-m-val">M ＝ 24 次提示</strong><input id="lt-m" aria-label="单图查询次数" type="range" min="1" max="64" step="1" value="24"></label>
+</div>
+<div class="vis" id="lt-vis"></div>
+<output id="lt-out" aria-live="polite"></output>
+<button type="button" class="reset" id="lt-reset">还原</button>
+<figcaption>图 4　未摊销联合重编码架构（每次新提示均须重跑重型主干）与 SAM 一次编码多次轻解码的总耗时对比。查询次数 M 越大，摊销架构的百倍吞吐优势越悬殊。</figcaption>
+</figure>
+<script>(()=>{
+  const mEl=document.getElementById("lt-m"), mV=document.getElementById("lt-m-val");
+  const vis=document.getElementById("lt-vis"), out=document.getElementById("lt-out");
+
+  function render(){
+    const M=+mEl.value;
+    mV.textContent="M ＝ "+M+" 次提示";
+
+    // GPU timings: heavy ViT-H = 150ms, GPU batched/single light decoder ~ 5ms (browser CPU ~50ms)
+    const tNaiveMs = M * 155; // re-running ViT-H every prompt
+    const tSamGpuMs = 150 + M * 5;
+    const avgPerPromptMs = tSamGpuMs / M;
+    const speedup = tNaiveMs / tSamGpuMs;
+
+    const maxBar = 225;
+    const wNaive = maxBar;
+    const wEnc = Math.max(4, Math.round((150/tNaiveMs)*maxBar));
+    const wDec = Math.max(3, Math.round(((M*5)/tNaiveMs)*maxBar));
+
+    vis.innerHTML='<svg viewBox="0 0 650 188" role="img" aria-label="单图执行M次提示分割时传统端到端重算方案与SAM一次编码摊销方案的总墙钟毫秒耗时条形对比">'
+      +'<rect x="18" y="14" width="398" height="160" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="217" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">单图执行 '+M+' 次提示分割的 GPU 总耗时对比</text>'
+
+      +'<text x="32" y="72" font-size="8.8" fill="#4e5b64">传统耦合主干（每提示重跑编码）</text>'
+      +'<rect x="176" y="58" width="'+wNaive+'" height="19" rx="4" fill="#9aa4a9"/>'
+      +'<text x="184" y="71" font-size="8.5" font-weight="700" fill="#fff">'+(tNaiveMs/1000).toFixed(2)+' 秒 ('+tNaiveMs+' ms)</text>'
+
+      +'<text x="32" y="114" font-size="8.8" font-weight="700" fill="#2c5566">SAM 摊销架构（1次重编+M次轻解）</text>'
+      +'<rect x="176" y="100" width="'+wEnc+'" height="19" rx="3" fill="#2c5566"/>'
+      +'<rect x="'+(176+wEnc)+'" y="100" width="'+wDec+'" height="19" rx="3" fill="#b45521"/>'
+      +'<text x="'+(182+wEnc+wDec)+'" y="114" font-size="8.8" font-weight="700" fill="#35573f">'+tSamGpuMs+' ms (省 '+((1-1/speedup)*100).toFixed(0)+'%)</text>'
+
+      +'<rect x="176" y="138" width="11" height="11" rx="2" fill="#2c5566"/>'
+      +'<text x="191" y="147" font-size="8.3" fill="#22303a">一次性 ViT-H 编码 (150ms)</text>'
+      +'<rect x="308" y="138" width="11" height="11" rx="2" fill="#b45521"/>'
+      +'<text x="323" y="147" font-size="8.3" fill="#5a4535">'+M+' 次轻解码 ('+(M*5)+'ms)</text>'
+
+      +'<rect x="430" y="14" width="202" height="160" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="531" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5566">摊销吞吐成绩单</text>'
+      +'<text x="444" y="64" font-size="9.2" fill="#22303a">● 均摊每掩码耗时：<tspan font-weight="700">'+avgPerPromptMs.toFixed(1)+' ms</tspan></text>'
+      +'<text x="444" y="89" font-size="9.3" fill="#35573f">● 整体吞吐加速比：<tspan font-weight="700">'+speedup.toFixed(1)+'×</tspan></text>'
+      +'<text x="444" y="114" font-size="9.1" fill="#2c5566">● 浏览器端增量响应：<tspan font-weight="700">~50 ms</tspan></text>'
+      +'<line x1="444" y1="128" x2="618" y2="128" stroke="#cbd5d9"/>'
+      +'<text x="444" y="148" font-size="8.4" fill="#4e5b64">若不解耦摊销，第四节对 1100 万张图</text>'
+      +'<text x="444" y="163" font-size="8.4" fill="#4e5b64">每图撒 1024 点做全自动收割将慢百倍</text>'
+      +'</svg>';
+
+    out.textContent = "当需要在同一幅场景中连续分割 M ＝ "+M+" 处目标（例如桌面机械臂清点全部散乱零件或人工交互修补边缘）时，传统把提示塞进主干第一层的耦合方案需耗费 "+(tNaiveMs/1000).toFixed(2)+" 秒；而 SAM 只花一次 150 毫秒提取图像特征，后续 "+M+" 次轻量解码合计仅增 "+(M*5)+" 毫秒（均摊每件物体仅 "+avgPerPromptMs.toFixed(1)+" 毫秒，提速 "+speedup.toFixed(1)+" 倍）。";
+  }
+
+  mEl.addEventListener("input",render);
+  document.getElementById("lt-reset").addEventListener("click",()=>{mEl.value=24;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>十一亿掩码炼成记：三阶段模型在环数据飞轮如何自举</h2>
+<p>手握五十毫秒实时响应的摊销模型，基里洛夫团队终于启动了整篇论文最荡气回肠的数据自举工程——用模型帮人类提速，再用更快采回来的难例把模型喂得更强，分三级火箭滚出了十一亿掩码的 <strong>SA-1B 数据集</strong>（原刊第 4 节）：</p>
+<p>第一级火箭叫辅助手动阶段（Assisted-Manual Stage）。团队先拿公开分割库训出一版初代 SAM 装进网页标注器，人类标注员不再苦哈哈地沿着物体边缘描几十个多边形顶点，而是像玩填色游戏一样，对着画面里任何看得顺眼的大小物件给几颗前景/背景提示点，五十毫秒就弹出贴合边缘的掩码，不满意再用画笔微修两秒——单张掩码的平均标注耗时从传统八十秒一路暴降到十四秒（提速近六倍）。在这一阶段，模型边收数据边重训了整整六轮，主干从 ViT-Base 一路换装到 ViT-Huge，在十二万张图片上攒下了四百三十万张精标掩码。</p>
+<p>第二级火箭叫半自动补盲阶段（Semi-Automatic Stage）。等初代 SAM 已经能轻而易举认出画面正中央的大汽车、大沙发和大人物之后，如果还放任人类标注员自由挑选目标，大家肯定图省事继续专挑显眼的大物件标，模型的细粒度能力就会停滞。于是团队反客为主：每打开一张新照片，先让 SAM 自己把所有高置信度的显眼大物体提前标满摆在屏幕上，严令人类标注员只准去寻找和标注那些被模型漏掉的冷门小物件、衣服纽扣、远处路牌与局部子部件。经五轮重训，又在十八万张图上收割了五百九十万张高难度细碎掩码，逼着模型练就了大小通吃的火眼金睛。</p>
+<p>第三级火箭终于迎来了全自动无人收割阶段（Fully-Automatic Stage）。此时的 SAM 既懂多尺度嵌套输出、又吃透了十万种冷门细碎子部件。团队采购了覆盖全球各大洲不同收入水平地区的十一百万张平均分辨率高达 3300 × 4950 的超清摄影原片（为保护隐私预先模糊了全部人脸与车牌），在每张照片以及多层局部放大裁剪图上铺设 32 × 32 共一千零二十四颗规则采样网格点轰炸式提问；随后设下两道严苛的自动质检铁闸——第一道只放行模型自评预测交并比高于零点八八的候选，第二道专门考察掩码稳定性得分（Stability Score ≥ 0.95）：把输出概率对数阈值故意往正负两边各拨动一点点，如果二值化出来的掩码面积几乎纹丝不动，说明边缘刀削般陡峭确凿；倘若阈值微调一点面积就忽大忽小，说明是一团犹豫不决的虚雾，当场淘汰出局，最后经非极大值抑制去重，稳稳入库十一亿张高质量掩码（其中九成九点一全由机器自动生成，平均每张图含约一百张精细掩码，经人类金标准盲测核验，其自动掩码与人工精描的一致度甚至追平了两位人类标注员之间的互评一致度）。此外，原刊第 5 节还专门对 SA-1B 做了负责任人工智能地理与人群公平性审计：不同于旧视觉库严重偏向欧美高收入国家，SA-1B 在亚太、拉美、非洲与中低收入地区大幅扩充了真实街景与器物样本，实测在不同肤色、年龄段与地域场景上的单点及多点分割交并比差距收敛在毫厘之间。</p>
+
+<figure class="lab" id="lab-fly">
+<div class="controls" id="fl-stg">
+  <button type="button" data-k="s1">第一阶段：辅助手动（人主模辅 · 6轮迭代）</button>
+  <button type="button" data-k="s2">第二阶段：半自动补盲（模型占大物，人专攻碎件）</button>
+  <button type="button" data-k="s3" class="on">第三阶段：全自动网格收割（1100万图 · 11亿掩码）</button>
+</div>
+<div class="vis" id="fl-vis"></div>
+<output id="fl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fl-reset">还原</button>
+<figcaption>图 5　SA-1B 三阶段模型在环数据引擎演进账单。切换三个阶段，对比单掩码人工耗时骤降、单图平均掩码密度攀升以及中小型细碎部件占比的质变。</figcaption>
+</figure>
+<script>(()=>{
+  const STG={
+    s1:{
+      name:"第一阶段：辅助手动采集（12 万图 · 430 万掩码）",
+      humanSec:14.0, masksPerImg:35.8, smallShare:46, totalM:"4.3M",
+      barScale:22,
+      note:"人类标注员在浏览器中借助 50ms 实时 SAM 交互落点加画笔微调：单掩码耗时由传统纯手工描多边形的 80 秒一路压至 14 秒（提速近 6 倍），历经 6 轮模型在线重训升级至 ViT-H，积累了最初 430 万张高质量种子掩码。"
+    },
+    s2:{
+      name:"第二阶段：半自动难例补盲（18 万图 · 新增 590 万掩码）",
+      humanSec:34.0, masksPerImg:72.0, smallShare:68, totalM:"10.2M",
+      barScale:48,
+      note:"模型先自动标出全部显眼主物体，强制标注员专攻漏检的细小零件、纹理暗区与嵌套子部件（因专啃硬骨头，单掩码人工精修约 34 秒，但每张图总掩码密度翻倍至 72 张），极大填补了部分—整体层级多样性短板。"
+    },
+    s3:{
+      name:"第三阶段：32×32 网格全自动收割（1100 万图 · 11 亿掩码）",
+      humanSec:0.0, masksPerImg:99.1, smallShare:74, totalM:"1,100M (11亿)",
+      barScale:218,
+      note:"零人工介入全自动狂飙：在 1100 万张 3300×4950 超清原图及多级局部放大窗上撒点提问，经“预测 IoU ≥ 0.88 ＋ 阈值扰动稳定性 ≥ 0.95 ＋ 跨尺度 NMS 去重”三道铁闸筛出 11 亿张掩码，掩码总量达此前学界最大分割集（OpenImages / COCO）的 400 倍。"
+    }
+  };
+
+  let cur="s3";
+  const vis=document.getElementById("fl-vis"), out=document.getElementById("fl-out");
+  const btns=[...document.querySelectorAll("#fl-stg button")];
+
+  function render(){
+    const s=STG[cur];
+    const wDen = Math.round(s.masksPerImg*2.0);
+    const wSml = Math.round(s.smallShare*2.1);
+
+    vis.innerHTML='<svg viewBox="0 0 650 194" role="img" aria-label="SA-1B当前采集阶段的单图掩码密度、中小细碎目标占比与累计总掩码规模条形图及人工耗时指标">'
+      +'<rect x="18" y="12" width="392" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="214" y="33" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2c5566">'+s.name+'</text>'
+
+      +'<text x="32" y="68" font-size="8.8" fill="#22303a">单图平均掩码密度</text>'
+      +'<rect x="150" y="55" width="218" height="17" rx="4" fill="#e6e2d8"/>'
+      +'<rect x="150" y="55" width="'+wDen+'" height="17" rx="4" fill="#2c5566"/>'
+      +'<text x="'+(156+wDen)+'" y="68" font-size="8.7" font-weight="700" fill="#2c5566">'+s.masksPerImg.toFixed(1)+' 张/图</text>'
+
+      +'<text x="32" y="106" font-size="8.8" fill="#22303a">中小及子部件掩码占比</text>'
+      +'<rect x="150" y="93" width="218" height="17" rx="4" fill="#e6e2d8"/>'
+      +'<rect x="150" y="93" width="'+wSml+'" height="17" rx="4" fill="#35573f"/>'
+      +'<text x="'+(156+wSml)+'" y="106" font-size="8.7" font-weight="700" fill="#35573f">'+s.smallShare+'%</text>'
+
+      +'<text x="32" y="144" font-size="8.8" font-weight="700" fill="#b45521">累计入库掩码对数规模</text>'
+      +'<rect x="150" y="131" width="218" height="17" rx="4" fill="#e6e2d8"/>'
+      +'<rect x="150" y="131" width="'+s.barScale+'" height="17" rx="4" fill="#b45521"/>'
+      +'<text x="'+(cur==="s3"?280:(156+s.barScale))+'" y="144" font-size="8.7" font-weight="700" fill="'+(cur==="s3"?"#fff":"#b45521")+'">'+s.totalM+'</text>'
+
+      +'<text x="214" y="170" text-anchor="middle" font-size="8.2" fill="#5a6268">对比参照：经典 MS-COCO 全库仅约 89 万掩码（单图约 7 张）</text>'
+
+      +'<rect x="424" y="12" width="208" height="170" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="528" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5566">飞轮人机效率账单</text>'
+      +'<text x="438" y="65" font-size="9.2" fill="#22303a">● 单掩码人工耗时：<tspan font-weight="700">'+s.humanSec.toFixed(0)+' 秒</tspan></text>'
+      +'<text x="438" y="91" font-size="9.2" fill="#35573f">● 较传统纯描边提速：<tspan font-weight="700">'+(s.humanSec===0?"全自动 ∞":(80/s.humanSec).toFixed(1)+"×")+'</tspan></text>'
+      +'<text x="438" y="117" font-size="9.1" fill="#2c5566">● 人工盲评 IoU&gt;0.75 率：<tspan font-weight="700">94%+</tspan></text>'
+      +'<line x1="438" y1="132" x2="618" y2="132" stroke="#cbd5d9"/>'
+      +'<text x="438" y="152" font-size="8.4" fill="#4e5b64">模型每进化一轮，下一轮数据采集</text>'
+      +'<text x="438" y="167" font-size="8.4" fill="#4e5b64">就更省人力、更能覆盖长尾盲区</text>'
+      +'</svg>';
+
+    out.textContent=s.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("fl-reset").addEventListener("click",()=>{cur="s3";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="s3"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>二十三项零样本大考：单点机器分与人类盲评为何分叉</h2>
+<p>用十一亿张 SA-1B 掩码训完最终版 SAM 后，作者把它直接扔进了从未见过的二十三套跨域异构数据集上做严苛的零样本大考（原刊第 6 节）：从厨房第一视角手部工具视频（Ego4D）、深海水下垃圾、电子显微镜细胞切片、高空农田航拍，一直考到从来没专门教过它的经典图像边缘检测（BSDS500）与全图候选框生成（LVIS）。</p>
+<p>在这场横跨天南海北的大考中，原刊图 9 揭示了一幕极富工程教育意义的“机器死板算分”与“人类专家盲评”大反转：当只给每个目标的几何质心喂孤零零一颗前景坐标点时，SAM 在部分数据集上的自动化机器交并比（mIoU）看似跟上一代专训交互分割器 RITM 不相上下甚至略低一两分；可一旦把两家画出来的掩码隐去姓名交给人类评审员打盲评分，SAM 却在全部二十三套数据集上以压倒性高分大获全胜。为什么机器死算出来的分数反而看走眼了？答案恰恰印证了第二节那笔尺度歧义账——比如测试集里一张西装男士照片，数据集当年的人工标准答案只标了“整名男士”，而几何质心那颗点偏偏不巧落在了男士胸前的领带上；旧模型猜不透细节糊了一大片人形轮廓混到了及格分，而火眼金睛的 SAM 把那条领带连同领带夹抠得毫发毕现，机器死对照“整个人”的单一标准答案竟判了 SAM 零分，人类评审员一看却连声叫好；只要补上第二颗点或者改用 ViTDet 检测框消除尺度歧义，SAM 的机器零样本分数立刻在多套细粒度基准上反超全监督老专家。</p>
+<p>更令人称奇的是它在零样本边缘检测（BSDS500）上的表现：SAM 一辈子都没见过一张人工描的线条边缘图，作者只是往测试照片上撒了一张 16 × 16 的稀疏点阵，把吐出来的七百六十八张概率掩码过了一遍最初等的索贝尔（Sobel）梯度算子，提取出的物体轮廓线召回率竟直接击败了专门在 BSDS500 真值上监督训练出来的经典深度边缘检测网络 HED——因为它肚子里的十一亿掩码早已把世间万物部件与整体的分界线摸得门儿清。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>不标一条文本掩码也能听懂人话：巧借共享球面的嫁接术</h2>
+<p>更令人叫绝的是原刊第 6.5 节展示的一手“无米之炊”跨模态嫁接术：整个 SA-1B 的十一亿张掩码全都是纯几何多边形，连半个英文单词的类别或文本描述标签都没有；那怎么让 SAM 听懂一句自由英文提示词（比如“帮我把桌上带金属环的橡皮擦抠出来”）呢？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 166" role="img" aria-label="SAM免文本标注实现文字驱动分割的CLIP共享球面嫁接技巧：训练阶段直接裁出真值掩码局部图像送入冻结CLIP视觉塔提取向量充当提示，推理阶段无缝切换为冻结CLIP文本塔编码用户英文短语">
+  <rect x="20" y="16" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2c5566">零文本掩码标注的跨模态借力：训练喂 CLIP 图像向量，上场换 CLIP 文本向量无缝接管</text>
+
+  <rect x="36" y="53" width="272" height="80" rx="7" fill="#fff" stroke="#2c5566"/>
+  <text x="172" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">训练期（手里只有无字掩码）</text>
+  <text x="172" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">把掩码区域裁出 → 喂进第 5-8 篇 CLIP 视觉塔</text>
+  <text x="172" y="113" text-anchor="middle" font-size="8.6" fill="#4e5b64">拿产出的图像向量直接当提示喂给 SAM 解码器</text>
+
+  <text x="325" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#b45521">⇄</text>
+
+  <rect x="342" y="53" width="272" height="80" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="478" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45521">推理期（用户直接输入英文短语）</text>
+  <text x="478" y="94" text-anchor="middle" font-size="8.7" fill="#5a4535">英文短语 → 喂进同一座冻结 CLIP 文本塔</text>
+  <text x="478" y="113" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">借图文共享超球面对齐，SAM 当场抠出对应实体</text>
+</svg></div><figcaption>图 6　站在第 5-8 篇《CLIP》肩膀上的零标注文本分割嫁接。把多模态基础模型当作可插拔积木组合，省去了千万级文本描边成本。</figcaption></figure>
+<p>基里洛夫团队直接把第 5-8 篇《CLIP》那座已经对齐好的五百一十二维图文超球面搬来当跳板（图 6）：训练阶段根本不需要文字，直接把每张真值掩码框住的那块局部物体小图裁下来，送进冻结的 CLIP 视觉编码器抽出一根图像语义向量，拿这根向量当作提示标记去训练 SAM 的提示编码器；等到了实际部署推理阶段，把视觉塔一撤，直接把用户敲的英文句子送进冻结的 CLIP 文本编码器——因为同一物体的图片向量和文字向量在 CLIP 球面上本来就指向同一个方向，SAM 的轻量解码器瞬间心领神会，不花一分钱人工文字描边费就打通了“说人话、抠像素”的任督二脉。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>从单帧手术刀到时空记忆与具身抓取：SAM 2 与三维点云</h2>
+<p>SAM 开源后的短短两年间，它迅速从计算机视觉圈火遍了全世界每一间机器人实验室与医疗影像科室，并在二〇二四年夏天迎来了补齐时间维度的直系续作——<strong>SAM 2（视频与图像统一提示分割）</strong>（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="SAM家族在具身机器人与动态视频跟踪中的两大核心工业管线：开放词表检测GroundingDINO级联SAM加深度相机反投影生成纯净目标三维抓取点云，以及SAM 2流式时空记忆库跨遮挡实时跟踪运动物体">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">具身智能的标配感知前哨：从“语言框＋SAM 抠纯净三维抓取点云”到“SAM 2 跨帧抗遮挡跟踪”</text>
+
+  <rect x="36" y="54" width="278" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+  <text x="175" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">一、机器人开放三维抓取管线 (Grounded-SAM)</text>
+  <text x="175" y="94" text-anchor="middle" font-size="8.6" fill="#22303a">人类指令 → 开放检测器出粗框 → SAM 精抠像素掩码</text>
+  <text x="175" y="112" text-anchor="middle" font-size="8.6" fill="#4e5b64">乘上深度图反投三维 → 剔除全部桌面杂波的纯净点云</text>
+  <text x="175" y="128" text-anchor="middle" font-size="8.3" font-weight="700" fill="#35573f">直接喂给六自由度夹爪规划器与第 5-6 篇三维重建</text>
+
+  <rect x="334" y="54" width="280" height="84" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="474" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45521">二、流式时空记忆跟踪 (SAM 2 · 2024)</text>
+  <text x="474" y="94" text-anchor="middle" font-size="8.6" fill="#5a4535">新增先进先出跨帧记忆库（Memory Bank）与遮挡头</text>
+  <text x="474" y="112" text-anchor="middle" font-size="8.6" fill="#7a4c2a">第一帧给一点，机械臂手爪挡住目标再移开亦不跟丢</text>
+  <text x="474" y="128" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b45521">每秒 44 帧实时流式推理，支撑长时程闭环操作</text>
+</svg></div><figcaption>图 7　SAM 走进具身机器人控制回路的两条黄金管线。</figcaption></figure>
+<p>在第四卷的具身机器人台面上，工程师们很快摸索出了一套威力无穷的“Grounded-SAM”标准组合拳（图 7 左）：大语言模型拆解出任务目标“拧开药瓶盖”后，先由开放词表检测器（如 GroundingDINO 或 OWL-ViT）在画面上画出一个消除尺度歧义的外接矩形框递给 SAM，SAM 在几毫秒内削去所有桌面背景杂波吐出紧贴瓶盖边缘的像素掩码，乘上深度相机距离图往三维空间一反投，一团干干净净的瓶盖专属三维点云立刻捧到六自由度抓取姿态网络嘴边。而到了尼基拉·拉维与原班核心团队二〇二四年推出的 SAM 2（图 7 右），更在轻量解码器旁添置了一座流式时空记忆库（Streaming Memory Bank）与显式遮挡判别标记——只需在视频第一帧给目标螺母落下一颗提示点，即便中途机械臂夹爪伸过来把螺母严严实实挡住了两秒钟，等夹爪挪开时，记忆注意力也能跨越时间断层稳稳重新锁回同一颗螺母，在单卡上飙出每秒四十四帧的实时闭环跟踪速度。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>四代图像分割技术路线工程对账表</h2>
+<p>将图像分割三十年走过的四代标志性范式同台对账，从手工能量最小化到十亿级可提示基础模型的代际跨越便尽收眼底：</p>
+<figure><div class="wrap"><table>
+  <tr><td>图像分割代际范式</td><td>词表开放度与泛化域</td><td>提示歧义消解机制</td><td>单次交互响应耗时</td><td>训练数据规模与采集方式</td></tr>
+  <tr><td>传统图割交互 (GrabCut)</td><td>无词表（纯靠局部颜色对比）</td><td>无（复杂纹理边缘极易渗漏）</td><td>数百毫秒至数秒迭代</td><td>无需训练（单图手工高斯混合拟合）</td></tr>
+  <tr><td>封闭实例分割 (Mask R-CNN)</td><td>封闭（死锁 80～1000 固定类）</td><td>无交互提示接口</td><td>~50–100 ms 全图前向</td><td>十万至百万级纯人工慢速精描多边形</td></tr>
+  <tr><td>专训选点分割 (RITM 等)</td><td>开放几何选点，跨域略吃力</td><td>单一掩码输出（单点易平均糊）</td><td>数百毫秒（每点重跑主干）</td><td>百万级公开分割集静态离线训练</td></tr>
+  <tr><td>可提示基座 SAM / SAM 2</td><td>全开放（点/框/掩码/文/视频）</td><td>3 层嵌套掩码并行＋IoU 自评</td><td>~50 ms 浏览器摊销解码</td><td>11 亿掩码 SA-1B（三阶段人机飞轮自举）</td></tr>
+</table></div><figcaption>图 8　四代图像分割范式在开放性、部分—整体歧义处理、交互延迟与数据飞轮规模上的工程对账表。</figcaption></figure>
+<p>当然，站在严谨工程选型的立场上，我们也得记清初版 SAM 留给专科场景的两处调优细节：其一，遇到极细微的镂空自行车辐条、发丝网眼或对比度极低的医学超声肿瘤边界时，由于解码器输出掩码分辨率在 256 × 256 上双线性放大，边缘偶有锯齿毛刺（后续清华团队 HQ-SAM 仅加一层极薄的高清特征融合标记便漂亮补齐了毫厘边缘）；其二，六亿参数的 ViT-H 对手机端与树莓派嵌入式机械臂仍显沉重，工业端侧部署时常将其知识蒸馏至轻巧十倍的 MobileSAM 或 EfficientSAM，把连编码带解码的全套耗时双双压进十毫秒量级。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>数据工程范式升维：模型与数据集互为因果的飞轮时代</h2>
+<p>把第五卷第 5-3 篇李飞飞的《ImageNet（2009）》同本篇《SAM（2023）》隔着十四年光阴遥相呼应，你会看清整个人工智能数据工程发生了一次脱胎换骨的范式升维（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 164" role="img" aria-label="2009年ImageNet单向静态人工标注流水线与2023年SAM人机在环自举数据飞轮的方法论对比：从先花三年纯手工攒静态库再训模型，进化为初代模型实时辅助人类提速六倍再反哺更强模型全自动收割十亿数据">
+  <rect x="20" y="16" width="610" height="132" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">十四年数据工程升维：从“人类苦攒静态题库喂模型”走向“模型与数据在闭环飞轮中互为父母”</text>
+
+  <rect x="38" y="53" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">第一代：静态线性流水线 (2009)</text>
+  <text x="172" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">纯人工耗费数年建库 → 封盘冻结 → 训练被动模型</text>
+  <text x="172" y="113" text-anchor="middle" font-size="8.5" fill="#5a6268">规模死锁于人力预算上限（千万张分类 / 百万张分割）</text>
+
+  <rect x="344" y="53" width="268" height="78" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="478" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">第二代：模型在环自举飞轮 (2023)</text>
+  <text x="478" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">种子模型帮人提速 6 倍 → 人类专补模型盲区难例</text>
+  <text x="478" y="113" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">成熟模型全自动质检收割 11 亿样本（突破人力天花板）</text>
+</svg></div><figcaption>图 9　大模型时代的黄金工程法则：当自然界没有现成数据时，把模型本身设计成下一轮数据采集的倍增器。</figcaption></figure>
+<p>在二〇〇九年，数据集是模型的“母亲”，必须先由几万名人类标注员花三年苦功把静态题库全部建完封盘，神经网络才能坐享其成；而在今天的前沿工程（无论是本篇的 SA-1B 视觉飞轮，还是第 4-9 篇真机人在环强化学习与大语言模型对齐飞轮）里，<strong>模型与数据集早已互为因果、共同进化</strong>——想要采集到原本人类一辈子都标不完的十亿级高精数据，第一步恰恰是先把模型接口改造成能替人类省力五倍、并能精准暴露自身盲区的实时交互搭档。</p>
+<p>更难能可贵的是，Meta 团队没有把这十一亿张倾注巨资采出的 SA-1B 掩码锁进商业保险柜，而是连同模型代码一道向全球科研界慷慨开源。这颗火种撒下去不到一年，医学影像学者便拿百万张断层扫描、核磁共振与内窥镜病理片在 SAM 底座上微调出了跨十余种癌症器官病灶的通用医疗分割基座 MedSAM，测绘与农业遥感学者也顺势搭起了卫星地块自动勾绘系统——当一座基础模型把“通用空间边界先验”替全人类垫好前九十九步之后，千行百业的工程师只需轻轻迈出最后一步专科适配，就能摘下过去遥不可及的果实。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>第五卷收官回望：从猫脑一条亮线到十亿掩码的六十四年</h2>
+<p>合上《Segment Anything》，整部第五卷《视觉表征与生成》的十座里程碑终于在眼前连成了一幅波澜壮阔的六十四年全景画卷：</p>
+<p>一九五九年，休伯尔与维泽尔（第 5-1 篇）在麻醉猫初级视皮层的微电极噼啪声里，第一次听见了一根倾斜亮条唤醒简单细胞与复杂细胞的局部感受野节拍；一九七六年，大卫·马尔与波吉奥（第 5-2 篇）在随机点立体图上写下唯一性与连续性两条物理铁律，开启了从二维视网膜反推三维深度的计算视觉征程；二〇〇九年，李飞飞团队（第 5-3 篇）建成千万级 ImageNet，替饥渴的高容量模型备齐了真实世界的生态汪洋；二〇一二至二〇一五年，克里泽夫斯基与辛顿的《AlexNet》（第 5-4 篇）点燃双显卡深度卷积革命，何恺明团队的《ResNet》（第 5-5 篇）又用一条恒等残差高速路劈开了百层梯度退化之墙。</p>
+<p>跨入二〇二〇年代，视觉科学一举突破“给整张二维图贴封闭标签”的窄门，兵分两路向物理空间、生成创造与基础基座全面绽放：《NeRF》（第 5-6 篇）将可微光学体积积分写入五兆字节的连续函数，由二维照片倒逼出三维光影现场；《DDPM》（第 5-7 篇）逆转热力学高斯扩散时间箭，用一步步局部扫雪开启了从混沌白噪声生成万千世界的黄金纪元；紧接着，《CLIP》（第 5-8 篇）借四亿网页图文对比连线打破封闭词表，《MAE》（第 5-9 篇）凭百分之七十五随机掩码从纯像素残局中悟出格式塔空间结构，直至本篇《SAM》（第 5-10 篇）站在 MAE 视觉主干与 CLIP 共享球面的双肩之上，用五十毫秒可提示解码与十一亿掩码数据飞轮完成了像素级开放视觉的大合流——十篇佳作环环相扣，没有哪一块基石曾被岁月辜负。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一卷路标：当宏伟大厦落成，底层数学齿轮靠什么转动</h2>
+<p>读完前五卷五十二篇论文，我们已经登上了当代人工智能最繁华的顶层殿堂：我们见过语言大模型怎样靠注意力纵横万卷，见过强化学习与世界模型怎样在梦境中推演博弈，见过机器人怎样用流匹配穿针引线，也刚刚见证了计算机视觉从一颗生物神经元一路长成十亿掩码的参天巨树。</p>
+<p>可是越往高处走，每一位有志于真正造出下一代新机器、而不只是调包拼积木的工科生，心底定会升起一股越来越强烈的追根溯源之渴：在这五十二座宏伟大厦的地板底下，那些被我们天天挂在嘴边的底层数学与结构齿轮——误差反向传播（Backpropagation）当年究竟是怎么冲破多层感知机死刑判决、把链式求导变成神经网络通用学习引擎的？卷积权重共享、长短期记忆门控（LSTM）、批归一化与层归一化、随机梯度下降与自适应动量优化器（Adam）、注意力机制的核函数实质以及统治大模型预算的算力扩展律（Scaling Laws），每一颗齿轮当初究竟是为了解决哪一道生死攸关的数学病灶而被发明出来的？</p>
+<p>从下一篇起，我们将提灯走下机身底舱，正式开启第六卷《现代深度学习的数学与结构基石》——去亲手触摸那些让整部现代智能机器得以轰鸣运转的原初方程与不朽零件。</p>
+
+<details><summary>在一幅复杂画面上，用户仅在目标物体上落下一枚前景二维坐标点，究竟已经替分割模型消除了哪些歧义？又为何注定无法消除尺度歧义？</summary><p>单颗前景点 (u*, v*) 已经替模型一举消除了三项重大歧义：（1）全图百万像素（约 20 比特）的空间搜索定位歧义，强制要求目标连通掩码必须覆盖该坐标；（2）脱离封闭类别词表的开放未知物体指代，以及画面中多个同类并排实例（如十几颗相同螺母）的个体消歧；（3）局部纹理与闭合边界的前景极性锚定。但由于几何点是零维的（仅有中心位置而无半径与长宽跨度），它从数学上无法消解“部分—整体尺度层级歧义”（例如落点在胸前徽章上，徽章、外套与整个人三层嵌套区域均包含该点且均合理）。SAM 因此设计了一次并行输出 3 张嵌套掩码加 IoU 置信度、训练时仅向最小误差分支反传梯度的多假设机制加以化解。</p></details>
+<details><summary>SAM 采用了六亿三千万参数的重型 ViT-Huge 主干处理 1024×1024 高清大图，它是如何做到在普通电脑浏览器里 50 毫秒实时交互响应的？</summary><p>核心在于“重编码与轻解码完全解耦摊销”。占全系统 99% 算力的重型 MAE ViT-Huge 图像编码器完全不接收任何提示输入，每打开一张新图片只需在后台 GPU 上运行一次（约 150 毫秒）并将产出的 64×64×256 图像特征静态缓存；而负责融合点、框、文本与粗掩码的提示编码器及 2 层双向交叉注意力掩码解码器总参数不足四百万，每次用户新增交互提示只需在浏览器端重跑这一极轻量的解码头，约 50 毫秒即可返回三路嵌套掩码。</p></details>
+<details><summary>互联网上并没有现成的十亿张精细分割掩码，SAM 的三阶段数据引擎是如何突破人工标注速度极限攒出 11 亿掩码（SA-1B）的？</summary><p>团队构建了“模型在环（Model-in-the-Loop）”自举数据飞轮：（1）辅助手动阶段：标注员在浏览器中用初代实时 SAM 点选加画笔微修，将单掩码耗时从传统描多边形的 80 秒压至 14 秒，边采边重训 6 轮收获 430 万掩码；（2）半自动阶段：模型先自动标出显眼大物体，让标注员专攻漏掉的细小部件与难例，再收 590 万掩码补齐尺度多样性；（3）全自动阶段：用成熟 SAM 在 1100 万张超清照片上按 32×32 规则点阵与局部裁剪自动提问，仅保留预测 IoU ≥ 0.88 且阈值微扰稳定性 ≥ 0.95 的高确信掩码，实现零人工收割 11 亿高质量掩码。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener">Segment Anything</a>　Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Dollár, Ross Girshick · <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2023 Best Paper Honorable Mention)</em>, pp. 4015–4026（arXiv:2304.02643）</p>
+<p>对照原刊研读时，第 2 节受自然语言基础模型启发定义了包容歧义的可提示分割任务；第 3 节（图 4）详述了基于 MAE ViT-H 的一次性图像编码、傅里叶位置提示编码、两层双向交叉注意力轻量解码器以及三掩码最小损失反传机制；第 4–5 节记录了三阶段数据飞轮构建 11 亿掩码 SA-1B 的全流程质检参数与地理公平性分布；第 6 节则涵盖 23 项零样本基准、人类盲评对比以及借力 CLIP 共享空间实现免文本标注分割的巧思。</p>
+<p>顺着本篇往动态视频与具身机器人拓展，必读引入流式跨帧记忆库实现 44 FPS 抗遮挡视频跟踪的直系续作 <em>SAM 2: Segment Anything in Images and Videos</em>（Ravi et al., ICLR 2025 / arXiv:2408.00714）、针对毫厘镂空边缘精修的 <em>HQ-SAM</em>（Ke et al., NeurIPS 2023）、面向端侧嵌入式部署的蒸馏版 <em>MobileSAM</em>，以及在机器人三维抓取中广泛应用的开放词表检测分割管线 <em>Grounded-SAM</em>。</p>
+<p class="note">文中的单点/双点/正负点/外接框空间与尺度层级歧义熵消解推演、单图多次查询摊销延迟加速计算器及 SA-1B 三阶段数据引擎效率演进对比均为助读所建的原理模型，原刊 6.3 亿 ViT-H 编码器、50ms 浏览器解码耗时、14 秒辅助标注提速及 1100 万图 11 亿掩码过滤阈值（IoU 0.88 / 稳定性 0.95）均按 2023 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

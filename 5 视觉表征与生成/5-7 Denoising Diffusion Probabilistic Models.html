@@ -1,0 +1,600 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-7 · 把一步登天的无中生有拆成一千小步扫雪，迁入闭环控制时这串延迟账怎么算？ · DDPM</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="88" width="66" height="66" rx="8" stroke="#ffe4af" stroke-width="2.1" fill="rgba(255,228,175,.14)"/>
+    <circle cx="57" cy="116" r="14" stroke="#fff" stroke-width="2"/>
+    <path d="M40 142 Q57 128 74 142" stroke="#ffe4af" stroke-width="2"/>
+    <text x="57" y="172" text-anchor="middle" font-size="8.6" fill="#ffe4af" stroke="none">清晰原图 x₀</text>
+
+    <rect x="127" y="88" width="66" height="66" rx="8" stroke="#f3efe4" stroke-dasharray="4 3"/>
+    <circle cx="160" cy="116" r="13" stroke="#f3efe4" stroke-dasharray="2 3"/>
+    <circle cx="144" cy="103" r="1.6" fill="#ffe4af" stroke="none"/>
+    <circle cx="175" cy="132" r="1.6" fill="#ffe4af" stroke="none"/>
+    <circle cx="152" cy="136" r="1.6" fill="#fff" stroke="none"/>
+    <circle cx="171" cy="106" r="1.6" fill="#fff" stroke="none"/>
+    <text x="160" y="172" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">半途带噪 x_t</text>
+
+    <rect x="230" y="88" width="66" height="66" rx="8" stroke="#f3efe4" fill="rgba(243,239,228,.1)"/>
+    <g fill="#ffe4af" stroke="none">
+      <circle cx="244" cy="102" r="1.7"/><circle cx="258" cy="98" r="1.5"/><circle cx="276" cy="106" r="1.8"/>
+      <circle cx="248" cy="120" r="1.5"/><circle cx="264" cy="118" r="2.0"/><circle cx="281" cy="124" r="1.6"/>
+      <circle cx="242" cy="138" r="1.8"/><circle cx="261" cy="136" r="1.6"/><circle cx="278" cy="141" r="1.7"/>
+    </g>
+    <text x="263" y="172" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">纯高斯白噪 x_T</text>
+
+    <path d="M92 104 Q160 72 228 104" stroke="#f3efe4" stroke-dasharray="3 3"/>
+    <text x="160" y="76" text-anchor="middle" font-size="8.4" fill="#f3efe4" stroke="none">正向扩散 q(x_t|x₀) 一步闭式加噪 →</text>
+
+    <path d="M228 140 Q160 198 92 140" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="160" y="206" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffe4af" stroke="none">← 逆向神经网络 ε_θ(x_t, t) 逐层剥除微小噪声</text>
+    <text x="160" y="44" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">非平衡热力学逆演 × 等权噪声预测 L_simple · 现代生成式 AI 奠基作</text>
+  </g>
+</svg>
+<span class="kicker">5-7　视觉表征与生成</span>
+<h1>把一步登天的无中生有拆成一千小步扫雪，<br>迁入闭环控制时这串延迟账怎么算？</h1>
+<p>让一座神经网络把一团毫无规律的高斯白噪声一步直接映射成纤毫毕现的高清人脸或复杂的多峰机器人轨迹，就像逼雕塑家闭着眼挥一锤子直接把顽石砸成大卫像——不是崩出畸形伪影，就是保守地糊成均值泥团。二〇二〇年六月，加州大学伯克利分校的乔纳森·霍、阿贾伊·贾殷与彼得·阿比尔把物理学的扩散时间箭倒过来拨：先用一千步确定的高斯微噪把真图慢慢淹没成纯雪花点，再只教同一座网络干一件极单纯的活儿——“看一眼当前雪花图，猜出刚才撒进去的那层噪声是什么并擦掉一小半”。</p>
+<small><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models ↗</a><br>Jonathan Ho · Ajay Jain · Pieter Abbeel · NeurIPS 2020 (arXiv:2006.11239)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>一步登天的生成困局：对抗崩塌与均值模糊</a>
+<a href="#s1"><span>二</span>正向扩散的跳步捷径：一千步加噪为何能一步算完</a>
+<a href="#s2"><span>三</span>逆向去噪的变分拆解：以原图为锚点的精确高斯后验</a>
+<a href="#s3"><span>四</span>猜原图还是猜噪声：删掉理论权重反而画质腾飞的奥秘</a>
+<a href="#s4"><span>五</span>共享权重的时空主干：残差卷积、注意力与时间嵌入</a>
+<a href="#s5"><span>六</span>由粗到细的渐进显影：信息率失真视角下的层次分工</a>
+<a href="#s6"><span>七</span>迁入闭环控制：多步串行去噪如何牵动相位延迟与稳定</a>
+<a href="#s7"><span>八</span>从像素扩散到潜空间与流匹配：四年百倍提速谱系</a>
+<a href="#s8"><span>九</span>四类深度生成范式工程取舍对账表</a>
+<a href="#s9"><span>十</span>热力学时间箭的逆转：为什么分步纠错胜过一次成型</a>
+<a href="#s10"><span>十一</span>下一站路标：能画出大千世界之后，谁来注入开放语言灵魂</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>一步登天的生成困局：对抗崩塌与均值模糊</h2>
+<p>上一篇《NeRF》教会了机器怎样把拍过的某一个三维旧现场忠实封存在五兆字节的权重里；可人类的创造力与工程决策远不止于复述旧现场。设计师希望输入一段草图就能凭空生长出世上从未有过的新海报，自动驾驶工程师希望仿真器能自动涌现出千变万化的极端交通场景，而我们在第 4-4 篇《扩散策略》里已经见识过，机器人面对桌上一块既可以往左绕、也可以往右绕的丁字木块时，更需要策略网络从多峰动作分布里干净利落地采样出一条完整自洽的轨迹。</p>
+<p>然而在二〇二〇年夏天之前，深度生成模型领域一直被一道恼人的“不可能三角”死死困住。统治视觉生成整整六年的生成对抗网络（GAN，伊恩·古德费洛二〇一四年提出）虽然能靠生成器与判别器的零和博弈画出锐利的单步图像，却天生带着两道致命内伤：一是鞍点极小极大博弈极易失衡震荡，调参如同走钢丝；二是<strong>模式崩塌（Mode Collapse）</strong>——生成器发现只要反复画那两三张最讨判别器欢心的标准笑脸就能骗过考核，于是悄悄丢掉了真实数据分布里其余九成的珍贵长尾模态。另一边的变分自编码器（VAE，如第 3-8 篇《世界模型》所用）虽然训练稳如磐石、对数似然下界清晰可算，可一旦面对多峰分布或高频纹理，像素级均方误差就会逼着解码器把各种可能性的平均值糊在一起，生成的照片总像蒙着一层毛玻璃。至于严格可逆的流模型（Normalizing Flows）与逐像素自回归模型，前者被雅可比行列式易算性绑死了网络拓扑，后者画一张大图要串行跑几万次前向推理，谁都没法兼顾“画质锐利、覆盖全部多峰模态、训练简单稳定”这三桩心愿。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 188" role="img" aria-label="深度生成模型四条路线对比：GAN一步映射锐利但易模式崩塌丢峰、VAE稳健但多峰平均变模糊、可逆流受雅可比双射束缚、DDPM借一千步微小高斯去噪接力同时兼顾全模态覆盖与顶级画质">
+  <rect x="18" y="16" width="144" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="90" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e5b64">对抗网络 (GAN)</text>
+  <text x="90" y="64" text-anchor="middle" font-size="9.1" fill="#22303a">白噪一步直映高清图</text>
+  <text x="90" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 单次前向极快且锐利</text>
+  <text x="90" y="108" text-anchor="middle" font-size="9" fill="#b45521">✕ 极小极大博弈易崩盘</text>
+  <text x="90" y="128" text-anchor="middle" font-size="9" fill="#b45521">✕ 严重模式崩塌丢长尾</text>
+  <text x="90" y="154" text-anchor="middle" font-size="8.4" fill="#5a6268">难以胜任多峰控制分布</text>
+
+  <rect x="174" y="16" width="144" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="246" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e5b64">变分自编码 (VAE)</text>
+  <text x="246" y="64" text-anchor="middle" font-size="9.1" fill="#22303a">潜变量单步概率解码</text>
+  <text x="246" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 训练稳健，模态覆盖全</text>
+  <text x="246" y="108" text-anchor="middle" font-size="9" fill="#b45521">✕ 多峰折中诱发毛玻璃感</text>
+  <text x="246" y="128" text-anchor="middle" font-size="9" fill="#b45521">✕ 高频细节往往被抹平</text>
+  <text x="246" y="154" text-anchor="middle" font-size="8.4" fill="#5a6268">左绕右绕折中会撞上障碍</text>
+
+  <rect x="330" y="16" width="144" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="402" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e5b64">可逆流 / 自回归</text>
+  <text x="402" y="64" text-anchor="middle" font-size="9.1" fill="#22303a">严格双射或逐像素串行</text>
+  <text x="402" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 精确对数似然可计算</text>
+  <text x="402" y="108" text-anchor="middle" font-size="9" fill="#b45521">✕ 可逆流显存与架构受限</text>
+  <text x="402" y="128" text-anchor="middle" font-size="9" fill="#b45521">✕ 逐像素生成慢如蜗牛</text>
+  <text x="402" y="154" text-anchor="middle" font-size="8.4" fill="#5a6268">高维连续图像扩展吃力</text>
+
+  <rect x="486" y="16" width="146" height="156" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+  <text x="559" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c5566">扩散模型 DDPM (本篇)</text>
+  <text x="559" y="64" text-anchor="middle" font-size="9.1" fill="#22303a">拆成 T 步微小高斯去噪</text>
+  <text x="559" y="88" text-anchor="middle" font-size="9" fill="#35573f">✓ 单纯均方误差极稳易训</text>
+  <text x="559" y="108" text-anchor="middle" font-size="9" fill="#35573f">✓ 完整保留全部多峰模态</text>
+  <text x="559" y="128" text-anchor="middle" font-size="9" font-weight="700" fill="#2c5566">✓ 画质超越 GAN (FID 3.17)</text>
+  <text x="559" y="154" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b45521">代价：多步串行带来推理延迟</text>
+</svg></div><figcaption>图 1　生成式建模的四条技术路线分野。DDPM 放弃“一步从白噪声跳到终稿”的执念，改用数百上千步极其温和的局部高斯去噪接力，一举打破了画质与稳定性不可兼得的僵局。</figcaption></figure>
+<p>破局的火种其实早在二〇一五年就由贾斯汀·索尔-迪克斯坦（Jascha Sohl-Dickstein）从非平衡态统计热力学里借来过，二〇一九年斯坦福大学的宋飏与斯特凡诺·埃尔蒙又从“噪声条件得分网络（NCSN，估计对数密度梯度 ∇<sub>x</sub> log p(x) 并做朗之万动力学采样）”的另一条山坡爬到了半山腰。直到二〇二〇年六月，彼得·阿比尔实验室的博士生乔纳森·霍（Jonathan Ho）与阿贾伊·贾殷（Ajay Jain）发表了这篇里程碑式的《去噪扩散概率模型（DDPM）》：他们把热力学变分下界同多尺度得分匹配在数学上全面打通，并大刀阔斧地把繁琐的变分目标砍成了一行连本科一年级新生都能十分钟敲出来的“等权噪声预测均方误差 L<sub>simple</sub>”。就是这看似朴素到极点的一改，让扩散模型在标准 CIFAR-10 数据集上一举刷出 3.17 的弗雷歇距离（FID）新纪录，正面击败了打磨六年的对抗网络霸主，拉开了此后五年图像生成（Stable Diffusion、Midjourney）、视频世界模拟（Sora）以及具身动作生成（Diffusion Policy、π<sub>0</sub>）全面井喷的大幕。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>正向扩散的跳步捷径：一千步加噪为何能一步算完</h2>
+<p>读懂 DDPM 的第一步，是看清它那条完全不需要任何可学习参数的“正向破坏流水线（Forward Process）”。设想手里有一张清晰干净的原始照片 x<sub>0</sub>（或者一段干净的机械臂专家示范轨迹）。我们规定好一串从第 1 步排到第 T ＝ 1000 步的微小方差时间表 β<sub>1</sub>, β<sub>2</sub>, … , β<sub>T</sub>（原刊从极微弱的万分之一线性递增到百分之二），每往前走一步，都把上一刻的图像稍微缩小一点点，再往里掺进一小撮独立的标准高斯白噪声：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:1.05em 0;color:#22303a">q( x<sub>t</sub> ｜ x<sub>t−1</sub> ) ＝ 𝒩( x<sub>t</sub> ； √(1 − β<sub>t</sub>) · x<sub>t−1</sub> ， β<sub>t</sub> · 𝐈 )</p>
+<p>初学者看到“T ＝ 1000 步马尔可夫链”时常常心头一紧：难道训练神经网络的每一次迭代，都得在显卡里老老实实循环加一千次噪声才能拿到第 t 步的训练样本吗？恰恰相反，高斯分布最迷人的线性可加性在这里送上了一条<strong>一步直达任意时刻的闭式跳步捷径</strong>。记单步信号保留率为 α<sub>t</sub> ＝ 1 − β<sub>t</sub>，从起点一路连乘下来的累积信号能量比例为 ᾱ<sub>t</sub> ＝ ∏<sub>s＝1 … t</sub> α<sub>s</sub>，把独立高斯随机变量逐层合并，不管 t 是第 5 步还是第 873 步，带噪样本 x<sub>t</sub> 都能直接由原图 x<sub>0</sub> 和单次抽取的一团标准正态白噪声 ε ～ 𝒩(0, 𝐈) 一步调配出来：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">x<sub>t</sub> ＝ √ᾱ<sub>t</sub> · x<sub>0</sub> ＋ √(1 − ᾱ<sub>t</sub>) · ε　，　其中 ε ～ 𝒩( 0 , 𝐈 )</p>
+<p>请仔细端详上面这行贯穿整部现代生成式人工智能的核心配比式：原图系数 √ᾱ<sub>t</sub> 的平方加上噪声系数 √(1 − ᾱ<sub>t</sub>) 的平方永远恒等于一（因此这套设计后来被称为“保方差扩散 Variance-Preserving SDE”）。在 t ＝ 0 时，ᾱ<sub>0</sub> ＝ 1，画面百分之百是纯净原图；随着步数 t 往一千推进，ᾱ<sub>t</sub> 平滑衰减趋近于零，首先被雪花噪声淹没的是睫毛、毛孔等高频细微纹理（大约在 t ≈ 150 步就已模糊难辨），接着五官与肢体的中尺度部件在 t ≈ 500 步逐渐消融，最后连整幅画的大色块构图与双峰分叉也在 t ＝ 1000 步化作了各向同性的标准高斯云团 𝒩(0, 𝐈)——就像一滴结构精巧的蓝墨水滴进清水杯里，历经一千拍布朗热运动，终究均匀弥散得不留半点初始痕迹。</p>
+
+<figure class="lab" id="lab-fwd">
+<div class="opts">
+  <label>扩散时间步刻度 t（0 为纯净双峰原始分布 x₀，1000 为各向同性标准高斯白噪 x_T）<strong id="fw-t-val">t ＝ 320</strong><input id="fw-t" aria-label="扩散时间步" type="range" min="0" max="1000" step="20" value="320"></label>
+</div>
+<div class="controls" id="fw-sch">
+  <button type="button" data-k="lin" class="on">原刊线性方差表（β₁=10⁻⁴ → β_T=0.02）</button>
+  <button type="button" data-k="cos">改进余弦时间表（Cosine Schedule，中后段更从容）</button>
+</div>
+<div class="vis" id="fw-vis"></div>
+<output id="fw-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fw-reset">还原</button>
+<figcaption>图 2　闭式正向扩散信号保留率 √ᾱ_t 与双峰数据分布热力学抹平推演。拨动时间步 t 或切换噪声时间表，观察左侧双峰密度如何一步步融合成单峰高斯钟形曲线，以及右侧信噪能量包络的消长速度。</figcaption>
+</figure>
+<script>(()=>{
+  const tEl=document.getElementById("fw-t"), tV=document.getElementById("fw-t-val");
+  const vis=document.getElementById("fw-vis"), out=document.getElementById("fw-out");
+  const btns=[...document.querySelectorAll("#fw-sch button")];
+  let mode="lin";
+
+  const AB_LIN=[1.0], AB_COS=[1.0];
+  let prod=1.0;
+  for(let i=1;i<=1000;i++){
+    const b = 1e-4 + (0.02 - 1e-4)*((i-1)/999);
+    prod *= (1 - b);
+    AB_LIN.push(prod);
+  }
+  const fCos = u => Math.pow(Math.cos(((u + 0.008)/1.008)*Math.PI*0.5), 2);
+  const f0 = fCos(0);
+  for(let i=1;i<=1000;i++){
+    AB_COS.push(Math.max(1e-5, fCos(i/1000)/f0));
+  }
+
+  function pdfMix(x, ab){
+    const s = Math.sqrt(ab);
+    const varTot = ab*0.07 + (1 - ab)*1.0;
+    const sd = Math.sqrt(varTot);
+    const m1 = -1.35*s, m2 = 1.35*s;
+    const g1 = Math.exp(-0.5*Math.pow((x-m1)/sd,2))/(sd*2.5066);
+    const g2 = Math.exp(-0.5*Math.pow((x-m2)/sd,2))/(sd*2.5066);
+    return 0.5*g1 + 0.5*g2;
+  }
+
+  function render(){
+    const t=+tEl.value;
+    tV.textContent="t ＝ "+t;
+    const arr = mode==="lin" ? AB_LIN : AB_COS;
+    const ab = arr[t];
+    const sigCoef = Math.sqrt(ab), noiCoef = Math.sqrt(1-ab);
+    const snrDb = 10*Math.log10(Math.max(1e-5, ab)/Math.max(1e-5, 1-ab));
+
+    // West panel: bimodal distribution melting into N(0,1)
+    const wx0=36, wx1=296, wy0=38, wy1=164;
+    const wsx=x=>wx0+((x+3.2)/6.4)*(wx1-wx0);
+    const wsy=p=>wy1-Math.min(1.0, p/0.82)*(wy1-wy0);
+    const pOrig=[], pCur=[];
+    for(let i=0;i<=100;i++){
+      const x = -3.2 + 6.4*(i/100);
+      pOrig.push(wsx(x).toFixed(1)+","+wsy(pdfMix(x,1.0)).toFixed(1));
+      pCur.push(wsx(x).toFixed(1)+","+wsy(pdfMix(x,ab)).toFixed(1));
+    }
+
+    // East panel: alpha_bar curve over t=0..1000
+    const ex0=344, ex1=618, ey0=38, ey1=164;
+    const esx=k=>ex0+(k/1000)*(ex1-ex0);
+    const esy=v=>ey1-v*(ey1-ey0);
+    const pSig=[], pNoi=[];
+    for(let k=0;k<=1000;k+=20){
+      const a=arr[k];
+      pSig.push(esx(k).toFixed(1)+","+esy(Math.sqrt(a)).toFixed(1));
+      pNoi.push(esx(k).toFixed(1)+","+esy(Math.sqrt(1-a)).toFixed(1));
+    }
+    const cx=esx(t).toFixed(1);
+
+    vis.innerHTML='<svg viewBox="0 0 650 202" role="img" aria-label="双峰概率密度随扩散步数t坍缩为单峰标准正态分布，以及信号振幅系数与噪声振幅系数随时间表的消长曲线">'
+      +'<rect x="18" y="14" width="292" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="164" y="31" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">多峰真实分布 q(x_t) 的扩散抹平过程</text>'
+      +'<line x1="'+wx0+'" y1="'+wy1+'" x2="'+wx1+'" y2="'+wy1+'" stroke="#ccc5be"/>'
+      +'<polyline points="'+pOrig.join(" ")+'" fill="none" stroke="#9aa4a9" stroke-width="1.6" stroke-dasharray="3 3"/>'
+      +'<polyline points="'+pCur.join(" ")+'" fill="rgba(44,85,102,.14)" stroke="#2c5566" stroke-width="2.6"/>'
+      +'<text x="'+wsx(-1.35).toFixed(1)+'" y="'+(wy1+15)+'" text-anchor="middle" font-size="8.7" fill="#5a6268">左绕模态峰</text>'
+      +'<text x="'+wsx(0).toFixed(1)+'" y="'+(wy1+15)+'" text-anchor="middle" font-size="8.7" fill="#5a6268">0</text>'
+      +'<text x="'+wsx(1.35).toFixed(1)+'" y="'+(wy1+15)+'" text-anchor="middle" font-size="8.7" fill="#5a6268">右绕模态峰</text>'
+
+      +'<rect x="324" y="14" width="308" height="174" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="478" y="31" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">蓝实：信号权重 √ᾱ_t ｜ 橙虚：噪声权重 √(1−ᾱ_t)</text>'
+      +'<line x1="'+ex0+'" y1="'+ey1+'" x2="'+ex1+'" y2="'+ey1+'" stroke="#b9c6cc"/>'
+      +'<polyline points="'+pSig.join(" ")+'" fill="none" stroke="#2c5566" stroke-width="2.4"/>'
+      +'<polyline points="'+pNoi.join(" ")+'" fill="none" stroke="#b45521" stroke-width="2.1" stroke-dasharray="4 3"/>'
+      +'<line x1="'+cx+'" y1="'+ey0+'" x2="'+cx+'" y2="'+ey1+'" stroke="#35573f" stroke-width="1.8"/>'
+      +'<circle cx="'+cx+'" cy="'+esy(sigCoef).toFixed(1)+'" r="4.2" fill="#2c5566"/>'
+      +'<circle cx="'+cx+'" cy="'+esy(noiCoef).toFixed(1)+'" r="4.2" fill="#b45521"/>'
+      +'<text x="'+ex0+'" y="'+(ey1+15)+'" font-size="8.6" fill="#4e5b64">t=0</text>'
+      +'<text x="'+esx(500).toFixed(1)+'" y="'+(ey1+15)+'" text-anchor="middle" font-size="8.6" fill="#4e5b64">t=500 (信噪比 '+snrDb.toFixed(1)+' dB)</text>'
+      +'<text x="'+ex1+'" y="'+(ey1+15)+'" text-anchor="end" font-size="8.6" fill="#4e5b64">t=1000</text>'
+      +'</svg>';
+
+    const stage = t<140 ? "高频微噪区（主体轮廓与双峰分叉清晰可见，仅淹没细微纹理）"
+      : (t<560 ? "中尺度结构区（双峰山谷开始填平，逆向网络在此拍板大方向选左峰还是选右峰）"
+      : "全局纯噪淹没区（原信号残留不足两成，几乎与标准高斯白噪无异）");
+    out.textContent = "在"+(mode==="lin"?"原刊线性方差表":"改进余弦时间表")+"第 t ＝ "+t+" 步：闭式混合权重为 √ᾱ_t ＝ "+sigCoef.toFixed(3)+"、√(1−ᾱ_t) ＝ "+noiCoef.toFixed(3)+"（累积保留信号能量 ᾱ_t ＝ "+(ab*100).toFixed(1)+"%），当前处于"+stage+"。注意原刊线性表在 t > 750 后信号几乎提前归零，这亦启发了次年尼科尔与达里瓦尔提出余弦时间表把后段步数用得更充分。";
+  }
+
+  tEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.k;render();}));
+  document.getElementById("fw-reset").addEventListener("click",()=>{tEl.value=320;mode="lin";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="lin"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>逆向去噪的变分拆解：以原图为锚点的精确高斯后验</h2>
+<p>往清水杯里滴墨水容易，要把弥散开的一杯淡蓝水重新聚拢回那滴轮廓分明的原墨水，却是逆热力学第二定律而行的硬骨头。从数学上看，如果我们知道每一步逆转的条件分布 q(x<sub>t−1</sub> ｜ x<sub>t</sub>)，就能先从标准正态分布抽出一团纯雪花 x<sub>T</sub> ～ 𝒩(0, 𝐈)，然后从第 1000 步一路倒着抽到第 0 步生出崭新真图。一九四九年概率论大师威廉·费勒（William Feller）早就证明过一条定心丸定理：只要正向每一步掺进去的噪声方差 β<sub>t</sub> 足够微小，逆向每一步的真实转移分布 q(x<sub>t−1</sub> ｜ x<sub>t</sub>) 也严格服从高斯分布——这正是为什么把大跨度生成拆成一千小步之后，我们敢放心大胆地用一座输出高斯均值 μ<sub>θ</sub>(x<sub>t</sub>, t) 的神经网络 p<sub>θ</sub>(x<sub>t−1</sub> ｜ x<sub>t</sub>) 去拟合逆过程；要是贪快一步跨太大，逆向后验就会裂成歪七扭八的非高斯多峰怪兽，单峰高斯输出当场失灵。</p>
+<p>可新的难题接踵而至：直接求边缘逆向分布 q(x<sub>t−1</sub> ｜ x<sub>t</sub>) 需要对全天下所有可能的自然图像做积分，根本算不出来，那拿什么当标准答案去监督神经网络 p<sub>θ</sub>(x<sub>t−1</sub> ｜ x<sub>t</sub>) 呢？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="变分下界以原图x0为锚点的后验反转技巧：无锚点逆跳q(x_{t-1}|x_t)不可解，一旦给定训练原图x0作为路标，后验分布q(x_{t-1}|x_t,x0)当场化作均值与方差皆有精确初等解析解的纯粹高斯分布">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c5566">变分后验锚点魔术：盲猜 q(x_{t−1}｜x_t) 无法求解，挂上原图锚点 q(x_{t−1}｜x_t, x₀) 瞬间化为初等高斯</text>
+
+  <rect x="38" y="60" width="248" height="82" rx="7" fill="#fff" stroke="#b45521"/>
+  <text x="162" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#b45521">盲人摸象：边缘逆后验 q(x_{t−1}｜x_t)</text>
+  <text x="162" y="104" text-anchor="middle" font-size="9.1" fill="#22303a">只看半糊雪花图 x_t，不知它原本来自哪张真图</text>
+  <text x="162" y="124" text-anchor="middle" font-size="8.8" fill="#7a4c2a">需遍历整个真实图像空间积分 → 无法直接求解析解</text>
+
+  <text x="312" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#2c5566">⇒</text>
+
+  <rect x="338" y="60" width="274" height="82" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="475" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5566">挂上训练锚点：条件后验 q(x_{t−1}｜x_t, x₀)</text>
+  <text x="475" y="104" text-anchor="middle" font-size="9.1" fill="#22303a">训练时手里本来就握着造出 x_t 的那张原图 x₀</text>
+  <text x="475" y="124" text-anchor="middle" font-size="8.9" font-weight="700" fill="#35573f">贝叶斯公式配平方 → 精确高斯 𝒩( μ̃_t(x_t,x₀), β̃_t 𝐈 )</text>
+</svg></div><figcaption>图 3　变分下界拆解点石成金的一步。训练阶段把起点原图 x₀ 添进条件栏，原本不可解的逆向一步当场变成两个已知高斯的线性折中，两个高斯之间的 KL 散度直接退化为简单的均值欧氏距离。</figcaption></figure>
+<p>索尔-迪克斯坦与霍乔纳森借用了与 VAE 同源的变分推断证据下界（ELBO），在代数推导里轻轻添上了训练时本来就握在手里的那张起点原图 x<sub>0</sub>（图 3）：虽然盲看 x<sub>t</sub> 猜 x<sub>t−1</sub> 没法算，但<strong>只要同时把终点雪花 x<sub>t</sub> 和起点真图 x<sub>0</sub> 摆在桌面上，问“刚才从 x<sub>0</sub> 走到 x<sub>t</sub> 的半路上，倒数第二步 x<sub>t−1</sub> 落在哪儿”，由贝叶斯公式 q(x<sub>t−1</sub> ｜ x<sub>t</sub>, x<sub>0</sub>) ＝ q(x<sub>t</sub> ｜ x<sub>t−1</sub>) q(x<sub>t−1</sub> ｜ x<sub>0</sub>) ／ q(x<sub>t</sub> ｜ x<sub>0</sub>) 把指数项配个平方，居然是一个连矩阵求逆都用不着的初等高斯分布</strong>，它的精确后验均值 μ̃<sub>t</sub> 就是当前雪花图 x<sub>t</sub> 与起点原图 x<sub>0</sub> 的一道清爽线性加权：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.01em;margin:1.05em 0;color:#22303a">μ̃<sub>t</sub>( x<sub>t</sub> , x<sub>0</sub> ) ＝ [ √ᾱ<sub>t−1</sub> · β<sub>t</sub> ／ (1 − ᾱ<sub>t</sub>) ] · x<sub>0</sub> ＋ [ √α<sub>t</sub> · (1 − ᾱ<sub>t−1</sub>) ／ (1 − ᾱ<sub>t</sub>) ] · x<sub>t</sub></p>
+<p>于是整条一千步扩散链的对数似然变分下界，瞬间碎裂成了一千道彼此完全独立的单步高斯 KL 散度之和 L<sub>t−1</sub> ＝ D<sub>KL</sub>( q(x<sub>t−1</sub> ｜ x<sub>t</sub>, x<sub>0</sub>) ‖ p<sub>θ</sub>(x<sub>t−1</sub> ｜ x<sub>t</sub>) )。每次训练更新时，根本不用从第 1000 步串行跑到第 1 步——只需从整数 1 到 1000 里均匀随机抽一个刻度 t，用第二节跳步公式一步造出 x<sub>t</sub>，让网络在那个时刻 t 对齐上面那个高斯后验就行了。</p>
+<p>细读原刊公式 5 的完整三段变分拆解 L ＝ L<sub>T</sub> ＋ ∑<sub>t＝2 … T</sub> L<sub>t−1</sub> ＋ L<sub>0</sub>，还能看到三处干净利落的工程化简。第一项终点散度 L<sub>T</sub> 衡量的是第 1000 步正向加噪结果同标准高斯先验之间的差距，由于正向方差表 β<sub>t</sub> 被作者预先钉死成不可学习的常数，这一项不含任何网络参数 θ，训练时直接当常数扔掉即可；中间九百九十九项转移散度里，作者又果断把逆向高斯分布的协方差矩阵 Σ<sub>θ</sub>(x<sub>t</sub>, t) 锁死为不带参数的标量方差 σ<sub>t</sub><sup>2</sup> 𝐈（原刊验证了取正向方差上界 σ<sub>t</sub><sup>2</sup> ＝ β<sub>t</sub> 与取真实条件后验方差下界 σ<sub>t</sub><sup>2</sup> ＝ β̃<sub>t</sub> 算出的画质几乎不相上下，直到次年尼科尔与达里瓦尔在《改进版 DDPM》里放开可学习对数方差插值，才进一步铺平了少步数快速采样的道路）；至于收尾的最后一步 L<sub>0</sub>，原刊把连续高斯密度在正负一区间内的二百五十六格八比特像素宽度［x − 1／255, x ＋ 1／255］上做离散累积分布求积，让连续扩散链同数字图像的离散整数色阶严密咬合。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>猜原图还是猜噪声：删掉理论权重反而画质腾飞的奥秘</h2>
+<p>读到这里，按二〇一五年旧版热力学扩散论文的常规思路，既然真实后验均值 μ̃<sub>t</sub> 的公式都抄在黑板上了，让神经网络直接输出预测均值 μ<sub>θ</sub>(x<sub>t</sub>, t) 去逼近 μ̃<sub>t</sub> 不就结了吗？假如乔纳森·霍真在这儿停了笔，DDPM 在 CIFAR-10 上的生成质量（FID 高达 13.51）依然会被当年的对抗网络按在地上摩擦，根本掀不起后来的生成式革命。</p>
+<p>整篇论文真正神来之笔的工程飞跃发生在原刊第 3.2 节。霍乔纳森把第二节的跳步公式 x<sub>0</sub> ＝ (x<sub>t</sub> − √(1 − ᾱ<sub>t</sub>) · ε) ／ √ᾱ<sub>t</sub> 代回第三节的后验均值 μ̃<sub>t</sub> 里化简了一遍，敏锐地看穿了一件事实：因为当前带噪图 x<sub>t</sub> 本身就在神经网络手里握着，要凑出后验均值 μ̃<sub>t</sub>，未知数其实只有刚才掺进去的那团标准正态白噪声 ε。既然如此，干嘛让网络费劲去背一幅像素分布极其复杂、均值方差随时间 t 剧烈缩放的图像均值 μ̃<sub>t</sub>，而不干脆<strong>让神经网络 ε<sub>θ</sub>(x<sub>t</sub>, t) 专心致志去预测那团永远零均值、永远单位方差的标准高斯噪声 ε</strong> 呢？</p>
+<p>一旦改用噪声预测参数化，把 ε<sub>θ</sub> 代回高斯 KL 散度，还会顺带揭开一层令人惊喜的深层统一：预测附加噪声 ε<sub>θ</sub>(x<sub>t</sub>, t)，在代数上恰好等价于宋飏团队估计对数概率密度上升梯度（即“得分函数 Score Function” ∇<sub>x<sub>t</sub></sub> log q(x<sub>t</sub>) ≈ −ε<sub>θ</sub>(x<sub>t</sub>, t) ／ √(1 − ᾱ<sub>t</sub>)）；而逆向一步步去噪采样并加上微小随机热扰动 σ<sub>t</sub> z：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.01em;margin:1.05em 0;color:#22303a">x<sub>t−1</sub> ＝ ( 1 ／ √α<sub>t</sub> ) · [ x<sub>t</sub> − ( β<sub>t</sub> ／ √(1 − ᾱ<sub>t</sub>) ) · ε<sub>θ</sub>( x<sub>t</sub> , t ) ] ＋ σ<sub>t</sub> · z　（z ～ 𝒩(0, 𝐈)）</p>
+<p>骨子里正是在高维图像空间里沿着概率密度山坡一步步往上爬的退火朗之万动力学（Annealed Langevin Dynamics）——热力学扩散派与得分匹配朗之万派这两支原本各自登山的队伍，就这样在山顶会师了。</p>
+<p>更精彩的还在后头。严格按变分下界推导出来的噪声损失函数前面，原本挂着一串随时间步 t 剧烈变化的理论方差权重系数 w<sub>ELBO</sub>(t) ＝ β<sub>t</sub><sup>2</sup> ／ [ 2 σ<sub>t</sub><sup>2</sup> α<sub>t</sub> (1 − ᾱ<sub>t</sub>) ]。霍乔纳森算了一下这串理论权重在各时间步的数值，立刻发现了不对劲：在噪声只有针尖那么一丁点的最后几步（t ＝ 1, 2, 3），分母 (1 − ᾱ<sub>t</sub>) 趋近于零，导致理论权重比中后段大出成百上千倍。这意味着如果你老老实实按严谨的变分下界去训练，神经网络九成以上的梯度预算都会被逼着去抠“已经九成九清晰的图上最后一粒肉眼根本看不见的亚像素浮尘”，反而没心思去学 t ＝ 300 ～ 800 步决定整张脸五官比例与物体全局构图的硬骨头。</p>
+<p>于是作者做出了一个令无数纯理论派瞠目、却令全体工程师拍手称快的大胆决定——<strong>把变分理论推导出来的权重系数一刀全砍掉，令所有一到一千步平起平坐</strong>，写下了流芳百世的极简无权损失：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:1.05em 0;color:#22303a">L<sub>simple</sub>(θ) ＝ 𝔼<sub>t, x<sub>0</sub>, ε</sub> [ ‖ ε − ε<sub>θ</sub>( √ᾱ<sub>t</sub> · x<sub>0</sub> ＋ √(1 − ᾱ<sub>t</sub>) · ε , t ) ‖<sup>2</sup> ]</p>
+<p>原刊表 2 的对比数字胜过千言万语：严格按变分加权预测均值 μ 时，FID 停在平庸的 13.51；改成预测噪声 ε 但保留理论变分权重时，FID 依然只有 6.84；唯独改成预测噪声 ε 并大刀砍掉变分权重换上 L<sub>simple</sub> 后，梯度重兵瞬间回流到中大噪声的全局语义结构区，FID 当场腰斩至惊艳的 3.17——牺牲了一丁点无关痛痒的亚像素对数似然比特数，却换来了肉眼感知画质的脱胎换骨。</p>
+
+<figure class="lab" id="lab-loss">
+<div class="controls" id="ls-mode">
+  <button type="button" data-k="mu_elbo">旧范式：预测均值 μ ＋ 严格变分权重</button>
+  <button type="button" data-k="eps_elbo">过渡态：预测噪声 ε ＋ 严格变分权重</button>
+  <button type="button" data-k="simple" class="on">DDPM 破局：预测噪声 ε ＋ 等权 L_simple</button>
+</div>
+<div class="vis" id="ls-vis"></div>
+<output id="ls-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ls-reset">还原</button>
+<figcaption>图 4　原刊表 2 三种参数化与损失加权方案的梯度预算分布及生成质量对比。严格变分加权将绝大部分算力砸在 t 极小的亚像素微尘上，而等权 L_simple 将注意力均衡拉回决定五官与全局布局的中大噪声步。</figcaption>
+</figure>
+<script>(()=>{
+  const CFG={
+    mu_elbo:{
+      title:"预测后验均值 μ_θ ＋ 理论 ELBO 权重",
+      fid:13.51, isScore:7.67,
+      w:[76, 17, 7],
+      verdict:"✕ 目标随 t 剧烈漂移且梯度全挤在微小噪声端，大尺度构图频频崩坏",
+      col:"#b45521",
+      desc:"原刊表 2 基线：直接预测后验均值 μ̃_t 并保留理论变分系数时，超过七成有效梯度被 t < 50 的细碎像素噪声吞噬，且不同时刻目标尺度悬殊，CIFAR-10 生成 FID 仅 13.51，画面构图松散。"
+    },
+    eps_elbo:{
+      title:"预测标准白噪 ε_θ ＋ 理论 ELBO 权重",
+      fid:6.84, isScore:8.83,
+      w:[71, 20, 9],
+      verdict:"△ 零均值单位方差目标稳住了输出分布，但理论权重仍冷落全局构图",
+      col:"#7a5b2b",
+      desc:"改用噪声预测 ε_θ 后，每一时刻网络的回归靶心都统一成了标准正态分布 𝒩(0, I) 并等价于多尺度得分匹配，FID 大幅改善至 6.84；但变分权重分母 (1−ᾱ_t) 依旧逼着网络在细枝末节上过度内耗。"
+    },
+    simple:{
+      title:"预测标准白噪 ε_θ ＋ 无权简化损失 L_simple",
+      fid:3.17, isScore:9.46,
+      w:[24, 41, 35],
+      verdict:"✓ 主动降权微尘阶段、重兵投入中大噪声语义骨架，FID 3.17 反超 GAN",
+      col:"#35573f",
+      desc:"砍掉理论变分权重采用等权 L_simple 后，相当于对 t 极小的微噪润色步主动降权，把七成以上的学习火力重新投向雕刻物体轮廓与五官关系的 t ∈ [150, 900] 关键区间，FID 直降至 3.17（Inception Score 达 9.46）。"
+    }
+  };
+
+  let cur="simple";
+  const vis=document.getElementById("ls-vis"), out=document.getElementById("ls-out");
+  const btns=[...document.querySelectorAll("#ls-mode button")];
+
+  function render(){
+    const c=CFG[cur];
+    const labels=["细微纹理润色区 (t=1~100)","部件与轮廓成形区 (t=101~500)","全局语义构图区 (t=501~1000)"];
+    const cols=["#7c878e","#2c5566","#35573f"];
+
+    let bars="";
+    for(let i=0;i<3;i++){
+      const y=48+i*42;
+      const bw=Math.round(c.w[i]*2.45);
+      bars += '<text x="32" y="'+(y+12)+'" font-size="8.9" fill="#22303a">'+labels[i]+'</text>'
+        +'<rect x="184" y="'+y+'" width="206" height="17" rx="4" fill="#e6e2d8"/>'
+        +'<rect x="184" y="'+y+'" width="'+bw+'" height="17" rx="4" fill="'+cols[i]+'"/>'
+        +'<text x="'+(190+bw)+'" y="'+(y+13)+'" font-size="9" font-weight="700" fill="'+cols[i]+'">'+c.w[i]+'%</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="不同损失加权方案在细微润色区、部件轮廓区与全局构图区的有效梯度占比条形图及CIFAR-10实测FID成绩单">'
+      +'<rect x="18" y="14" width="394" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="215" y="34" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5566">有效训练梯度在三段扩散时区的分配比例</text>'
+      +bars
+      +'<rect x="426" y="14" width="206" height="170" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="529" y="38" text-anchor="middle" font-size="10.1" font-weight="700" fill="#2c5566">原刊表 2 实测成绩单 (CIFAR-10)</text>'
+      +'<text x="440" y="68" font-size="9.6" fill="#22303a">● 生成失真度 FID (越低越好)：</text>'
+      +'<text x="454" y="92" font-size="14" font-weight="700" fill="'+c.col+'">'+c.fid.toFixed(2)+'</text>'
+      +'<text x="440" y="118" font-size="9.4" fill="#2c5566">● 多样清晰分 IS：<tspan font-weight="700">'+c.isScore.toFixed(2)+'</tspan></text>'
+      +'<line x1="440" y1="132" x2="616" y2="132" stroke="#cbd5d9"/>'
+      +'<text x="440" y="152" font-size="8.6" font-weight="700" fill="'+c.col+'">'+c.verdict.slice(0,18)+'</text>'
+      +'<text x="440" y="168" font-size="8.6" font-weight="700" fill="'+c.col+'">'+c.verdict.slice(18)+'</text>'
+      +'</svg>';
+
+    out.textContent=c.desc;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("ls-reset").addEventListener("click",()=>{cur="simple";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="simple"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>共享权重的时空主干：残差卷积、注意力与时间嵌入</h2>
+<p>既然一千个时间步的去噪任务性质相差这么远——第 950 步是在漫天暴风雪里凭空勾勒一张人脸的大致朝向，第 20 步则是在清晰照片上修补几根眉毛的毛刺——我们是不是得训一千座不同的神经网络每人管一步？</p>
+<p>完全不必。DDPM 让<strong>全部一千个时间步共享同一套约三千五百七十万参数的网络权重 ε<sub>θ</sub>(x<sub>t</sub>, t)</strong>，而这座主干网络恰恰是我们前几篇读过的三件传世法宝的精妙合体（图 5）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="DDPM时间条件U-Net架构图：输入带噪图经多尺度Wide-ResNet残差下采样与16x16自注意力瓶颈层再经跳跃连接等尺寸上采样输出同分辨率预测噪声，正弦时间步嵌入广播注入每一座残差块">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">把三篇经典熔于一炉的去噪主干：U-Net 跳接 × ResNet 残差块 × Transformer 时间嵌入与自注意力</text>
+
+  <rect x="36" y="60" width="92" height="52" rx="6" fill="#fff" stroke="#2c5566"/>
+  <text x="82" y="83" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">带噪图 x_t</text>
+  <text x="82" y="100" text-anchor="middle" font-size="8.4" fill="#5a6268">H × W × 3</text>
+
+  <rect x="150" y="54" width="114" height="64" rx="7" fill="#eef4f6" stroke="#2c5566"/>
+  <text x="207" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">下采样编码臂</text>
+  <text x="207" y="94" text-anchor="middle" font-size="8.5" fill="#22303a">Wide-ResNet 残差块</text>
+  <text x="207" y="109" text-anchor="middle" font-size="8.3" fill="#4e5b64">GroupNorm 防批统计漂移</text>
+
+  <rect x="284" y="60" width="104" height="52" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+  <text x="336" y="82" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b45521">16×16 瓶颈层</text>
+  <text x="336" y="100" text-anchor="middle" font-size="8.5" fill="#7a4c2a">二维全局自注意力</text>
+
+  <rect x="408" y="54" width="114" height="64" rx="7" fill="#eef4f6" stroke="#2c5566"/>
+  <text x="465" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">上采样解码臂</text>
+  <text x="465" y="94" text-anchor="middle" font-size="8.5" fill="#22303a">同尺度特征拼接跳线</text>
+  <text x="465" y="109" text-anchor="middle" font-size="8.3" fill="#4e5b64">精确对齐像素空间坐标</text>
+
+  <rect x="542" y="60" width="74" height="52" rx="6" fill="#fff" stroke="#35573f" stroke-width="1.5"/>
+  <text x="579" y="83" text-anchor="middle" font-size="9.3" font-weight="700" fill="#35573f">预测噪声 ε_θ</text>
+  <text x="579" y="100" text-anchor="middle" font-size="8.4" fill="#5a6268">H × W × 3</text>
+
+  <rect x="194" y="128" width="284" height="24" rx="5" fill="#fff" stroke="#2c5566" stroke-dasharray="3 2"/>
+  <text x="336" y="144" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5566">时间刻度 t → Transformer 正弦位置编码 → 两层 MLP 广播注入全部残差块 ↑</text>
+
+  <line x1="128" y1="86" x2="150" y2="86" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="264" y1="86" x2="284" y2="86" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="388" y1="86" x2="408" y2="86" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="522" y1="86" x2="542" y2="86" stroke="#35573f" stroke-width="1.6"/>
+  <path d="M207 54 Q336 38 465 54" fill="none" stroke="#2c5566" stroke-dasharray="3 2"/>
+</svg></div><figcaption>图 5　DDPM 的时间条件 U-Net 内部配线。输出张量 ε_θ 与输入张量 x_t 形状严格相等，正弦时间嵌入如同乐队指挥拍号，告知每一层卷积当前该画大轮廓还是抠细毛孔。</figcaption></figure>
+<p>第一件法宝是 PixelCNN++ 改良而来的<strong>对称跳跃连接 U-Net 骨架</strong>：输入一张 H × W × 3 的带噪图，输出也是一张完全等大的 H × W × 3 噪声图，下采样编码臂提炼全局语义，上采样解码臂通过跨层拼接跳线找回毫厘不差的像素坐标；第二件法宝是第 5-5 篇《ResNet》的宽残差块配合组归一化（Group Normalization，避免批大小较小时不同噪声步样本混在一起搅乱批统计量），外加模型权重的指数滑动平均（衰减系数取零点九九九九，消除采样末期的权重抖动）；第三件法宝则直接取自第 0-1 篇《Transformer》——一方面把整数时间刻度 t 变成正余弦位置编码向量，经两层感知机映射后加进每一座残差块的特征通道里，等于给全网挂上一块实时报时牌；另一方面在 16 × 16 分辨率瓶颈层铺设二维多头自注意力，让左眼的特征能直接跨越整张脸去跟右眼对表，免得左眼画成了蓝瞳孔、右眼却画成了棕瞳孔。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>由粗到细的渐进显影：信息率失真视角下的层次分工</h2>
+<p>把训练好的 DDPM 放进暗房，盯着它从第 1000 步倒数回第 0 步时每一步推算出的干净原图估值 x̂<sub>0</sub>，你会看到一幕酷似胶片在显影液里慢慢浮现的奇妙景象（原刊第 4.3 节图 6–7）：假如我们在第 1000 步到第 600 步先用同一粒随机数种子跑出半截轨迹，再从第 600 步分叉出十条不同随机噪声的子路径往下走，最后生出来的十个人全都保持着一模一样的偏头角度、发型轮廓与背景色调，只是年龄神态、眼镜框款式与胡须细节各有千秋；反过来，要是一路锁死到第 150 步才分叉，那十张脸就连五官神情也完全一致，仅仅是发丝微卷和皮肤毛孔的纹理略有差别。</p>
+<p>霍乔纳森借信息论里的<strong>渐进有损解压缩（Progressive Lossy Decompression）</strong>一语道破了这一现象的本质：一张自然高清照片所占的成千上万比特信息里，真正承载“这是一只朝左奔跑的金毛犬还是一辆红色卡车”的语义比特其实只占开头极小一撮（恰好在 t ＝ 1000 → 400 的前半程率先敲定）；而剩下高达八九成的庞大比特容量，全都在描述人类肉眼根本不在乎的草叶随机排布与皮肤细碎高频纹理（留给 t ＝ 200 → 1 的收尾阶段慢慢填补）。这恰恰从信息率失真曲线上印证了第四节砍掉变分权重的英明：传统最大似然生成模型之所以吃力不讨好，就是把宝贵的模型容量全耗在了去背那八九成毫无语义价值的细碎高频比特上，而 L<sub>simple</sub> 逼着网络把好钢全用在了最值钱的前一成语义骨架上。</p>
+<p>原刊图 8 还顺着这道渐进显影规律展示了一项趣味盎然的“粗粒度潜空间语义插值”实验：倘若你直接在原始像素空间里把两张不同真人的照片各取一半相加，得到的只会是一张五官重叠的刺眼双影废片；可如果你先把两位真人的照片各自顺着第二节正向公式加噪推到第 t ＝ 500 步（此时两张脸的高频毛孔与局部边缘已被高斯雪花抹去，只留下头型与姿态的粗粒度骨架），在半途带噪空间里把两团雪花按比例线性混合，再交给逆向去噪网络一路扫雪走回第 0 步——逆向网络竟能天衣无缝地替混合后的粗骨架重新长出严整自然的新五官、新眼镜框与渐变发色，绝不出现半点鬼影重影。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>迁入闭环控制：多步串行去噪如何牵动相位延迟与稳定</h2>
+<p>读完前六节，DDPM 在静态视觉生成上的威力已毋庸置疑；可当我们站在整套书的交叉视野上，把这台强大的多步去噪引擎搬进第四卷的机器人实时操作系统（如第 4-4 篇《扩散策略》或第 4-8 篇《π<sub>0</sub>》），用它把摄像头画面 o<sub>t</sub> 映射成机械臂电机指令 a<sub>t</sub> 时，一道关乎物理生死的控制工程大考题便迎面撞来：把一步动作推理拆成多步去噪之后，这串迭代过程究竟会怎样牵动闭环控制的延迟与系统稳定性？</p>
+<p>在桌面上画一张艺术插画，让设计师在屏幕前等十五秒跑完一千步去噪毫无问题——因为画布是静止冻结的，它不会在你算第 500 步的时候自己长腿跑掉。但在每秒钟刷新五十次（控制周期仅二十毫秒）的物理闭环反馈回路里，外部世界绝对不会按暂停键等你去噪。把 K 步去噪直接塞进控制闭环，立刻会在时域与频域引发三重连锁冲击：</p>
+<p>第一重冲击是严格串行不可并行的墙钟推理延迟（Serial Wall-Clock Latency）。仔细看第四节的逆向更新式：要算第 k − 1 步的动作草稿 a<sup>(k−1)</sup>，必须先等第 k 步把整座神经网络 ε<sub>θ</sub>(a<sup>(k)</sup>, o, k) 从头到尾算完拿到输出才行。这意味着显卡上有再多闲置流处理器，也无法在时间步维度上并行加速——推理总耗时 τ<sub>d</sub> ＝ K · t<sub>step</sub> 与去噪步数 K 成铁打的正比。假设单步网络前向耗时两毫秒半，倘若照搬原版 DDPM 的 K ＝ 1000 步，机械臂每想出一个动作就得呆立原地苦算两秒半；两秒半是什么概念？桌上一只滚落的水杯早已摔碎在地，传送带上的零件早已滑出视野一米开外，等你终于捧着针对两秒半前旧画面 o<sub>t<sub>0</sub></sub> 精雕细琢出来的“最优动作”下发给电机时，物理现场早已物是人非。</p>
+<p>第二重更隐蔽也更凶险的冲击，是自动控制原理里经典的纯滞后相位裕度坍缩（Phase Lag &amp; Stability Margin Collapse）。在频域反馈控制回路 L(jω) · e<sup>−jωτ<sub>d</sub></sup> 中，纯计算传输延迟 τ<sub>d</sub> 虽然不改变开环增益幅值，却会给角频率为 ω 的控制信号凭空扣上一顶线性增长的滞后相角 Δφ ＝ −ω · τ<sub>d</sub>（换算成角度即 −57.3° × ω × τ<sub>d</sub>）。假设机械臂手眼伺服系统的穿越频率在 ω<sub>c</sub> ＝ 12 弧度每秒附近，原本拥有约 45° 的健康相位裕度；一旦去噪步数拉长让延迟 τ<sub>d</sub> 超过六十毫秒，单这一项计算滞后就会吃光全部 45° 相位裕度，把原本纠偏维稳的“负反馈”硬生生扭转成推波助澜的“正反馈”——机械臂末端非但插不进毫米级轴孔，反而会在孔口左右剧烈自激摆振乃至撞弯力传感器。</p>
+<p>第三重冲击则是盲窗期抗扰失明与跨拍多峰跳变。在长达 τ<sub>d</sub> 的多步去噪计算窗口内，外部突发碰撞或滑移完全无法进入反馈修正；而且原版 DDPM 每一步逆向采样都要额外注入随机朗之万高斯扰动 σ<sub>t</sub> z，如果每二十毫秒都独立重抽一轮单步动作，上一拍随机落进“从木块左边绕”，下一拍又随机跳到“从木块右边绕”，电机指令就会在左右两峰之间高频抽搐打架。</p>
+<p>正因看透了这三笔硬核延迟账，第四卷的具身智能先驱们才在 DDPM 的地基上打出了一套环环相扣的“降步稳环组合拳”：（1）用宋飏同年冬天提出的确定性去噪扩散隐式模型（DDIM）把随机马尔可夫链改写成确定性常微分方程跳步积分，一口气将一千步砍到十至十六步；（2）第 4-4 篇《扩散策略》引入滚动时域动作分块（Action Chunking）——花三十多毫秒去噪不是只算孤零零一拍动作，而是一次性吐出未来十六拍（约三百二十毫秒）平滑连贯的整段轨迹块，先交给底层千赫兹高频阻抗控制器连贯执行前八拍，同时后台流水线并行预热下一块去噪，既消除了多峰左右摇摆，又用跨拍摊销掩盖了推理耗时；（3）到了第 4-8 篇《π<sub>0</sub>》与最新的一致性蒸馏策略，更把弯曲的扩散路径拉直成十步直达的流匹配（Flow Matching，单步轻量动作专家仅耗时三毫秒），终于将多步生成塞进了五十赫兹实时闭环的安全相位红线之内。</p>
+
+<figure class="lab" id="lab-ctrl">
+<div class="opts">
+  <label>闭环策略逆向去噪步数 K（每步前向耗时 2.2 ms：10 步流匹配/DDIM → 150 步慢速扩散）<strong id="ct-k-val">12 步 (26 ms)</strong><input id="ct-k" aria-label="逆向去噪步数" type="range" min="4" max="140" step="4" value="12"></label>
+  <label>手眼追踪回路增益带宽 ω_c（高速插孔/动态抓抛任务要求更高响应带宽）<strong id="ct-w-val">10 rad/s</strong><input id="ct-w" aria-label="回路带宽" type="range" min="5" max="18" step="1" value="10"></label>
+</div>
+<div class="vis" id="ct-vis"></div>
+<output id="ct-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ct-reset">还原</button>
+<figcaption>图 6　多步去噪迁入机器人闭环控制时的延迟相位滞后与失稳推演。拉高去噪步数 K 或任务带宽 ω_c，观察延迟累积如何吞噬相位裕度，令机械臂轨迹（橙实线）相对移动目标（蓝虚线）从紧贴跟随退化为大幅超调自激震荡。</figcaption>
+</figure>
+<script>(()=>{
+  const kEl=document.getElementById("ct-k"), wEl=document.getElementById("ct-w");
+  const kV=document.getElementById("ct-k-val"), wV=document.getElementById("ct-w-val");
+  const vis=document.getElementById("ct-vis"), out=document.getElementById("ct-out");
+
+  function render(){
+    const K=+kEl.value, wc=+wEl.value;
+    const tauMs = K * 2.2;
+    const tauS = tauMs / 1000;
+    kV.textContent = K+" 步 ("+Math.round(tauMs)+" ms)";
+    wV.textContent = wc+" rad/s";
+
+    const phaseLagDeg = (wc * tauS) * (180 / Math.PI);
+    const basePM = 58.0;
+    const pm = basePM - phaseLagDeg;
+
+    // Simulate delayed closed-loop tracking x'(t) = wc * (r(t - tau) - x(t - tau))
+    const dt=0.004, steps=350; // 1.4 seconds window
+    const dTicks = Math.max(1, Math.round(tauS / dt));
+    const histX = new Array(steps + dTicks + 5).fill(0);
+    const histR = new Array(steps + dTicks + 5).fill(0);
+
+    for(let i=0;i<histR.length;i++){
+      const t = (i - dTicks)*dt;
+      histR[i] = t < 0.08 ? 0 : (0.72 * (1 - Math.exp(-(t-0.08)*9)) + 0.16*Math.sin((t-0.08)*7.5));
+    }
+
+    let x=0, v=0, errSq=0;
+    const x0=46, x1=394, y0=28, y1=166;
+    const sx=i=>x0+(i/steps)*(x1-x0);
+    const sy=val=>y1 - ((val + 0.35)/1.75)*(y1-y0);
+
+    const pRef=[], pArm=[];
+    for(let i=0;i<=steps;i++){
+      const idx = i + dTicks;
+      const rNow = histR[idx];
+      const errDelayed = histR[idx - dTicks] - histX[idx - dTicks];
+      // Second-order damped actuator driven by delayed policy command
+      const acc = (wc*18)*errDelayed - 22*v;
+      v += acc*dt;
+      x += v*dt;
+      x = Math.max(-0.32, Math.min(1.36, x));
+      histX[idx] = x;
+
+      errSq += (rNow - x)*(rNow - x);
+      if(i%3===0){
+        pRef.push(sx(i).toFixed(1)+","+sy(rNow).toFixed(1));
+        pArm.push(sx(i).toFixed(1)+","+sy(x).toFixed(1));
+      }
+    }
+    const rmseMm = Math.sqrt(errSq/(steps+1))*100;
+    const statusCol = pm > 22 ? "#35573f" : (pm > 2 ? "#7a5b2b" : "#b45521");
+    const statusTxt = pm > 22 ? "✓ 闭环稳健：紧贴目标轨迹" : (pm > 2 ? "⚠ 裕度告急：显著超调摆动" : "✗ 相位反转：闭环失稳自激震荡");
+
+    vis.innerHTML='<svg viewBox="0 0 650 200" role="img" aria-label="移动目标参考轨迹与经历K步去噪延迟后的机械臂实际闭环响应曲线对比，东侧展示推理延迟毫秒数、相位滞后角与剩余相位裕度">'
+      +'<rect x="18" y="14" width="390" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="213" y="31" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">蓝虚：动态目标位置 r(t) ｜ 橙实：去噪策略闭环响应 x(t)</text>'
+      +'<line x1="'+x0+'" y1="'+sy(0).toFixed(1)+'" x2="'+x1+'" y2="'+sy(0).toFixed(1)+'" stroke="#d6d0c7"/>'
+      +'<polyline points="'+pRef.join(" ")+'" fill="none" stroke="#2c5566" stroke-width="2.1" stroke-dasharray="5 3"/>'
+      +'<polyline points="'+pArm.join(" ")+'" fill="none" stroke="#b45521" stroke-width="2.6"/>'
+      +'<text x="'+x0+'" y="179" font-size="8.6" fill="#5a6268">0.0 s</text>'
+      +'<text x="'+((x0+x1)/2)+'" y="179" text-anchor="middle" font-size="8.6" fill="#5a6268">时间轴 t (闭环控制过程 1.4 秒)</text>'
+      +'<text x="'+x1+'" y="179" text-anchor="end" font-size="8.6" fill="#5a6268">1.4 s</text>'
+
+      +'<rect x="422" y="14" width="210" height="172" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="527" y="36" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2c5566">闭环控制延迟账单</text>'
+      +'<text x="436" y="62" font-size="9.3" fill="#22303a">● 串行去噪总延迟 τ_d：<tspan font-weight="700">'+tauMs.toFixed(1)+' ms</tspan></text>'
+      +'<text x="436" y="85" font-size="9.3" fill="#b45521">● 附加相位滞后 −ω_c·τ_d：<tspan font-weight="700">−'+phaseLagDeg.toFixed(1)+'°</tspan></text>'
+      +'<text x="436" y="108" font-size="9.3" fill="'+statusCol+'">● 剩余相位裕度 PM：<tspan font-weight="700">'+pm.toFixed(1)+'°</tspan></text>'
+      +'<text x="436" y="131" font-size="9.3" fill="#2c5566">● 轨迹跟踪误差：<tspan font-weight="700">'+rmseMm.toFixed(1)+' mm</tspan></text>'
+      +'<line x1="436" y1="145" x2="618" y2="145" stroke="#cbd5d9"/>'
+      +'<text x="436" y="166" font-size="9.1" font-weight="700" fill="'+statusCol+'">'+statusTxt+'</text>'
+      +'</svg>';
+
+    out.textContent = "当单次推理需串行执行 K ＝ "+K+" 步去噪（总延迟 "+tauMs.toFixed(1)+" ms）且回路带宽为 "+wc+" rad/s 时，纯滞后在穿越频率处吞掉了 "+phaseLagDeg.toFixed(1)+"° 相角，剩余相位裕度仅 "+pm.toFixed(1)+"°。"+(pm<=2 ? "此时负反馈因滞后半拍已悉数沦为正反馈，机械臂围绕目标剧烈发散摆振——直观解释了为何具身控制必须靠 DDIM/流匹配将步数压进 10~16 步并配合滚动动作分块摊销延迟。" : (pm<=22 ? "此时系统已贴近欠阻尼振荡边缘，每次目标变向都会引发明显过冲，难以胜任精密接触装配。" : "在十步左右的极低步数预算下，总延迟控制在三十毫秒以内，相位裕度充裕，机械臂得以平稳紧贴动态目标。"));
+  }
+
+  [kEl,wEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("ct-reset").addEventListener("click",()=>{kEl.value=12;wEl.value=10;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s7"><div class="index">第八节</div><h2>从像素扩散到潜空间与流匹配：四年百倍提速谱系</h2>
+<p>正因为二〇二〇年初版 DDPM 既立下了“超越对抗网络画质与全模态覆盖”的奇功，又留下了“直接在原始像素空间跑一千步太慢太贵”的明显短板，此后四年间整个人工智能界围绕它展开了一场波澜壮阔的升维与提速接力（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="2020至2024扩散生成家族四大演进阶梯：2020原版DDPM像素空间千步去噪、2020冬DDIM与Score-SDE常微分方程十余步跳步采样、2022潜扩散LDM/Stable Diffusion压缩8倍潜空间加无分类器引导、2023至今DiT与直线流匹配Flow Matching">
+  <rect x="20" y="16" width="610" height="142" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.4" font-weight="700" fill="#2c5566">从“千步像素扫雪”到“十步潜空间直线流”：DDPM 开创的现代生成技术主干</text>
+
+  <g font-size="9" text-anchor="middle">
+    <rect x="32" y="55" width="136" height="86" rx="7" fill="#fff" stroke="#7c878e"/>
+    <text x="100" y="75" font-weight="700" fill="#4e5b64">DDPM (2020 本篇)</text>
+    <text x="100" y="94" fill="#22303a">原始像素空间 U-Net</text>
+    <text x="100" y="111" fill="#2c5566">等权噪声预测 L_simple</text>
+    <text x="100" y="128" font-size="8.3" fill="#b45521">需 1000 步马尔可夫采样</text>
+
+    <rect x="182" y="55" width="136" height="86" rx="7" fill="#eef4f6" stroke="#2c5566"/>
+    <text x="250" y="75" font-weight="700" fill="#2c5566">DDIM / Score-SDE</text>
+    <text x="250" y="94" fill="#22303a">连续随机/常微分方程化</text>
+    <text x="250" y="111" fill="#35573f" font-weight="700">免重训跳步至 15~50 步</text>
+    <text x="250" y="128" font-size="8.3" fill="#4e5b64">打通扩散与确定性概率流</text>
+
+    <rect x="332" y="55" width="136" height="86" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="400" y="75" font-weight="700" fill="#2c5566">潜扩散 LDM (2022)</text>
+    <text x="400" y="94" fill="#22303a">VAE 潜空间降维 64 倍</text>
+    <text x="400" y="111" fill="#2c5566">＋ 无分类器引导 (CFG)</text>
+    <text x="400" y="128" font-size="8.3" fill="#4e5b64">引爆 Stable Diffusion 浪潮</text>
+
+    <rect x="482" y="55" width="136" height="86" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+    <text x="550" y="75" font-weight="700" fill="#b45521">DiT ＋ 流匹配 (2023–)</text>
+    <text x="550" y="94" fill="#5a4535">纯 Transformer 换掉 U-Net</text>
+    <text x="550" y="111" fill="#b45521" font-weight="700">最优传输直线路径 10 步达</text>
+    <text x="550" y="128" font-size="8.3" fill="#7a4c2a">支撑 Sora 视频与 π₀ 机器人</text>
+  </g>
+  <line x1="168" y1="98" x2="182" y2="98" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="318" y1="98" x2="332" y2="98" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="468" y1="98" x2="482" y2="98" stroke="#b45521" stroke-width="1.6"/>
+</svg></div><figcaption>图 7　从初版 DDPM 生长出的现代生成式大模型技术树。空间上从裸像素搬进压缩潜空间，架构上从卷积 U-Net 升级为可扩展的 DiT，路径上从弯曲方差扩散进化为笔直的最优传输流匹配。</figcaption></figure>
+<p>回望图 7 这四级台阶，每一步都精准踩在 DDPM 留下的接口上：宋飏与孟晨林在二〇二〇年底推出 DDIM 与统一随机微分方程框架（Score-SDE），证明根本不用重训那套 L<sub>simple</sub> 权重，光把采样器换成确定性概率流常微分方程（ODE）就能跳着走二十步出好图；乔纳森·霍本人又与萨利曼斯合作提出“无分类器引导（Classifier-Free Guidance，简称 CFG）”，只靠训练时随机把文本条件丢空一成、采样时把有条件预测噪声 ε<sub>θ</sub>(x<sub>t</sub>, c) 与无条件预测噪声 ε<sub>θ</sub>(x<sub>t</sub>, ∅) 按引导系数 w 做一道简洁的线性外推 (1 ＋ w) ε<sub>θ</sub>(x<sub>t</sub>, c) − w ε<sub>θ</sub>(x<sub>t</sub>, ∅)，无需额外训练任何抗噪外部分类器，就能把生成轨迹强力推向最契合语言指令或目标约束的高密度区；二〇二二年罗姆巴赫团队推出潜空间扩散（Latent Diffusion / Stable Diffusion），先用自编码器把高分辨率大图长宽各压八倍（像素量骤降六十四倍），让扩散只在高语义潜空间里轻松奔跑；再到谢赛宁与皮布尔斯的扩散 Transformer（DiT）以及利普曼、刘兴超等人的直线流匹配（Flow Matching / Rectified Flow），终于把这套“多步矢量场积分生成”推上了统一图像、长视频与通用机器人动作控制的王座。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类深度生成范式工程取舍对账表</h2>
+<p>把今天视觉与具身决策里最常用的四大家族摆上同一张工程选型案头，做系统架构拍板时便能胸有成竹：</p>
+<figure><div class="wrap"><table>
+  <tr><td>生成模型家族</td><td>训练目标与收敛稳定性</td><td>多峰模态覆盖能力</td><td>生成锐利度与保真度</td><td>单次采样延迟与闭环适配度</td></tr>
+  <tr><td>对抗网络 GAN</td><td>极小极大博弈，易震荡发散</td><td>弱（易模式崩塌丢长尾解）</td><td>高（单步锐利，偶有伪影）</td><td>极快（1 步前向），但难表征多峰策略</td></tr>
+  <tr><td>变分自编码 VAE</td><td>变分下界，收敛极稳</td><td>高（全覆盖但易跨峰平均）</td><td>偏弱（高频纹理易糊成雾）</td><td>极快（1 步解码），常作潜空间压缩底座</td></tr>
+  <tr><td>自回归词元模型 AR</td><td>交叉熵分类，极稳且易扩展</td><td>高（离散词表概率精确）</td><td>高（依赖高质量离散分词器）</td><td>偏慢（按序列长度串行），见 RT-2 / FAST</td></tr>
+  <tr><td>扩散与流匹配 DDPM / Flow</td><td>单纯回归噪声/速度场，极稳</td><td>极高（连续多峰分叉干净）</td><td>顶级（连续空间细节之冠）</td><td>原版慢；经 DDIM/流匹配压至 10 步即可实时闭环</td></tr>
+</table></div><figcaption>图 8　四大深度生成建模范式在训练稳定性、多峰动作/图像分布覆盖、保真度与实时闭环延迟上的横向对账表。</figcaption></figure>
+<p>从图 8 最后两列也能一眼看懂今日顶尖具身智能与多模态系统的混血哲学：为什么 Stable Diffusion 和第 4-2 篇《DreamZero》都在底层先垫一层 VAE 把高维像素压成紧凑潜码，中间再用扩散或流匹配做十步迭代生成？因为 VAE 擅长一步砍掉无谓的亚像素高频冗余，而扩散与流匹配最擅长在紧凑连续空间里稳稳雕琢复杂的多峰语义与动作分布——两家联手，恰好各取所长。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>热力学时间箭的逆转：为什么分步纠错胜过一次成型</h2>
+<p>合上全部公式与网络图纸，站在整个工程方法论的高处回望《DDPM》，它留给工科生最深刻的一课其实只有八个字：<strong>化一步登天为分步纠错</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 166" role="img" aria-label="一步硬映射与多步局部得分场引导的几何流形对比：一步映射在远离数据流形的高维荒野极易射偏或掉进两峰夹缝，多步得分向量场在全空间铺设由粗到细的导航箭头把任意随机起点稳稳引回真实流形">
+  <rect x="20" y="16" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">高维空间里的导航哲学：与其赌一枪隔空命中窄流形，不如在全空间铺满指向流形的渐进路标</text>
+
+  <rect x="38" y="54" width="268" height="80" rx="7" fill="#fff" stroke="#b45521"/>
+  <text x="172" y="75" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45521">单步盲跳生成 f_θ(z) → x</text>
+  <text x="172" y="96" text-anchor="middle" font-size="8.9" fill="#22303a">自然图像与合法动作仅占高维空间极薄低维流形</text>
+  <text x="172" y="115" text-anchor="middle" font-size="8.8" fill="#7a4c2a">一锤定音容错率为零，稍偏半毫即出畸形废片</text>
+
+  <rect x="344" y="54" width="268" height="80" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="478" y="75" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5566">多步扩散去噪场 ε_θ(x_t, t)</text>
+  <text x="478" y="96" text-anchor="middle" font-size="8.9" fill="#22303a">先用大方差高斯把薄流形“吹胖”铺满整片空间</text>
+  <text x="478" y="115" text-anchor="middle" font-size="8.8" font-weight="700" fill="#35573f">处处有梯度路标引航，上一步微偏下一步当场修正</text>
+</svg></div><figcaption>图 9　高斯平滑延拓流形的几何直观。正向加噪相当于把薄如蝉翼的真实数据流形向外吹胖成处处有定义的平滑山坡，使神经网络在荒野任何角落都能算出可靠的回家方向。</figcaption></figure>
+<p>为什么高维自然图像与高自由度机器人轨迹那么难一步生成？因为所有看起来真实合理的照片或物理自洽的动作，在几万维的欧氏空间里其实只挤在一张薄如蝉翼、弯弯曲曲的低维流形薄片上，周围百分之九十九点九九九的空间全是毫无意义的雪花荒野（图 9）。一步生成模型逼着神经网络从荒野一跃精准降落在薄片上，哪怕射偏一丁点也没有任何后悔药可吃；而正向扩散加噪的几何妙处，恰恰是用由小到大的高斯核把这张薄如蝉翼的流形一层层“吹胖”铺满整片高维荒野——不管采样点此刻漂在多偏僻的角落，脚下都有清晰平滑的对数密度斜坡指明往哪边迈一小步更接近真实世界，上一步就算手抖偏了一点，下一步也能从容纠偏收拢回来。</p>
+<p>这种“把高难度的全局非线性逆问题拆解为多步局部线性投影”的思维，其实早已流淌在经典工程计算的血液里：解刚体运动非线性方程组时没人指望一步猜中根，而是靠牛顿迭代一步步沿切线逼近；解大型偏微分方程边值问题时，多重网格法先在粗网格上消去低频全局残差、再回细网格上扫除高频局部毛刺。DDPM 不过是把这套历经百年检验的数值迭代智慧搬进了深度概率建模，让神经网络不必再扮演一步成仙的魔术师，而只需当好一名每一步都脚踏实地扫除薄雪的熟练工匠。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：能画出大千世界之后，谁来注入开放语言灵魂</h2>
+<p>读罢《DDPM》，机器已经练就了一双能从混沌雪花里雕出逼真万物的巧手；可是翻开二〇二〇年这篇原刊的实验页，你会发现那时的 DDPM 还是一位“听不懂人话的哑巴画匠”——它要么只能无条件地随机画出一张张不知姓名的卧室与人脸，要么顶多只能吃进第 5-3 篇《ImageNet》里那干巴巴的一千个数字编号（“请画第 207 号类别：金毛巡回犬”）。如果你对它说“请画一只戴着宇航员头盔在火星赤道散步的柯基犬”，或者让家庭机器人在杂乱客厅里寻找“印着蓝色小熊图案的儿童保温杯”，没有开放自然语言与视觉画面之间的共享语义桥梁，再高明的扩散引擎也只能茫然四顾。</p>
+<p>怎样才能把视觉表征从根子上从“人工苦标一千个死板数字编号”的牢笼里解放出来，直接让互联网上四亿对野生的（图片，自然语言描述）手拉手对齐在同一座向量空间里，甚至连一张 ImageNet 训练图都不看就能零样本认出大千世界？而当我们只要轻轻改写一句类别提示词（比如把“拳师”改成“一张宠物拳师犬的照片”）就能让模型预测结果大幅改变时，零样本评测到底测出的是哪种视觉能力？翻开下一篇，打通现代视觉与自然语言任督二脉的跨模态基石——OpenAI 拉德福德团队的《CLIP》，即将登场。</p>
+
+<details><summary>训练一千步的 DDPM 时，为什么每一次梯度更新不需要在显卡里串行循环加一千次噪声？</summary><p>因为正向扩散每一步添加的都是相互独立的线性高斯白噪声 q(x_t | x_{t−1}) = 𝒩(√(1−β_t)x_{t−1}, β_t I)。利用独立高斯随机变量线性组合仍为高斯的闭式性质，令 α_t = 1 − β_t 及累积乘积 ᾱ_t = ∏_{s=1}^t α_s，任意第 t 步的带噪图像均可由原图 x₀ 与单次采样的标准正态噪声 ε 一步算出：x_t = √ᾱ_t · x₀ + √(1 − ᾱ_t) · ε。配合分解为单步独立项的变分损失，每次迭代只需随机抽取时间步 t 即可 O(1) 构造训练对。</p></details>
+<details><summary>为什么乔纳森·霍把严格变分下界推导出的时间步权重系数直接删掉、改用等权噪声预测损失 L_simple 后，生成画质（FID）反而大幅提升？</summary><p>严格变分下界（ELBO）推导出的单步权重在噪声极小的末段（如 t = 1, 2）数值极大，迫使神经网络将绝大部分容量消耗在修补肉眼难以察觉的亚像素微弱噪声上，反而忽视了决定物体整体结构、五官比例与语义布局的中高噪声阶段。删去该权重采用等权 L_simple 后，实质上大幅降低了微小噪声步的权重、抬高了中高噪声步在梯度更新中的话语权，契合自然图像“少量比特决定全局语义、大量比特承载高频细节”的率失真规律，使感知画质飞跃。</p></details>
+<details><summary>把多步去噪扩散模型迁移到机器人实时闭环控制（如机械臂手眼伺服）时，多步迭代会如何影响回路延迟与稳定性？工程上如何化解？</summary><p>在闭环控制中，逆向去噪的 K 步必须严格串行执行（第 k−1 步依赖第 k 步网络输出），无法在时间步上并行。过多的步数会带来高昂的墙钟推理延迟 τ_d = K·t_step：（1）物理环境在去噪期间持续运动，导致动作基于过时观测；（2）频域上纯滞后引入线性相位滞后 −ω·τ_d，直接侵蚀回路相位裕度，一旦穿越频率处相位裕度耗尽即诱发剧烈超调与正反馈自激振荡；（3）逐步随机噪声易引发相邻控制周期在多峰轨迹间抖动。工程上通常通过 DDIM/流匹配将采样压至 10～16 步、采用滚动时域动作分块（一次去噪生成未来十余步平滑轨迹段交底层高频执行并后台流水线预计算）及一致性蒸馏加以化解。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models</a>　Jonathan Ho, Ajay Jain, Pieter Abbeel · <em>Advances in Neural Information Processing Systems 33 (NeurIPS 2020)</em>, pp. 6840–6851（arXiv:2006.11239）</p>
+<p>对照原刊研读时，第 2 节给出了正向高斯马尔可夫扩散链与变分下界分解为单步条件高斯后验 KL 散度的完整推导；第 3 节是全篇灵魂所在，详述了从预测后验均值转向预测注入噪声 ε_θ(x_t, t)、与多尺度去噪得分匹配及朗之万动力学的等价性，以及剔除理论变分系数得到 L_simple（公式 14）的实验洞见（表 2）；第 4.3 节则从率失真与渐进有损解压缩视角剖析了由粗到细的生成层次。</p>
+<p>顺着本篇往纵深拓展，向上溯源可参看引入非平衡热力学扩散思想的 Sohl-Dickstein et al.（ICML 2015）与宋飏、埃尔蒙的得分匹配网络 NCSN（NeurIPS 2019）；向后追踪提速与跨模态应用，必读跳步确定性采样 <em>DDIM</em>（Song et al., ICLR 2021）、统一连续微分方程框架 <em>Score-SDE</em>（Song et al., ICLR 2021 Best Paper）、潜空间扩散 <em>Latent Diffusion</em>（Rombach et al., CVPR 2022）、<em>Flow Matching</em>（Lipman et al., ICLR 2023）以及具身控制名篇第 4-4 篇 <em>Diffusion Policy</em>。</p>
+<p class="note">文中的双峰分布正向闭式扩散信噪演化器、三种参数化与变分加权方案在各扩散时区的梯度分配推演及多步串行去噪延迟对二阶闭环伺服系统相位裕度与轨迹跟踪稳定性的影响模拟均为助读所建的原理模型，原刊 CIFAR-10 实测 FID（13.51 / 6.84 / 3.17）、IS（9.46）及 T＝1000 线性时间表参数均按 2020 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

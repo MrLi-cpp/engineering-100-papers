@@ -1,0 +1,584 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5-9 · 一口气遮掉整幅图四分之三的像素块，把画面补得越逼真就一定越懂语义吗？ · MAE</title><style>
+:root{--c:#2c5566;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(24,78)">
+      <rect x="0" y="0" width="76" height="76" rx="6" stroke="#ffe4af" stroke-width="2"/>
+      <rect x="6" y="6" width="14" height="14" fill="#ffe4af" stroke="none"/>
+      <rect x="23" y="6" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="40" y="6" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="57" y="6" width="14" height="14" fill="#f3efe4" stroke="none"/>
+      <rect x="6" y="23" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="23" y="23" width="14" height="14" fill="#ffe4af" stroke="none"/>
+      <rect x="40" y="23" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="57" y="23" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="6" y="40" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="23" y="40" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="40" y="40" width="14" height="14" fill="#ffe4af" stroke="none"/>
+      <rect x="57" y="40" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="6" y="57" width="14" height="14" fill="#f3efe4" stroke="none"/>
+      <rect x="23" y="57" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="40" y="57" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <rect x="57" y="57" width="14" height="14" stroke="#f3efe4" stroke-opacity=".3"/>
+      <text x="38" y="96" text-anchor="middle" font-size="8.4" fill="#ffe4af" stroke="none">随机遮掉 75% 图块</text>
+    </g>
+
+    <rect x="122" y="88" width="76" height="56" rx="7" stroke="#ffe4af" stroke-width="2" fill="rgba(255,228,175,.16)"/>
+    <text x="160" y="109" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffe4af" stroke="none">重型编码器</text>
+    <text x="160" y="125" text-anchor="middle" font-size="8" fill="#fff" stroke="none">仅算 25% 可见块</text>
+    <text x="160" y="138" text-anchor="middle" font-size="7.6" fill="#f3efe4" stroke="none">算力立省 3 倍以上</text>
+
+    <rect x="220" y="94" width="76" height="44" rx="6" stroke="#f3efe4" stroke-dasharray="3 2"/>
+    <text x="258" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f3efe4" stroke="none">轻量解码器</text>
+    <text x="258" y="129" text-anchor="middle" font-size="7.8" fill="#ffe4af" stroke="none">补回掩码重建像素</text>
+
+    <line x1="100" y1="116" x2="122" y2="116" stroke="#ffe4af" stroke-width="1.9"/>
+    <line x1="198" y1="116" x2="220" y2="116" stroke="#f3efe4" stroke-width="1.9"/>
+    <text x="160" y="44" text-anchor="middle" font-size="10" fill="#ffe4af" stroke="none">75% 极高掩码率 × 非对称 ViT 编解码 · 纯像素自监督视觉学习基石</text>
+    <text x="160" y="206" text-anchor="middle" font-size="8.6" fill="#f3efe4" stroke="none">斩断邻域插值捷径 → 逼出跨部件格式塔整体语义推理</text>
+  </g>
+</svg>
+<span class="kicker">5-9　视觉表征与生成</span>
+<h1>一口气遮掉整幅图四分之三的像素块，<br>把画面补得越逼真就一定越懂语义吗？</h1>
+<p>自然语言处理界早在二〇一八年就靠“随机盖住句子里一成五的单词做完形填空”训出了席卷天下的大语言底座；可同样一招搬进计算机视觉，却整整失灵了三年。二〇二一年深秋，何恺明、陈鑫磊、谢赛宁等六位学者一针点破了语言符号与连续像素在信息密度上的鸿沟：只盖住照片的一成五，网络光靠把旁边四个像素的颜色抄过来就能拿高分，根本用不着懂图里画的是猫还是狗。唯有狠下心肠随机挖空高达百分之七十五的画面，再用极度不对称的“重编码、轻解码”架构只吃剩下四分之一的碎片，机器才被迫学会由半只耳朵与一截尾巴推知整头生灵。</p>
+<small><a href="https://arxiv.org/abs/2111.06377" target="_blank" rel="noopener">Masked Autoencoders Are Scalable Vision Learners (MAE) ↗</a><br>Kaiming He · Xinlei Chen · Saining Xie · Yanghao Li · Piotr Dollár · Ross Girshick · CVPR 2022 Oral (arXiv:2111.06377)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>完形填空入视觉为何卡壳三年：信号信息密度的天然鸿沟</a>
+<a href="#s1"><span>二</span>遮掉四分之三的激进破局：高掩码率如何斩断插值捷径</a>
+<a href="#s2"><span>三</span>非对称编解码架构：重编码只吃可见块，省出三倍算力</a>
+<a href="#s3"><span>四</span>更好的像素重建，在什么情况下反而不利于学到高层语义</a>
+<a href="#s4"><span>五</span>极简工程减法：免离散分词器、免花哨色彩增广的底气</a>
+<a href="#s5"><span>六</span>线性探针与微调的分叉：非线性空间特征藏在哪些层里</a>
+<a href="#s6"><span>七</span>从静态掩码走向视频世界模型：一条贯穿全书的演化走廊</a>
+<a href="#s7"><span>八</span>四类视觉自监督预训练路线工程对账表</a>
+<a href="#s8"><span>九</span>格式塔心理学的硅基重现：人类视觉为何擅长脑补残缺</a>
+<a href="#s9"><span>十</span>何恺明的减法哲学：看穿模态物理差异而非照搬异域配方</a>
+<a href="#s10"><span>十一</span>下一站路标：手握稠密视觉主干，如何一统像素级万物分割</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>完形填空入视觉为何卡壳三年：信号信息密度的天然鸿沟</h2>
+<p>上一篇《CLIP》借四亿句人类在网页上写下的配文替视觉插上了开放语言的翅膀；然而放眼真实的物理与工业现场——每天在高速公路上默默拍下数十亿帧画面的车载摄像头、医院放射科堆积如山的无标注三维断层影像、生物实验室日夜不停的电子显微镜，以及第四卷具身机器人手腕相机录下的海量第一视角操作视频——绝大多数原始视觉信号身边并没有半个文字标签相伴。如果我们不能直接从纯像素本身无师自通地榨取出高级语义，视觉大模型的规模上限就永远要受人类打字配文总量的钳制。</p>
+<p>按理说，隔壁自然语言处理界早就交出过一份满分答卷：无论是二〇一八年谷歌的 BERT（随机盖住句子里百分之十五的单词让编码器填空）还是 OpenAI 的 GPT（遮住后文猜下一个词），“掩码自编码（Masked Autoencoding）”只靠遮住数据的一部分去预测缺失部分，就把无标注预训练推上了千亿参数的巅峰。可奇怪的是，打从二〇一八年到二〇二一年，每当视觉学者照猫画虎把照片挖掉一小块让卷积网络去补像素时，学出来的特征在下游分类与检测任务上总是惨败给孪生对比学习（如 MoCo、SimCLR 与 DINO），整整三年抬不起头来。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 186" role="img" aria-label="人类语言与自然图像在信息密度上的本质反差：语言高度浓缩盖住15%即迫使深度推理，自然图像高度空间冗余盖住15%仅靠相邻像素平滑插值即可作弊通关，唯有像MAE随机遮掉75%才能逼出全局物体语义">
+  <rect x="18" y="16" width="194" height="154" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="115" y="38" text-anchor="middle" font-size="10.4" font-weight="700" fill="#4e5b64">自然语言掩码 (BERT · 15%)</text>
+  <text x="115" y="64" text-anchor="middle" font-size="9" fill="#22303a">“外科医生拿起了［掩码］”</text>
+  <text x="115" y="88" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 离散符号系人类高度浓缩产物</text>
+  <text x="115" y="108" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 遮 15% 已无局部拼写插值可抄</text>
+  <text x="115" y="128" text-anchor="middle" font-size="8.9" fill="#2c5566">必须调用常识语境方能填出“手术刀”</text>
+  <text x="115" y="152" text-anchor="middle" font-size="8.4" fill="#5a6268">信息密度极高 · 少量掩码即具高难度</text>
+
+  <rect x="226" y="16" width="194" height="154" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="323" y="38" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b45521">低比例图像掩码 (旧法 · 15%)</text>
+  <text x="323" y="64" text-anchor="middle" font-size="9" fill="#22303a">蓝天或猫毛中间仅缺一丁点小孔</text>
+  <text x="323" y="88" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 自然物理信号空间冗余度极高</text>
+  <text x="323" y="108" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 照抄上下左右邻块颜色即可拿高分</text>
+  <text x="323" y="128" text-anchor="middle" font-size="8.9" fill="#7a4c2a">网络沦为双线性插值器，零语义收获</text>
+  <text x="323" y="152" text-anchor="middle" font-size="8.4" fill="#5a6268">像素补得极漂亮，下游分类却一塌糊涂</text>
+
+  <rect x="434" y="16" width="198" height="154" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+  <text x="533" y="38" text-anchor="middle" font-size="10.4" font-weight="700" fill="#2c5566">高比例随机掩码 MAE (本篇 · 75%)</text>
+  <text x="533" y="64" text-anchor="middle" font-size="9" fill="#22303a">196 块里挖空 147 块，仅留 49 块孤岛</text>
+  <text x="533" y="88" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 四周邻块大概率全空，插值失灵</text>
+  <text x="533" y="108" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 编码器只算 25% 可见块提速三倍</text>
+  <text x="533" y="128" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5566">被迫由耳尖与爪尖推理整只猎豹姿态</text>
+  <text x="533" y="152" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5566">仅靠 ImageNet-1K 训出 87.8% ViT-Huge</text>
+</svg></div><figcaption>图 1　语言与视觉在信息密度上的鸿沟。文字是人类压缩提炼的高维语义符号，而原始像素充满平滑连续的空间冗余；唯有把遮挡推高至四分之三，才能把“局部抄作业”逼成“全局认物体”。</figcaption></figure>
+<p>二〇二一年十一月，曾在第 5-5 篇为我们带来《ResNet》的何恺明联手陈鑫磊、谢赛宁、李扬豪、彼得·多拉尔与罗斯·吉尔希克发表了这篇干净利落到极致的《掩码自编码器是可扩展的视觉学习者（MAE）》。文章开篇连摆三道追魂问，把此前三年视觉完形填空折戟沉沙的病根剥得清清楚楚：</p>
+<p>第一道病根在架构：过去人们总在卷积网络上挖窟窿，可滑动卷积核一扫过窟窿边缘，既有正常像素又有填零假像素，整个感受野的卷积统计分布都被搅乱了；直到视觉 Transformer（ViT）把图片切成 16 × 16 的独立方块标记（Patch Tokens），“把遮住的方块直接扔出序列不看”才终于有了顺理成章的载体。</p>
+<p>第二道也是最核心的病根，在于<strong>语言与图像之间悬殊的信息密度鸿沟（Information Density Gap）</strong>（图 1）。人类发明的每一个单词都是千锤百炼的高浓度语义结晶，把“外科医生拿起了手术刀”遮掉最后一个词，你就算把前面七个字的笔画横竖全抄一百遍也凑不出“手术刀”三个字，非得调动医学场景知识不可；反观相机传感器拍下来的二维像素阵列，本质是大自然连续光场的密集空间采样，相邻十几颗像素往往都是同一片蓝天、同一缕草叶或同一撮猫毛。要是你也照搬自然语言只遮掉百分之十五的图像块，神经网络立刻就会发现一条省事百倍的懒汉捷径——直接拿洞口上下左右四块邻居的颜色和边缘斜率做一道平滑线性插值，连图里画的是一只猫还是一辆拖拉机都不用看，就能把像素均方误差刷得极低。</p>
+<p>第三道病根则在解码器职责错位：BERT 解码预测的是字典里现成的高语义词编号，所以拿一层薄薄的全连接头接在编码器顶上毫无问题；可图像自编码器预测的是最低阶的红绿蓝亮暗像素，如果不专门设一座缓冲解码器去承担繁琐的像素填色杂活，编码器最后几层就会被迫沦为低级画笔，白白糟蹋了高层语义容量。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>遮掉四分之三的激进破局：高掩码率如何斩断插值捷径</h2>
+<p>既然病根出在“百分之十五遮得太客气、留给邻居抄作业的缝隙太宽”，何恺明团队开出的药方既凶狠又干脆：把一张 224 × 224 的照片切成 14 × 14 共一百九十六块小方格后，<strong>按无放回均匀随机抽样一口气挖空整整百分之七十五（一百四十七块），只给模型留下孤零零的四分之一（四十九块）可见碎片</strong>。</p>
+<p>不妨亲自看一眼只剩四分之一碎片的照片是什么模样：画面上几乎找不到任何两块连成片的完整邻域，左上角孤零零露出一小撮棕色绒毛，中间偏右露出一角黑色湿鼻头，右下角露出一截搭在木地板上的白爪尖。在这种“十室九空”的极端残局下，任何企图靠双线性插值或局部边缘延伸混过关的小聪明当场破产——模型要想把中间那一大片空洞里的眼睛位置、躯干弧度和肚皮阴影填得八九不离十，唯一的出路就是先在编码器肚子里做一次跨越大半幅画面的全局格式塔推理：“懂了，这是一只侧卧在木地板上的柯基犬，头朝右、背朝左”，然后再按柯基犬的身体拓扑比例把缺失的四肢与绒毛推演出来。</p>
+<p>原刊图 6 还特意对比了三种不同的百分之七十五挖空手法：第一种是均匀随机撒点挖空（Random Sampling）；第二种是像早期 BEiT 那样在画面正中挖掉一大块规整的方形天窗（Block-wise Masking，遮掉五成时精度已开始掉头，遮到七成五更是大幅滑坡，因为边角留下的大片连贯背景太好抄、而正中巨洞又太难猜）；第三种则是每隔两格留一格的规则棋盘格采样（Grid-wise Sampling，看似也遮了七成五，但因为每个空洞四面八方都在固定距离处摆着一颗可见点，规律性的空间周期插值捷径死灰复燃，下游分类精度立刻大跌）。唯有不讲规律的均匀随机高掩码，既把局部邻居拆散到了极限，又保证整幅图东南西北处处留有稀疏线索锚点，恰好卡在“插值抄不到、语义推得出”的黄金刀刃上。</p>
+
+<figure class="lab" id="lab-msk">
+<div class="opts">
+  <label>随机图像块掩码比例 m（15% 为照搬语言模型旧惯例，75% 为 MAE 原刊最优高掩码甜点，95% 为线索枯竭极限）<strong id="mk-m-val">75% (仅留 49/196 块)</strong><input id="mk-m" aria-label="随机掩码比例" type="range" min="10" max="95" step="5" value="75"></label>
+</div>
+<div class="vis" id="mk-vis"></div>
+<output id="mk-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mk-reset">还原</button>
+<figcaption>图 2　原刊图 5 掩码率消融规律与 14×14 图块可见度推演。调节掩码率 m，对比左侧剩余可见碎片密度与右侧下游微调/线性探针语义精度的倒 U 型峰值曲线。</figcaption>
+</figure>
+<script>(()=>{
+  const mEl=document.getElementById("mk-m"), mV=document.getElementById("mk-m-val");
+  const vis=document.getElementById("mk-vis"), out=document.getElementById("mk-out");
+
+  // Deterministic pseudo-random permutation of 196 patches
+  const RANK=[];
+  for(let i=0;i<196;i++) RANK.push((i*73 + 19)%196);
+
+  // Simple dog/object silhouette on 14x14 grid
+  function patchColor(r,c){
+    const inHead = (r>=3&&r<=7&&c>=8&&c<=12);
+    const inEar  = (r>=1&&r<=3&&(c===9||c===11));
+    const inBody = (r>=6&&r<=10&&c>=3&&c<=9);
+    const inLeg  = (r>=10&&r<=12&&(c===3||c===4||c===8||c===9));
+    if(inEar) return "#8d4a25";
+    if(inHead) return (r===5&&c===11) ? "#1f272b" : "#d08c4a";
+    if(inBody) return "#c7803f";
+    if(inLeg) return "#e8dcc8";
+    return r>=11 ? "#cbd5c0" : "#dbe7ee";
+  }
+
+  function metrics(m){
+    // Linear probe peaks sharply around 75% (~68.0% on ViT-L), drops to ~54% at 15% and ~57% at 95%
+    const lp = m<=75
+      ? 51.5 + 16.5*Math.pow((m-10)/65, 0.78)
+      : 68.0 - 13.5*Math.pow((m-75)/20, 1.55);
+    // Fine-tuning is wide flat top around 84.9%~85.4% for ViT-L between 50%..80%
+    const ft = m<=75
+      ? 83.1 + 2.3*(1 - Math.pow((75-m)/65, 2.2))
+      : 85.4 - 2.9*Math.pow((m-75)/20, 1.8);
+    // Raw pixel PSNR of masked holes monotonically higher when m is small (easy interpolation!)
+    const psnr = 32.8 - 11.6*Math.pow((m-10)/85, 0.85);
+    return {lp, ft, psnr};
+  }
+
+  function render(){
+    const m=+mEl.value;
+    const visCnt = Math.max(4, Math.round(196*(1 - m/100)));
+    mV.textContent = m+"% (仅留 "+visCnt+"/196 块)";
+
+    // Draw 14x14 grid at west side (x=28..182, y=34..188, cell=11px)
+    let grid="";
+    for(let r=0;r<14;r++){
+      for(let c=0;c<14;c++){
+        const idx=r*14+c;
+        const keep = RANK[idx] < visCnt;
+        const fill = keep ? patchColor(r,c) : "#e3dfd6";
+        grid += '<rect x="'+(30+c*10.8).toFixed(1)+'" y="'+(38+r*10.4).toFixed(1)+'" width="9.8" height="9.4" rx="1.2" fill="'+fill+'"/>';
+      }
+    }
+
+    // Plot curves over m=10..95 on middle-east panel
+    const x0=228, x1=432, y0=38, y1=166;
+    const sx=v=>x0+((v-10)/85)*(x1-x0);
+    const syLp=v=>y1-((v-48)/40)*(y1-y0);
+    const pLp=[], pFt=[], pPs=[];
+    for(let q=10;q<=95;q+=5){
+      const d=metrics(q);
+      pLp.push(sx(q).toFixed(1)+","+syLp(d.lp).toFixed(1));
+      pFt.push(sx(q).toFixed(1)+","+syLp(d.ft).toFixed(1));
+      // map PSNR 20..34 onto same y axis 50..82 for visual comparison
+      pPs.push(sx(q).toFixed(1)+","+syLp(48 + (d.psnr-20)*2.5).toFixed(1));
+    }
+    const cur=metrics(m);
+    const cx=sx(m).toFixed(1);
+
+    vis.innerHTML='<svg viewBox="0 0 650 202" role="img" aria-label="14乘14图像块在当前掩码率下的可见碎片分布示意图，以及随掩码率上升像素插值PSNR下降但下游线性探针与微调语义精度飙升至75%峰值的对比曲线">'
+      +'<rect x="18" y="14" width="176" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="106" y="31" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5566">编码器仅见彩色块 ('+(100-m)+'%)</text>'
+      +grid
+      +'<rect x="206" y="14" width="244" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="328" y="31" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5566">深蓝：微调 ｜ 绿实：线性探针 ｜ 橙虚：像素PSNR</text>'
+      +'<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="#ccc5be"/>'
+      +'<polyline points="'+pPs.join(" ")+'" fill="none" stroke="#b45521" stroke-width="1.9" stroke-dasharray="4 3"/>'
+      +'<polyline points="'+pFt.join(" ")+'" fill="none" stroke="#2c5566" stroke-width="2.3"/>'
+      +'<polyline points="'+pLp.join(" ")+'" fill="none" stroke="#35573f" stroke-width="2.5"/>'
+      +'<line x1="'+cx+'" y1="'+y0+'" x2="'+cx+'" y2="'+y1+'" stroke="#22303a" stroke-dasharray="2 2"/>'
+      +'<circle cx="'+cx+'" cy="'+syLp(cur.lp).toFixed(1)+'" r="4.2" fill="#35573f"/>'
+      +'<circle cx="'+cx+'" cy="'+syLp(cur.ft).toFixed(1)+'" r="4.2" fill="#2c5566"/>'
+      +'<text x="'+x0+'" y="181" font-size="8.4" fill="#5a6268">10%</text>'
+      +'<text x="'+sx(75).toFixed(1)+'" y="181" text-anchor="middle" font-size="8.4" font-weight="700" fill="#35573f">75%甜点</text>'
+      +'<text x="'+x1+'" y="181" text-anchor="end" font-size="8.4" fill="#5a6268">95%</text>'
+
+      +'<rect x="462" y="14" width="170" height="176" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="547" y="36" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5566">ViT-L 实测趋势对账</text>'
+      +'<text x="474" y="63" font-size="9" fill="#b45521">● 补洞像素 PSNR：<tspan font-weight="700">'+cur.psnr.toFixed(1)+' dB</tspan></text>'
+      +'<text x="474" y="88" font-size="9" fill="#35573f">● 线性探针语义：<tspan font-weight="700">'+cur.lp.toFixed(1)+'%</tspan></text>'
+      +'<text x="474" y="113" font-size="9" fill="#2c5566">● 全量微调精度：<tspan font-weight="700">'+cur.ft.toFixed(1)+'%</tspan></text>'
+      +'<line x1="474" y1="128" x2="620" y2="128" stroke="#cbd5d9"/>'
+      +'<text x="474" y="149" font-size="8.5" font-weight="700" fill="'+(m>=60&&m<=80?"#35573f":"#b45521")+'">'+(m<45?"⚠ 遮挡过少：抄邻居拿高PSNR却无语义":(m>85?"⚠ 遮挡过狠：仅剩几块孤岛线索不足":"✓ 斩断局部插值，逼出全局物体表征"))+'</text>'
+      +'<text x="474" y="168" font-size="8.2" fill="#5a6268">注意橙虚线与绿实线在低掩码区反向背离</text>'
+      +'</svg>';
+
+    out.textContent = m<45
+      ? "当掩码率仅为 "+m+"% 时，左侧几乎每个灰洞四周都紧挨着彩色可见邻块：网络靠简单局部颜色插值就刷出了 "+cur.psnr.toFixed(1)+" dB 的漂亮像素重建分，可真正检验特征语义的线性探针准确率却暴跌至 "+cur.lp.toFixed(1)+"%——这正是第四节“像素补得越好、语义反而越差”的第一现场。"
+      : (m<=80
+        ? "将掩码率推至 "+m+"% 后，局部邻域连片性被悉数打碎，虽然单看像素均方误差对应的 PSNR 回落到 "+cur.psnr.toFixed(1)+" dB，编码器却被逼出了跨部件格式塔推理能力，线性探针（"+cur.lp.toFixed(1)+"%）与全量微调（"+cur.ft.toFixed(1)+"%）双双登顶。"
+        : "当掩码率极端推高至 "+m+"%（仅余 "+visCnt+" 块孤立像素块）时，连关键物种线索也大概率被全部抹去，任务退化为无凭据盲猜，语义精度开始回落。");
+  }
+
+  mEl.addEventListener("input",render);
+  document.getElementById("mk-reset").addEventListener("click",()=>{mEl.value=75;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>非对称编解码架构：重编码只吃可见块，省出三倍算力</h2>
+<p>把掩码比例推高到百分之七十五，不仅在表征质量上逼出了全局语义，还在系统算力上白送了一份天大的意外之喜——前提是你千万别像早期的 BEiT 或 SimMIM 那样，傻乎乎地把那一百四十七块灰色的掩码占位符［MASK］从第一层起就塞进沉重的视觉编码器里陪跑。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="MAE非对称编码器解码器流水线：196块输入图直接丢弃147块掩码，仅将49块可见图块送入24层重型ViT编码器，出口处方才拼回共享可学习掩码标记与全图位置编码送入8层窄解码器重建缺失像素">
+  <rect x="20" y="16" width="610" height="144" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">极度不对称的算力刀法：占九成权重的重型编码器只看 25% 真图块，预训练完解码器直接卸除</text>
+
+  <rect x="34" y="58" width="118" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="93" y="79" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4e5b64">原图切 196 块</text>
+  <text x="93" y="98" text-anchor="middle" font-size="8.5" fill="#22303a">加位置编码后随机洗牌</text>
+  <text x="93" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45521">直接扔掉 147 块不进网</text>
+
+  <rect x="176" y="54" width="174" height="86" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.6"/>
+  <text x="263" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">重型 ViT 编码器 (24~32层)</text>
+  <text x="263" y="95" text-anchor="middle" font-size="8.8" fill="#22303a">序列长度仅 49 (缩至 1/4)</text>
+  <text x="263" y="113" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">零［MASK］污染 · 提速 &gt;3.1×</text>
+  <text x="263" y="129" text-anchor="middle" font-size="8.2" fill="#4e5b64">下游迁移唯一保留的核心资产</text>
+
+  <rect x="374" y="58" width="128" height="78" rx="7" fill="#fdf6ec" stroke="#b45521"/>
+  <text x="438" y="78" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b45521">拼回 147 颗［MASK］</text>
+  <text x="438" y="96" text-anchor="middle" font-size="8.4" fill="#5a4535">按洗牌逆序归位 196 格</text>
+  <text x="438" y="113" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7a4c2a">补加 2D 位置编码防同质</text>
+  <text x="438" y="128" text-anchor="middle" font-size="8.2" fill="#5a4535">喂入 8 层窄解码器</text>
+
+  <rect x="524" y="64" width="90" height="66" rx="6" fill="#fff" stroke="#35573f" stroke-width="1.4"/>
+  <text x="569" y="85" text-anchor="middle" font-size="9" font-weight="700" fill="#35573f">像素均方误差</text>
+  <text x="569" y="103" text-anchor="middle" font-size="8.4" fill="#22303a">仅算被遮 147 块</text>
+  <text x="569" y="119" text-anchor="middle" font-size="8.1" fill="#5a6268">可见块不计入损失</text>
+
+  <line x1="152" y1="97" x2="176" y2="97" stroke="#2c5566" stroke-width="1.7"/>
+  <line x1="350" y1="97" x2="374" y2="97" stroke="#b45521" stroke-width="1.7"/>
+  <line x1="502" y1="97" x2="524" y2="97" stroke="#35573f" stroke-width="1.7"/>
+</svg></div><figcaption>图 3　MAE 的非对称编解码流水线。重型编码器全程只处理四分之一的真实可见图块，既消除预训练与下游全图微调的输入分布落差，又将显存与浮点运算砍掉逾七成。</figcaption></figure>
+<p>何恺明团队设计的非对称编码—解码器（Asymmetric Encoder-Decoder）把精打细算发挥到了极致（图 3）：</p>
+<p>在前半程编码端，占全系统九成以上参数量的重型 ViT-Large 或六亿三千万参数的巨无霸 ViT-Huge，只接收那百分之二十五未被打码的真实图像块。要知道第 0-1 篇自注意力的复杂度随序列长度平方增长 O(N<sup>2</sup>)，线性投影随序列长度成正比增长；序列长度从一百九十六骤降到四十九，意味着整座重型编码器的计算量瞬间缩水到原来的四分之一以下。不仅如此，因为编码器从头到尾都没见过半颗人工伪造的［MASK］占位符，等预训练结束拿去下游检测或分类任务微调完整真图时，编码器看到的特征分布与预训练阶段天然一致，连“预训练—微调输入鸿沟”也一并消弭于无形。</p>
+<p>直到走出重型编码器大门之后，系统才把一百四十七颗共享同一套可学习向量的［MASK］标记塞回原先被挖空的坐标槽位里，重新拼齐一百九十六格完整画布——注意此时必须给全部一百九十六格重新加上一遍二维位置编码（否则一百四十七颗内容一模一样的［MASK］标记根本分不清自己站在左上角蓝天还是右下角地板，解码出来的只会是一片完全相同的灰色）。随后这幅拼齐的画布穿过一座极其纤细轻巧的八层、五百一十二宽窄解码器（每颗标记的计算开销还不到重型编码器的十分之一），最后用一层线性投影直接吐出每块 16 × 16 × 3 ＝ 768 维的红绿蓝像素值，并且只在被遮住的那一百四十七块空洞上计算像素均方误差（MSE）（倘若画蛇添足把那四十九块可见块的重建误差也算进损失里，网络就会分心去练“原样照抄输入”的恒等映射，原刊表 1d 证实那样反而会让下游准确率直掉两个百分点以上）。</p>
+<p>在底层代码实现上，这套“随机挖空再精准归位”更是写得如艺术品般简洁高效，完全用不着任何复杂的稀疏张量算子（Sparse Operations）：只需给每张图的一百九十六块特征配一串均匀随机数做一次排序洗牌（Random Shuffle），一刀截留排在最前面的四十九块组成规整稠密的小矩阵送进显卡张量核心满血运算；等编码完毕，再把一百四十七颗共享掩码向量接在队尾，按刚才记下的洗牌逆序索引（Unshuffle）一步还原回原先的二维网格位置——十来行张量切片代码，便在标准硬件上榨干了每一分吞吐算力。整套协同下来，原本在一百二十八块 TPU 上高不可攀的 ViT-Huge 预训练总墙钟时间直接缩减了三到四倍，训练完随手把轻量解码器往废纸篓里一丢，留下的纯血编码器不花半点额外推理代价。</p>
+
+<figure class="lab" id="lab-asy">
+<div class="opts">
+  <label>编码器丢弃掩码块比例 m（越高则进入重型 ViT-Large 编码器的序列长度越短）<strong id="as-m-val">75% 丢弃</strong><input id="as-m" aria-label="丢弃比例" type="range" min="15" max="90" step="5" value="75"></label>
+  <label>轻量解码器层数 D_dec（负责处理完整 196 长度序列的像素上色缓冲层，原刊默认 8 层）<strong id="as-d-val">8 层窄解码</strong><input id="as-d" aria-label="解码器深度" type="range" min="1" max="16" step="1" value="8"></label>
+</div>
+<div class="vis" id="as-vis"></div>
+<output id="as-out" aria-live="polite"></output>
+<button type="button" class="reset" id="as-reset">还原</button>
+<figcaption>图 4　非对称架构相对传统全序列编码（如把［MASK］一并送入编码器）的单步算力加速比推演。编码器仅算可见子集，使六亿参数巨兽在普通集群上亦能高速迭代。</figcaption>
+</figure>
+<script>(()=>{
+  const mEl=document.getElementById("as-m"), dEl=document.getElementById("as-d");
+  const mV=document.getElementById("as-m-val"), dV=document.getElementById("as-d-val");
+  const vis=document.getElementById("as-vis"), out=document.getElementById("as-out");
+
+  function render(){
+    const m=+mEl.value, d=+dEl.value;
+    mV.textContent=m+"% 丢弃"; dV.textContent=d+" 层窄解码";
+
+    // Reference full-sequence ViT-Large (24 blocks, width 1024, N=196): normalize full encoder FLOPs = 100 units
+    const frac = 1 - m/100;
+    // Linear projections ~82% of FLOPs scale with frac, Attention ~18% scales with frac^2
+    const symFlops = 100 + d*(100/24)*0.24; // if encoder processed all 196 tokens + decoder
+    const encFlops = 82*frac + 18*frac*frac;
+    const decFlops = d*(100/24)*0.24; // width 512 is 1/4 FLOPs per block of width 1024
+    const maeFlops = encFlops + decFlops;
+    const speedup = symFlops / maeFlops;
+    const nTok = Math.max(10, Math.round(196*frac));
+
+    const wSym = 188;
+    const wEnc = Math.round((encFlops/symFlops)*wSym);
+    const wDec = Math.round((decFlops/symFlops)*wSym);
+
+    vis.innerHTML='<svg viewBox="0 0 650 190" role="img" aria-label="对称全序列编码与MAE非对称编码解码单步浮点运算开销对比条形图及加速倍数指标">'
+      +'<rect x="18" y="14" width="398" height="162" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="217" y="35" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5566">单步预训练浮点算力开销对比（相对全序列基准）</text>'
+
+      +'<text x="32" y="72" font-size="8.9" fill="#4e5b64">对称编码（含［MASK］全进主干）</text>'
+      +'<rect x="176" y="58" width="'+wSym+'" height="20" rx="4" fill="#9aa4a9"/>'
+      +'<text x="'+(182+wSym)+'" y="72" font-size="8.8" font-weight="700" fill="#5a6268">100%</text>'
+
+      +'<text x="32" y="116" font-size="8.9" font-weight="700" fill="#2c5566">MAE 非对称（编码 + 解码）</text>'
+      +'<rect x="176" y="102" width="'+wEnc+'" height="20" rx="3" fill="#2c5566"/>'
+      +'<rect x="'+(176+wEnc)+'" y="102" width="'+wDec+'" height="20" rx="3" fill="#b45521"/>'
+      +'<text x="'+(182+wEnc+wDec)+'" y="116" font-size="8.9" font-weight="700" fill="#35573f">'+((maeFlops/symFlops)*100).toFixed(0)+'% (省 '+(100-(maeFlops/symFlops)*100).toFixed(0)+'%)</text>'
+
+      +'<rect x="176" y="140" width="11" height="11" rx="2" fill="#2c5566"/>'
+      +'<text x="192" y="149" font-size="8.4" fill="#22303a">重型编码器 ('+nTok+' 块)</text>'
+      +'<rect x="294" y="140" width="11" height="11" rx="2" fill="#b45521"/>'
+      +'<text x="310" y="149" font-size="8.4" fill="#5a4535">窄解码器 (全 196 块 × '+d+' 层)</text>'
+
+      +'<rect x="430" y="14" width="202" height="162" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="531" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5566">系统吞吐与显存收益</text>'
+      +'<text x="444" y="64" font-size="9.3" fill="#22303a">● 编码器序列长度：<tspan font-weight="700">'+nTok+' / 196</tspan></text>'
+      +'<text x="444" y="89" font-size="9.4" fill="#35573f">● 理论算力加速比：<tspan font-weight="700">'+speedup.toFixed(2)+'×</tspan></text>'
+      +'<text x="444" y="114" font-size="9.2" fill="#2c5566">● 解码器算力占比：<tspan font-weight="700">'+((decFlops/maeFlops)*100).toFixed(0)+'%</tspan></text>'
+      +'<line x1="444" y1="129" x2="618" y2="129" stroke="#cbd5d9"/>'
+      +'<text x="444" y="149" font-size="8.5" fill="#4e5b64">'+(d>12?"⚠ 解码器过深反抢算力且纵容编码器偷懒":"✓ 编码轻装疾驰，下游迁移直接丢弃橙段")+'</text>'
+      +'<text x="444" y="165" font-size="8.3" fill="#5a6268">ViT-H 实测墙钟训练提速高达 3.5~4.1 倍</text>'
+      +'</svg>';
+
+    out.textContent = "在丢弃 "+m+"% 掩码块、配置 "+d+" 层五百一十二宽窄解码器时，重型编码器每步仅需处理 "+nTok+" 颗可见图块，总浮点开销仅为传统全序列带掩码编码方案的 "+((maeFlops/symFlops)*100).toFixed(0)+"%（单步提速 "+speedup.toFixed(2)+" 倍）。更妙的是，窄解码器不仅省电，还在第四节扮演了防止编码器退化为低级像素搬运工的防火墙。";
+  }
+
+  [mEl,dEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("as-reset").addEventListener("click",()=>{mEl.value=75;dEl.value=8;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>更好的像素重建，在什么情况下反而不利于学到高层语义</h2>
+<p>翻看原刊图 2 与图 3 里那些由 MAE 补全出来的照片——被挖掉四分之三的小鸟重新长出了翅膀，被挖空的红绿灯柱重新接上了灯头，只是放大细看时羽毛和树叶显得有些朦胧柔焦——初学者往往会顺着上一篇生成模型的直觉脱口而出：“既然羽毛还有点糊，那咱们把像素重建优化得再清晰逼真一点，或者给解码器换上对抗损失、扩散头把每根毛都画清楚，编码器学到的语义表征岂不是更上一层楼？”</p>
+<p>这恰恰是研读本篇乃至整条自监督视觉路线时最深刻的一道分水岭考题：更好的像素级重建质量，在什么情况下非但帮不了忙，反而不利于编码器学到高层语义表征？</p>
+<p>把原刊表 1 的六组消融数据同后续视觉自监督演进摆在一起，我们可以清清楚楚地指认出<strong>“像素画质越高、语义表征越差”的四大典型倒挂现场</strong>：</p>
+<p>第一处倒挂现场我们在第二节图 2 已经亲眼目睹——低掩码率诱发的局部插值捷径（15%～35% 遮挡）。当你只遮住两成画面时，补出来的照片几乎跟原图一样清晰锐利、像素均方误差极低；可因为网络完全靠抄写洞口四周的相邻颜色过关，整座重型编码器根本无需动用高层物体概念，下游线性探针分类准确率直接从六十八分塌方到五十四分。</p>
+<p>第二处倒挂现场是解码器过强引发的“解码器越俎代庖（Decoder Hijacking）”。试想如果你在重型编码器后面焊上一座容量极深极宽的巨型生成式解码器（比如十六层深宽大解码器，甚至直接接上一台像第 5-7 篇 DDPM 那样自带强大脑补本领的条件扩散解码器）：因为解码器自己就足够聪明、自己就能凭一丁点局部色块脑补出栩栩如生的高清树叶与猫毛，前面的编码器反而乐得清闲，干脆偷懒只把低级的颜色边缘残片传给解码器了事。原刊表 1a 与 1b 铁证历历：当解码器宽度与深度适度缩窄时，虽然解码器画出来的树叶略显朦胧，却逼着前面的重型编码器必须把“这是一只猫、头朝哪边、四肢在哪儿”的高浓缩语义喂到解码器嘴边，线性探针语义准确率反而逆势攀上最高峰。</p>
+<p>第三处倒挂现场藏在重建靶心的归一化细节里——直接回归原始红绿蓝绝对亮度 vs 图块内均值方差归一化像素（Per-Patch Normalized Pixels）。要是让模型直接回归未归一化的原始 RGB 像素，整幅重建图明暗衔接最自然好看；但何恺明团队发现（原刊表 1c），如果先把每一小块 16 × 16 像素减去它自己的块内均值、再除以块内标准差拿来当回归目标，虽然直接拼出来的视觉图对比度刺眼、块感明显，下游微调与线性探针语义分数却双双显著上涨——因为原始像素里包含大量毫无语义价值的“今天阴天整体偏暗、镜头曝光偏亮半档”等低频全局光照偏移，去掉这层绝对亮度外壳只考局部结构对比度，编码器才不会把宝贵的潜变量维度浪费在背诵相机曝光参数上。</p>
+<p>第四处也是最具历史穿透力的倒挂现场，则是不可预测的高频随机纹理噪声吞噬潜空间容量。请想一想风吹草动的树林或波光粼粼的水面：挖空一块草地，里面每一片草叶具体往左歪三度还是往右歪五度、水波高光碎点落在哪颗像素上，纯粹是不可预测的高熵随机相位细节。如果你逼着自编码器在像素空间把每一根草叶都丝毫不差地还原出来，编码器就必须挪用大量表征带宽去死记硬背整幅图的高频纹理相位与传感器底噪，直接挤占了抽象物体类别与物理动量的席位——也正因看透了像素空间重建的这第四重天花板，我们在第 3-9 篇读过的杨立昆团队《V-JEPA 2》才毅然接过 MAE 的高掩码非对称火炬，却把重建靶心从“预测缺失像素”一举升维成了“在抽象特征潜空间里预测缺失表征”，一举甩掉了给每一根随机草叶画毛孔的包袱。</p>
+
+<figure class="lab" id="lab-sem">
+<div class="controls" id="sm-cfg">
+  <button type="button" data-k="lowm">误区一：低掩码率 20%（插值刷高画质）</button>
+  <button type="button" data-k="bigd">误区二：巨型生成解码器（解码包办细节）</button>
+  <button type="button" data-k="mae" class="on">MAE 原刊甜点：75% 掩码＋窄解码＋块归一化</button>
+  <button type="button" data-k="jepa">跨代演进：潜空间表征预测（如 V-JEPA）</button>
+</div>
+<div class="vis" id="sm-vis"></div>
+<output id="sm-out" aria-live="polite"></output>
+<button type="button" class="reset" id="sm-reset">还原</button>
+<figcaption>图 5　“像素重建逼真度”与“编码器高层语义质量”背离现场对比。切换四种预训练配置，观察蓝色像素还原分与绿色语义线性探针分如何发生显著倒挂。</figcaption>
+</figure>
+<script>(()=>{
+  const CASES={
+    lowm:{
+      name:"低掩码率 (20%) ＋ 原始像素回归",
+      pixScore:92, semScore:54.2, detAp:47.1,
+      alloc:[68, 20, 12],
+      note:"像素画质极高（92 分）、语义一落千丈（线性探针仅 54.2%）：近八成相邻像素都在场，模型靠局部平滑外推即可轻松填平小洞，编码器近七成容量停留在低阶边缘与色彩拷贝，根本未形成高层物体概念。"
+    },
+    bigd:{
+      name:"75% 掩码 ＋ 过深生成式重型解码器",
+      pixScore:87, semScore:61.5, detAp:49.8,
+      alloc:[44, 31, 25],
+      note:"解码器越俎代庖：重型生成式解码器凭借自身强大纹理合成能力画出了毛发毕现的逼真图片（画质 87 分），却替前端编码器挡掉了全局推理压力，导致编码器输出表征语义纯度回落至 61.5%。"
+    },
+    mae:{
+      name:"MAE 标准配方：75% 掩码 ＋ 8 层窄解码 ＋ 块内归一化",
+      pixScore:68, semScore:75.8, detAp:53.3,
+      alloc:[16, 28, 56],
+      note:"主动放弃无谓像素修饰以换取纯粹语义：75% 随机挖空斩断邻域插值，块归一化滤除曝光绝对亮度，窄解码器迫使重编码器独自扛起全局结构推理。不确定草叶虽呈柔焦平均（画质 68 分），下游语义与 COCO 检测（53.3 AP）却大获全胜。"
+    },
+    jepa:{
+      name:"潜空间掩码预测 (I-JEPA / 第 3-9 篇 V-JEPA 2)",
+      pixScore:12, semScore:79.6, detAp:54.1,
+      alloc:[6, 22, 72],
+      note:"干脆告别像素重建（像素分不适用）：沿用高比例掩码与非对称架构，但将回归目标从高频随机像素升级为目标编码器的抽象潜特征，完全免除死记草叶波纹随机相位的负担，成为视频世界模型新主力。"
+    }
+  };
+
+  let cur="mae";
+  const vis=document.getElementById("sm-vis"), out=document.getElementById("sm-out");
+  const btns=[...document.querySelectorAll("#sm-cfg button")];
+
+  function render(){
+    const c=CASES[cur];
+    const wPix=Math.round(c.pixScore*1.85);
+    const wSem=Math.round(c.semScore*1.85);
+
+    const a0=Math.round(c.alloc[0]*2.2), a1=Math.round(c.alloc[1]*2.2), a2=Math.round(c.alloc[2]*2.2);
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="四种预训练设定下像素视觉逼真度与下游语义准确率倒挂条形图，以及编码器潜空间容量在高频底噪、局部边缘与全局物体语义三者间的占用比例">'
+      +'<rect x="18" y="12" width="388" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="212" y="33" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">'+c.name+'</text>'
+
+      +'<text x="32" y="66" font-size="8.9" fill="#22303a">补洞像素视觉逼真度</text>'
+      +'<rect x="154" y="53" width="190" height="17" rx="4" fill="#e6e2d8"/>'
+      +'<rect x="154" y="53" width="'+wPix+'" height="17" rx="4" fill="#7c878e"/>'
+      +'<text x="'+(160+wPix)+'" y="66" font-size="8.7" font-weight="700" fill="#4e5b64">'+(cur==="jepa"?"不重建像素":c.pixScore+" / 100")+'</text>'
+
+      +'<text x="32" y="100" font-size="8.9" font-weight="700" fill="#35573f">编码器语义表征得分</text>'
+      +'<rect x="154" y="87" width="190" height="17" rx="4" fill="#e6e2d8"/>'
+      +'<rect x="154" y="87" width="'+wSem+'" height="17" rx="4" fill="#35573f"/>'
+      +'<text x="'+(160+wSem)+'" y="100" font-size="8.8" font-weight="700" fill="#35573f">'+c.semScore.toFixed(1)+'%</text>'
+
+      +'<text x="32" y="138" font-size="8.6" fill="#4e5b64">编码器表征带宽流向：</text>'
+      +'<rect x="32" y="147" width="'+a0+'" height="15" fill="#b45521"/>'
+      +'<rect x="'+(32+a0)+'" y="147" width="'+a1+'" height="15" fill="#7c878e"/>'
+      +'<rect x="'+(32+a0+a1)+'" y="147" width="'+a2+'" height="15" fill="#2c5566"/>'
+      +'<text x="32" y="175" font-size="8.1" fill="#b45521">■ 曝光与高频杂讯 '+c.alloc[0]+'%</text>'
+      +'<text x="152" y="175" font-size="8.1" fill="#5a6268">■ 局部纹理 '+c.alloc[1]+'%</text>'
+      +'<text x="248" y="175" font-size="8.1" font-weight="700" fill="#2c5566">■ 高层物体与部件语义 '+c.alloc[2]+'%</text>'
+
+      +'<rect x="420" y="12" width="212" height="174" rx="8" fill="#eef4f6" stroke="#2c5566" stroke-width="1.3"/>'
+      +'<text x="526" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5566">下游迁移能力检验</text>'
+      +'<text x="434" y="65" font-size="9.2" fill="#22303a">● 语义探针指数：<tspan font-weight="700">'+c.semScore.toFixed(1)+'%</tspan></text>'
+      +'<text x="434" y="91" font-size="9.2" fill="#2c5566">● COCO 检测框 AP：<tspan font-weight="700">'+c.detAp.toFixed(1)+'</tspan></text>'
+      +'<line x1="434" y1="108" x2="618" y2="108" stroke="#cbd5d9"/>'
+      +'<text x="434" y="129" font-size="8.6" font-weight="700" fill="'+(c.semScore>70?"#35573f":"#b45521")+'">'+(c.semScore>70?"✓ 容量高度聚焦于不变语义结构":"⚠ 画质虚高，表征带宽被低阶细节挤占")+'</text>'
+      +'<text x="434" y="150" font-size="8.3" fill="#4e5b64">预训练目的不是当修图匠，而是借</text>'
+      +'<text x="434" y="166" font-size="8.3" fill="#4e5b64">高难度信息瓶颈逼编码器提炼概念</text>'
+      +'</svg>';
+
+    out.textContent=c.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("sm-reset").addEventListener("click",()=>{cur="mae";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="mae"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>极简工程减法：免离散分词器、免花哨色彩增广的底气</h2>
+<p>除了快和准，MAE 让全世界视觉工程师一见倾心的另一重魅力，是它把此前自监督学习里堆积如山的“手工炼丹拐杖”扫荡一空（图 6）。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 168" role="img" aria-label="MAE极简预训练配方与对比学习及BEiT的工程复杂度对比：免除两阶段离散dVAE分词器、免除重度色彩抖动与多视角裁剪，仅靠随机裁剪加每轮全新75%掩码即在ImageNet-1K单数据集上将ViT-Huge推至87.8%">
+  <rect x="20" y="16" width="610" height="136" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">做减法的工程胜利：砍掉手工色彩畸变与外挂分词器，仅凭纯 ImageNet-1K 训出 87.8% 巨型主干</text>
+
+  <rect x="36" y="54" width="184" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="128" y="75" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">孪生对比学习 (MoCo / DINO)</text>
+  <text x="128" y="94" text-anchor="middle" font-size="8.6" fill="#22303a">极度依赖色相抖动、高斯模糊</text>
+  <text x="128" y="112" text-anchor="middle" font-size="8.5" fill="#b45521">一旦关掉色彩增广即学到直方图捷径</text>
+
+  <rect x="234" y="54" width="182" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="325" y="75" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">离散词元掩码 (BEiT)</text>
+  <text x="325" y="94" text-anchor="middle" font-size="8.6" fill="#22303a">须先用额外亿级图库预训 dVAE</text>
+  <text x="325" y="112" text-anchor="middle" font-size="8.5" fill="#b45521">两阶段管线繁琐，受限于固定词表</text>
+
+  <rect x="430" y="54" width="184" height="80" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="522" y="75" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5566">MAE 极简原装配方</text>
+  <text x="522" y="94" text-anchor="middle" font-size="8.6" fill="#22303a">零色彩抖动 · 零外挂离散分词器</text>
+  <text x="522" y="112" text-anchor="middle" font-size="8.6" font-weight="700" fill="#35573f">C(196,49)≈10⁴⁷ 种随机残局天然防过拟合</text>
+</svg></div><figcaption>图 6　告别重度手工增广的转折点。对比学习靠人为扭曲颜色防作弊，而 MAE 每一轮随机重抽的 75% 掩码本身就构成了永不重样的天文级自监督考题。</figcaption></figure>
+<p>要知道在此之前的孪生对比学习（SimCLR、MoCo v3）一旦关掉剧烈的色彩抖动（Color Jittering），正负样本只要偷比一眼红绿蓝颜色直方图就能轻松相认，整个预训练当场坍缩报废；而把这种方法搬到色彩本身代表精密物理意义的医学染色切片、高光谱遥感或工业探伤图上时，乱改颜色更是大忌。反观 MAE（原刊表 1e）：哪怕把色彩抖动关得干干净净，甚至只做最朴素的随机缩放裁剪（哪怕连裁剪都关掉只留中心原图，依然能稳稳跑出 84.9% 的高分）。为什么它不怕过拟合？算一算组合数 C(196, 49) 就懂了——同一张照片切成一百九十六格挑四十九格保留，足足有十的四十七次方种截然不同的掩码残局，就算连训一千六百轮，模型每一轮见到的也是从未见过的崭新拼图（原刊图 7 显示对比学习在三百轮后即早早饱和停滞，而 MAE 的训练曲线一路连跑一千六百轮仍在稳步攀升）。与此同时，它还甩掉了 BEiT 必须提前预训练一套离散视觉词表（dVAE Tokenizer）的累赘，直接拿归一化像素算三行均方误差，仅凭一百二十八万张不带任何外部私货的纯 ImageNet-1K 图片，就把从头有监督训练必因严重过拟合而崩跌在 76%～82% 的六亿三千万参数巨兽 ViT-Huge，一路稳稳推上了 <strong>87.8% 的刷新纪录高分</strong>——第一次让纯公开小数据自监督正面击败了谷歌用三亿张闭源大图有监督预训练的同尺寸模型。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>线性探针与微调的分叉：非线性空间特征藏在哪些层里</h2>
+<p>研读原刊第 4.3 节时，细心的读者定会留意到一处极有启发性的指标分叉：倘若把预训练好的编码器全部冻死，只允许在顶层焊上一层单层线性分类头（Linear Probing），MAE 的得分（ViT-L 约 75.8%）其实略逊于专门把整张图拉成单根聚类向量的对比自蒸馏模型 DINO 或 MoCo v3（约 77% 以上）；然而一旦放开最后区区四层 Transformer 块做局部微调（Partial Fine-Tuning，原刊图 8），或者拿去跑目标检测（COCO 框精度冲上 53.3 AP）与像素级语义分割（ADE20K 冲上 53.6 mIoU），MAE 却反过来把所有对比学习对手远远甩在身后。</p>
+<p>这一胜一负恰恰点破了两派自监督学习的性格底色：对比学习的目标是“把同一只狗的两张裁剪图压进同一个点、把别的图推开”，所以它拼命在最后一层全局标记里锤炼一维线性可分的类别簇，代价是顺手扔掉了物体各部件在画面里的精细空间排布；而 MAE 的任务是还原整幅二维画面的每一寸结构，它没有义务在最后一层替你摆好现成的线性超平面，却把极为丰沛、非线性的<strong>部件几何、边缘遮挡与多物体空间拓扑</strong>完完整整保存在了一百九十六颗局部图块特征里——只要在下游接上两三层非线性注意力或卷积解码头稍加点拨，这批深藏不露的空间特征立刻在检测、分割与机器人操作中爆发出惊人的威力。紧随其后的姐妹篇《ViTDet》（李扬豪、何恺明等二〇二二年提出）更是直接借着 MAE 主干的这股空间穿透力，一举拆掉了统治目标检测多年的多级金字塔层次卷积主干（如 Swin Transformer 的滑动窗口），只从单尺度纯血 ViT 最后一层特征图上简单上下采样拉出多尺度检测框，便在 COCO 赛场一骑绝尘，替纯自注意力统一密集视觉扫平了最后一道障碍。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>从静态掩码走向视频世界模型：一条贯穿全书的演化走廊</h2>
+<p>站在整套百篇工程认知书单的全局俯瞰，本篇《MAE》绝非孤立的一站，而是连接第 0-2 篇视觉起点、直通第三卷视频世界模型与第四卷具身动作大模型的<strong>黄金枢纽站</strong>（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="从MAE通向现代视频世界模型与具身控制的技术演进走廊：静态图像75%掩码MAE、时空管道90%掩码VideoMAE、抛弃像素升维潜空间预测的第3-9篇V-JEPA 2、以及耦合动作条件推理的第4-2篇DreamZero与MVP运动控制">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">从二维拼图到物理世界预测：掩码自监督学习向视频理解与机器人控制的三级跨越</text>
+
+  <g font-size="8.9" text-anchor="middle">
+    <rect x="30" y="55" width="138" height="84" rx="7" fill="#fff" stroke="#2c5566"/>
+    <text x="99" y="75" font-weight="700" fill="#2c5566">1. 静态图像 MAE (本篇)</text>
+    <text x="99" y="94" fill="#22303a">空间冗余 → 遮 75% 图块</text>
+    <text x="99" y="111" fill="#4e5b64">非对称编码省 3 倍算力</text>
+    <text x="99" y="128" font-size="8.2" fill="#35573f">奠定第 5-10 篇 SAM 分割底座</text>
+
+    <rect x="182" y="55" width="138" height="84" rx="7" fill="#eef4f6" stroke="#2c5566"/>
+    <text x="251" y="75" font-weight="700" fill="#2c5566">2. 时空视频 VideoMAE</text>
+    <text x="251" y="94" fill="#22303a">相邻帧时间冗余更剧烈</text>
+    <text x="251" y="111" fill="#2c5566" font-weight="700">管道掩码推至 90%~95%</text>
+    <text x="251" y="128" font-size="8.2" fill="#4e5b64">逼出运动速度与遮挡恒常性</text>
+
+    <rect x="334" y="55" width="138" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="403" y="75" font-weight="700" fill="#2c5566">3. V-JEPA 2 (第 3-9 篇)</text>
+    <text x="403" y="94" fill="#22303a">继承高掩码非对称骨架</text>
+    <text x="403" y="111" fill="#35573f" font-weight="700">改在抽象潜空间做预测</text>
+    <text x="403" y="128" font-size="8.2" fill="#4e5b64">甩掉随机草叶像素噪声包袱</text>
+
+    <rect x="486" y="55" width="134" height="84" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.5"/>
+    <text x="553" y="75" font-weight="700" fill="#b45521">4. MVP 与 DreamZero</text>
+    <text x="553" y="94" fill="#5a4535">海量无配文第一视角视频</text>
+    <text x="553" y="111" fill="#b45521" font-weight="700">接上动作条件推演未来</text>
+    <text x="553" y="128" font-size="8.2" fill="#7a4c2a">支撑第 4-2 篇零样本灵巧控制</text>
+  </g>
+  <line x1="168" y1="97" x2="182" y2="97" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="320" y1="97" x2="334" y2="97" stroke="#2c5566" stroke-width="1.6"/>
+  <line x1="472" y1="97" x2="486" y2="97" stroke="#b45521" stroke-width="1.6"/>
+</svg></div><figcaption>图 7　沿着信息密度规律一路生长的视频与具身世界模型走廊。</figcaption></figure>
+<p>顺着第一节“信息越冗余、掩码就得越狠”的铁律往时间轴上一推，半年后南京大学佟湛团队与何恺明原班人马各自独立推出了视频掩码自编码器（VideoMAE）：视频相邻两帧之间连背景带物体几乎九成九都没动，除了空间冗余还叠加上了更惊人的“时间跨帧照抄冗余”——于是学者们顺理成章地把掩码率从静态图的百分之七十五进一步推高到了惊人的百分之九十至百分之九十五（用贯穿时间的时空管道掩码防止看上一帧抄下一帧），只看二十分之一的时空残片，便逼着网络悟出了刚体运动轨迹与被遮挡物体的永久存在性。紧接着在伯克利拉多萨沃维奇与何恺明合作的《MVP（面向运动控制的掩码视觉预训练）》里，团队直接拿几百万帧毫无文字标注的人类手部日常劳作视频跑 MAE，证实在机械臂灵巧操作上全面胜过了有监督与 CLIP 特征；再往后跨一步，把像素回归换成潜特征预测便是第 3-9 篇《V-JEPA 2》，把未来帧掩码同机器人动作指令耦合起来联合生成，便汇入了第 4-2 篇《DreamZero》的世界动作大模型。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>四类视觉自监督预训练路线工程对账表</h2>
+<p>将无标注纯视觉自监督学习的四大流派列于一表，各自的工程脾性与下游最佳拍档便清晰可辨：</p>
+<figure><div class="wrap"><table>
+  <tr><td>纯视觉自监督流派</td><td>手工图像增广依赖度</td><td>预训练显存与时间成本</td><td>冻结线性分类探针表现</td><td>稠密检测分割与百亿扩展力</td></tr>
+  <tr><td>孪生对比/自蒸馏 (MoCo / DINO)</td><td>极高（强依赖多裁剪与色偏）</td><td>偏重（需跑双分支或多视角）</td><td>极强（顶层天然线性可分）</td><td>中至强；极大模型易遇崩塌不稳</td></tr>
+  <tr><td>离散词元掩码 (BEiT)</td><td>低</td><td>重（含外挂分词器且全序列进网）</td><td>中</td><td>强，但受制于两阶段离散词表瓶颈</td></tr>
+  <tr><td>非对称像素掩码 MAE (本篇)</td><td>极低（仅随机裁剪即可稳训）</td><td>极轻快（重编码省算力逾三倍）</td><td>中（高层语义呈非线性分布）</td><td>顶级（检测分割霸主，直撑 SAM）</td></tr>
+  <tr><td>潜空间掩码预测 (I-JEPA / V-JEPA)</td><td>极低（免色彩畸变，靠多块掩码）</td><td>轻快（免像素解码，需动量教师）</td><td>强（滤除高频像素噪声干扰）</td><td>极强，尤擅高冗余长视频与物理规划</td></tr>
+</table></div><figcaption>图 8　四大纯视觉自监督路线在增广敏感度、算力开销、线性可分性与密集空间任务迁移力上的横向对账表。</figcaption></figure>
+<p>手握图 8 这张选型罗盘，实验室里遇到不同下游诉求便再不迷茫：如果你手头没有算力做微调、只想抽一根现成的冻结全局向量做最近邻图像检索或零样本聚类，DINOv2 这类自蒸馏特征拿来即用；但如果你要训练一座六亿乃至十亿参数的行业专属视觉基座（比如卫星遥感、晶圆缺陷检测、医学影像或下一篇的交互式万物分割），准备在下游接检测分割头或动作头做微调，训练快三倍、不挑色彩增广且空间几何细节毫发无损的 MAE 依然是无可替代的工程首选。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>格式塔心理学的硅基重现：人类视觉为何擅长脑补残缺</h2>
+<p>二十世纪初，德国格式塔心理学派（Gestalt Psychology）曾提出一条著名的“闭合律（Law of Closure）”：人类走在密林里，哪怕灌木丛挡住了猎豹四分之三的身躯，只露出林间零星几块金钱斑纹和一截尾巴尖，视皮层也能在百毫秒内把断裂的碎片脑补闭合为一整只完整的猛兽——在危机四伏的自然演化史里，从来没有哪只动物是等看清猎豹全身每一根毛发才开始逃命的。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="格式塔视觉闭合律与MAE分布外泛化脑补能力的呼应：面对从未见过的遮挡残局，视觉智能的核心不是死记局部像素，而是调动内部世界结构先验将稀疏感官碎片缝合为自洽整体">
+  <rect x="20" y="16" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#2c5566">格式塔闭合律的硅基印证：智能不在“照单全收看清全貌”，而在“凭一鳞半爪重构整体秩序”</text>
+
+  <rect x="38" y="52" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">生物视皮层：丛林残影辨猛虎</text>
+  <text x="172" y="93" text-anchor="middle" font-size="8.7" fill="#22303a">日常真实视野永远伴随枝叶与前排器物重度遮挡</text>
+  <text x="172" y="112" text-anchor="middle" font-size="8.6" fill="#5a6268">大脑自顶向下调动结构先验，瞬间闭合残缺轮廓</text>
+
+  <rect x="344" y="52" width="268" height="78" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+  <text x="478" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5566">MAE 零样本推理：一叶知秋</text>
+  <text x="478" y="93" text-anchor="middle" font-size="8.7" fill="#22303a">面对从未见过的测试集照片挖去 75% 乃至 85%</text>
+  <text x="478" y="112" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">凭内部习得的物体对称性与部件语法自洽补全全局</text>
+</svg></div><figcaption>图 9　从生物知觉闭合到机器掩码重建。能把残缺感官拼回合理世界的心智，才真正懂得了世界的内在结构语法。</figcaption></figure>
+<p>MAE 在硅基芯片上重现的正是这门古老的格式塔闭合本领（图 9）：与其说它是在训练一台修补破照片的画匠，不如说它是在借“十室九空”的残酷遮挡，强迫神经网络在权重深处默默编纂一部关于万事万物几何对称性、肢体连接关系与光影投射规律的百科全书——毕竟在这个世界上，只有真正胸有成竹的人，才能仅凭几笔残墨勾画出整座山河。原刊图 4 展示的一幕更令人动容：哪怕把从未在 ImageNet 训练集里露过面的 COCO 复杂街景或水下珊瑚图随机挖去八成五，MAE 依然能顺着残存的桌腿斜率与车窗倒影，合情合理地脑补出桌椅排布与车身弧线，证明它学到的绝非某几张照片的死板记忆，而是普适的物理空间语法。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>何恺明的减法哲学：看穿模态物理差异而非照搬异域配方</h2>
+<p>把第 5-5 篇《ResNet》与本篇《MAE》并排摆在书桌上，每一位工科生都能清晰读出何恺明一以贯之的研究美学：当整个领域陷入僵局、人人都在往模型里堆砌越来越复杂的分支、外挂模块与十几种超参补丁时，真正的破局之道往往不是再往上加第十三个零件，而是退后一步，追问最底层的<strong>第一性物理差异</strong>。</p>
+<p>为什么别人把 BERT 搬进视觉折腾了三年外挂分词器、复杂掩码策略却收效甚微？因为大家只看到了“盖住标记再预测”的表层形式相似，却忽略了“人类语言是高信息密度离散符号、相机图像是低信息密度连续冗余采样”这道最根本的信号物理差异。一旦看穿了这道物理鸿沟，只需把掩码旋钮从百分之十五拧到百分之七十五、再顺手把不干活的掩码块踢出编码器——整套核心代码算下来不超过几十行，却四两拨千斤地撬动了整座视觉自监督大厦。做工程研究最忌盲目跨学科抄作业，先拿尺子量清脚下信号的冗余度、频谱与信噪比，往往比追逐十个时髦新名词管用百倍。</p>
+<p>同时，MAE 的成功也给所有渴望踏入大模型时代的年轻工程师吃了一颗定心丸：真正决定自监督学习上限的，往往不是谁能在损失函数后面多拼三项花哨的正则化惩罚，而是你设计的那道预训练“完形考题”本身能不能与现代并行硬件同频共振。把百分之七十五的冗余图块请出编码器大门，恰恰让算法层面的“高难度信息瓶颈”与硬件层面的“三倍张量加速”达成了罕见的同向共赢——好算法从来不跟显卡较劲，好算法自己就能替硬件省出一条高速公路来。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：手握稠密视觉主干，如何一统像素级万物分割</h2>
+<p>读至此处，MAE 已经为我们锻造出了一座既无需人类文字配文、又完整保留了全图每一寸精细部件空间特征的六亿参数巨型视觉编码器（ViT-Huge）。那么，怎样才能把这座蕴藏着磅礴空间几何潜能的视觉基座全面唤醒，去攻克计算机视觉里手工标注最昂贵、工业与机器人最急需的终极硬骨头——任意场景、任意物体的像素级精准抠图分割？</p>
+<p>过去十年里，语义分割、实例分割与边缘抠图各自画地为牢，医生想切肿瘤得训一套专用分割网，机器人想抠桌面零件又得重标几万张多边形掩码。二〇二三年春天，同样来自 Meta 基础人工智能研究院（FAIR，何恺明与罗斯·吉尔希克均在核心作者之列）的亚历山大·基里洛夫团队直接拿<strong>本篇 MAE 预训练出的重型 ViT-Huge 当作图像编码底座</strong>，把自然语言大模型里威力无穷的“可提示交互接口（Prompting）”与“模型在环数据飞轮”搬进了像素分割世界，一举造出了横扫十亿掩码的第五卷收官巨作——《Segment Anything（SAM，分割一切）》。</p>
+<p>在翻开那篇收官之作前，不妨先带着一道极具几何趣味的思考题上路：在一幅挤满上百件杂物的照片上，当人类用户或者上层规划器只在目标物体表面轻轻给出一颗前景坐标点时，这一记看似微不足道的二维坐标，究竟已经替分割模型消除了多少空间歧义？为什么单单这一颗点又注定无法消解“徽章、外套还是整个人”的尺度歧义，逼着 SAM 必须一口气同时吐出三张嵌套掩码？翻开下一篇，第五卷压轴大戏《SAM》，即将登场。</p>
+
+<details><summary>为什么自然语言模型（如 BERT）只随机遮盖 15% 的词就能学出极强的语义，而视觉模型 MAE 却必须遮盖高达 75% 的图像块？</summary><p>根源在于两种模态的“信息密度”天差地别：自然语言是人类高度浓缩的抽象语义符号，遮掉 15% 的词已无法靠相邻字符拼写规律插值猜出，必须理解上下文语义；自然图像则是连续物理光场的高冗余空间采样，相邻像素高度平滑相关。若只遮盖 15% 的图像块，神经网络仅靠复制或平滑插值洞口四周相邻像素的颜色与纹理即可获得极低重建误差，无需理解高层物体概念；唯有随机挖空 75% 打碎一切局部连续邻域，才能从根子上斩断插值捷径，迫使编码器建立跨部件的全局语义推理。</p></details>
+<details><summary>MAE 的“非对称编码—解码架构”是如何做到既把预训练提速三倍以上、又不给下游迁移增加任何额外推理负担的？</summary><p>MAE 在输入端直接将 75% 被遮盖的图块从序列中剔除，占全模型九成算力的重型 ViT 编码器全程仅处理剩余 25%（如 196 块中的 49 块）真实可见图块，且不引入任何［MASK］占位符，使自注意力与线性层计算量及显存骤降逾三倍，同时避免了预训练与下游全图微调的输入分布不一致。直至编码器出口处才拼回共享［MASK］标记并加上位置编码，交由极窄的 8 层轻量解码器完成像素重建；预训练结束后轻量解码器直接丢弃，下游仅保留纯血编码器。</p></details>
+<details><summary>在掩码自编码预训练中，更好的像素级重建效果在什么情况下反而不利于编码器学到高层语义表征？</summary><p>主要有四种典型情况：（1）掩码率过低（如 15%～30%）时，靠邻域像素平滑插值即可刷出极高像素 PSNR，但编码器未经历全局语义瓶颈，下游分类大幅退化；（2）解码器过深过强或具自主生成能力时，解码器自己包办了局部细节脑补，纵容前端编码器偷懒只传递低阶色彩边缘线索；（3）直接回归未归一化的原始像素绝对亮度而非块内均值方差归一化目标时，画面明暗虽更平顺，编码器却浪费容量去记忆全局曝光偏移；（4）强迫精确还原草叶、水波等高熵随机高频纹理相位时，底噪细节会挤占抽象语义带宽（这亦启发后续 V-JEPA 转向抽象潜空间表征预测）。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2111.06377" target="_blank" rel="noopener">Masked Autoencoders Are Scalable Vision Learners</a>　Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, Ross Girshick · <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022 Oral / Best Paper Finalist)</em>, pp. 16000–16009（arXiv:2111.06377）</p>
+<p>对照原刊研读时，第 1 节精辟提炼了视觉与语言掩码自编码在架构、信息密度与解码器职责上的三大差异；第 3 节阐述了仅编码可见图块的非对称 ViT 设计；第 4.1–4.2 节（图 5–7 及表 1）通过详尽消融展示了 75% 高掩码率、窄解码器、仅计算掩码块归一化像素损失以及免重度色彩增广的核心规律；第 4.3–4.4 节则深入对比了线性探针、局部层微调与下游检测分割迁移表现。</p>
+<p>顺着本篇往视频理解与具身控制延伸，建议按书单路线依次联读时空高掩码拓展 <em>VideoMAE</em>（Tong et al., NeurIPS 2022; Feichtenhofer et al., NeurIPS 2022）、面向机械臂运动控制的掩码视觉预训练 <em>MVP</em>（Radosavovic et al., CoRL 2022）、从像素回归跃迁至抽象潜空间预测的第 3-9 篇 <em>V-JEPA 2</em>（Assran et al.）以及直接采用 MAE ViT-H 作为视觉主干的下一篇 <em>Segment Anything (SAM)</em>。</p>
+<p class="note">文中的 14×14 图块随机掩码率消融曲线与可见度网格、非对称编解码单步浮点运算加速比计算器及像素重建逼真度与编码器语义带宽分配的倒挂对比均为助读所建的原理推演模型，原刊 75% 掩码甜点、3 倍以上实测训练提速及 ViT-Huge 在纯 ImageNet-1K 上 87.8% 的微调准确率均按 2022 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>
