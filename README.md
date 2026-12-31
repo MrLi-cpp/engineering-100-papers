@@ -1,7 +1,7 @@
 # 工科生的第一座思想书架：从自动控制到具身智能的 100 篇原典精读
 
 > **把教科书里被抹去的“问题现场”还给工科生。**  
-> 目前已上线精读小书 **58 / 100 篇**（累计约 **63.0 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
+> 目前已上线精读小书 **67 / 100 篇**（累计约 **72.6 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
 
 ### 📖 在线阅读总入口（点开即读，无需下载）
 - **在线交互总书架**：[**https://MrLi-cpp.github.io/engineering-100-papers/**](https://MrLi-cpp.github.io/engineering-100-papers/)
@@ -172,30 +172,30 @@
 - **`5-10` SAM**（Kirillov 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/5%20%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E4%B8%8E%E7%94%9F%E6%88%90/5-10%20Segment%20Anything.html) · [原刊链接](https://arxiv.org/abs/2304.02643)  
   *用提示统一分割接口并滚出十亿掩码飞轮，落下一枚坐标点究竟替模型解开了多少歧义？* —— 用提示统一分割接口，让模型参与下一轮数据采集。
 
-### 6 · 语言、推理与验证（已上线 1 / 10）
+### 6 · 语言、推理与验证（已上线 10 / 10）
 
 从图灵测试与反向传播到缩放定律、人类反馈对齐、过程监督与程序搜索：符号与神经网络如何学会推理并接受检验。
 
 - **`6-1` 操作化定义**（Turing，1950）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-1%20Computing%20Machinery%20and%20Intelligence.html) · [原刊链接](https://doi.org/10.1093/mind/LIX.236.433)  
   *机器故意算错一道加法题，为什么反而更像在思考？* —— 把关于智能的抽象争论改写成有规则的模仿游戏。
-- `6-2` **反向传播**（Rumelhart、Hinton & Williams，1986）— *撰稿中* · [原刊: *Learning Representations by Back-Propagating Errors*](https://doi.org/10.1038/323533a0)  
-  从输出误差逐层分配责任，让隐藏层学出中间表示。（*想一想：中间特征没有标签，为什么仍能出现有用的结构？*）
-- `6-3` **词向量**（Mikolov 等，2013）— *撰稿中* · [原刊: *Efficient Estimation of Word Representations in Vector Space*](https://arxiv.org/abs/1301.3781)  
-  用简单的上下文预测任务换取更大规模的训练。（*想一想：如果把词换成动作片段，什么叫两个动作的上下文相似？*）
-- `6-4` **GPT-3**（Brown 等，2020）— *撰稿中* · [原刊: *Language Models are Few-Shot Learners*](https://arxiv.org/abs/2005.14165)  
-  保持参数固定，通过输入示例临时指定任务。（*想一想：怎样判断模型学会了新规则，还是只认出了熟悉的题型？*）
-- `6-5` **Chinchilla**（Hoffmann 等，2022）— *撰稿中* · [原刊: *Training Compute-Optimal Large Language Models*](https://arxiv.org/abs/2203.15556)  
-  固定训练计算预算，联合考察参数量和数据量。（*想一想：如果把部署时的推理成本也算进去，最佳选择会变吗？*）
-- `6-6` **InstructGPT**（Ouyang 等，2022）— *撰稿中* · [原刊: *Training language models to follow instructions with human feedback*](https://arxiv.org/abs/2203.02155)  
-  把示范、偏好比较与策略优化拆成几个可检查的环节。（*想一想：评审偏爱流畅答案时，奖励模型可能把什么误当作正确？*）
-- `6-7` **ReAct**（Yao 等，2022）— *撰稿中* · [原刊: *ReAct: Synergizing Reasoning and Acting in Language Models*](https://arxiv.org/abs/2210.03629)  
-  让推理和行动交替进行，借助外部观测修订后续步骤。（*想一想：当新证据推翻旧计划时，智能体真的会改变行为吗？*）
-- `6-8` **DeepSeek-R1**（DeepSeek-AI，2025）— *撰稿中* · [原刊: *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*](https://arxiv.org/abs/2501.12948)  
-  对照 R1-Zero 与 R1，观察强化学习和冷启动数据分别改变了什么。（*想一想：答案易验证的任务里有效的奖励，如何迁移到开放式操作？*）
-- `6-9` **过程监督**（Lightman 等，2023）— *撰稿中* · [原刊: *Let's Verify Step by Step*](https://arxiv.org/abs/2305.20050)  
-  比较只评价最终答案与逐步评价推理过程。（*想一想：哪个实验能区分更好的错误定位与更多的标注投入？*）
-- `6-10` **FunSearch**（Romera-Paredes 等，2024）— *撰稿中* · [原刊: *Mathematical Discoveries from Program Search with Large Language Models*](https://doi.org/10.1038/s41586-023-06924-6)  
-  让语言模型生成候选程序，让独立评估器筛选并推动下一轮搜索。（*想一想：你研究的控制问题里，哪些目标能写成一个难以钻空子的评估器？*）
+- **`6-2` 反向传播**（Rumelhart、Hinton & Williams，1986）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-2%20Back-Propagating%20Errors.html) · [原刊链接](https://doi.org/10.1038/323533a0)  
+  *中间隐藏层连半个标准答案都没有，顺着误差倒查责任凭什么能长出知识结构？* —— 从输出误差逐层分配责任，让隐藏层学出中间表示。
+- **`6-3` 词向量**（Mikolov 等，2013）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-3%20Word2Vec.html) · [原刊链接](https://arxiv.org/abs/1301.3781)  
+  *狠心砍掉隐藏非线性层换十亿语料狂飙，若把单词换成机器人动作什么叫上下文相似？* —— 用简单的上下文预测任务换取更大规模的训练。
+- **`6-4` GPT-3**（Brown 等，2020）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-4%20GPT-3%20Few-Shot%20Learners.html) · [原刊链接](https://arxiv.org/abs/2005.14165)  
+  *冻死一千七百五十亿颗参数仅靠几行例题临场应变，怎知它是真悟出新规矩还是认出了老题型？* —— 保持参数固定，通过输入示例临时指定任务。
+- **`6-5` Chinchilla**（Hoffmann 等，2022）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-5%20Chinchilla%20Scaling%20Laws.html) · [原刊链接](https://arxiv.org/abs/2203.15556)  
+  *七百亿龙猫凭多读四倍书掀翻两千八百亿巨兽，若把上线推理电费也算进总账最优配比会变吗？* —— 固定训练计算预算，联合考察参数量和数据量。
+- **`6-6` InstructGPT**（Ouyang 等，2022）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-6%20InstructGPT.html) · [原刊链接](https://arxiv.org/abs/2203.02155)  
+  *十三亿小助手凭三步对齐反赢一千七百五十亿巨兽，当人类评审偏爱流畅回答时奖励模型会把什么误当正确？* —— 把示范、偏好比较与策略优化拆成几个可检查的环节。
+- **`6-7` ReAct**（Yao 等，2022）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-7%20ReAct.html) · [原刊链接](https://arxiv.org/abs/2210.03629)  
+  *让内心独白与推门查证像左右脚交替迈步，当新证据当场推翻旧计划时智能体真会改辙吗？* —— 让推理和行动交替进行，借助外部观测修订后续步骤。
+- **`6-8` DeepSeek-R1**（DeepSeek-AI，2025）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-8%20DeepSeek-R1.html) · [原刊链接](https://arxiv.org/abs/2501.12948)  
+  *不喂半条人工思维链，纯强化学习凭什么悟出反思？答案易验的奖励又如何迁向开放操作？* —— 对照 R1-Zero 与 R1，观察强化学习和冷启动数据分别改变了什么。
+- **`6-9` 过程监督**（Lightman 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-9%20Let%27s%20Verify%20Step%20by%20Step.html) · [原刊链接](https://arxiv.org/abs/2305.20050)  
+  *只盯最后一行答案还是逐行批改草稿？哪个实验能区分更好的错误定位与更多的标注投入？* —— 比较只评价最终答案与逐步评价推理过程。
+- **`6-10` FunSearch**（Romera-Paredes 等，2024）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-10%20FunSearch.html) · [原刊链接](https://doi.org/10.1038/s41586-023-06924-6)  
+  *让大模型进化程序而非盲猜答案，在控制工程里哪些目标能写成难以钻空子的评估器？* —— 让语言模型生成候选程序，让独立评估器筛选并推动下一轮搜索。
 
 ### 7 · 生命、复杂性与科学发现（已上线 2 / 10）
 

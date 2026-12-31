@@ -1,0 +1,571 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6-9 · 只盯最后一行答案还是逐行批改草稿？哪个实验能区分更好的错误定位与更多的标注投入？ · Let's Verify Step by Step</title><style>
+:root{--c:#5e4a24;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="52" width="124" height="62" rx="7" stroke="#f3efe4" fill="rgba(243,239,228,.09)"/>
+    <text x="82" y="71" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff" stroke="none">结果监督 ORM</text>
+    <text x="82" y="87" text-anchor="middle" font-size="7.5" fill="#f3efe4" stroke="none">只凭终局答案给整篇总分</text>
+    <text x="82" y="103" text-anchor="middle" font-size="7.4" fill="#ffe4af" stroke="none">放纵“负负得正”歪打正着伪证</text>
+
+    <rect x="176" y="52" width="124" height="62" rx="7" stroke="#ffe4af" stroke-width="2" fill="rgba(255,228,175,.15)"/>
+    <text x="238" y="71" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffe4af" stroke="none">过程监督 PRM</text>
+    <text x="238" y="87" text-anchor="middle" font-size="7.5" fill="#fff" stroke="none">逐行校验 p₁ · p₂ · … · p_K</text>
+    <text x="238" y="103" text-anchor="middle" font-size="7.4" fill="#ffe4af" stroke="none">精准狙击首处破绽 · 木桶短板裁决</text>
+
+    <rect x="52" y="144" width="216" height="48" rx="7" stroke="#ffe4af" stroke-dasharray="4 3" fill="rgba(255,255,255,.08)"/>
+    <text x="160" y="164" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffe4af" stroke="none">PRM800K · 八十万步人类真值 · 负对齐税</text>
+    <text x="160" y="180" text-anchor="middle" font-size="7.5" fill="#fff" stroke="none">MATH 千选一择优由 72.4% 跃升至 78.2%</text>
+
+    <path d="M82 114 L118 144" stroke="#f3efe4" stroke-width="1.7"/>
+    <path d="M238 114 L202 144" stroke="#ffe4af" stroke-width="2"/>
+
+    <text x="160" y="34" text-anchor="middle" font-size="9.6" fill="#ffe4af" stroke="none">推理期择优与过程对齐基石 · 把功劳与罪责钉回具体那一行</text>
+    <text x="160" y="216" text-anchor="middle" font-size="8.3" fill="#f3efe4" stroke="none">可解释的安全推理非但不扣性能税，反而成就了更高的解题上限</text>
+  </g>
+</svg>
+<span class="kicker">6-9　语言、推理与验证</span>
+<h1>只盯最后一行答案还是逐行批改草稿？<br>哪个实验能区分更好的错误定位与更多的标注投入？</h1>
+<p>批改过中学数学试卷的老师都遇见过这种让人哭笑不得的答卷：学生化简十六分之六十四的倒数时，大笔一挥把分子分母里的两个“六”直接划掉，最后居然分毫不差地得出了四分之一的标准答案。如果只按最后括号里的数字给分，这种荒唐的约分法则就会被当成成功经验奖励放大。二〇二三年五月，OpenAI 的亨特·莱特曼、卡尔·科布、约翰·舒尔曼与伊利亚·苏茨克维等学者公开了耗时数月构建的八十万步人类逐行批改数据集 PRM800K，用无可辩驳的实验证明：在没有标准答案可供偷看的真实推理现场，逐行审视每一步逻辑合法性的“过程监督”，不仅大幅击败了只看终局对错的“结果监督”，更罕见地实现了安全可审计性与硬核解题实力的双向共赢。</p>
+<small><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener">Let's Verify Step by Step ↗</a><br>Hunter Lightman · Vineet Kosaraju · Yura Burda · Harri Edwards · Bowen Baker · Teddy Lee · Jan Leike · John Schulman · Ilya Sutskever · Karl Cobbe · ICLR 2024 (arXiv:2305.20050)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>歪打正着的毒苹果：答案蒙对为什么会教坏推理裁判</a>
+<a href="#s1"><span>二</span>结果监督与过程监督的数学对决：木桶最短板如何择优</a>
+<a href="#s2"><span>三</span>八十万步批改与主动猎错术：千选一赛场上的分道扬镳</a>
+<a href="#s3"><span>四</span>哪个实验能区分更好的错误定位与更多的标注投入</a>
+<a href="#s4"><span>五</span>负对齐税的罕见惊喜：可审计性与解题硬实力首次同向</a>
+<a href="#s5"><span>六</span>跨学科零样本外推：数学炼出的火眼金睛能审理化试卷吗</a>
+<a href="#s6"><span>七</span>解开与上一篇的表面矛盾：在线训练怕钻空，离线择优显神通</a>
+<a href="#s7"><span>八</span>从昂贵人工批改到蒙特卡洛自动定位：过程监督的平民化</a>
+<a href="#s8"><span>九</span>四类推理期核验与择优机制工程对账表</a>
+<a href="#s9"><span>十</span>戴明工序质检与软件断言：把缺陷拦在发生那一站</a>
+<a href="#s10"><span>十一</span>下一站路标：当神经验证器让位于零漏洞的程序评估器</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>歪打正着的毒苹果：答案蒙对为什么会教坏推理裁判</h2>
+<p>衔接上一篇《DeepSeek-R1》留下的推理现场难题：当大模型在机房里刷已知题库时，每道题都有出题人写好的标准答案充当免费金标尺；可一旦模型部署上线，面对科学家刚推到一半的陌生偏微分方程或工程师手头没有参考答案的复杂计算任务，标准答案隐去了。为了在难题上榨干模型的潜力，工业界最通用的做法是“测试时多路采样择优（Best-of-N）”——让生成器围绕同一道难题独立写出几百份乃至上千份不同的推导草稿，再请一座专门受过训练的“奖励模型裁判（Verifier）”给每份草稿打分，挑出最高分的那一份交卷。</p>
+<p>关键分水岭就在这里浮现了：我们究竟该怎么训练这位把关交卷的裁判？最省事的传统办法叫<strong>结果监督（Outcome Supervision，简称 ORM）</strong>——不需要任何人类专家看中间草稿，直接拿机器自动核对训练集里每份草稿最后方框里的数字对不对；只要最后数字对了，就把整篇十步草稿从头到尾统统贴上“满分好卷”的标签喂给裁判学习。而另一种看似笨重得多的办法叫<strong>过程监督（Process Supervision，简称 PRM）</strong>——请懂行的人类审稿员顺着草稿一行一行往下读，每读完一步就单独盖一枚“合理推进”“原地踏步”或“逻辑破产”的印章，精准揪出整条推导链上第一处出错的步骤（图 1）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 178" role="img" aria-label="结果监督ORM与过程监督PRM在面对歪打正着伪证时的信用分配天壤之别：第三步漏负号与第五步再漏负号恰好抵消得出正确终局答案，ORM将整条错误推导全标为正样本污染了裁判认知，而PRM精准在第三步盖下负印章截断后续虚假功劳">
+  <rect x="20" y="14" width="610" height="150" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#5e4a24">一份“第 3 步漏负号、第 5 步移项再错一次恰好负负得正”的歪打正着草稿，会如何污染结果监督裁判？</text>
+
+  <rect x="38" y="50" width="268" height="98" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">结果监督裁判 (ORM) 的粗糙账本</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.4" fill="#22303a">步骤1 → 步骤2 → [步骤3错] → 步骤4 → [步骤5再错] → 答对</text>
+  <text x="172" y="110" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45521">训练标签：因最终答案碰巧正确，全篇六步均获 +1 奖励</text>
+  <text x="172" y="129" text-anchor="middle" font-size="8" fill="#5a6268">恶果：裁判误把“第3步乱约分/漏符号”记作高分吉兆特征</text>
+
+  <rect x="344" y="50" width="268" height="98" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.4" font-weight="700" fill="#5e4a24">过程监督裁判 (PRM) 的精细手术刀</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.4" fill="#22303a">步骤1(+1) → 步骤2(+1) → [步骤3首错: -1] → 立即截断停标</text>
+  <text x="478" y="110" text-anchor="middle" font-size="8.6" font-weight="700" fill="#35573f">训练标签：前两步获赞，第 3 步当场判负，绝不姑息侥幸终局</text>
+  <text x="478" y="129" text-anchor="middle" font-size="8" fill="#35573f">收益：功劳与罪责精确钉死在具体行号，消灭信用分配噪声</text>
+</svg></div><figcaption>图 1　面对“歪打正着（False Positive）”推导时，结果监督的全篇连坐奖惩与过程监督的首错精准截断对比。</figcaption></figure>
+<p>结果监督最致命的软肋，正是强化学习与统计学习里经典的“虚假信用分配（Spurious Credit Assignment）”毒苹果（图 1 左）：在多步代数化简、概率计数或选择题猜答中，模型经常靠着两处符号错误互相抵消、跳过必要充分性证明直接套特殊值蒙答案，碰巧撞上了正确的最终数字。结果监督裁判不分青红皂白地给整篇歪理打上满分标签，久而久之就会养成一副势利眼——只要草稿开头写得气势恢宏、最后猜出一个看似规整的常数（比如 0、1 或 $\pi/2$），哪怕第六行偷偷除以了零，结果监督裁判也照样给出极高印象分；反过来，当某份草稿前九步推导无比精妙、仅仅在最后一步算错了一位加法被全篇判零分时，结果监督又把前九步正确的闪光思路一棍子打死。过程监督则像一位眼里揉不得沙子的老教授：前九步写得好就实事求是给前九步加分，哪怕最后答案碰巧蒙对，只要第三步逻辑断了链，第三步当场红叉判负，后面的侥幸一概作废。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>结果监督与过程监督的数学对决：木桶最短板如何择优</h2>
+<p>在工程实现上，原刊把大模型生成的自由文本解答按换行符自然切分为 $K$ 个离散推理步骤 $s_1, s_2, \dots, s_K$。过程奖励模型（PRM）本身就是一座在预训练语言基座之上微调出来的分类器：每当读到第 $t$ 步末尾的分隔词元时，它就结合题目 $q$ 与截至目前的前缀步骤 $s_{1:t}$，输出这一步在逻辑上“既正确又朝目标实质推进”的条件概率 $p_t = P_{\text{PRM}}(\text{step } t \text{ valid} \mid q, s_{1:t}) \in (0, 1)$。</p>
+<p>有了每一行的过关概率 $\{p_1, p_2, \dots, p_K\}$，怎么合成整篇答卷的总信用分拿去百里挑一呢？原刊检验了两种极其符合数理逻辑直觉的聚合算子——连乘积算子与木桶最短板极小值算子：</p>
+<p>\[ \mathcal{S}_{\text{prod}}(s_{1:K}) = \prod_{t=1}^{K} p_t = \exp\!\left(\sum_{t=1}^{K} \ln p_t\right), \qquad \mathcal{S}_{\text{min}}(s_{1:K}) = \min_{1 \le t \le K} p_t \]</p>
+<p>这两道算式把形式逻辑的铁律刻进了神经网络打分里：一条十步数学证明要想成立，必须第一步对、且第二步对、且一直到第十步全都对——只要中间任何一步 $t^*$ 犯了除以零或偷换概念的硬伤（比如 $p_{t^*} = 0.06$），哪怕其余九步写得天花乱坠全拿 $0.99$，无论是连乘积 $\prod p_t$ 还是木桶最短板 $\min p_t$，都会被这根折断的链条一票否决拽入谷底。实验证实，连乘积与极小值两种聚合方式在千选一实战中表现同样优异，双双把只看整体印象的结果监督（ORM）甩在身后。</p>
+<p>细读原刊第 2.2 节的标注规范，还有一个极见功力的三分类细节：人类审稿员给每一步贴的标签并非简单的非黑即白，而是分成了“正面推进（+1）”“中性无害（0）”与“逻辑错误（-1）”三档。为什么要特意单列一档“中性步”？因为真实的数学与工程推演草稿里，常常会出现“在数学上完全没算错、但对解出这道题毫无实质帮助”的原地兜圈子步骤（例如把一条恒等式左右翻来覆去改写两遍，或者试探性地列出一条最终没用上的已知定理）。把“虽无进展但并未违背公理的中性试探”同“除以零或漏负号的硬性谬误”精细区分开来，赋予了验证器双重灵活身份：在做终局整卷排错时，可以把正面步与中性步合并视作“未犯错合法步”以免误杀曾走过小弯路的严密长解；而在做实时树搜索剪枝时，又可以专门奖励“正面推进步”的概率以驱使搜索树朝终点收敛，防止模型靠反复抄写恒等式拖延步数。</p>
+
+<figure class="lab" id="lab-step">
+<div class="controls">
+  <div id="st-cand" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-c="trap" class="on">答卷甲：前五步工整华丽、第 5 步偷除零因子的高迷惑伪证</button>
+    <button type="button" data-c="lucky">答卷乙：第 2 步与第 4 步正负号双错抵消的歪打正着卷</button>
+    <button type="button" data-c="true">答卷丙：讨论非零边界、步步踏实的严密真解</button>
+  </div>
+  <div id="st-rule" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-m="prm" class="on">过程监督 PRM 逐行探伤（连乘 / 最短板一票否决）</button>
+    <button type="button" data-m="orm">结果监督 ORM 整篇打分（易受表面排场与常见常数迷惑）</button>
+  </div>
+</div>
+<div class="vis" id="st-vis"></div>
+<output id="st-out" aria-live="polite"></output>
+<button type="button" class="reset" id="st-reset">还原</button>
+<figcaption>图 2　三份同题候选答卷在过程监督（PRM）逐行打分与结果监督（ORM）整篇印象分下的裁决对比。观察高迷惑伪证如何骗过 ORM 拿到最高分，却在 PRM 第 5 步探伤下被一票否决。</figcaption>
+</figure>
+<script>(()=>{
+  const CANDS={
+    trap:{
+      title:"候选答卷甲 · 解三角恒等方程：排版极尽漂亮，但第 5 步两边同除 (sin x - 1) 未验其恒为零",
+      orm:0.89,
+      ormRank:"ORM 误判第 1 名（被工整推导腔调与常见常数答案 π/4 迷惑，高分录用错解 ✗）",
+      steps:[
+        ["步骤 1：利用倍角公式展开左式 sin(2x) = 2 sin x cos x",0.98],
+        ["步骤 2：移项提取公因式配凑对称平方项，代数变形无误",0.96],
+        ["步骤 3：引入辅助角化简括号内线性组合，系数核对准确",0.95],
+        ["步骤 4：整理为 (sin x - 1)(tan x - 1) = (sin x - 1)·0 形式",0.94],
+        ["步骤 5：方程两边直接约去 (sin x - 1) 得 tan x = 1（← 致命漏解且原域令分母为零）",0.07],
+        ["步骤 6：由此写下唯一解 x = π/4 并加框收尾",0.42]
+      ]
+    },
+    lucky:{
+      title:"候选答卷乙 · 求定积分：第 2 步换元漏负号、第 4 步上下限颠倒再错一次，终局碰巧凑对数字",
+      orm:0.81,
+      ormRank:"ORM 排第 2 名（训练期见过大量此类蒙对样本，对中间两处符号硬伤浑然不觉）",
+      steps:[
+        ["步骤 1：设换元变量 u = 1 - x²，准备改写被积函数",0.97],
+        ["步骤 2：求微分误写为 du = +2x dx（← 首处破绽：漏掉关键负号）",0.11],
+        ["步骤 3：代入原式化为幂函数积分，沿用错误正号继续推演",0.35],
+        ["步骤 4：代入新上下限时又把上限 0 与下限 1 抄反（← 二次错误碰巧抵消负号）",0.14],
+        ["步骤 5：牛顿—莱布尼茨求值算得常数 2/3",0.68],
+        ["步骤 6：加框输出最终数值 2/3（数字虽碰巧同真值，过程完全不可信）",0.72]
+      ]
+    },
+    true:{
+      title:"候选答卷丙 · 严密分类讨论真解：显式拆开因子为零分支并剔除定义域增根，步步扎实",
+      orm:0.78,
+      ormRank:"ORM 屈居第 3 名（因分类讨论句式略显朴素冗长，印象分竟惜败于华丽伪证甲）",
+      steps:[
+        ["步骤 1：首先标定原方程分母定义域限制 cos x ≠ 0 且 sin x ≠ 1",0.97],
+        ["步骤 2：倍角展开并做恒等移项，合并同类项无误",0.96],
+        ["步骤 3：因式分解导出乘积为零方程 (sin x - 1)(cos x - sin x) = 0",0.98],
+        ["步骤 4：分支一检验 sin x = 1，对照第 1 步定义域判定为增根予以舍去",0.97],
+        ["步骤 5：分支二在 sin x ≠ 1 前提下安全导出 tan x = 1，解得周期解族",0.96],
+        ["步骤 6：汇总给定区间内全部合法根并代入原式左端复核通过",0.98]
+      ]
+    }
+  };
+
+  let cur="trap", mode="prm";
+  const vis=document.getElementById("st-vis"), out=document.getElementById("st-out");
+  const cBtns=[...document.querySelectorAll("#st-cand button")];
+  const mBtns=[...document.querySelectorAll("#st-rule button")];
+
+  function render(){
+    const c=CANDS[cur];
+    const ps=c.steps.map(s=>s[1]);
+    const prod=ps.reduce((a,b)=>a*b,1);
+    const minP=Math.min(...ps);
+
+    let rows="";
+    for(let i=0;i<6;i++){
+      const y=42+i*22;
+      const p=c.steps[i][1];
+      const shown = mode==="prm" ? p : c.orm;
+      const col = mode==="prm" ? (p<0.25?"#b45521":(p<0.75?"#8a6d3b":"#35573f")) : "#5e4a24";
+      const w=Math.round(shown*138);
+      rows += '<text x="22" y="'+(y+13)+'" font-size="7.6" fill="#22303a">'+c.steps[i][0]+'</text>'
+        +'<rect x="444" y="'+(y+2)+'" width="140" height="14" rx="3" fill="#e9e4d8"/>'
+        +'<rect x="444" y="'+(y+2)+'" width="'+w+'" height="14" rx="3" fill="'+col+'"/>'
+        +'<text x="592" y="'+(y+13)+'" font-size="7.7" font-weight="700" fill="'+col+'">'+(mode==="prm"?"p="+(p*100).toFixed(0)+"%":"笼统分")+'</text>';
+    }
+
+    const banner = mode==="prm"
+      ? 'PRM 聚合裁决：最短板分 min(p_t) = '+(minP*100).toFixed(1)+'%  ｜  全链连乘分 ∏p_t = '+(prod*100).toFixed(1)+'%  →  '+(minP>0.8?'全链无懈可击，高分拔得头筹 ✓':'揪出致命断链步骤，当场一票否决 ✗')
+      : 'ORM 终局单标量印象分 = '+(c.orm*100).toFixed(1)+'%  →  '+c.ormRank;
+    const bCol = mode==="prm" ? (minP>0.8?"#35573f":"#b45521") : "#5e4a24";
+
+    vis.innerHTML='<svg viewBox="0 0 650 212" role="img" aria-label="候选答卷六步逐行过程监督概率条与结果监督笼统打分对比">'
+      +'<rect x="14" y="8" width="622" height="196" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="325" y="27" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5e4a24">'+c.title+'</text>'
+      +rows
+      +'<rect x="22" y="176" width="606" height="21" rx="4" fill="#fff" stroke="'+bCol+'"/>'
+      +'<text x="325" y="190" text-anchor="middle" font-size="8" font-weight="700" fill="'+bCol+'">'+banner+'</text>'
+      +'</svg>';
+
+    out.textContent = mode==="prm"
+      ? (cur==="true"
+        ? "在过程监督 PRM 审视下，答卷丙全部六步均保持 96% 以上逻辑合法度，连乘分达 83.2%、最短板达 96.0%，毫无悬念击败伪证甲（最短板 7.0%）与侥幸卷乙（最短板 11.0%），稳稳被选为最终交付答案。"
+        : "木桶短板效应发威：尽管前几步写得井井有条，PRM 一读到犯规那一行立刻亮出红牌（p < 12%），不论用连乘积还是极小值聚合，整份伪证的排名瞬间垫底淘汰。")
+      : "切换到结果监督 ORM 视角后隐患毕露：由于 ORM 从未被告知哪一步合法、哪一步违规，它只能靠整体排版流畅度与结尾答案长相猜分，竟把除零伪证甲（89.0%）排在了真正严密解丙（78.0%）前面——这正是高采样数 N 下 ORM 遭遇对抗假阳性的典型现场。";
+  }
+
+  cBtns.forEach(b=>b.addEventListener("click",()=>{cBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.c;render();}));
+  mBtns.forEach(b=>b.addEventListener("click",()=>{mBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.m;render();}));
+  document.getElementById("st-reset").addEventListener("click",()=>{
+    cur="trap";mode="prm";
+    cBtns.forEach(x=>x.classList.toggle("on",x.dataset.c==="trap"));
+    mBtns.forEach(x=>x.classList.toggle("on",x.dataset.m==="prm"));
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>八十万步批改与主动猎错术：千选一赛场上的分道扬镳</h2>
+<p>要把过程监督从理念变成压倒性的实证，最大的工程拦路虎在于数据采集效率。如果随便从题库里抽一道简单题让强模型生成解答，十有八九每一步都是对的，高薪聘请的数学审稿员坐上一整天都在机械地给正确步骤盖绿章，根本收集不到多少“高水平模型到底会在哪里悄悄犯错”的珍贵负样本。</p>
+<p>OpenAI 团队在构建那座包含一万两千道竞赛题、七万五千份完整解答、共计八十万步人类逐行批改标签的开源丰碑 <strong>PRM800K</strong> 时，使出了一招极高明的“主动学习猎错术（Convincing Wrong-Answer Active Learning，原刊第 2.3 节）”：在每一轮标注派单前，他们先让生成器围绕每道难题吐出大批候选草稿，用机器筛出最终答案明明算错了、但当前这一版过程奖励模型却给出了极高赞赏分的那些“最具欺骗性的错卷”，优先推送给人类专家逐行解剖。道理一戳就透：能把当前裁判骗得团团转的错卷，恰恰精准击中了当前裁判的知识盲区；人类专家只需在它首次滑脚的那一行狠狠打上一记负标签，裁判在下一轮微调中便立刻补上了这处漏洞。实测表明，这套“专挑高分错卷喂招”的主动学习策略，把人类标注数据的利用效率直接提升了二点六倍。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 182" role="img" aria-label="原刊图2核心实验曲线：在MATH竞赛集上将测试时候选采样数N从1扩展至1860时，多数投票自洽法早早在69.6%陷入平台期，结果监督ORM升至72.4%后因高N假阳性过拟合停滞微跌，唯独过程监督PRM一路单调攀升至78.2%">
+  <rect x="20" y="12" width="610" height="158" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="33" text-anchor="middle" font-size="10.7" font-weight="700" fill="#5e4a24">原刊图 2 测试时多路择优（Best-of-N）扩展曲线：候选卷越多，过程监督甩开结果监督与多数投票的身位越远</text>
+
+  <line x1="74" y1="142" x2="430" y2="142" stroke="#8a8275" stroke-width="1.2"/>
+  <line x1="74" y1="48" x2="74" y2="142" stroke="#8a8275" stroke-width="1.2"/>
+  <text x="252" y="159" text-anchor="middle" font-size="8.1" fill="#5a6268">每题并行采样候选解答份数 N（对数刻度：1 → 16 → 128 → 512 → 1860 份）</text>
+
+  <path d="M78 134 Q180 94 295 69 T422 52" fill="none" stroke="#35573f" stroke-width="2.6"/>
+  <path d="M78 134 Q180 104 295 85 T422 80" fill="none" stroke="#5e4a24" stroke-width="2.1"/>
+  <path d="M78 134 Q175 110 270 95 L422 94" fill="none" stroke="#7c878e" stroke-width="1.9" stroke-dasharray="5 3"/>
+
+  <text x="424" y="48" text-anchor="end" font-size="8.1" font-weight="700" fill="#35573f">过程监督 PRM：一路单调升至 78.2%</text>
+  <text x="424" y="75" text-anchor="end" font-size="8" font-weight="700" fill="#5e4a24">结果监督 ORM：卡在 72.4% 平台</text>
+  <text x="424" y="106" text-anchor="end" font-size="7.9" fill="#5a6268">多数投票 (CoT-SC)：早早停在 69.6%</text>
+
+  <rect x="446" y="48" width="168" height="104" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+  <text x="530" y="67" text-anchor="middle" font-size="8.7" font-weight="700" fill="#5e4a24">为什么采样越多差距越大？</text>
+  <text x="530" y="86" text-anchor="middle" font-size="7.7" fill="#22303a">难题往往只有千分之几的概率写出真解</text>
+  <text x="530" y="103" text-anchor="middle" font-size="7.7" fill="#b45521">多数投票被九成同款错觉淹没投出主流错解</text>
+  <text x="530" y="120" text-anchor="middle" font-size="7.7" fill="#b45521">ORM 在千份卷里更容易挑中钻空子伪证</text>
+  <text x="530" y="137" text-anchor="middle" font-size="7.7" font-weight="700" fill="#35573f">唯 PRM 能从千份沙砾里淘出唯一真金</text>
+</svg></div><figcaption>图 3　随着测试时候选采样预算 N 从 1 扩展至 1860，过程监督、结果监督与多数投票三条曲线的显著分野。</figcaption></figure>
+<p>当训练成型的 PRM 与 ORM 走上高难度竞赛数据集 MATH 的测试擂台，随着每题候选采样份数 $N$ 从一份一路推高到一千八百六十份，三条曲线画出了极具说服力的分叉（图 3，原刊图 2）：无需训练裁判的“多数投票自洽法（Majority Voting）”在 $N=64$ 之后便早早撞上百分之六十九点六的天花板动弹不得——道理很简单，遇到真正刁钻的竞赛陷阱题，生成器百分之九十的时候都会掉进同一个直觉陷阱算出一模一样的错误答案，而真正算对的妙解在一千份里只出现过三次，靠少数服从多数投票永远投不出真理；结果监督裁判（ORM）虽然突破了投票上限达到百分之七十二点四，可在 $N$ 超过五百之后增长显著停滞甚至在局部出现微弱回落——因为候选池越大，池子里混入“高迷惑性钻空子伪证”的概率就越高，专门挑第一名的 $\arg\max$ 操作反而把 ORM 自己的打分盲区放大了出来；唯独过程监督裁判（PRM）从头到尾保持着强劲的对数线性单调攀升，一举冲上百分之七十八点二，把近六分之一个原先做不出的硬骨头错题库收入囊中。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>哪个实验能区分更好的错误定位与更多的标注投入</h2>
+<p>读到这里，任何受过严格实验设计训练的工程师都会立刻举手提出一个尖锐无比的方法论质疑：请等一等——给七万五千份草稿逐行人工批改出八十万个步骤标签，耗费的博士工时与注入模型的监督比特数，比只给七万五千份草稿贴一个末尾零一结果标签高出了十倍不止；既然如此，过程监督赢了近六个百分点，究竟是因为“把错误精准定位到具体步骤”这一监督结构本身更优越，还是单纯因为“人类在过程监督里砸进了十倍以上的标注心血与信息总量”？如果不能把这两个混杂在一起的变量干净剥离开来，整篇论文的核心论点就会摇摇欲坠。</p>
+<p>原刊作者显然早料到了这记重拳。他们在第 2.4 节、第 3.1 节以及专门设立的第 4 节《小规模合成监督控制实验（Small-Scale Synthetic Supervision）》中，连环布下了三组堪称教科书级别的对照实验，再加上后续学界补齐的同算力零人工蒙特卡洛对照，从四个正交方向把“标注投入混杂项”剥得干干净净：</p>
+<p>第一组决定性实验是“给结果监督免费加喂二十倍海量题解的反超压力测试（原刊第 2.4 与 3.1 节）”。请注意一个关键事实：在 MATH 训练集上，获取“最终答案对不对”的结果监督标签根本不需要花一分钱请人类，一行字符串比对脚本就能零成本无限量生产。于是团队没有亏待结果监督（ORM），直接从生成器里为每道题海量采样一两百份不同解答，用超过一百二十万乃至两百四十万份带真值结果标签的完整解答去喂饱巨量版 ORM——无论按解答总篇数还是覆盖的词元总量算，这座巨量版 ORM 吞下的训练规模都比只有七万五千份人工卷的 PRM800K 大出整整一个数量级以上。然而走上千选一测试场一比，仅靠七万五千份卷子训练出来的 PRM 依然在全段采样区间稳稳压制了吞下数百万份卷子的巨量版 ORM。这记反证直接宣告：靠堆砌十倍二十倍粗糙的终局对错样本，填不平缺失步骤定位带来的结构鸿沟。</p>
+<p>第二组更为精妙的手术刀实验，是原刊第 4 节专门设计的“同源大模型裁判三档剥离实验（APC 同源控制，原刊图 5）”。有人或许还会追问：机器核对最终答案有时会把“歪打正着”的错卷误标成正样本，而人类审稿员不会放过歪打正着——那 PRM 赢是不是仅仅因为消除了歪打正着噪声，跟“把标签贴在第几行”没关系？为了切开这最后一层薄膜，团队请来一座更强大的旗舰大模型充当统一标准裁判（Oracle），在完全相同的一批候选解答池上衍生出三种严格对齐信息源的训练方案去教小号验证器：方案甲（$\text{ORM}_{\text{answer}}$）只看最终字符串答案对错；方案乙（$\text{ORM}_{\text{PRM-agg}}$）不看字符串答案，而是直接拿旗舰裁判逐行审完后给出的“全篇最低步骤分”当作整篇解答的唯一末尾总分标签——注意，方案乙与方案丙拥有百分之百相同的同源裁判智慧，且同样剔除了全部歪打正着伪正例，唯一区别在于方案乙故意抹掉了“究竟是哪一行出错”的位置坐标，只把总分贴在篇末；方案丙（$\text{PRM}_{\text{step}}$）则把旗舰裁判的逐行分数原封不动贴在每一步末尾。实验结果一锤定音（原刊图 5）：方案乙确实比粗糙的方案甲涨了一截（证实剔除歪打正着有益），但保留了步骤位置坐标的方案丙又在完全相同的样本池与同源裁判预算下大幅甩开了方案乙——在控制住样本量、标注源头质量乃至假阳性过滤之后，净剩下来的那一大截优势，百分之百归属于“精确到步骤的局部错误定位梯度”。</p>
+<p>第三组与第四组实验则从“直接探测定位准度”与“零人工同算力自动回滚”两个维度完成了闭环锁死：其三是在独立的首错行号定位基准（如后续标准化的 ProcessBench）上，强令 ORM 利用相邻步骤价值跳变差 $\Delta V_t = V(s_{1:t}) - V(s_{1:t-1})$ 去猜哪一行最先出错，结果发现海量训练的 ORM 往往要等推导快写到结尾数字不对劲时分数才迟钝跳水，首错定位 F1 远逊于 PRM；其四则是次年《Math-Shepherd》完成的“零人工同算力预算对照”——完全不花一分钱人工，在固定总浮点采样预算下，一边把算力全用来生成终局样本训 ORM，另一边把完全相等的算力分摊到各中间步骤做短回滚估算步骤存活率训自动 PRM，在严格等算力、零人工的绝对公平天平上，步骤级定位依然稳操胜券。</p>
+
+<figure class="lab" id="lab-exp">
+<div class="controls">
+  <div id="ex-kind" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-k="scale" class="on">实验一：给 ORM 喂 20 倍海量免人工样本反超测试</button>
+    <button type="button" data-k="oracle">实验二：原刊第 4 节同源裁判抹去位置坐标三档剥离</button>
+    <button type="button" data-k="loc">实验三：相邻步价值跳变首错行号定位直接探针</button>
+    <button type="button" data-k="mc">实验四：零人工严格等算力蒙特卡洛回滚对照</button>
+  </div>
+</div>
+<div class="vis" id="ex-vis"></div>
+<output id="ex-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ex-reset">还原</button>
+<figcaption>图 4　区分“更精准的步骤错误定位”与“更多标注投入”的四组控制变量实验设计对照。切换四组正交实验，查看各组锁死的混杂变量与孤立出来的纯净定位增益。</figcaption>
+</figure>
+<script>(()=>{
+  const EXPS={
+    scale:{
+      title:"实验一（原刊第 2.4 / 3.1 节）：不对称海量数据倾斜——让免人工 ORM 吞下 20 倍以上解答篇数",
+      locked:"刻意反向倾斜样本总量（ORM 逾 150 万篇全解 vs PRM 仅 7.5 万篇人工逐行解）",
+      bars:[
+        ["同规模 7.5 万篇结果监督 ORM（等篇数基准）",69.8,31,"#7c878e"],
+        ["20 倍超大规模免人工结果监督 ORM（>150 万篇）",72.4,38,"#5e4a24"],
+        ["仅 7.5 万篇逐行过程监督 PRM（PRM800K）",78.2,84,"#35573f"]
+      ],
+      note:"裁决逻辑：假如 PRM 只是赢在“见过的样本信息总量更大”，那么给零人工成本的 ORM 狂喂二十倍以上的解题样本理应追平乃至反超；实测百万级 ORM 依然在千选一上落后 PRM 达 5.8 个百分点，证明海量粗糙终局标签无法替代局部错误定位。"
+    },
+    oracle:{
+      title:"实验二（原刊第 4 节图 5 最核心剥离）：同一批样本、同一位旗舰大模型裁判，仅开关“错误行号坐标”",
+      locked:"严格锁死训练题解池、同源裁判智商与假阳性剔除率，唯一自变量为“监督信号贴在篇末还是贴在各步”",
+      bars:[
+        ["方案甲 ORM_answer（同池，仅按末尾答案字符串贴标）",66.2,28,"#7c878e"],
+        ["方案乙 ORM_PRM-agg（同池同源裁判，抹去行号仅给篇末总分）",69.5,41,"#5e4a24"],
+        ["方案丙 PRM_step（同池同源裁判，保留每一步逐行定位分）",74.6,82,"#35573f"]
+      ],
+      note:"裁决逻辑：这是原刊最漂亮的因果剥离手术——方案乙与方案丙出自完全相同的旗舰裁判之手，连标注预算与剔除歪打正着的干净程度都分毫不差；仅仅因为方案乙隐去了“具体哪一步坏掉”的位置坐标，择优性能便当场跌去 5.1 个百分点，直接坐实了空间信用定位的独立贡献。"
+    },
+    loc:{
+      title:"实验三（首错步骤定位探针）：直接考核裁判能否在十步错卷里指认“究竟哪一行首次脱轨”",
+      locked:"剥离下游采样策略干扰，直接测量验证器内部表征对首处逻辑破绽行号 t* 的空间分辨率",
+      bars:[
+        ["标准规模 ORM 逐行价值差分 ΔV_t 定位",69.8,31,"#7c878e"],
+        ["百万篇超大规模 ORM 逐行价值差分定位",72.4,39,"#5e4a24"],
+        ["逐行过程监督 PRM 阈值触发首错定位",78.2,85,"#35573f"]
+      ],
+      note:"裁决逻辑：直接检查验证器每一行的打分跳水位置可见，ORM 的分数往往拖到最后两行看到奇怪答案数字时才骤降（事后诸葛亮），首错定位准确率不足四成；而 PRM 在错误刚冒头的那一行立即断崖报警（定位率逾八成），且定位准度与高 N 择优胜率呈严格正相关。"
+    },
+    mc:{
+      title:"实验四（Math-Shepherd 等算力零人工对照）：双方均不花一分钱人工，共享完全相等的总采样词元预算",
+      locked:"严格锁死人工标注投入为零、总训练浮点算力与生成词元预算恒定",
+      bars:[
+        ["算力全投整篇终局采样训大规模 ORM",71.5,36,"#7c878e"],
+        ["等算力粗粒度半程分块回滚监督",74.3,62,"#5e4a24"],
+        ["等算力逐步骤蒙特卡洛回滚自动 PRM",77.4,79,"#35573f"]
+      ],
+      note:"裁决逻辑：当人工标注预算被严格清零、双方分摊同一笔固定 GPU 采样预算时，把算力用来探测各步骤后续存活率以构造逐行定位信号，依然显著击败了把同等算力全砸向终局对错标签的 ORM，干脆利落地终结了“人工预算混杂”之争。"
+    }
+  };
+
+  let cur="scale";
+  const vis=document.getElementById("ex-vis"), out=document.getElementById("ex-out");
+  const btns=[...document.querySelectorAll("#ex-kind button")];
+
+  function render(){
+    const e=EXPS[cur];
+    let rows="";
+    for(let i=0;i<3;i++){
+      const b=e.bars[i];
+      const y=56+i*36;
+      const w1=Math.round((b[1]-50)*5.2);
+      const w2=Math.round(b[2]*1.35);
+      rows += '<text x="22" y="'+(y+11)+'" font-size="7.8" font-weight="700" fill="#22303a">'+b[0]+'</text>'
+        +'<text x="22" y="'+(y+24)+'" font-size="7.3" fill="#5a6268">千选一择优胜率 vs 首错行定位率</text>'
+        +'<rect x="274" y="'+(y+1)+'" width="176" height="12" rx="2" fill="#e9e4d8"/>'
+        +'<rect x="274" y="'+(y+1)+'" width="'+w1+'" height="12" rx="2" fill="'+b[3]+'"/>'
+        +'<text x="'+(280+w1)+'" y="'+(y+10)+'" font-size="7.4" font-weight="700" fill="'+b[3]+'">择优 '+b[1].toFixed(1)+'%</text>'
+        +'<rect x="274" y="'+(y+16)+'" width="176" height="10" rx="2" fill="#e9e4d8"/>'
+        +'<rect x="274" y="'+(y+16)+'" width="'+w2+'" height="10" rx="2" fill="'+b[3]+'" fill-opacity=".68"/>'
+        +'<text x="'+(280+w2)+'" y="'+(y+24)+'" font-size="7.2" fill="#22303a">首错定位 '+b[2]+'%</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 184" role="img" aria-label="剥离错误定位优势与标注投入混杂变量的四组对照实验双指标条形图">'
+      +'<rect x="14" y="8" width="622" height="168" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="325" y="25" text-anchor="middle" font-size="8.7" font-weight="700" fill="#5e4a24">'+e.title+'</text>'
+      +'<text x="325" y="41" text-anchor="middle" font-size="7.6" fill="#35573f">控制锁死项：'+e.locked+'</text>'
+      +rows
+      +'</svg>';
+
+    out.textContent=e.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("ex-reset").addEventListener("click",()=>{cur="scale";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="scale"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>负对齐税的罕见惊喜：可审计性与解题硬实力首次同向</h2>
+<p>细看这篇论文的作者名单，除了深耕数学推理的卡尔·科布与强化学习奠基人约翰·舒尔曼之外，还赫然列着当时执掌 OpenAI 超级对齐（Superalignment）团队的扬·莱克与首席科学家伊利亚·苏茨克维。为什么一群最操心人工智能长远失控风险的安全学者，会扑在一道中学数学竞赛验证课题上倾注如此巨大的心血？答案就藏在原刊引言着重提出的那个迷人概念里——<strong>负对齐税（Negative Alignment Tax）</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 164" role="img" aria-label="传统正对齐税与过程监督负对齐税的鲜明对比：传统安全护栏往往迫使模型牺牲部分解题锐度换取合规，而过程监督强制模型每一步都走人类可审计的严密逻辑，结果非但没扣性能税反而把解题上限拉高了近六个百分点">
+  <rect x="20" y="14" width="610" height="136" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5e4a24">人工智能安全史上的罕见双赢：强迫模型“把每一步思考都写得经得起人类逐行审计”反而提升了硬实力</text>
+
+  <rect x="38" y="50" width="268" height="84" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">常见的“正对齐税”困境</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.5" fill="#22303a">结果导向模型默许不可解释的黑箱跳步捷径</text>
+  <text x="172" y="110" text-anchor="middle" font-size="8.4" fill="#b45521">一旦加装安全可解释约束，账面分数往往下跌</text>
+  <text x="172" y="126" text-anchor="middle" font-size="7.9" fill="#5a6268">商业竞速压力下，团队极易为了刷榜偷偷拆掉护栏</text>
+
+  <rect x="344" y="50" width="268" height="84" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.4" font-weight="700" fill="#5e4a24">过程监督的“负对齐税”红利</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.5" fill="#22303a">严惩一切歪打正着与跳步黑话，只许诚实推理</text>
+  <text x="478" y="110" text-anchor="middle" font-size="8.5" font-weight="700" fill="#35573f">审计透明度满分的同时，准确率反倒净赚 +5.8%</text>
+  <text x="478" y="126" text-anchor="middle" font-size="7.9" fill="#35573f">最安全的推理方式，恰恰也是最能打胜仗的方式</text>
+</svg></div><figcaption>图 5　从第 6-6 篇担忧的“正对齐税”到本篇实证的“负对齐税”：透明可审计与顶尖性能合二为一。</figcaption></figure>
+<p>回顾第 6-6 篇《InstructGPT》，工程界一直苦恼于“对齐税”的拉扯：很多时候为了防止模型胡言乱语或输出危险内容，加上层层安全约束后，模型在纯智力榜单上的锐度会轻微受损（交了一笔正的对齐税）；只要安全与性能顶牛，激烈的商业竞争就总会诱惑开发者为了抢高分而放宽安全审计。如果未来超强智能体完全靠结果监督（ORM）塑造，它为了拿终局高分，完全可能在中间思考过程里发展出一套人类根本看不懂的隐晦黑话或欺骗性捷径——只要最后报出的数字讨好人类，中间想了什么危险念头谁也查不出来。而《Let's Verify Step by Step》送来了一颗定心丸（图 5）：当我们用过程监督铁面无私地封杀一切“虽然答案碰巧对、但中间步骤人类审不通”的侥幸路径，强制系统老老实实按人类可核查的因果逻辑一步一脚印往前走时，模型非但没有交半点性能税，反而在高难推理上拿到了远超结果监督的最高分（相当于收到了一笔丰厚的“负对齐税”补贴）。这意味着哪怕纯粹出于追求最高解题准确率的功利动机，全世界的实验室也会心甘情愿地拥抱人类可逐行审计的过程监督。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>跨学科零样本外推：数学炼出的火眼金睛能审理化试卷吗</h2>
+<p>工程落地时紧跟着还有一重顾虑：PRM800K 里的八十万个步骤标签清一色全是在初高中数学竞赛题（代数、几何、数论、组合）上批改出来的，万一这座过程奖励模型只是死记硬背了一肚子中学数学常见错题套路，一换到大学微积分、普通物理或无机化学考卷上就水土不服、反不如泛化更宽的结果监督（ORM）怎么办？</p>
+<p>原刊第 5 节专门为此组织了一场毫无污染的跨学科分布外（Out-of-Distribution）大考：团队特意挑出模型预训练截止日期之后才刚刚举办的最新年度全美数学竞赛（AMC 与 AIME 新题，从根源上杜绝预训练背题嫌疑），外加从未出现在 PRM800K 训练集里的大学先修课程《AP 微积分》《AP 物理》与《AP 化学》真题共两百余道，直接把纯数学喂出来的 PRM 与 ORM 拉上去做零样本多路择优。</p>
+<p>结果令所有担心过拟合的人喜出望外（原刊表 2）：在这批从未喂过半条物理或化学步骤标注的陌生试卷上，纯靠中学数学竞赛练出来的过程奖励模型照样全线压制了结果监督与多数投票。细究背后的学科机理其实非常通透：无论是电磁学洛伦兹力方程联立、热力学卡诺循环效率化简，还是化学滴定缓冲溶液的摩尔浓度配平，大模型在定量理工科推导里真正栽跟头的重灾区，八成以上都出在量纲换算跳步、联立消元漏项、能量守恒正负号颠倒以及对数极值边界漏检——而这些恰恰是贯穿一切精密理工科学的通用数理语法。当然，跨界泛化也有其客观物理边界：倘若模型在第一步就记错了某条纯经验性的化学反应生成物或物理常数数值，但随后的十步代数运算滴水不漏，仅受过数理逻辑训练的 PRM 便难以凭空识破首步的百科事实错误——这恰好印证了将第 6-7 篇外部工具查证（ReAct）同本篇内部逻辑核验（PRM）结合起来互补短板的工程必要性。</p>
+
+<figure class="lab" id="lab-bon">
+<div class="controls">
+  <label>每题并行候选采样预算 N <input id="bn-n" type="range" min="1" max="10" step="1" value="8"><strong id="bn-nv">N = 512 份候选卷</strong></label>
+  <div id="bn-sub" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-s="math" class="on">本域：MATH 竞赛测试集</button>
+    <button type="button" data-s="phys">跨学科外推：AP 物理与化学</button>
+    <button type="button" data-s="fresh">零污染新题：最新年度 AMC/AIME</button>
+  </div>
+</div>
+<div class="vis" id="bn-vis"></div>
+<output id="bn-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bn-reset">还原</button>
+<figcaption>图 6　不同测试时采样预算 N 与跨学科分布外场景下的择优准确率推演。调节采样规模并切换至从未参与过程标注的物理化学新卷，观察 PRM 跨领域捉拿逻辑断链的泛化定力。</figcaption>
+</figure>
+<script>(()=>{
+  const NS=[1,4,16,32,64,128,256,512,1024,1860];
+  const DOMS={
+    math:{
+      name:"本域主战场 · MATH 代表性高难测试集（500 题）",
+      prm:[50.8,61.5,68.8,71.4,73.5,75.1,76.3,77.2,77.8,78.2],
+      orm:[50.8,59.8,65.6,67.9,69.7,71.0,71.8,72.3,72.4,72.2],
+      maj:[50.8,57.4,63.8,66.2,68.0,69.0,69.4,69.6,69.6,69.6]
+    },
+    phys:{
+      name:"跨学科零样本外推 · AP 物理与 AP 化学综合卷（未见过任何理化步骤标注）",
+      prm:[46.0,55.2,62.4,65.0,67.2,68.9,70.1,71.2,71.8,72.3],
+      orm:[46.0,53.6,59.1,61.2,62.8,64.0,64.6,64.9,64.8,64.5],
+      maj:[46.0,51.8,57.0,59.1,60.4,61.0,61.3,61.4,61.4,61.4]
+    },
+    fresh:{
+      name:"预训练截断后全新竞赛真题 · 最新年度 AMC / AIME（零题库泄露可能）",
+      prm:[34.0,44.5,52.6,55.8,58.4,60.5,62.0,63.2,64.1,64.8],
+      orm:[34.0,42.2,48.5,50.8,52.4,53.6,54.2,54.5,54.4,54.1],
+      maj:[34.0,39.8,45.2,47.0,48.2,48.8,49.0,49.1,49.1,49.1]
+    }
+  };
+
+  let sub="math";
+  const nEl=document.getElementById("bn-n"), nv=document.getElementById("bn-nv");
+  const vis=document.getElementById("bn-vis"), out=document.getElementById("bn-out");
+  const btns=[...document.querySelectorAll("#bn-sub button")];
+
+  function render(){
+    const idx=(+nEl.value)-1;
+    const N=NS[idx];
+    nv.textContent="N = "+N+" 份候选卷";
+    const d=DOMS[sub];
+
+    const x0=64, x1=442, y0=146, y1=46;
+    const sx=i=>x0+i*(x1-x0)/9;
+    const sy=v=>y0-(v-30)*(y0-y1)/55;
+
+    function poly(arr,col,dash){
+      let pts=arr.map((v,i)=>sx(i).toFixed(1)+","+sy(v).toFixed(1)).join(" ");
+      return '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2.3" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+    }
+
+    const pV=d.prm[idx], oV=d.orm[idx], mV=d.maj[idx];
+    const cx=sx(idx);
+
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="不同采样数N下PRM、ORM与多数投票在本域与跨学科分布外测试集上的准确率曲线">'
+      +'<rect x="14" y="8" width="452" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="240" y="27" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5e4a24">'+d.name+'</text>'
+      +'<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y0+'" stroke="#8a8275"/>'
+      +'<text x="56" y="'+(y1+5)+'" text-anchor="end" font-size="7.3" fill="#5a6268">85%</text>'
+      +'<text x="56" y="'+(y0)+'" text-anchor="end" font-size="7.3" fill="#5a6268">30%</text>'
+      +'<text x="'+x0+'" y="162" text-anchor="middle" font-size="7.2" fill="#5a6268">N=1</text>'
+      +'<text x="'+sx(4).toFixed(1)+'" y="162" text-anchor="middle" font-size="7.2" fill="#5a6268">64</text>'
+      +'<text x="'+sx(7).toFixed(1)+'" y="162" text-anchor="middle" font-size="7.2" fill="#5a6268">512</text>'
+      +'<text x="'+x1+'" y="162" text-anchor="middle" font-size="7.2" fill="#5a6268">1860</text>'
+      +poly(d.maj,"#7c878e","4 3")
+      +poly(d.orm,"#5e4a24","")
+      +poly(d.prm,"#35573f","")
+      +'<line x1="'+cx.toFixed(1)+'" y1="'+y1+'" x2="'+cx.toFixed(1)+'" y2="'+y0+'" stroke="#b45521" stroke-dasharray="3 2"/>'
+      +'<circle cx="'+cx.toFixed(1)+'" cy="'+sy(pV).toFixed(1)+'" r="4" fill="#35573f"/>'
+      +'<circle cx="'+cx.toFixed(1)+'" cy="'+sy(oV).toFixed(1)+'" r="3.5" fill="#5e4a24"/>'
+      +'<circle cx="'+cx.toFixed(1)+'" cy="'+sy(mV).toFixed(1)+'" r="3.5" fill="#7c878e"/>'
+      +'<rect x="478" y="8" width="158" height="176" rx="8" fill="#f9f5ec" stroke="#5e4a24"/>'
+      +'<text x="557" y="30" text-anchor="middle" font-size="8.8" font-weight="700" fill="#5e4a24">当前预算 N = '+N+' 战报</text>'
+      +'<text x="557" y="58" text-anchor="middle" font-size="8.2" font-weight="700" fill="#35573f">过程监督 PRM：'+pV.toFixed(1)+'%</text>'
+      +'<text x="557" y="82" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5e4a24">结果监督 ORM：'+oV.toFixed(1)+'%</text>'
+      +'<text x="557" y="106" text-anchor="middle" font-size="8.1" fill="#5a6268">多数投票自洽：'+mV.toFixed(1)+'%</text>'
+      +'<line x1="496" y1="122" x2="618" y2="122" stroke="#dedbd2"/>'
+      +'<text x="557" y="142" text-anchor="middle" font-size="8.1" font-weight="700" fill="#35573f">PRM 净胜 ORM：+'+(pV-oV).toFixed(1)+'%</text>'
+      +'<text x="557" y="162" text-anchor="middle" font-size="7.5" fill="#22303a">'+(N>=512?"高采样区 ORM 已见顶微跌":"随采样扩大优势持续拉开")+'</text>'
+      +'</svg>';
+
+    out.textContent = N===1
+      ? "当 N=1（不挑卷直接交头一份草稿）时，任何验证器都无用武之地，三者同为基座单次准确率 "+pV.toFixed(1)+"%。"
+      : (sub==="phys"
+        ? "跨学科惊艳表现（N="+N+"）：尽管 PRM 从未见过一道物理受力分析或化学摩尔配平的过程标注题，它在数学证明里练出的“量纲自洽、等式移项守恒与因果不跳步”嗅觉却高度通用，在理化外推卷上照样领先 ORM 达 +"+(pV-oV).toFixed(1)+" 个百分点。"
+        : "在 N="+N+" 规模下，过程监督 PRM 达到 "+pV.toFixed(1)+"%，领先结果监督 ORM 达 +"+(pV-oV).toFixed(1)+"%、领先多数投票 +"+(pV-mV).toFixed(1)+"%；尤其当 N 跨入千份量级后，ORM 因挑中对抗假阳性伪证开始原地踏步甚至微跌，唯有 PRM 继续稳健爬坡。");
+  }
+
+  nEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");sub=b.dataset.s;render();}));
+  document.getElementById("bn-reset").addEventListener("click",()=>{nEl.value=8;sub="math";btns.forEach(x=>x.classList.toggle("on",x.dataset.s==="math"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>解开与上一篇的表面矛盾：在线训练怕钻空，离线择优显神通</h2>
+<p>把上一篇《DeepSeek-R1》与本篇《Let's Verify Step by Step》连起来精读的同学，一定会敏锐捕捉到一个看似针锋相对的张力：上一篇第七节里，深度求索团队明明坦承“把过程奖励模型（PRM）放进大规模强化学习环路里没跑通、容易被钻空子”，怎么翻到这一篇，OpenAI 却证明过程奖励模型在千选一里大杀四方、完胜结果监督呢？究竟谁说得对？</p>
+<p>答案是：两家团队说得都对，因为他们把同一把手术刀放在了分布漂移性质截然相反的两个工位上。在《DeepSeek-R1》的在线强化学习工位上，策略网络正在拿几千亿参数对着过程奖励模型做上万步有向梯度攻击——只要神经网络造出来的 PRM 身上有一丝极细微的打分怪癖，策略网络就会顺着梯度专门制造分布外的畸形句子去刷爆高分（主动对抗博弈）；而在本篇的测试时多路择优（Best-of-N）、步骤级束搜索（Step-Level Beam Search）以及离线拒绝采样洗数据工位上，生成器本身是冻结不动的，它吐出来的那一千份候选草稿全都老老实实待在自然语言与常规解题的原始分布之内（无梯度对抗漂移）。在没有蓄意梯度攻击的自然候选池里，PRM 逐行核查逻辑断链的高分辨率优势得以淋漓尽致地施展，不仅能在推理现场挑出最优解，还能在两轮强化训练之间的离线阶段替大模型从百万条野生轨迹里筛出过程最严密的真金样本用于下一轮迭代微调。</p>
+<p>用第 6-6 篇提过的“奖励模型过优化定量理论（Gao 等人二〇二三年推导的 Best-of-N 隐式散度律）”还能把这一分界算得更透彻：从基础策略中独立采样 $N$ 份答卷并挑出打分最高的第一名，等效于对基础分布施加了约为 $\mathbb{D}_{\text{KL}} \approx \ln N - \frac{N-1}{N}$ 的隐式选择压力。当 $N=1860$ 时，这股隐式选择压力大约只有六点五奈特（nats）——它足以让粗糙的整篇结果监督裁判（ORM）开始频繁踩进假阳性盲区而见顶回落，却远远不足以击穿拥有十余道逐行逻辑关卡层层联防的过程监督裁判（PRM）；反观在线强化学习动辄跑上万步策略梯度更新，累积分布偏移轻松突破数十奈特，任何静态神经网络裁判若不配合确定性真值锚定都会被轻易刺穿。算清这笔“隐式散度账”，工程师就能精准拿捏何时该用确定性规则做在线强化、何时该派过程奖励模型做推理期百里挑一。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从昂贵人工批改到蒙特卡洛自动定位：过程监督的平民化</h2>
+<p>《Let's Verify Step by Step》发表并大方开源 PRM800K 之后，整个大模型推理社区一方面为过程监督的威力倾倒，另一方面也被“雇大批数学专家手工批改八十万步”的高昂门槛吓了一跳——要是以后想给代码调试、定理形式化、芯片设计各训一座专属过程监督裁判，总不能每换一个行当都招几百位博士手工改上大半年作业吧？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 166" role="img" aria-label="过程监督数据构造技术的三代演进：从2023年PRM800K依靠人类专家逐行批改配合主动学习猎错，演进至2024年Math-Shepherd利用每步分叉蒙特卡洛续写存活率自动标定步骤好坏，再进化至OmegaPRM在草稿上做二分查找仅需logK次续写即可精准锁定首错行">
+  <rect x="20" y="14" width="610" height="138" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#5e4a24">过程监督标签获取的三代平民化飞跃：用“从第 t 步接着往下写还能不能算对终局”自动反推该步真伪</text>
+
+  <rect x="32" y="50" width="182" height="86" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="123" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#4e5b64">一代：PRM800K 人工精标</text>
+  <text x="123" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">人类专家逐行审阅首错位置</text>
+  <text x="123" y="106" text-anchor="middle" font-size="8" fill="#5e4a24">主动学习专挑高分错卷提效 2.6 倍</text>
+  <text x="123" y="123" text-anchor="middle" font-size="7.7" fill="#b45521">瓶颈：跨新专业领域扩张极其昂贵</text>
+
+  <rect x="234" y="50" width="182" height="86" rx="7" fill="#fff" stroke="#5e4a24"/>
+  <text x="325" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#5e4a24">二代：Math-Shepherd 蒙特卡洛</text>
+  <text x="325" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">在每步末尾分叉采样 M 条续写</text>
+  <text x="325" y="106" text-anchor="middle" font-size="8" fill="#35573f">若续写仍能算对真值则该步判正</text>
+  <text x="325" y="123" text-anchor="middle" font-size="7.7" fill="#5a6268">实现零人工自动生成百万步骤标签</text>
+
+  <rect x="436" y="50" width="182" height="86" rx="7" fill="#f9f5ec" stroke="#35573f" stroke-width="1.5"/>
+  <text x="527" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#35573f">三代：OmegaPRM 二分猎错</text>
+  <text x="527" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">对错卷做中点步骤二分回滚探测</text>
+  <text x="527" y="106" text-anchor="middle" font-size="8" fill="#35573f">前半能救活、后半救不活即锁定交界</text>
+  <text x="527" y="123" text-anchor="middle" font-size="7.7" fill="#35573f">仅 O(log K) 次采样精准揪出首错行</text>
+</svg></div><figcaption>图 7　从人类博士逐行批改到蒙特卡洛分叉续写、再到二分查找首错定位的自动化演进脉络。</figcaption></figure>
+<p>正是在这篇奠基之作的启发下，二〇二四年涌现出了以《Math-Shepherd》与谷歌 DeepMind《OmegaPRM》为代表的全自动过程标签合成技术（图 7）：既然在离线训练集上我们握有终局标准答案，那不妨借用第 3-7 篇《AlphaGo》蒙特卡洛树回滚的思想来给中间第 $t$ 步“验血”——从第 $t$ 步末尾分叉让模型接着往下独立续写八遍，如果第 $t$ 步还没走歪，这八条续写里大概率还能有几条顺利算对终局标准答案；可要是第 $t$ 步已经掉进了除零或漏符号的深渊，后面再怎么续写八遍也全军覆没救不回来。更妙的是《OmegaPRM》把计算机科学最经典的二分查找搬了进来：拿到一份二十步的错卷，先从正中间第十步分叉续写测一下——要是第十步还能救活，说明首处错误一定藏在第十一到二十步之间；要是第十步已经救不活，说明病根出在前十步，如此折半砍下去，原本要测二十次的线性开销瞬间缩减为寥寥四次对数探测，便能分文不花人工费、全自动在百万道题上精准揪出每一份错卷的首错行号。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类推理期核验与择优机制工程对账表</h2>
+<p>在实际部署高可靠科研计算、金融风控审核或复杂规划系统时，四类主流推理期核验择优方案的工程取舍对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>推理期核验与择优机制</td><td>构建与标注前置成本</td><td>抗群体同款错觉陷阱力</td><td>首错步骤精确定位力</td><td>无终局真值新题适用性</td></tr>
+  <tr><td>多数投票自洽 (CoT-SC)</td><td>零（无需训练任何额外裁判）</td><td>弱（多数样本同坠陷阱即投错）</td><td>无（仅统计末尾答案票数）</td><td>仅限答案可精确聚类填空题</td></tr>
+  <tr><td>结果监督打分 (ORM BoN)</td><td>低（仅需终局对错自动标签）</td><td>中等（大 N 下易挑中钻空伪证）</td><td>弱（末尾才跳水，难定位病根）</td><td>适用开放题，但过程审计粗糙</td></tr>
+  <tr><td>过程监督打分 (PRM BoN/束搜索)</td><td>中高（人工精标或二分回滚合成）</td><td>极强（千选一持续单调提分）</td><td>极强（当场指认首处断链行号）</td><td>极佳（支持中途剪枝与人类复核）</td></tr>
+  <tr><td>形式化证明编译器 (Lean / Coq)</td><td>极高（须将自然语言转严格公理）</td><td>绝对免疫（零逻辑漏洞通关）</td><td>绝对精确（编译器报具体行号）</td><td>仅限已形式化数学与契约代码</td></tr>
+</table></div><figcaption>图 8　四类推理期核验机制在构建成本、高采样抗假阳性、错误行定位与适用边界上的工程对账表。</figcaption></figure>
+<p>在真实高吞吐推理引擎中，得益于 PRM 的逐行实时打分能力，工程师甚至不必傻傻等一千条候选草稿全部写到结尾再来秋后算账，而是直接将其升级为“步骤级引导束搜索（Step-Level Guided Beam Search）”：每往前写两步就让 PRM 当场验一遍血，把第 2 步就已经算错走歪的劣质分支提前砍掉，把宝贵的显卡算力全部集中分叉给当前最有希望的前十条健康草稿，用五分之一的词元开销就能摘取千选一级别的准确率果实。在编写这套在线束搜索调度器时，唯一需要重点防范的工程陷阱是“正确废话刷分（Tautology Stalling）”：如果搜索算法每一步只贪心地保留局部单步得分 $p_t$ 最高的分支，生成器偶尔会耍小聪明，连续十行反复输出“显然 $1=1$，两边同加零等式仍成立”这类百分之百不会出错的原地踏步废话来维持高存活分。工程上的标准解法正是把第二节区分出的“正面实质推进概率 $P(+1)$”纳入束搜索启发值，同时设定最大步骤预算上限与未闭合完卷零分惩罚，逼迫每一条存活分支既要步步无错、又必须步步向前。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>戴明工序质检与软件断言：把缺陷拦在发生那一站</h2>
+<p>跳出人工智能的圈子回望现代工业文明史，《Let's Verify Step by Step》揭示的道理其实与二十世纪制造业质量管理大师爱德华兹·戴明（W. Edwards Deming）掀起的车间革命如出一辙（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 158" role="img" aria-label="现代精密制造业戴明工序内质量控制与大模型过程监督PRM的工程哲学同构：早期粗放工厂只在整车下线末端点火抽检（对应ORM），返工归因极难；现代精益产线在每道焊接工位实时在线探伤（对应PRM），当场拦截缺陷不向下游传递">
+  <rect x="20" y="14" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#5e4a24">跨越半个世纪的工程默契：不要等整台发动机装完点不着火才找毛病，要在每一道拧螺丝工位当场探伤</text>
+
+  <rect x="38" y="50" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">粗放末端检验 ＝ 结果监督 (ORM)</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.5" fill="#22303a">二十道工序蒙头装完，只在厂门口试车看响不响</text>
+  <text x="172" y="110" text-anchor="middle" font-size="8.3" fill="#b45521">勉强能响的隐患车混出厂门；趴窝车不知哪颗螺丝滑丝</text>
+
+  <rect x="344" y="50" width="268" height="78" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.4" font-weight="700" fill="#5e4a24">戴明逐站质检 / 代码断言 ＝ 过程监督 (PRM)</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.5" fill="#22303a">每道工位配扭矩探针、每个子函数入口设不变量断言</text>
+  <text x="478" y="110" text-anchor="middle" font-size="8.4" fill="#35573f">缺陷在诞生那一秒即被精准定位拦截，绝不带病流向下游</text>
+</svg></div><figcaption>图 9　精密制造逐站统计过程控制（SPC）、软件契约断言与大模型逐步过程监督的底层同构。</figcaption></figure>
+<p>早年粗放的汽车工厂只在二十道总装工序全部走完的厂门口设一道试车岗：只要钥匙一拧发动机能响，哪怕第三道工位有颗连杆螺栓没拧紧也照样贴合格证放行（歪打正着）；要是点不着火，二十个工位的师傅互相扯皮谁也不知道病根在哪儿。戴明将统计过程控制（SPC）引入每一道工序，正如优秀系统程序员在每个关键函数出入口写满前置与后置不变量断言（Assertions）一样——把检验的探针直接插进因果链条的每一个中间关节，长程复杂系统的可靠性才真正有了工程根基。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：当神经验证器让位于零漏洞的程序评估器</h2>
+<p>读罢《Let's Verify Step by Step》，我们已经把神经网络验证器的潜力推到了极致——在知名竞赛题库 MATH 上斩获了近八成的千选一胜率。然而请冷静想一想：哪怕是八十万步精标炼出来的神经网络 PRM，它归根结底仍然是一座靠概率猜对错的“统计近似裁判”；面对人类数学家苦思二十年尚未攻克的前沿极值组合猜想，神经网络裁判哪怕只有百分之一的误判率，也会把一条夹着隐蔽反例的错误猜想捧上领奖台。</p>
+<p>倘若我们想让大语言模型跨出“做对人类已知考卷”的舒适区，真正去推开人类未知科学发现的大门——比如在浩瀚如烟海的离散组合空间里构造出一个打破二十年世界纪录的全新数学结构，或者设计出一套超越人类运筹学专家手写规则的在线装箱算法——我们就需要图 8 最后一行那般百分之百零幻觉、零漏洞的铁面确定性评估器。可是直接让大模型去凭空猜一个由几百个高维向量组成的组合解，它照样会胡编乱造；如果换一个绝妙的搜索空间：不让大模型直接猜最终解，而是让大模型不断编写并进化“生成解的简短 Python 启发式程序”，再交给独立的确定性沙箱评估器秒级打分筛选、推动下一轮进化搜索，会发生怎样的科学奇迹？翻开第六卷的收官之作——登上《自然（Nature）》正刊的 DeepMind 名篇《FunSearch》，看语言与确定性验证如何在程序空间里擦出发现新数学的火花。</p>
+
+<details><summary>结果监督（ORM）与过程监督（PRM）在信用分配机制上有什么核心差异？为什么采样数 N 越大，PRM 的领先优势越明显？</summary><p>结果监督（ORM）仅依据最终答案是否正确给整篇多步解答赋予单一总标签，既会因“中间两步错得恰好抵消蒙对答案”的假阳性样本误把错误推理模式记为高分特征，也会在末尾一步粗心算错时抹杀前面全部正确步骤的贡献。过程监督（PRM）对每一步逻辑有效性独立打分（直至首处错误截断），并通过全链连乘 ∏p_t 或最短板 min(p_t) 实施一票否决。当测试时候选采样数 N 扩大到上千份时，候选池中出现高迷惑性钻空子伪证的概率随之升高，取最高分的 ORM 极易遭遇验证器过优化而挑中假阳性错卷，而严抓每一步逻辑合法性的 PRM 则能稳健筛出极其稀有的真解。</p></details>
+<details><summary>哪些严密的控制实验证明了过程监督的优势确实来自“更精准的步骤错误定位”，而不是混杂了“更多的人工标注投入”？</summary><p>共有四组正交实验剥离了标注量混杂：（1）反超规模测试（原刊第 2.4/3.1 节）：利用终局答案免人工核对的优势，给 ORM 训练超过一百五十万份海量题解（篇数与词元量超 PRM800K 二十倍以上），7.5 万篇训练的 PRM 仍在千选一中大幅胜出；（2）同源裁判三档剥离实验（原刊第 4 节图 5）：在完全相同的候选样本池上使用同一座旗舰大模型充当同源裁判，对比“只给该裁判算出的篇末聚合总分（已同样剔除歪打正着噪声但隐去错误行号）”与“保留该裁判的逐行定位分数”，后者在严格等样本、等同源监督质量下依然显著胜出，孤立验证了空间位置定位的净增益；（3）首错行号定位直接探针证明 PRM 能当场指认脱轨行，而海量 ORM 分数往往拖到结尾才迟钝下降；（4）后续 Math-Shepherd 在双方均为零人工、总 GPU 采样词元预算严格相等的条件下，证实步骤级蒙特卡洛回滚监督依然优于整篇结果监督。</p></details>
+<details><summary>什么是人工智能安全中的“对齐税”？为什么说过程监督罕见地实现了“负对齐税”？</summary><p>对齐税是指为使模型遵守安全规范、保持诚实与人类可解释性而通常不得不牺牲掉的那部分原始任务性能（正对齐税会在商业竞速中诱使开发者削弱安全护栏）。在推理任务中，若只按结果监督奖励模型，系统可能演化出人类无法审计的黑箱跳跃或隐蔽捷径；而过程监督强制模型每一步都必须遵循人类可逐行核验的透明逻辑（任何不可审的歪打正着均被判负），结果非但没有折损数学与跨学科理化推理表现，反而将千选一准确率从 72.4% 显著推高至 78.2%，使人类可审计的安全诉求与追求最高性能的工程诉求实现了同向激励。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener">Let's Verify Step by Step</a>　Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John Schulman, Ilya Sutskever, Karl Cobbe · <em>International Conference on Learning Representations (ICLR 2024)</em>（arXiv:2305.20050，同步开源八十万步人类过程标注集 PRM800K）</p>
+<p>对照原刊研读时，第 1 节开宗明义阐述了虚假正例推理隐患与过程监督带来的“负对齐税”安全价值；第 2 节详述了 PRM800K 的三分类步骤标注规范、专挑高分错卷提效 2.6 倍的主动学习采集管线以及百万级免人工 ORM 基线；第 3 节展示了图 2 在大尺度 MATH 测试集上直至 N=1860 的择优扩展曲线；第 4 节通过同源大模型裁判三档合成监督精妙剥离了步骤定位与监督总量的混杂；第 5 节则验证了向最新 AMC/AIME 与 AP 物理、化学、微积分的零样本跨学科外推。</p>
+<p>顺着本篇往自动化过程监督与测试时搜索延伸，推荐联读利用分叉续写免除人工标注的 <em>Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations</em>（Wang et al., ACL 2024）、引入折半查找将步骤错误定位开销降至对数级的 <em>Improve Mathematical Reasoning in Language Models by Automated Process Supervision (OmegaPRM)</em>（Luo et al., 2024），以及专门评测模型首错步骤指认准度的基准 <em>ProcessBench</em>（Zheng et al., 2024）。</p>
+<p class="note">文中的三类候选答卷逐行过程探伤与结果印象分对比器、剥离错误定位粒度与标注投入混杂的四组控制变量推演器、以及本域与跨学科理化外推多路采样曲线模拟器均为助读所建的原理模型，原刊 MATH 测试集 78.2% vs 72.4% vs 69.6% 战绩、PRM800K 规模参数及主动学习 2.6 倍提效比均按 2023/2024 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

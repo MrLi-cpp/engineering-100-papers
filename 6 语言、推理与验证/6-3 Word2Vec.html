@@ -1,0 +1,573 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6-3 · 狠心砍掉隐藏非线性层换十亿语料狂飙，若把单词换成机器人动作什么叫上下文相似？ · Word2Vec</title><style>
+:root{--c:#5e4a24;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="36" y1="204" x2="286" y2="204" stroke="#f3efe4" stroke-opacity=".45"/>
+    <line x1="48" y1="214" x2="48" y2="54" stroke="#f3efe4" stroke-opacity=".45"/>
+
+    <circle cx="94" cy="168" r="5" fill="#f3efe4" stroke="none"/>
+    <text x="94" y="186" text-anchor="middle" font-size="9" fill="#f3efe4" stroke="none">男人 Man</text>
+
+    <circle cx="136" cy="92" r="5.5" fill="#ffe4af" stroke="none"/>
+    <text x="136" y="79" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffe4af" stroke="none">国王 King</text>
+
+    <circle cx="206" cy="154" r="5" fill="#f3efe4" stroke="none"/>
+    <text x="206" y="172" text-anchor="middle" font-size="9" fill="#f3efe4" stroke="none">女人 Woman</text>
+
+    <circle cx="248" cy="78" r="6" fill="#fff" stroke="none"/>
+    <text x="248" y="65" text-anchor="middle" font-size="9.6" font-weight="700" fill="#fff" stroke="none">女王 Queen</text>
+
+    <line x1="94" y1="168" x2="136" y2="92" stroke="#ffe4af" stroke-width="2.1"/>
+    <line x1="206" y1="154" x2="248" y2="78" stroke="#ffe4af" stroke-width="2.1"/>
+    <line x1="94" y1="168" x2="206" y2="154" stroke="#f3efe4" stroke-dasharray="4 3"/>
+    <line x1="136" y1="92" x2="248" y2="78" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <text x="160" y="38" text-anchor="middle" font-size="9.6" fill="#ffe4af" stroke="none">v(国王) − v(男人) ＋ v(女人) ≈ v(女王)</text>
+    <text x="166" y="226" text-anchor="middle" font-size="8.5" fill="#ffe4af" stroke="none">卸除笨重隐藏层 × 十亿词上下文互预测 → 语义化作平行几何位移</text>
+  </g>
+</svg>
+<span class="kicker">6-3　语言、推理与验证</span>
+<h1>狠心砍掉隐藏非线性层换十亿语料狂飙，<br>若把单词换成机器人动作什么叫上下文相似？</h1>
+<p>在二〇一三年之前，自然语言处理学者正一门心思往神经网络里叠更深更宽的非线性隐藏层，代价是在几千万词的小语料上一训就是好几个星期；谷歌研究院的托马斯·米科洛夫与杰夫·迪恩等四人却反其道而行之——一刀砍掉最耗算力的非线性隐藏层，只留两块极薄的线性词嵌入矩阵玩“看邻居猜中心词、看中心词猜邻居”的极简游戏。单机一天吞下数十亿单词后，全人类的词汇竟在三百维欧氏空间里排出了可以用加减法解类比题的平行四边形几何秩序。</p>
+<small><a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Efficient Estimation of Word Representations in Vector Space (Word2Vec) ↗</a><br>Tomas Mikolov · Kai Chen · Greg Corrado · Jeffrey Dean · ICLR 2013 (arXiv:1301.3781)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>独热孤岛与深网算力墙：为什么词与词曾经老死不相往来</a>
+<a href="#s1"><span>二</span>砍掉非线性隐藏层的两把快刀：连续词袋与跳字模型</a>
+<a href="#s2"><span>三</span>把百万分母压成二十次内积：霍夫曼树与负采样算盘</a>
+<a href="#s3"><span>四</span>国王减男人加女人为何等于女王：共现比值的对数几何</a>
+<a href="#s4"><span>五</span>若把单词换成机器人动作片段，什么才叫动作的上下文相似</a>
+<a href="#s5"><span>六</span>简单模型吃百亿词 vs 复杂模型吃千万词：吞吐量的胜利</a>
+<a href="#s6"><span>七</span>一词一码的天花板：多义词坍缩与反义词粘连的盲区</a>
+<a href="#s7"><span>八</span>从词嵌入到万物嵌入：席卷推荐、图网络与大模型第零层</a>
+<a href="#s8"><span>九</span>四代语言符号表征路线工程对账表</a>
+<a href="#s9"><span>十</span>分布假说的数学加冕：意义不在孤立词条而在邻里关系</a>
+<a href="#s10"><span>十一</span>下一站路标：当静态查表化作百层动态语境，少样本如何涌现</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>独热孤岛与深网算力墙：为什么词与词曾经老死不相往来</h2>
+<p>在上一篇《误差反向传播》的第五节里，我们已经见过一九八六年杰弗里·辛顿种下的那颗分布式表示种子：二十四个原本毫无字面关联的英国与意大利人名，在挤过六颗无标签隐藏神经元之后，自动在连续向量空间里按国籍、辈分与家族支系排好了座次。按理说，既然二十四个词能排座次，那把全人类词典里的十万个单词也全投射成连续实数向量，自然语言理解岂不早就大功告成了？</p>
+<p>然而在此后的二十多年里，工业界主流的统计自然语言处理系统（从搜索引擎、垃圾邮件过滤到统计机器翻译）依然固守着最原始的原子独热符号（Atomic One-Hot Representation）与 N 元语法计数表（N-gram）。在一本十万词的独热词典里，“旅馆（hotel）”是第 42108 号分量等于一、其余九万九千九百九十九个分量全等于零的单位向量；“汽车旅馆（motel）”则是第 79315 号分量等于一的另一根正交向量。这两根向量做内积严格等于零——在机器眼里，“旅馆”和“汽车旅馆”的亲近程度，跟“旅馆”和“螺丝刀”毫无区别。你在语料库里哪怕见过一万次“住进一家干净的旅馆”，下次遇到“住进一家干净的汽车旅馆”，统计平滑模型照样两眼一抹黑，没法把半点经验迁移过去。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="三代词汇表示模型单步计算瓶颈对比：离散N-gram视每个词为正交孤岛零泛化、2003年Bengio前馈神经语言模型被稠密非线性隐藏层矩阵乘法卡住吞吐上限、2013年Word2Vec果断切除非线性隐藏层并用分层树将单词开销压低上万倍">
+  <rect x="18" y="16" width="194" height="154" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="115" y="38" text-anchor="middle" font-size="10.3" font-weight="700" fill="#4e5b64">离散独热 N-gram (传统主流)</text>
+  <text x="115" y="63" text-anchor="middle" font-size="9" fill="#22303a">十万维正交 0/1 稀疏编号</text>
+  <text x="115" y="87" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 查表计数极快，可吃万亿词</text>
+  <text x="115" y="107" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 任意两词内积为零，无相似概念</text>
+  <text x="115" y="127" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 词组组合遭遇维度指数灾难</text>
+  <text x="115" y="151" text-anchor="middle" font-size="8.4" fill="#5a6268">“旅馆”经验无法迁向“客栈”</text>
+
+  <rect x="226" y="16" width="194" height="154" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="323" y="38" text-anchor="middle" font-size="10.3" font-weight="700" fill="#4e5b64">深层神经语言模型 (NNLM 2003)</text>
+  <text x="323" y="63" text-anchor="middle" font-size="9" fill="#22303a">词嵌入 → Tanh 隐藏层 → 全词表</text>
+  <text x="323" y="87" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 学出连续词向量，近义词聚拢</text>
+  <text x="323" y="107" text-anchor="middle" font-size="8.9" fill="#b45521">✕ N×D×H 稠密隐藏矩阵乘法极重</text>
+  <text x="323" y="127" text-anchor="middle" font-size="8.9" fill="#b45521">✕ H×V 百万级分母归一化极慢</text>
+  <text x="323" y="151" text-anchor="middle" font-size="8.4" fill="#5a6268">苦算几星期仅吃下数千万词</text>
+
+  <rect x="434" y="16" width="198" height="154" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.6"/>
+  <text x="533" y="38" text-anchor="middle" font-size="10.3" font-weight="700" fill="#5e4a24">极简对数双线性 Word2Vec (本篇)</text>
+  <text x="533" y="63" text-anchor="middle" font-size="9" fill="#22303a">直切非线性隐藏层 ＋ 分层树/负采样</text>
+  <text x="533" y="87" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 单词运算量骤降逾万倍</text>
+  <text x="533" y="107" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 单机一天横扫数十亿野生网页词</text>
+  <text x="533" y="127" text-anchor="middle" font-size="8.9" font-weight="700" fill="#5e4a24">✓ 涌现精准语义与语法向量加减法</text>
+  <text x="533" y="151" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5e4a24">用任务做减法换取数据规模十倍跃升</text>
+</svg></div><figcaption>图 1　打破“重模型饿肚子”僵局的工程破冰。Word2Vec 看清了阻碍词向量走向百亿语料的两大算力拦路虎，果断舍弃非线性隐藏层，让极简模型在海量数据上跑出质变。</figcaption></figure>
+<p>二〇〇三年，约书亚·本吉奥（Yoshua Bengio）团队发表了里程碑式的前馈神经网络语言模型（NNLM），随后托马斯·米科洛夫（Tomas Mikolov）本人在读博期间也造出了名噪一时的循环神经网络语言模型（RNNLM）：它们把每个词映射成一根一百到三百维的实数向量，拼起来喂进一层带双曲正切（tanh）非线性的宽大隐藏层 H，最后在十万词的大词表 V 上算一遍多分类交叉熵猜下一个词。词向量确实学出来了，可算力账却算得所有工程师愁眉苦脸（原刊第 2 节公式 1）：每往前挪动一个单词，模型不仅要做一次极其笨重的“窗口拼接向量乘隐藏层大矩阵（N × D × H）”，还要在出口做一次“隐藏层乘十万词表大矩阵（H × V）”。哪怕放到谷歌的机房里连跑好几周，也只能勉强啃完几千万到一两亿词的小语料——在万亿词级别的互联网汪洋面前，不过是舀了一瓢水。</p>
+<p>二〇一三年一月，刚刚加入谷歌研究院的米科洛夫联手陈凯、格雷格·科拉多与系统传奇大师杰夫·迪恩（Jeffrey Dean）抛出了一个石破天惊的逆向工程追问：既然我们的首要目标是给百万词汇画出一幅精准的连续几何地图，而不是非要当场算出一句话滴水不漏的条件语法概率，中间那层拖慢了十倍速度的非线性隐藏层 H，真的非留不可吗？</p>
+<p>他们顺着上一篇反向传播的复杂度账单大刀一挥，把中间那层非线性隐藏层连根拔除（图 1 右）：既然数据也许藏在规模里，那就干脆用最极简的线性词向量加减内积去猜上下文，把省下来的一万倍算力统统拿去吞噬数十亿乃至上千亿词的浩瀚人类文本——现代自然语言处理的敲门砖 <strong>Word2Vec</strong> 就此问世。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>砍掉非线性隐藏层的两把快刀：连续词袋与跳字模型</h2>
+<p>翻开原刊第 3 节图 1，米科洛夫团队端上桌的两套新模型干净得几乎像两幅铅笔速写，两者都只包含一块“输入词矩阵 W<sub>in</sub> ∈ ℝ<sup>V×D</sup>”和一块“输出上下文矩阵 W<sub>out</sub> ∈ ℝ<sup>V×D</sup>”，全程没有任何非线性激活函数横亘其间，却在预测方向上互为精妙的镜像：</p>
+<p>第一把快刀叫连续词袋模型（Continuous Bag-of-Words，简称 CBOW）。设想句子“那只敏捷的棕狐狸跳过了懒狗”正读到中心词“狐狸”，我们取它左右各四个邻居词作为上下文窗口。CBOW 直接从输入矩阵里查出周围这八个邻居词的 D 维向量，连先后语序都不管，直接把八根向量简单求平均得到一根汇总上下文向量 h，然后拿这根平均向量直接去跟输出词表比内积猜中间藏着的词是不是“狐狸”（因为求平均对八个词的排列顺序完全不敏感，跟传统信息检索里的词袋一脉相承，只是把稀疏计数换成了连续向量，故名“连续词袋”）。把拼接改成了求平均、又砍掉了隐藏矩阵，单步计算复杂度瞬间坍缩到了极轻巧的 N × D ＋ D × log<sub>2</sub>(V)。</p>
+<p>第二把快刀叫连续跳字模型（Continuous Skip-gram），它把因果箭头整整倒了过来：不拿周围八个词凑一块儿猜中间一个词，而是单刀直入拿中间这一颗中心词“狐狸”的向量 v<sub>狐狸</sub>，反过来独立去预测它左右窗口半径 C 以内的每一个邻居词。考虑到离中心词越远的词语义关联通常越淡，作者还加了一条极聪明的动态采样细节：若设定最大窗口半径 C ＝ 5，每次训练到一个中心词时，并不总是死板地预测左右各五个词，而是从整数 1 到 C 之间均匀随机抽一个实际半径 R &lt; C，只预测左右 R 步以内的邻居——这样紧挨着“狐狸”的左右近邻每回必抽中，而隔了五步的远房邻居只有五分之一的概率被抽中，不动声色地实现了按距离衰减的平滑加权。</p>
+<p>同一个实验室同期端出两把刀，工程选型时到底该用哪一把？原刊表 3 的对照实验给出了沿用十年的实战口诀：CBOW 把周围八个词先求一次平均只做一次预测，训练速度比需要逐个预测 2R 个邻居的 Skip-gram 快上好几倍，对高频常见词和词形语法规律（比如单复数、动词过去式）学得又快又稳；但在语义类比准确度与低频生僻词表征上，Skip-gram 却以 55% 对 36% 的悬殊优势大胜 CBOW。原因一想便透：假设语料库里难得出现一次生僻专业词“超导体”，在 CBOW 里它作为八个上下文词之一被掺进“在、室温、下、的”一堆高频词平均值里瞬间稀释得无影无踪；而在 Skip-gram 里，“超导体”独自站在中心位连续跟周围每一个实词单独做一对一内积梯度更新，每一分宝贵的共现信息都被滴水不漏地刻进了它自己的向量里。</p>
+
+<figure class="lab" id="lab-arch">
+<div class="controls" id="ar-mod">
+  <button type="button" data-k="nnlm">旧基准：深层 NNLM（含 600 维非线性隐藏层＋全词表归一化）</button>
+  <button type="button" data-k="cbow">Word2Vec 快刀一：连续词袋 CBOW（邻居均值猜中心＋分层树）</button>
+  <button type="button" data-k="sg" class="on">Word2Vec 快刀二：跳字模型 Skip-gram（中心词一对多猜邻居）</button>
+</div>
+<div class="opts">
+  <label>词向量维度 D（原刊从 50 维一路测至 1000 维，常用甜点为 300 维）<strong id="ar-d-val">300 维</strong><input id="ar-d" aria-label="词向量维度" type="range" min="100" max="600" step="50" value="300"></label>
+  <label>上下文半窗口半径 C（Skip-gram 运算量随窗口线性增长，默认 C＝5）<strong id="ar-c-val">半径 C ＝ 5</strong><input id="ar-c" aria-label="上下文窗口半径" type="range" min="1" max="10" step="1" value="5"></label>
+</div>
+<div class="vis" id="ar-vis"></div>
+<output id="ar-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ar-reset">还原</button>
+<figcaption>图 2　原刊公式 1 至公式 4 单词训练计算开销（基于百万词表 V＝10⁶）与原刊表 3 语义/语法准确率实测对照。观察切除隐藏层与分层树如何将单词乘加运算从三亿级砍至数万级。</figcaption>
+</figure>
+<script>(()=>{
+  const dEl=document.getElementById("ar-d"), cEl=document.getElementById("ar-c");
+  const dV=document.getElementById("ar-d-val"), cV=document.getElementById("ar-c-val");
+  const vis=document.getElementById("ar-vis"), out=document.getElementById("ar-out");
+  const btns=[...document.querySelectorAll("#ar-mod button")];
+  let mode="sg";
+
+  function render(){
+    const D=+dEl.value, C=+cEl.value;
+    dV.textContent=D+" 维";
+    cV.textContent="半径 C ＝ "+C;
+    const V=1000000, logV=20, H=600;
+    const N=2*C;
+
+    // Exact complexity formulas from Mikolov et al. 2013 Section 2 & 3
+    const qNnlm = N*D + N*D*H + H*V;
+    const qCbow = N*D + D*logV;
+    const qSg   = C*(D + D*logV); // average effective radius ~ C/2 -> 2*(C/2)=C predictions
+
+    const curQ = mode==="nnlm" ? qNnlm : (mode==="cbow" ? qCbow : qSg);
+    const speedup = qNnlm / curQ;
+
+    // Representative Semantic / Syntactic scores aligned with Paper Table 3 trends (300D, 783M words)
+    const dFactor = Math.min(1.06, 0.76 + 0.24*Math.sqrt(D/300));
+    const cFactor = C<2 ? 0.82 : (C<=6 ? 1.0 : 0.98);
+    let sem=24, syn=34, tag="";
+    if(mode==="nnlm"){ sem=Math.round(23*dFactor); syn=Math.round(34*dFactor); tag="算力极重，同等时间内仅能训小语料"; }
+    if(mode==="cbow"){ sem=Math.round(36*dFactor*cFactor); syn=Math.round(61*dFactor); tag="极速吞吐，长于高频词形语法规律"; }
+    if(mode==="sg"){   sem=Math.round(55*dFactor*cFactor); syn=Math.round(59*dFactor); tag="生僻词不稀释，语义关系类比显著夺冠"; }
+
+    // Log10 bar visualization (from 10^3 to 10^9)
+    const logBar = q => Math.round(((Math.log10(q)-3)/6.2)*218);
+    const b1=logBar(qNnlm), b2=logBar(qCbow), b3=logBar(qSg);
+
+    vis.innerHTML='<svg viewBox="0 0 650 196" role="img" aria-label="百万词表下NNLM、CBOW与Skip-gram单步浮点运算对数条形对比及语义语法类比实测准确率卡片">'
+      +'<rect x="18" y="12" width="394" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="215" y="33" text-anchor="middle" font-size="9.3" font-weight="700" fill="#5e4a24">处理每颗训练单词的乘加运算量（对数刻度，百万词表）</text>'
+
+      +'<text x="30" y="68" font-size="8.7" font-weight="'+(mode==="nnlm"?"700":"400")+'" fill="#4e5b64">深层 NNLM (含隐藏层)</text>'
+      +'<rect x="156" y="55" width="'+b1+'" height="17" rx="3" fill="'+(mode==="nnlm"?"#b45521":"#b8b2a7")+'"/>'
+      +'<text x="'+(162+b1)+'" y="68" font-size="8.4" font-weight="700" fill="#b45521">'+(qNnlm/1e8).toFixed(2)+' 亿次</text>'
+
+      +'<text x="30" y="106" font-size="8.7" font-weight="'+(mode==="cbow"?"700":"400")+'" fill="#5e4a24">连续词袋 CBOW</text>'
+      +'<rect x="156" y="93" width="'+b2+'" height="17" rx="3" fill="'+(mode==="cbow"?"#35573f":"#b8b2a7")+'"/>'
+      +'<text x="'+(162+b2)+'" y="106" font-size="8.4" font-weight="700" fill="#35573f">'+(qCbow/1000).toFixed(1)+' 千次</text>'
+
+      +'<text x="30" y="144" font-size="8.7" font-weight="'+(mode==="sg"?"700":"400")+'" fill="#5e4a24">跳字模型 Skip-gram</text>'
+      +'<rect x="156" y="131" width="'+b3+'" height="17" rx="3" fill="'+(mode==="sg"?"#5e4a24":"#b8b2a7")+'"/>'
+      +'<text x="'+(162+b3)+'" y="144" font-size="8.4" font-weight="700" fill="#5e4a24">'+(qSg/1000).toFixed(1)+' 千次</text>'
+
+      +'<text x="215" y="171" text-anchor="middle" font-size="8.2" fill="#5a6268">公式核对：CBOW 为 2C·D + D·log₂V ｜ Skip-gram 约为 C·(D + D·log₂V)</text>'
+
+      +'<rect x="426" y="12" width="206" height="172" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="529" y="35" text-anchor="middle" font-size="9.9" font-weight="700" fill="#5e4a24">效率与表征质量账单</text>'
+      +'<text x="440" y="63" font-size="9.1" fill="#35573f">● 较 NNLM 单步提速：<tspan font-weight="700">'+(speedup>=100?Math.round(speedup).toLocaleString()+"×":speedup.toFixed(1)+"×")+'</tspan></text>'
+      +'<text x="440" y="88" font-size="9.1" fill="#5e4a24">● 语义类比准确率：<tspan font-weight="700">'+sem+'%</tspan></text>'
+      +'<text x="440" y="113" font-size="9.1" fill="#22303a">● 语法词形准确率：<tspan font-weight="700">'+syn+'%</tspan></text>'
+      +'<line x1="440" y1="128" x2="618" y2="128" stroke="#dcd4c6"/>'
+      +'<text x="440" y="148" font-size="8.4" font-weight="700" fill="#5e4a24">'+tag+'</text>'
+      +'<text x="440" y="166" font-size="8.2" fill="#5a6268">原刊表 3：同训 7.8 亿词 Skip-gram 语义高 19 分</text>'
+      +'</svg>';
+
+    out.textContent = mode==="nnlm"
+      ? "在传统含隐藏层的 NNLM 中，百万大词表出口层 H×V（高达六亿次运算）连同隐藏矩阵 N×D×H 构成沉重枷锁，即便训上数周也难以跨越亿词门槛。"
+      : (mode==="cbow"
+        ? "切换至 "+D+" 维 CBOW（窗口半径 "+C+"）后，单词乘加量直降至 "+(qCbow/1000).toFixed(1)+" 千次（提速 "+Math.round(speedup).toLocaleString()+" 倍），一天即可横扫数十亿词；但因周围 "+N+" 个词求平均会冲淡低频实词梯度，语义类比得分（约 "+sem+"%）不及一对一更新的 Skip-gram。"
+        : "切换至 "+D+" 维 Skip-gram（窗口半径 "+C+"）后，虽然每词需做约 "+C+" 对邻居预测（耗时约 CBOW 的三至五倍，仍比 NNLM 快 "+Math.round(speedup).toLocaleString()+" 倍），但每个生僻实词都能独享清晰的反向传播梯度，语义类比得分跃升至 "+sem+"% 拔得头筹。");
+  }
+
+  [dEl,cEl].forEach(el=>el.addEventListener("input",render));
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.k;render();}));
+  document.getElementById("ar-reset").addEventListener("click",()=>{
+    dEl.value=300; cEl.value=5; mode="sg";
+    btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="sg"));
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>把百万分母压成二十次内积：霍夫曼树与负采样算盘</h2>
+<p>细看图 2 公式里那个救命的 log<sub>2</sub>(V) 因子，还藏着 Word2Vec 得以在普通多核 CPU 上飞驰的第二道系统绝活。试想就算你砍掉了隐藏非线性层，如果出口处还是老老实实算标准多分类 Softmax 概率 P(w<sub>O</sub> ｜ w<sub>I</sub>) ＝ exp(u<sub>O</sub><sup>T</sup> v<sub>I</sub>) ／ ∑<sub>w＝1…V</sub> exp(u<sub>w</sub><sup>T</sup> v<sub>I</sub>)，为了求分母那一项求和，每训练一个词依然得把词典里一百万个单词的输出向量挨个拉出来做一百万次三百维内积——算力照样原地爆炸。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="Word2Vec绕开百万词表Softmax分母的两大工程加速利器：左侧为本篇采用的霍夫曼编码分层二叉树将百万分类拆为约二十步树节点左右转向二分类，右侧为姊妹篇负采样直接拿1个真邻居对比5至15个按0.75次方平滑抽出的随机假邻居">
+  <rect x="20" y="16" width="296" height="142" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="168" y="37" text-anchor="middle" font-size="10.1" font-weight="700" fill="#5e4a24">利器一：霍夫曼分层 Softmax（本篇采用）</text>
+  <circle cx="168" cy="58" r="7" fill="#5e4a24"/>
+  <line x1="168" y1="65" x2="112" y2="92" stroke="#5e4a24" stroke-width="1.8"/>
+  <line x1="168" y1="65" x2="224" y2="92" stroke="#9e9689"/>
+  <circle cx="112" cy="92" r="6" fill="#35573f"/>
+  <text x="72" y="96" font-size="8.3" fill="#35573f">高频词“的”(短路径3步)</text>
+  <circle cx="224" cy="92" r="6" fill="#7c878e"/>
+  <line x1="224" y1="98" x2="196" y2="124" stroke="#9e9689"/>
+  <line x1="224" y1="98" x2="252" y2="124" stroke="#5e4a24" stroke-width="1.8"/>
+  <circle cx="252" cy="124" r="6" fill="#b45521"/>
+  <text x="168" y="146" text-anchor="middle" font-size="8.4" fill="#4e5b68">百万叶子排成最优前缀树 · 平均仅算 ~15 个节点</text>
+
+  <rect x="334" y="16" width="296" height="142" rx="9" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="482" y="37" text-anchor="middle" font-size="10.1" font-weight="700" fill="#5e4a24">利器二：负采样 NEG（同年秋季续篇升级）</text>
+  <rect x="356" y="56" width="252" height="28" rx="5" fill="#eef4ee" stroke="#35573f"/>
+  <text x="482" y="74" text-anchor="middle" font-size="8.8" font-weight="700" fill="#35573f">+1 正例真邻居：(狐狸, 跳过) → Sigmoid 推向 1</text>
+  <rect x="356" y="94" width="252" height="28" rx="5" fill="#fdf3eb" stroke="#b45521"/>
+  <text x="482" y="112" text-anchor="middle" font-size="8.8" fill="#b45521">−k 负例假邻居：(狐狸, 微积分/冰箱…) → 推向 0</text>
+  <text x="482" y="146" text-anchor="middle" font-size="8.4" fill="#4e5b68">每次仅更新 k+1≈6~16 根向量 · 矩阵运算更规整</text>
+</svg></div><figcaption>图 3　卸掉百万级归一化分母的两种巧思。无论是走霍夫曼二叉树分岔路还是挑几个随机噪声词打擂台，都把 O(V) 的全局遍历化作了十几次轻巧的局部二元内积。</figcaption></figure>
+<p>米科洛夫先后祭出了两件把百万分母斩于马下的利器（图 3）。在本篇初版里，他借用了第 1-3 篇香农信息论里的霍夫曼最优二叉树（Hierarchical Softmax with Huffman Tree）：把词典里一百万个单词全挂在一棵二叉树的叶子尖上，从树根走到任何一个目标词叶子，只需要在沿途大约 log<sub>2</sub>(10<sup>6</sup>) ≈ 20 个树杈路口做二十次“往左拐还是往右拐”的二元逻辑斯谛判断；更妙的是霍夫曼树专门给“的、在、是”这类超高频词分配了只有三四步长的极短树枝，平均下来每训练一个词连十五次内积都用不着。</p>
+<p>到了同年秋天的神经信息处理大会续作里，团队又推出了工程实现更简练、至今仍被无数对比学习奉为圭臬的<strong>负采样（Negative Sampling）与高频词降采样</strong>：干脆连树都不建了，每拿到一对真正在窗口里挨着的词（比如“狐狸”与“跳过”），只需顺手按词频的四分之三次方平滑分布 U(w)<sup>3/4</sup>（特意抬高生僻词被抽作陪练的概率）随机抓来五到十五个八竿子打不着的假邻居（“微积分”“电冰箱”），用简单的二分类 Sigmoid 损失把真搭档内积推大、把那几个假邻居内积推小；同时在读入语料时按概率主动丢弃掉九成重复出现的“the / of / a”等无营养停用词——既让有效上下文窗口自动跨过虚词看到了更远的实词，又把训练速度再往上推了一大截。此外，针对像“波士顿环球报（Boston Globe）”或“纽约（New York）”这样一旦拆成单字就会完全走味的非组合专有短语，团队还加了一遍极简的共现统计扫描，把高频紧邻搭配先行焊接成独立词元“Boston_Globe”，令固定词表一举具备了表达百万复合短语的灵气。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>国王减男人加女人为何等于女王：共现比值的对数几何</h2>
+<p>当米科洛夫把在六十亿新闻语料上跑出来的三百维词向量打开检验时，整个人工智能界都被屏幕上一行初等向量加减法深深吸引住了：完全不需要任何人教机器什么是君主制、什么是性别、什么是国家首都，你只要把“国王（King）”的向量减去“男人（Man）”的向量，再加上“女人（Woman）”的向量，拿算出来的这根新向量去全词典几十万个词里找余弦距离最近的那颗星——排在第一名的不是别人，恰恰就是“女王（Queen）”；同样地，“巴黎 − 法国 ＋ 意大利”精准命中“罗马”，“最大 − 大 ＋ 小”精准命中“最小”。</p>
+<p>初学者第一次看到这幕景象时往往觉得神乎其神，甚至误以为浅浅两块线性矩阵真在肚子里长出了形式逻辑推理引擎。作为严谨的工科读者，我们不妨用两行对数代数把这层神秘面纱轻轻揭开，看看纯粹的局部上下文统计是怎么自动长成欧氏平行四边形的：</p>
+<p>一年后斯坦福大学的彭宁顿（GloVe 作者）以及利维与戈德堡从矩阵分解角度严格证明：无论是带负采样的 Skip-gram 还是对数双线性模型，当训练收敛到稳态时，任意中心词向量 v<sub>w</sub> 与上下文词向量 u<sub>c</sub> 的内积，实质上正在隐式拟合这两个词在语料库里的<strong>点互信息（PMI，即实际共现概率相对独立随机碰撞倍数的对数）</strong>：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:1.05em 0;color:#22303a">v<sub>w</sub><sup>T</sup> · u<sub>c</sub> ≈ log [ P( c ｜ w ) ／ P( c ) ] − const</p>
+<p>现在请把“国王、女王、男人、女人”四个词代进上面这行对数式，随便挑全词典里成千上万个中立背景词 c 来做探针：当 c 是“王冠、宝座、登基”时，国王与女王出现它们的概率同样极高（比值 P(c｜国王) ／ P(c｜女王) ≈ 1），男人与女人出现它们的概率同样极低（比值 P(c｜男人) ／ P(c｜女人) 也 ≈ 1）；当 c 换成带有性别色彩的代词“他（he）”时，比值 P(他｜国王) ／ P(他｜女王) 远远大于一，而它恰恰等于同为性别落差的比值 P(他｜男人) ／ P(他｜女人)；当 c 换成“她（she）”时，两边的比值又同步倒转相等。也就是说，对词典里绝大多数探针词 c，概率比值恒等式 P(c｜国王) ／ P(c｜女王) ≈ P(c｜男人) ／ P(c｜女人) 普遍成立。对数函数最伟大的本领，就是把概率世界的“乘除比值”变成向量世界的“加减差值”：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.01em;margin:1.05em 0;color:#22303a">( v<sub>国王</sub> − v<sub>女王</sub> )<sup>T</sup> u<sub>c</sub> ≈ log [ P(c｜国王) ／ P(c｜女王) ] ≈ log [ P(c｜男人) ／ P(c｜女人) ] ≈ ( v<sub>男人</sub> − v<sub>女人</sub> )<sup>T</sup> u<sub>c</sub></p>
+<p>既然“v<sub>国王</sub> − v<sub>女王</sub>”与“v<sub>男人</sub> − v<sub>女人</sub>”这两根差向量在成千上万个线性无关的探针方向 u<sub>c</sub> 上的投影统统相等，线性代数唯一允许的几何结局就是这两根差向量本身平行且等长：v<sub>国王</sub> − v<sub>女王</sub> ≈ v<sub>男人</sub> − v<sub>女人</sub>，移项即得 v<sub>国王</sub> − v<sub>男人</sub> ＋ v<sub>女人</sub> ≈ v<sub>女王</sub>。原来根本没有什么玄虚的魔法，人类世界里关于王权、性别、地理与时态的结构化规律，本就以共现概率比值的形式静静流淌在数十亿句日常语言里，而对数双线性内积恰好是一面能把乘法比值忠实折射成线性平行位移的几何棱镜。</p>
+
+<figure class="lab" id="lab-vec">
+<div class="controls" id="vc-cat">
+  <button type="button" data-k="royal" class="on">王室性别类比：King − Man + Woman</button>
+  <button type="button" data-k="cap">国家首都平移：Paris − France + Italy</button>
+  <button type="button" data-k="deg">形容词最高级：Biggest − Big + Small</button>
+  <button type="button" data-k="poly">边界警示：多义词 Apple − Fruit + Tech</button>
+</div>
+<div class="vis" id="vc-vis"></div>
+<output id="vc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="vc-reset">还原</button>
+<figcaption>图 4　原刊语义与语法类比基准集平行四边形推演与最近邻检索排名。对比单义概念的几何闭合与一词多义引发的质心漂移。</figcaption>
+</figure>
+<script>(()=>{
+  const SETS={
+    royal:{
+      eq:"v(King) − v(Man) + v(Woman) ≈ ?",
+      pts:{a:[92,148,"Man (男人)"], b:[138,66,"King (国王)"], c:[242,138,"Woman (女人)"], t:[288,56,"算术落点"], q:[296,61,"Queen (女王)"]},
+      ranks:[["Queen (女王)",0.86],["Princess (公主)",0.71],["Monarch (君主)",0.65],["Empress (女皇)",0.63]],
+      ok:true,
+      note:"语义类比命中（余弦相似度 0.86）：从 Man 指向 King 的向量编码了“赋予最高王权”的对数共现增量，将该位移原封不动嫁接到 Woman 起点上，算术终点不偏不倚落在 Queen 身旁。"
+    },
+    cap:{
+      eq:"v(Paris) − v(France) + v(Italy) ≈ ?",
+      pts:{a:[86,144,"France (法国)"], b:[152,68,"Paris (巴黎)"], c:[232,148,"Italy (意大利)"], t:[298,72,"算术落点"], q:[292,66,"Rome (罗马)"]},
+      ranks:[["Rome (罗马)",0.88],["Milan (米兰)",0.72],["Florence (佛罗伦萨)",0.67],["Venice (威尼斯)",0.61]],
+      ok:true,
+      note:"地理首都关系平移命中（余弦相似度 0.88）：无需输入任何世界地图百科表，仅凭新闻中“巴黎之于法国政府/经济”与“罗马之于意大利政府/经济”高度同构的上下文比例，首都关系自动凝结为恒定方向向量。"
+    },
+    deg:{
+      eq:"v(Biggest) − v(Big) + v(Small) ≈ ?",
+      pts:{a:[96,146,"Big (大)"], b:[128,64,"Biggest (最大)"], c:[246,144,"Small (小)"], t:[278,62,"算术落点"], q:[285,67,"Smallest (最小)"]},
+      ranks:[["Smallest (最小)",0.84],["Tiny (微小)",0.69],["Smaller (更小)",0.66],["Lowest (最低)",0.54]],
+      ok:true,
+      note:"句法词形类比命中（余弦相似度 0.84）：原刊专门构建了涵盖形容词比较级、名词复数、动词过去式等 9 类语法与 5 类语义共 19,544 道类比考题，证实同一座向量空间同时编码了语义属性与句法曲折规律。"
+    },
+    poly:{
+      eq:"v(Apple) − v(Fruit) + v(Chip) ≈ ?（一词多义坍缩）",
+      pts:{a:[88,148,"Fruit (水果)"], b:[178,108,"Apple (水果+科技混均值)"], c:[252,142,"Chip (芯片/薯片)"], t:[342,102,"漂移落点"], q:[304,58,"Microsoft / Intel"]},
+      ranks:[["Potato_Chip (炸薯片)",0.61],["Samsung (三星)",0.58],["iPad (平板)",0.56],["Orchard (果园)",0.52]],
+      ok:false,
+      note:"静态词向量的固有盲区：英语里 Apple 既指果园苹果又指苹果科技公司，Chip 既指硅芯片又指炸薯片，但 Word2Vec 只给每个拼写分配唯一一根静态向量（被迫停在果园与数码两个星团半途），加减法随即混入薯片与果园杂波——这正是后来上下文动态注意力（BERT / GPT）所要攻克的课题。"
+    }
+  };
+
+  let cur="royal";
+  const vis=document.getElementById("vc-vis"), out=document.getElementById("vc-out");
+  const btns=[...document.querySelectorAll("#vc-cat button")];
+
+  function render(){
+    const s=SETS[cur];
+    const p=s.pts;
+
+    let bars="";
+    for(let i=0;i<4;i++){
+      const y=52+i*30;
+      const bw=Math.round(s.ranks[i][1]*140);
+      const col = i===0 ? (s.ok?"#35573f":"#b45521") : "#8a8275";
+      bars += '<text x="418" y="'+(y+12)+'" font-size="8.3" font-weight="'+(i===0?"700":"400")+'" fill="#22303a">'+s.ranks[i][0]+'</text>'
+        +'<rect x="514" y="'+y+'" width="106" height="15" rx="3" fill="#e6e1d6"/>'
+        +'<rect x="514" y="'+y+'" width="'+bw*0.72+'" height="15" rx="3" fill="'+col+'"/>'
+        +'<text x="'+(520+bw*0.72)+'" y="'+(y+12)+'" font-size="8.1" font-weight="700" fill="'+col+'">'+s.ranks[i][1].toFixed(2)+'</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 196" role="img" aria-label="二维投影平面上的词向量平行四边形加减法位移箭头与右侧全词典余弦最近邻候选词排行榜">'
+      +'<rect x="18" y="12" width="376" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="206" y="31" text-anchor="middle" font-size="9.4" font-weight="700" fill="#5e4a24">'+s.eq+'</text>'
+
+      +'<line x1="'+p.a[0]+'" y1="'+p.a[1]+'" x2="'+p.b[0]+'" y2="'+p.b[1]+'" stroke="#5e4a24" stroke-width="2.2"/>'
+      +'<line x1="'+p.c[0]+'" y1="'+p.c[1]+'" x2="'+p.t[0]+'" y2="'+p.t[1]+'" stroke="#b45521" stroke-width="2.2" stroke-dasharray="5 3"/>'
+      +'<line x1="'+p.a[0]+'" y1="'+p.a[1]+'" x2="'+p.c[0]+'" y2="'+p.c[1]+'" stroke="#b5afa4" stroke-dasharray="3 3"/>'
+      +'<line x1="'+p.b[0]+'" y1="'+p.b[1]+'" x2="'+p.t[0]+'" y2="'+p.t[1]+'" stroke="#b5afa4" stroke-dasharray="3 3"/>'
+
+      +'<circle cx="'+p.a[0]+'" cy="'+p.a[1]+'" r="4.5" fill="#4e5b64"/>'
+      +'<text x="'+p.a[0]+'" y="'+(p.a[1]+16)+'" text-anchor="middle" font-size="8.4" fill="#22303a">'+p.a[2]+'</text>'
+
+      +'<circle cx="'+p.b[0]+'" cy="'+p.b[1]+'" r="5" fill="#5e4a24"/>'
+      +'<text x="'+p.b[0]+'" y="'+(p.b[1]-10)+'" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5e4a24">'+p.b[2]+'</text>'
+
+      +'<circle cx="'+p.c[0]+'" cy="'+p.c[1]+'" r="4.5" fill="#4e5b64"/>'
+      +'<text x="'+p.c[0]+'" y="'+(p.c[1]+16)+'" text-anchor="middle" font-size="8.4" fill="#22303a">'+p.c[2]+'</text>'
+
+      +'<circle cx="'+p.t[0]+'" cy="'+p.t[1]+'" r="4.5" fill="none" stroke="#b45521" stroke-width="2"/>'
+      +'<circle cx="'+p.q[0]+'" cy="'+p.q[1]+'" r="5.2" fill="'+(s.ok?"#35573f":"#b45521")+'"/>'
+      +'<text x="'+p.q[0]+'" y="'+(p.q[1]-11)+'" text-anchor="middle" font-size="8.6" font-weight="700" fill="'+(s.ok?"#35573f":"#b45521")+'">'+p.q[2]+'</text>'
+
+      +'<rect x="406" y="12" width="228" height="172" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="520" y="34" text-anchor="middle" font-size="9.6" font-weight="700" fill="#5e4a24">算术终点最近邻词检索榜</text>'
+      +bars
+      +'<text x="520" y="175" text-anchor="middle" font-size="8.1" fill="#5a6268">'+(s.ok?"✓ 对数共现比值严格对齐平行四边形":"⚠ 单一静态向量无法分身兼顾多义语境")+'</text>'
+      +'</svg>';
+
+    out.textContent=s.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("vc-reset").addEventListener("click",()=>{cur="royal";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="royal"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>若把单词换成机器人动作片段，什么才叫动作的上下文相似</h2>
+<p>读懂了人类词汇的分布语义几何，现在不妨将视线投向整套书的具身工程主线，回答一道极富创造力的跨界思考题：在第四卷《RT-2》或现代离散/连续动作分词器（如 FAST 频域动作词元、VQ-BeT 技能码本）里，人们也把机器人连续的关节流切成一段段零点四秒长的“动作片段（Action Primitives / Motor Chunks）”；如果我们把单词换成这些机器人动作片段来跑一套 Action2Vec，究竟什么才叫“两个动作片段的上下文相似”？</p>
+<p>倘若不假思索地拿两个动作片段的电机关节角度曲线直接算欧氏均方距离，你得到的只是肤浅的“运动学姿态相似”——可是在真实的物理劳作中，两个电机轨迹长得天差地别的动作，功能意义可能完全等价；而两个电机轨迹一模一样的动作，换个场景可能一个是妙手回春、另一个却是闯祸空抓。顺着 Word2Vec 的分布上下文哲学往物理世界深挖，两个动作片段 a<sub>1</sub> 与 a<sub>2</sub> 的“上下文相似”包含着由浅入深的三重物理内涵：</p>
+<p>第一重内涵是时序运动语法共现（Temporal Motor Grammar）——它们能否无缝嵌进同一套“前奏预备动作”与“后续收尾动作”的夹缝里。在人类语言里，“咖啡”和“热茶”之所以向量紧挨着，是因为它俩前面总跟着“端起一杯”，后面总跟着“慢慢啜饮”。在机械臂操作轨迹流里同样存在着铁打的运动语法：无论你是“用两根手指捏住马克杯耳朵（a<sub>1</sub>）”，还是“张开虎口从侧面抱住无柄玻璃杯外壁（a<sub>2</sub>）”，尽管这两个抓取动作本身的手指关节角截然不同，但紧挨在它们前面的前序动作却高度一致——都是［视觉对准杯口 → 末端执行器减速靠近至五厘米预抓取位］；紧跟在它们后面的后继动作也如出一辙——都是［垂直平稳上提十厘米脱离桌面 → 水平平移递向托盘］。只要两个动作片段在海量演示长序列里共享高度重合的“前序准备集”与“后继衔接集”，时序 Skip-gram 就会把“捏杯耳”与“抱杯身”聚拢进同一片“抓取容器”的功能语义星云里。</p>
+<p>第二重也是机器人与纯文本最本质的分水岭，在于<strong>因果状态跃迁支架（State-Transition Bracket Context）——它们是否连接着相似的“施动前物理态势 s<sub>t</sub>”与“施动后环境后果 s<sub>t+Δt</sub>”</strong>。请务必警惕纯文本迁移到物理控制时的最大陷阱：在小说句子里，单词本身就是全部世界；但在物理世界里，脱离了环境状态观测 s<sub>t</sub> 的纯开环动作编码是盲目的——同样一段“手腕向下压五厘米”的动作片段，当手腕底下垫着一扇紧闭的房门把手时，它是“开门锁”；当手腕悬在半空空无一物处做完全相同的下压时，它只是一记毫无意义的“空挥”。因此，机器人动作片段真正的完整上下文，绝不只是前后的动作邻居 (a<sub>t−1</sub>, a<sub>t+1</sub>)，更必须把前后的多模态感官与力触觉状态支架 (s<sub>t</sub>, s<sub>t+Δt</sub>) 一并纳入窗口：你看“顺时针拧转圆形球锁（a<sub>1</sub>）”与“向下按压长条执手门把（a<sub>2</sub>）”，两者的手腕旋转轨迹正交垂直、毫不相干；可它们的施动前状态同为“门扇闭合锁舌卡死”，施动后状态同为“锁舌缩回门缝微启”，在这一对因果状态上下文的共同夹持下，两套截然不同的物理招式便在高层技能空间里实现了严整的可供性功能对齐（Functional Affordance Alignment）。</p>
+<p>第三重水到渠成的红利，则是动作潜空间里的技能组合加减法。一旦按“时序动作邻居＋因果状态支架”训出连续动作嵌入空间，第四节那套平行四边形算术便能在机器人身上重现：拿［高速右手推木块］的技能向量减去［慢速右手推木块］，提炼出的那根“速度风格差向量”直接加到［慢速左手擦桌子］上，就能零样本插值出平滑协调的［高速左手擦桌子］控制律——把离散死板的动作库变成了可连续插值调度的运动流形。</p>
+
+<figure class="lab" id="lab-act">
+<div class="controls" id="ac-ctx">
+  <button type="button" data-k="kin">朴素电机角度距离（仅看关节轨迹形状，无视上下文）</button>
+  <button type="button" data-k="seq">时序动作语法上下文（看前序预备动作＋后继衔接动作）</button>
+  <button type="button" data-k="sta" class="on">完整具身因果上下文（前后动作语法＋施动前后物理状态跃迁）</button>
+</div>
+<div class="vis" id="ac-vis"></div>
+<output id="ac-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ac-reset">还原</button>
+<figcaption>图 5　五段机器人动作片段在不同“相似性/上下文定义”下的二维技能嵌入空间聚散对比。观察为何仅看电机角度会把“开门”与“空拧”混为一谈，而引入前后动作与状态跃迁上下文能精准按功能意图聚类。</figcaption>
+</figure>
+<script>(()=>{
+  const VIEWS={
+    kin:{
+      title:"按关节电机轨迹欧氏形状排布（脱离一切上下文）",
+      pts:[
+        {n:"A1 捏马克杯耳", x:86,  y:72,  c:"#5e4a24"},
+        {n:"A2 抱玻璃杯身", x:286, y:146, c:"#5e4a24"},
+        {n:"B1 旋转球形门锁", x:186, y:62,  c:"#35573f"},
+        {n:"B2 半空空转手腕", x:204, y:76,  c:"#b45521"},
+        {n:"B3 下压长柄门把", x:96,  y:152, c:"#35573f"}
+      ],
+      clusters:"",
+      verdict:"✕ 致命混淆：把“旋转真门锁”与“半空空转手腕”聚成一团，却把同为取杯与同为开门的等价技能拆散在天涯海角",
+      note:"若只比对关节电机角度波形：旋转球形门锁（B1）与悬在半空空转手腕（B2）因电机轨迹几乎一致而紧贴在一起；而同样为了打开房门的旋转球锁（B1）与下压执手门把（B3）、同样为了拿杯子的两指捏杯耳（A1）与满手抱杯壁（A2）却因手型差异巨大而彼此绝缘。"
+    },
+    seq:{
+      title:"按时序动作邻居 Skip-gram 排布（前序靠近减速＋后继提拉推门）",
+      pts:[
+        {n:"A1 捏马克杯耳", x:104, y:82,  c:"#5e4a24"},
+        {n:"A2 抱玻璃杯身", x:134, y:108, c:"#5e4a24"},
+        {n:"B1 旋转球形门锁", x:278, y:78,  c:"#35573f"},
+        {n:"B3 下压长柄门把", x:296, y:108, c:"#35573f"},
+        {n:"B2 半空空转手腕", x:250, y:96,  c:"#b45521"}
+      ],
+      clusters:'<ellipse cx="122" cy="96" rx="58" ry="38" fill="rgba(94,74,36,.09)" stroke="#5e4a24" stroke-dasharray="4 3"/>'
+        +'<ellipse cx="278" cy="94" rx="68" ry="42" fill="rgba(53,87,63,.09)" stroke="#35573f" stroke-dasharray="4 3"/>',
+      verdict:"△ 运动语法初显：取杯双招与开门双招各自聚拢，但缺乏环境观测时仍难干净剔除混在序列里的无效空转动作",
+      note:"引入前后动作序列窗口 (a_{t−2}, a_{t−1}, ·, a_{t+1}, a_{t+2}) 后：捏杯耳与抱杯身因同样前接“伸臂减速”、后接“垂直上提平移”而自动归入同一抓取簇；旋转球锁与下压门把也因后接“拉门退步”而靠拢；唯独未挂接视觉/力觉状态时，偶发空转（B2）仍易混在开门簇边缘。"
+    },
+    sta:{
+      title:"按具身全上下文排布（前后动作语法 ＋ 施动前态势 s_t 与物理后果 s_{t+1}）",
+      pts:[
+        {n:"A1 捏马克杯耳", x:98,  y:78,  c:"#5e4a24"},
+        {n:"A2 抱玻璃杯身", x:122, y:102, c:"#5e4a24"},
+        {n:"B1 旋转球形门锁", x:298, y:74,  c:"#35573f"},
+        {n:"B3 下压长柄门把", x:314, y:98,  c:"#35573f"},
+        {n:"B2 半空空转手腕", x:202, y:156, c:"#b45521"}
+      ],
+      clusters:'<ellipse cx="112" cy="91" rx="54" ry="35" fill="rgba(94,74,36,.12)" stroke="#5e4a24" stroke-dasharray="4 3"/>'
+        +'<text x="112" y="48" text-anchor="middle" font-size="8.3" font-weight="700" fill="#5e4a24">容器抓取技能簇</text>'
+        +'<ellipse cx="306" cy="87" rx="56" ry="35" fill="rgba(53,87,63,.12)" stroke="#35573f" stroke-dasharray="4 3"/>'
+        +'<text x="306" y="44" text-anchor="middle" font-size="8.3" font-weight="700" fill="#35573f">解门锁可供性簇</text>',
+      verdict:"✓ 物理功能对齐：跨手型抓取与跨机构开锁严整归簇，未引发任何环境状态与接触力变化的空转被干净剥离",
+      note:"当把施动前接触态势 s_t（接触阻抗力＋门锁闭合视觉）与施动后环境变化 s_{t+1}（杯体离桌 / 门缝开启）一并纳入上下文支架后：半空空转手腕（B2）因前后环境状态零变化被一眼识破推向孤立角落，而关节姿态迥异的“拧球锁”与“压门把”在因果上下文空间里合二为一。"
+    }
+  };
+
+  let cur="sta";
+  const vis=document.getElementById("ac-vis"), out=document.getElementById("ac-out");
+  const btns=[...document.querySelectorAll("#ac-ctx button")];
+
+  function render(){
+    const v=VIEWS[cur];
+    let nodes="";
+    for(const p of v.pts){
+      nodes += '<circle cx="'+p.x+'" cy="'+p.y+'" r="5.5" fill="'+p.c+'" stroke="#fff" stroke-width="1.2"/>'
+        +'<text x="'+p.x+'" y="'+(p.y+15)+'" text-anchor="middle" font-size="8.2" font-weight="700" fill="'+p.c+'">'+p.n+'</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 196" role="img" aria-label="机器人五种动作原语在不同上下文相似性定义下的二维技能向量空间分布图及功能聚类诊断卡片">'
+      +'<rect x="18" y="12" width="382" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="209" y="29" text-anchor="middle" font-size="9" font-weight="700" fill="#5e4a24">'+v.title+'</text>'
+      +v.clusters
+      +nodes
+
+      +'<rect x="414" y="12" width="220" height="172" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="524" y="35" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5e4a24">动作上下文定义判词</text>'
+      +'<text x="428" y="60" font-size="8.6" fill="#22303a">● 棕色点：两类不同手型取杯动作</text>'
+      +'<text x="428" y="80" font-size="8.6" fill="#35573f">● 绿色点：两类不同机构开门锁动作</text>'
+      +'<text x="428" y="100" font-size="8.6" fill="#b45521">● 橙色点：无物理接触的空转干扰项</text>'
+      +'<line x1="428" y1="114" x2="620" y2="114" stroke="#dcd4c6"/>'
+      +'<text x="428" y="133" font-size="8.4" font-weight="700" fill="#5e4a24">'+v.verdict.slice(0,17)+'</text>'
+      +'<text x="428" y="150" font-size="8.4" fill="#4e5b64">'+v.verdict.slice(17,35)+'</text>'
+      +'<text x="428" y="167" font-size="8.4" fill="#4e5b64">'+v.verdict.slice(35)+'</text>'
+      +'</svg>';
+
+    out.textContent=v.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("ac-reset").addEventListener("click",()=>{cur="sta";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="sta"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>简单模型吃百亿词 vs 复杂模型吃千万词：吞吐量的胜利</h2>
+<p>除了那道脍炙人口的“国王与女王”类比算式，原刊第 4 节表 2、表 4 与表 5 其实还给全体系统工程师上了一堂价值千金的数据规模与模型维度协同扩展课（图 6）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 168" role="img" aria-label="原刊表2与表5揭示的两条工程扩展铁律：词向量维度与训练语料词数必须同步放大单扩一头必早早饱和，且单机一天吃60亿词的极简模型全面碾压苦算八周仅吃数千万词的深层循环语言模型">
+  <rect x="20" y="16" width="610" height="136" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">原刊表 2 与表 5 的系统工程铁律：当无标注数据近乎无限时，“每秒能吞多少词”直接决定智能上限</text>
+
+  <rect x="38" y="53" width="268" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">单腿走路必撞墙（原刊表 2）</text>
+  <text x="172" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">光把维度从 300 扩到 600、语料停在 2400 万词 → 掉分</text>
+  <text x="172" y="113" text-anchor="middle" font-size="8.6" fill="#5a6268">光把语料扩十倍、维度锁死 50 维窄瓶颈 → 早早饱和</text>
+
+  <rect x="344" y="53" width="268" height="80" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5e4a24">极简高吞吐碾压慢深网（原刊表 4–6）</text>
+  <text x="478" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">精巧 RNNLM 苦训 8 周：类比总分仅停在 25%~36%</text>
+  <text x="478" y="113" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">CBOW 单机 1 天横扫 60 亿词：总分飙至 64% 大获全胜</text>
+</svg></div><figcaption>图 6　提前九年预演第 6-5 篇《Chinchilla》算力扩展律的先声。容量与语料必须成比例同扩，而在固定墙钟时间预算下，高吞吐简单结构吃进百倍数据远胜低吞吐复杂结构。</figcaption></figure>
+<p>首先看原刊表 2 那张二维网格表：如果你只把词向量维度从五十维拉大到六百维，手头却只有两千四百万词的小语料，准确率到三百维就见顶回落了；反过来，如果你手握七亿八千万词的大语料，却舍不得把向量维度从五十维往上扩，分数同样卡在三十七分寸步难行——<strong>唯有让表征容量（维度 D）与训练数据量（词数 T）携手成比例放大</strong>，准确率才能从十几个百分点一路攀上六十五分（这恰恰提前九年预演了我们两篇之后要精读的第 6-5 篇《Chinchilla》算力最优扩展律）。</p>
+<p>更令所有迷信复杂网络结构的学者警醒的是表 4 与表 6 的“固定墙钟时间擂台赛”：米科洛夫自己早年亲手打造的循环语言模型 RNNLM 虽然结构精深，但训了整整八个星期也只考出二十五分；而砍掉隐藏层的 CBOW 在一台普通单机 CPU 上只跑了不到一天时间，一口气吞下六十亿新闻单词，准确率直接冲上六十四分；再搬上杰夫·迪恩主持的第一代分布式异步随机梯度框架 DistBelief 动用一百来个 CPU 核跑两天半（一千维向量吃六百亿词），分数更是轻松突破六十六分——这正是本篇留给工程界最响亮的座右铭：在海量无标注数据唾手可得的时代，千万别孤立地比较两个模型在同样一千条小样本上谁更精巧，而要比较在同样二十四小时电费预算内，谁能把十倍大的真实世界知识装进肚子里。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>一词一码的天花板：多义词坍缩与反义词粘连的盲区</h2>
+<p>在享受三百维静态词表带来的百倍提速之余，我们也必须清醒地划出它的三道天然天花板：</p>
+<p>第一道天花板已经在图 4 最后一个案例中亮出黄牌——<strong>一词多义的均值坍缩（Polysemy Collapse）</strong>。Word2Vec 训完交出来的是一本静态查表字典：不管英文单词“bank”出现在“坐在柳树成荫的河岸（river bank）钓鱼”里，还是出现在“去中央银行（central bank）存支票”里，模型从头到尾只能给“bank”这四个字母分配唯一一根固定不变的三百维向量。结果这根向量被迫尴尬地停在“水文地理星云”与“金融货币星云”连线的中点荒野上，甚至违背了度量空间的三角不等式（“水岸”离 bank 很近，“存款”离 bank 也很近，可“水岸”跟“存款”却相隔十万八千里）。</p>
+<p>第二道极易让下游控制系统踩坑的盲区，是反义词分布粘连（Antonym Conflation）。在日常语料库里，“把阀门调高（increase）”与“把阀门调低（decrease）”、“左边（left）”与“右边（right）”、“滚烫（hot）”与“冰冷（cold）”，它们周围出现的上下文邻居词几乎百分之九十五都是完全重合的（“请把温度往＿调一点”“小心杯子里的水太＿了”）。只看上下文分布相似度的 Word2Vec 会高高兴兴地把死对头反义词排成余弦相似度高达零点八以上的亲兄弟——如果机器人指令解析器直接拿静态词向量余弦最近邻做容错替换，把“向左避障”近似成了“向右避障”，后果不堪设想。</p>
+<p>第三道天花板则是窗口内的语序失明、静态冻死以及语料历史偏见的几何放大：它只能给孤立单词查表，遇到一整句“不是因为今天下雨我才不去，而是因为车坏了”的复杂转折逻辑，简单把几十根词向量求平均立刻变成一锅粥；而且波卢克巴希等学者很快在谷歌新闻词向量里测出了一条令人警醒的平行算式——拿“计算机程序员 − 男人 ＋ 女人”算出来的最近邻竟是“家庭主妇”，说明对数共现几何不加甄别地把数十年旧报刊里的职业性别刻板印象也一并铸成了坐标轴（这也直接开启了人工智能公平性与子空间投影去偏研究）。而突破静态一词一码的渴望，恰恰成了催生第 0-1 篇《Transformer》动态自注意力上下文表征与下一篇《GPT-3》的直接导火索。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从词嵌入到万物嵌入：席卷推荐、图网络与大模型第零层</h2>
+<p>尽管今天已经没人再单靠静态 Word2Vec 向量加平均值去做顶级问答系统，但二〇一三年这篇论文播下的“把一切离散符号序列经上下文共现映射为连续内积空间（Everything2Vec）”思想，早已渗透进现代互联网与人工智能系统的每一根毛细血管（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 170" role="img" aria-label="Word2Vec跨出自然语言在四大工程领域的开枝散叶：互联网推荐系统Item2Vec将用户浏览商品序列当句子学物品向量、社交与分子图谱Node2Vec用随机游走学节点嵌入、生物信息学基因蛋白质序列k-mer嵌入、以及一切现代大语言模型与VLA第零层Token嵌入矩阵">
+  <rect x="20" y="16" width="610" height="138" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">超越自然语言的“万物皆可嵌入（X2Vec）”浪潮：只要有序列或邻域共现，就能长出连续几何地图</text>
+
+  <g font-size="8.8" text-anchor="middle">
+    <rect x="30" y="54" width="138" height="82" rx="7" fill="#fff" stroke="#5e4a24"/>
+    <text x="99" y="74" font-weight="700" fill="#5e4a24">1. 推荐系统 Item2Vec</text>
+    <text x="99" y="93" fill="#22303a">把用户一次会话浏览/下单</text>
+    <text x="99" y="110" fill="#4e5b64">的商品或房源序列当作句子</text>
+    <text x="99" y="126" font-size="8.1" fill="#35573f">驱动十亿级毫秒向量召回库</text>
+
+    <rect x="182" y="54" width="138" height="82" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+    <text x="251" y="74" font-weight="700" fill="#5e4a24">2. 图网络 Node2Vec</text>
+    <text x="251" y="93" fill="#22303a">在社交网或分子图上随机游走</text>
+    <text x="251" y="110" fill="#4e5b64">生成节点路径直喂 Skip-gram</text>
+    <text x="251" y="126" font-size="8.1" fill="#35573f">开启图表示学习与链路预测</text>
+
+    <rect x="334" y="54" width="138" height="82" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+    <text x="403" y="74" font-weight="700" fill="#5e4a24">3. 生命科学 ProtVec</text>
+    <text x="403" y="93" fill="#22303a">把氨基酸三联体与基因片段</text>
+    <text x="403" y="110" fill="#4e5b64">视作无标生命语言学分布向量</text>
+    <text x="403" y="126" font-size="8.1" fill="#35573f">预判蛋白家族功能与突变效应</text>
+
+    <rect x="486" y="54" width="134" height="82" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.4"/>
+    <text x="553" y="74" font-weight="700" fill="#2c5566">4. 大模型第零层底座</text>
+    <text x="553" y="93" fill="#22303a">今日一切 LLM 与具身 VLA</text>
+    <text x="553" y="110" fill="#2c5566" font-weight="700">入口处 E ∈ ℝ^{V×d} 嵌入表</text>
+    <text x="553" y="126" font-size="8.1" fill="#35573f">以及末尾输出头的权重共享</text>
+  </g>
+</svg></div><figcaption>图 7　Word2Vec 在整个计算机工程界的四路开花。它把“离散编号查连续嵌入表做快速近似最近邻检索”锻造成了工业级基础设施。</figcaption></figure>
+<p>走进任何一家大型电商、短视频或民宿平台（如早年 Airbnb 著名的房源嵌入论文），工程师把用户半小时内连续浏览与收藏的商品序列当成一句话、把每件商品当成一个单词跑一遍带负采样的 Skip-gram，十亿件原本冷冰冰的商品编号立刻化作高维向量，放进向量数据库做毫秒级内积召回；走进图算法与生物信息实验室，在社交网络或蛋白质结构上走几趟随机游走（DeepWalk / Node2Vec），任意拓扑节点也都有了坐标；更不必说你打开今天任何一座千亿大语言模型或第 4-6 篇《RT-2》机器人大模型的代码第一行——那个把文本词元和离散动作词元映射为稠密向量的 nn.Embedding(V, d) 矩阵，正是从本篇一脉相承而来的第零层地基。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四代语言符号表征路线工程对账表</h2>
+<p>纵览自然语言符号走向连续几何空间的四代演进，各代在吞吐效率与语义分辨率上的得失对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>语言符号表征代际</td><td>单机训练吞吐规模</td><td>近义词自动泛化力</td><td>类比关系几何结构</td><td>一词多义与长程语序分辨力</td></tr>
+  <tr><td>离散独热与计数 (One-Hot / TF-IDF)</td><td>极高（百亿词纯统计）</td><td>零（词间严格正交）</td><td>无</td><td>无（依赖人工词典消歧）</td></tr>
+  <tr><td>早期深层神经语言模型 (NNLM 2003)</td><td>极低（受困隐藏层与大词表）</td><td>中（受限于千万词小语料）</td><td>微弱（语料未达涌现阈值）</td><td>局部 N 词窗口语序，难以做深</td></tr>
+  <tr><td>浅层对数双线性 Word2Vec / GloVe</td><td>极高（单机日吞数十亿词）</td><td>强（细粒度冷门词覆盖广）</td><td>极强（对数共现比化作平行差）</td><td>无（一词死绑一码，反义易粘连）</td></tr>
+  <tr><td>深层动态自注意力 (Transformer / GPT)</td><td>需大型 GPU 集群并行万亿词</td><td>顶级</td><td>顶级（含高阶逻辑组合推理）</td><td>极强（同一词随全句上下文动态变形）</td></tr>
+</table></div><figcaption>图 8　四代语言表征范式在语料吞吐上限、近义泛化、线性类比几何与动态多义消歧上的工程对账表。</figcaption></figure>
+<p>对照图 8 第三行与第四行，技术螺旋上升的轨迹清晰可见：二〇一三年米科洛夫先做了一次果断的“减法”，砍掉笨重的浅层串行非线性，证明只要喂饱数十亿词，光靠连续向量空间本身就能装下人类丰富的语义关系；等到四年后第 0-1 篇《Transformer》解决了深层网络在 GPU 上全序列并行的算力瓶颈，人们才重新在 Word2Vec 这层静态词嵌入地基之上叠起九十六层自注意力高楼，把每一颗孤立的静态词向量升级为随整篇文章上下文实时流转的动态上下文化表征。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>分布假说的数学加冕：意义不在孤立词条而在邻里关系</h2>
+<p>一九五七年，英国语言学家约翰·弗斯（J. R. Firth）曾写下一句与维特根斯坦“词的意义即它在语言中的使用”遥相呼应的名言：“观其伴而知其词（You shall know a word by the company it keeps）。”</p>
+<figure><div class="pic"><svg viewBox="0 0 650 160" role="img" aria-label="本质主义词典定义观与分布主义关系网络观的哲学对比：孤立词条本身并无固有几何坐标，唯有在亿万次上下文邻里共现的拉扯平衡中词汇才获得精确的相对语义位置">
+  <rect x="20" y="16" width="610" height="128" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">弗斯分布假说的工程兑现：没有任何一个词能独自拥有意义，意义是整张邻里共现网的几何均衡态</text>
+
+  <rect x="38" y="52" width="268" height="76" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">传统符号词典观：人工手工贴属性</text>
+  <text x="172" y="93" text-anchor="middle" font-size="8.7" fill="#22303a">试图由语言学家逐条编写［+人类, +男性, +君主］</text>
+  <text x="172" y="111" text-anchor="middle" font-size="8.5" fill="#5a6268">永远追不上鲜活演化的新词汇、微妙语感与跨界隐喻</text>
+
+  <rect x="344" y="52" width="268" height="76" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5e4a24">分布几何表征观：上下文共现自组织</text>
+  <text x="478" y="93" text-anchor="middle" font-size="8.7" fill="#22303a">每个词只是三百维空间里受亿万邻居推拉的一颗质点</text>
+  <text x="478" y="111" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">全网张力平衡之时，人类概念体系的几何地图自发浮现</text>
+</svg></div><figcaption>图 9　语言哲学向线性代数的历史性合流。让机器读懂符号的第一步，是把离散的孤岛融化成连续可微的引力场。</figcaption></figure>
+<p>在长达半个多世纪里，这句优美的语言学箴言一直停留在哲学家的纸面上；直到《Word2Vec》用两块干净得不能再干净的矩阵把它变成了每一台笔记本电脑都能在几小时内跑出来的线性代数现实时（图 9），计算机才真正告别了把人类文字当作死板流水编号的蒙昧时代，第一次学会了在连续可微的几何星图上丈量思想的远近。</p>
+<p>更令人动容的跨文化印证紧随其后：米科洛夫与苏茨克维很快发现，如果你在纯英文语料上独立训出一片三百维词云，再在完全没有对齐翻译过的纯西班牙文或中文语料上独立训出另一片三百维词云，这两片隔着语言巴别塔长出来的几何星座竟在形状上惊人同构——因为在全人类的共同物理生活里，“水、火、母亲、太阳、奔跑”之间的邻里共现张力原本就是相通的；只需拿五千个基础词求一次简单的正交旋转矩阵把两片星云轻轻一转对齐，成千上万从未配对过的异国词汇便自动找到了彼此的对译坐标。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：当静态查表化作百层动态语境，少样本如何涌现</h2>
+<p>合上《Word2Vec》，请看清二〇一三年至二〇一八年间整个自然语言与机器人学习界依然没能跨过去的一道工序门槛：虽然 Word2Vec（以及随后加入上下文注意力的 BERT）给下游任务送上了极好用的预训练词向量底座，但每当你手头来了一件新活儿——比如今天要做英译中，明天要判断影评褒贬，后天要让机器人把口语拆成动作步骤——你依然得在底座顶上新焊一颗任务专属分类头，再搜集几千上万条人工标注样本跑反向传播微调（Fine-Tuning）一番才能上岗。</p>
+<p>人类自己明明不是这样学做新任务的：主考官把你叫进屋，在黑板上随手写下两道例题“水獭 ⇒ otter；薄荷 ⇒ peppermint”，接着写下“海象 ⇒ ＿”，你连半颗脑细胞突触权重都不用重新训练，当场就能顺着黑板上的两行示范填出英文答案。如果我们把第 0-1 篇《Transformer》解码器的“预测下一个词”与本篇“宁可任务极简也要把数据与规模推向极致”的信条推到一千七百五十亿参数的恐怖量级，训练完把全部权重悉数冻死、一颗参数也不准微调，仅仅往输入框里敲进三五道示范题，大语言模型能不能当场变身成通吃天下万千新任务的“上下文少样本学习者”？而在惊叹它举一反三的同时，我们又该如何设计严密的判别实验，去分清它究竟是真正在上下文里学会了你刚刚现编的新规则，还是仅仅认出了预训练网页里早就背烂的老题型？翻开下一篇，正式揭开大模型时代大幕的传世巨著——布朗团队的《GPT-3》，即将登场。</p>
+
+<details><summary>为什么 Word2Vec 把前人神经网络语言模型里最核心的“非线性隐藏层”直接删掉后，学出来的词向量质量反而大幅超越了前辈？</summary><p>在传统前馈或循环神经语言模型（NNLM / RNNLM）中，拼接上下文与非线性隐藏层之间的稠密矩阵乘法 N×D×H 以及全词表归一化构成了巨大的算力瓶颈，导致数周时间仅能训练数千万词的小语料。Word2Vec 删去非线性隐藏层并配合霍夫曼分层 Softmax（或负采样），将每个训练词的计算开销降低了上万倍，从而能在单机一天内吞噬数十亿至百亿词规模的海量真实文本；实验证明，在无监督表征学习中，百倍语料规模带来的覆盖度与统计精度收益远超单层非线性变换的拟合增益。</p></details>
+<details><summary>纯粹靠预测周围邻居词训练出来的 Word2Vec，为什么在几何上会自动涌现出 v(国王) − v(男人) + v(女人) ≈ v(女王) 这样的线性加减法规律？</summary><p>从矩阵分解视角看，Skip-gram（含负采样）收敛时，词向量与上下文向量的内积 v_w^T u_c 隐式等于两词的点互信息（PMI）对数偏移量 log[P(c|w)/P(c)] − const。对于绝大多数探针上下文词 c，“国王相对女王的共现概率比 P(c|国王)/P(c|女王)”与“男人相对女人的共现概率比 P(c|男人)/P(c|女人)”高度一致（在王权词上比值同近 1，在性别代词上比值同步偏斜）。取对数将概率乘除比值转化为线性内积差 (v_国王 − v_女王)^T u_c ≈ (v_男人 − v_女人)^T u_c，在遍布全词表的探针基底约束下，差向量本身必然平行且等长。</p></details>
+<details><summary>如果把自然语言里的“单词”换成具身机器人的“短时动作片段”，什么才叫两个动作片段的“上下文相似”？</summary><p>不能仅按电机关节轨迹波形的欧氏距离定义，而应从具身分布语境的三重维度定义：（1）时序动作语法共现：即便两段抓取手型不同（如两指捏杯耳与张手抱杯壁），只要它们在长操作序列中共享高度一致的前序预备动作（伸臂对准减速）与后继衔接动作（平稳上提平移），即具备时序分布相似性；（2）因果状态跃迁支架 (s_t, s_{t+Δt})：物理动作脱离环境状态即失去语义（如真拧门锁与半空空转手腕），唯有同时连接相似施动前态势（门锁闭合接触力）与施动后物理后果（锁舌开启）的两个动作（如拧球锁与压门把），才具有真正的功能可供性上下文相似；（3）伴随任务目标与力触觉阻抗模式的协同共现。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Efficient Estimation of Word Representations in Vector Space</a>　Tomas Mikolov, Kai Chen, Greg Corrado, Jeffrey Dean · <em>International Conference on Learning Representations (ICLR 2013 Workshop Track)</em>（arXiv:1301.3781）</p>
+<p>对照原刊细读时，第 2 节清晰算清了前馈 NNLM 与循环 RNNLM 的单词训练复杂度瓶颈（公式 1–2）；第 3 节正式提出切除隐藏非线性层的连续词袋（CBOW）与连续跳字模型（Skip-gram，图 1 及公式 3–4）并引入霍夫曼二叉树分层 Softmax；第 4 节则构建了包含五类语义与九类句法共 19,544 道题目的经典词关系类比评测集，用表 2–6 实证了维度与语料规模必须同步扩展以及简单高吞吐模型在大语料上的压倒性优势。</p>
+<p>研读本篇强烈建议与同团队九个月后发表的 NeurIPS 2013 姊妹篇 <em>Distributed Representations of Words and Phrases and their Compositionality</em>（arXiv:1310.4546，正式引入负采样 Negative Sampling、高频停用词降采样与短语合成）合并对读；关于线性类比算术背后的点互信息（PMI）矩阵分解严格数学证明，可进一步参阅 Levy &amp; Goldberg（<em>Neural Word Embedding as Implicit Matrix Factorization</em>, NeurIPS 2014）以及 Pennington 等人的 <em>GloVe</em>（EMNLP 2014）。</p>
+<p class="note">文中的百万词表下 NNLM/CBOW/Skip-gram 运算复杂度与表 3 类比得分对照器、语义句法向量平行四边形与多义词坍缩推演及机器人动作原语在三种上下文定义下的技能空间聚类对比均为助读所建的原理模型，原刊复杂度公式与实验准确率趋势均按 2013 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

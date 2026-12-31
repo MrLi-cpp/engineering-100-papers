@@ -1,0 +1,523 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6-10 · 让大模型进化程序而非盲猜答案，在控制工程里哪些目标能写成难以钻空子的评估器？ · FunSearch</title><style>
+:root{--c:#5e4a24;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="54" width="122" height="54" rx="7" stroke="#ffe4af" stroke-width="2" fill="rgba(255,228,175,.14)"/>
+    <text x="81" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffe4af" stroke="none">冻结代码大模型 LLM</text>
+    <text x="81" y="90" text-anchor="middle" font-size="7.4" fill="#fff" stroke="none">读两份优胜旧程序 v0 → v1</text>
+    <text x="81" y="103" text-anchor="middle" font-size="7.3" fill="#ffe4af" stroke="none">创意变异续写新函数 priority_v2</text>
+
+    <rect x="178" y="54" width="122" height="54" rx="7" stroke="#f3efe4" fill="rgba(243,239,228,.1)"/>
+    <text x="239" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff" stroke="none">独立确定性评估器</text>
+    <text x="239" y="90" text-anchor="middle" font-size="7.4" fill="#f3efe4" stroke="none">沙箱实跑构造解 · 铁面客观记分</text>
+    <text x="239" y="103" text-anchor="middle" font-size="7.3" fill="#ffe4af" stroke="none">零幻觉过滤九成废稿留一成真金</text>
+
+    <rect x="62" y="142" width="196" height="48" rx="7" stroke="#ffe4af" stroke-dasharray="4 3" fill="rgba(255,255,255,.08)"/>
+    <text x="160" y="162" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffe4af" stroke="none">多岛隔离进化种群库 · 定期淘汰最弱半数岛</text>
+    <text x="160" y="178" text-anchor="middle" font-size="7.4" fill="#fff" stroke="none">打破尘封二十年极值组合数学纪录 (n=8 Cap Set 512)</text>
+
+    <path d="M142 81 L178 81" stroke="#ffe4af" stroke-width="2"/>
+    <path d="M239 108 Q239 142 204 142" stroke="#f3efe4" stroke-width="1.8"/>
+    <path d="M116 142 Q81 142 81 108" stroke="#ffe4af" stroke-width="2"/>
+
+    <text x="160" y="34" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">在函数空间里搜索 (FunSearch) · Nature 2024 科学发现里程碑</text>
+    <text x="160" y="216" text-anchor="middle" font-size="8.3" fill="#f3efe4" stroke="none">把大模型的发散联想关进确定性验证的进化熔炉，锻出人类未知的白盒新算法</text>
+  </g>
+</svg>
+<span class="kicker">6-10　语言、推理与验证</span>
+<h1>让大模型进化程序而非盲猜答案，<br>在控制工程里哪些目标能写成难以钻空子的评估器？</h1>
+<p>整整前半卷书里，我们都在想方设法围剿大语言模型爱胡编乱造的“幻觉”；可谷歌 DeepMind 的贝尔纳迪诺·罗梅拉-帕雷德斯、阿尔侯赛因·法齐与著名数学家乔丹·埃伦伯格却反其道而行之：在真正未知的科学前沿，大胆发散的胡思乱想恰恰是灵感的源泉，前提是你得在它身后立起一座百分之百不讲情面、绝无漏洞可钻的确定性程序评估器。他们不再让大模型直接去猜复杂的数学结构，而是让大模型编写并进化“生成结构的简短 Python 启发式函数”，一举打破了极值组合数学界尘封二十年的帽子集下界纪录，为第六卷画上了从模仿人类语言走向拓展人类知识疆域的句号。</p>
+<small><a href="https://www.nature.com/articles/s41586-023-06924-6" target="_blank" rel="noopener">Mathematical discoveries from program search with large language models (FunSearch) ↗</a><br>Bernardino Romera-Paredes · Alhussein Fawzi · Jordan S. Ellenberg · Pushmeet Kohli et al. · Nature 625, 468–475 (2024)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>幻觉本是创造力的孪生兄弟：如何让爱胡说的模型发现新数学</a>
+<a href="#s1"><span>二</span>三件极简构件的演化交响：程序骨架、双优提示与十岛隔离</a>
+<a href="#s2"><span>三</span>打破尘封二十年的组合数学纪录：帽子集与在线装箱双捷报</a>
+<a href="#s3"><span>四</span>为什么搜程序远胜直接搜解：白盒可读性与跨维外推的奇迹</a>
+<a href="#s4"><span>五</span>在控制工程问题里，哪些目标能写成难以钻空子的评估器</a>
+<a href="#s5"><span>六</span>诚实的适用边界：平滑阶梯分值与毫秒级沙箱吞吐的双门槛</a>
+<a href="#s6"><span>七</span>从 FunSearch 到 AlphaProof 与 AlphaEvolve：科学发现谱系</a>
+<a href="#s7"><span>八</span>第六卷十篇全景收束：从图灵模仿游戏到机器拓荒的七十四年</a>
+<a href="#s8"><span>九</span>四类“大模型 ＋ 验证器”科学寻优架构工程对账表</a>
+<a href="#s9"><span>十</span>波普尔猜想反驳与达尔文演化汇流：不再瞎掷骰子的变异</a>
+<a href="#s10"><span>十一</span>第七卷路标：重逢一九五二年的图灵——化学浓汤如何长出斑纹</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>幻觉本是创造力的孪生兄弟：如何让爱胡说的模型发现新数学</h2>
+<p>如果你直接打开任何一座顶流大语言模型的对话框，向它抛出一道人类数学家至今没摸透底牌的前沿组合数学开放题：“请在八维三元空间 $\mathbb{Z}_3^8 = \{0,1,2\}^8$ 的六千五百六十一个格点里，挑出尽可能多的点组成集合，使得其中任意三个点都不共线（即著名的帽子集问题 Cap Set Problem）”，模型不出十秒就会自信满满地吐出一串证明与坐标列表——而你只要写三行代码一验算，就会发现里面十有八九全是不自洽的算术幻觉。</p>
+<p>正因如此，很长一段时间里数学界与硬核控制工程界普遍看轻大语言模型：它能把人类教科书上已有的定理背得滚瓜烂熟，甚至像前两篇那样解出人类出好标准答案的奥数竞赛题，可面对连人类自己都还没写出过答案的未知科学荒原，一个连高维加法都会随口胡诌的概率续写器凭什么能做出原创发现？二〇二三年底登上《自然》杂志的 <strong>FunSearch（Searching in the Function Space，在函数空间中搜索）</strong> 给出了一个令人耳目一新的破局范式（图 1）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="直接让大模型猜高维数学解与FunSearch在函数空间中进化程序的范式对比：直接猜解受困于算术幻觉与2的6561次方组合爆炸，而FunSearch让冻结大模型变异简短Python评分函数、交由确定性沙箱实跑打分并经多岛种群进化筛选出破纪录真解">
+  <rect x="20" y="14" width="286" height="148" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="163" y="36" text-anchor="middle" font-size="10.1" font-weight="700" fill="#4e5b64">死胡同：让大模型直接输出数学解</text>
+  <text x="163" y="58" text-anchor="middle" font-size="8.6" fill="#22303a">直接讨要几百个八维坐标或新定理全文</text>
+  <text x="163" y="79" text-anchor="middle" font-size="8.5" fill="#b45521">✕ 原始解空间高达 2⁶⁵⁶¹，远超上下文窗口</text>
+  <text x="163" y="99" text-anchor="middle" font-size="8.5" fill="#b45521">✕ 自回归直吐坐标必混入大量共线违规幻觉</text>
+  <text x="163" y="119" text-anchor="middle" font-size="8.5" fill="#b45521">✕ 即便蒙对一串孤立数字，人类亦看不出规律</text>
+  <text x="163" y="143" text-anchor="middle" font-size="8.2" fill="#5a6268">把大模型当真理百科用，必败于幻觉</text>
+
+  <rect x="344" y="14" width="286" height="148" rx="9" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="487" y="36" text-anchor="middle" font-size="10.1" font-weight="700" fill="#5e4a24">破局道：在函数空间进化 (FunSearch)</text>
+  <text x="487" y="58" text-anchor="middle" font-size="8.6" fill="#22303a">只让大模型续写十几行 Python 优先级打分函数</text>
+  <text x="487" y="79" text-anchor="middle" font-size="8.5" fill="#35573f">✓ 外层合法性骨架锁死约束，输出解 100% 真确有效</text>
+  <text x="487" y="99" text-anchor="middle" font-size="8.5" fill="#35573f">✓ 沙箱毫秒级客观实测得分，九成胡诌代码当场淘汰</text>
+  <text x="487" y="119" text-anchor="middle" font-size="8.5" fill="#35573f">✓ 幸存优胜程序再拼成双优提示，驱动百万轮进化攀登</text>
+  <text x="487" y="143" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5e4a24">把大模型当创意变异算子用，幻觉化作灵感</text>
+</svg></div><figcaption>图 1　从“逼大模型直接吐出无错终局解”转向“大模型提议候选程序 ＋ 确定性沙箱铁面择优”的范式翻转。</figcaption></figure>
+<p>DeepMind 团队洞穿了一层窗户纸：大语言模型胡思乱想的毛病，只有在“没有人替它验算把关”的时候才是毒药；一旦我们在它后面接上一台运行成本极低、百分之百不会算错的独立确定性程序评估器（Deterministic Evaluator），大模型天马行空的发散续写瞬间就从缺陷变成了最宝贵的“有向变异引擎”。更妙的是，FunSearch 全程不需要对大语言模型做半步梯度更新或强化微调——那座预训练代码大模型（原刊采用基于 PaLM 2 的冻结代码基座 Codey，开源界用 StarCoder 同样跑通）从头到尾权重冻结，只靠“读两份旧好程序→续写一份新变种→沙箱跑分→优胜劣汰入库”的纯外部进化闭环，便在两百多万次迭代后推开了新数学的大门。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>三件极简构件的演化交响：程序骨架、双优提示与十岛隔离</h2>
+<p>打开 FunSearch 的源码（原刊图 1 与 Methods），整套系统干净简练得像一件瑞士钟表，由三件严密咬合的工程构件拼成：</p>
+<p>第一件构件是“人类锁死合法性的外层贪心骨架 ＋ 留白核心启发函数”。以帽子集问题为例，人类工程师事先写好一段三十行不可篡改的外层主程序 <code>solve(n)</code>：它先调用待进化的子函数 <code>priority(el, n)</code> 给空间里每一个候选格点 <code>el</code> 算一个实数优先级分数，然后按分数从高到低依次尝试把格点收进集合，每收一个点，外层骨架就立刻把与已有点共线的违规点全部划掉拉黑，直到再无合法点可加为止，最后返回构造出的集合元素个数作为客观得分。请细品这层“外骨骼隔离”的妙处：不论大模型在 <code>priority</code> 函数里写出多么荒诞离奇的数学公式，只要这段 Python 代码没报语法错、没超时，外层骨架跑出来的那个点集就在数学公理上百分之百是合法无违规的帽子集，只存在“集合大不大（得分高不高）”的优劣之分，从根源上杜绝了伪证混过关的任何缝隙。起步时刻，人类留给系统的初始种子朴素到了极点——只有一行 <code>return 0.0</code>。</p>
+<p>第二件构件是巧借第 6-4 篇上下文学习惯性的“双优递进提示（Best-Shot Prompting）”。每轮采样时，系统从程序库里挑出两份当前得分较高（且在同等分数下偏爱代码行数更短、防止代码臃肿膨胀）的已有函数，按分数从低到高排好贴进提示词：上面命名为 <code>def priority_v0(el, n):</code>，中间命名为分数更高的 <code>def priority_v1(el, n):</code>，最后只留一行开头 <code>def priority_v2(el, n):</code> 请冻结的代码大模型顺势往下续写。大模型一看 v1 比 v0 改得更巧，自回归续写本能就会顺着这条改进方向推理出一个往往更有巧思的 v2。</p>
+<p>第三件构件则是防止进化早熟僵化的“多岛隔离种群与定期灭绝重置（Islands Model）”。做过遗传算法的工程师都深知：如果把所有优胜程序全扔进一口大锅里挑第一名反复杂交，不消几千轮，整个种群就会被某一个局部小聪明完全垄断，卡在次优山头再也爬不动。FunSearch 同时开辟了 $m=10$ 座彼此完全与世隔绝的独立岛屿各自演化；每隔四个小时，系统就冷酷地将当前最高分垫底的后五座弱岛连根清空，再从存活的前五座强岛里各挑一枚冠军种子空投过去重新开荒——既保住了十路并行的丰富基因多样性，又让突破性的好点子每隔四小时就能跨岛开枝散叶。在每一座岛屿内部，为了防止成百上千段只是改了个变量名、行为其实一模一样的冗余代码把种群库塞满，数据库还设计了一道精巧的“行为指纹聚类（Signature Clustering）”：把一份程序在若干组测试维度上的得分向量直接当作它的唯一行为指纹归入同一个簇，抽样构造双优提示词时先按簇得分玻尔兹曼分布挑簇、再在簇内按代码字符长度反比挑最简短精炼的实现——既天然抑制了遗传编程最臭名昭著的代码膨胀症（Code Bloat），又保住了同分不同路的珍贵异构算法苗子。</p>
+
+<figure class="lab" id="lab-isl">
+<div class="controls">
+  <label>沙箱累积程序评估轮次 <input id="is-step" type="range" min="0" max="5" step="1" value="5"><strong id="is-sv">250 万次评估（破纪录收官）</strong></label>
+  <div id="is-alg" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-a="pan">单锅混合贪心精英池（早熟锁死次优解 496）</button>
+    <button type="button" data-a="nores">10 岛隔离但无淘汰重置（算力分散推进迟缓）</button>
+    <button type="button" data-a="fun" class="on">FunSearch 标准：10 岛隔离 ＋ 定期重置弱半数岛</button>
+  </div>
+</div>
+<div class="vis" id="is-vis"></div>
+<output id="is-out" aria-live="polite"></output>
+<button type="button" class="reset" id="is-reset">还原</button>
+<figcaption>图 2　八维帽子集（n=8 Cap Set）函数空间多岛进化过程推演。推进沙箱评估进度并对比三种种群拓扑策略，观察单锅池如何早熟锁死在已知上界 496，而十岛定期重置机制如何跃上 512 的全新世界纪录。</figcaption>
+</figure>
+<script>(()=>{
+  const LABELS=["起点 (return 0)","5 万次评估","30 万次评估","80 万次评估","150 万次评估","250 万次评估（破纪录收官）"];
+  const CURVES={
+    pan:[320,418,484,496,496,496],
+    nores:[320,396,456,488,500,504],
+    fun:[320,412,476,496,508,512]
+  };
+  const CODES=[
+    "def priority_v0(el, n): return 0.0  # 空白起点：等价于按字典序盲目贪心拾取",
+    "def priority(el, n): return sum(x == 0 for x in el) - 0.5 * sum(x == 2 for x in el)",
+    "def priority(el, n): s = sum(el); return (s % 3) * 4.0 + sum(i * (x**2) for i,x in enumerate(el))",
+    "def priority(el, n): # 已追平人类此前所知最优构造 496：涌现出非零元素计数与位置权重耦合",
+    "def priority(el, n): # 跨岛重置突破 508：首创将首尾对称坐标对 (el[i], el[n-1-i]) 差异度纳入惩罚",
+    "def priority(el, n): # 登顶 512 新世界纪录：14 行精炼对称反射与模三余数分层打分法则 ✓"
+  ];
+
+  let alg="fun";
+  const sEl=document.getElementById("is-step"), sv=document.getElementById("is-sv");
+  const vis=document.getElementById("is-vis"), out=document.getElementById("is-out");
+  const btns=[...document.querySelectorAll("#is-alg button")];
+
+  function render(){
+    const idx=+sEl.value;
+    sv.textContent=LABELS[idx];
+    const x0=62, x1=418, y0=146, y1=42;
+    const sx=i=>x0+i*(x1-x0)/5;
+    const sy=v=>y0-(v-300)*(y0-y1)/230;
+
+    function line(arr,col,dash){
+      const pts=arr.slice(0,idx+1).map((v,i)=>sx(i).toFixed(1)+","+sy(v).toFixed(1)).join(" ");
+      return '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2.4" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+    }
+
+    const curScore=CURVES[alg][idx];
+    let islands="";
+    for(let k=0;k<10;k++){
+      const colIdx=k%5, rowIdx=Math.floor(k/5);
+      const ix=448+colIdx*36, iy=56+rowIdx*46;
+      let isReset=(alg==="fun" && idx>=3 && k>=5 && idx%2===1);
+      let aliveCol = alg==="pan" ? "#b45521" : (isReset ? "#8a6d3b" : (k<3?"#35573f":"#5e4a24"));
+      islands += '<rect x="'+ix+'" y="'+iy+'" width="30" height="32" rx="5" fill="#fff" stroke="'+aliveCol+'" stroke-width="1.5"/>'
+        +'<text x="'+(ix+15)+'" y="'+(iy+13)+'" text-anchor="middle" font-size="6.8" font-weight="700" fill="'+aliveCol+'">岛'+(k+1)+'</text>'
+        +'<text x="'+(ix+15)+'" y="'+(iy+25)+'" text-anchor="middle" font-size="6.5" fill="#22303a">'+(alg==="pan"?"同质":(isReset?"重置↑":"独立"))+'</text>';
+    }
+
+    const codeStr = alg==="pan" && idx>=4
+      ? "def priority(el, n): # 全池早熟锁死在同一套 496 分局部模板周围微改常数，丧失跳出局部极值的多样性 ✗"
+      : CODES[idx];
+
+    vis.innerHTML='<svg viewBox="0 0 650 202" role="img" aria-label="八维帽子集问题在不同多岛进化策略下的最高分攀升曲线、十座岛屿状态及对应进化出的Python代码特征">'
+      +'<rect x="14" y="8" width="418" height="150" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="223" y="26" text-anchor="middle" font-size="8.7" font-weight="700" fill="#5e4a24">n = 8 帽子集构造规模演化曲线（此前人类二十年纪录上界：496）</text>'
+      +'<line x1="'+x0+'" y1="'+sy(496).toFixed(1)+'" x2="'+x1+'" y2="'+sy(496).toFixed(1)+'" stroke="#b45521" stroke-dasharray="3 3"/>'
+      +'<text x="'+(x1-2)+'" y="'+(sy(496)-4).toFixed(1)+'" text-anchor="end" font-size="7.2" fill="#b45521">旧纪录 496</text>'
+      +'<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y0+'" stroke="#8a8275"/>'
+      +'<text x="54" y="'+(sy(512)+3).toFixed(1)+'" text-anchor="end" font-size="7.2" font-weight="700" fill="#35573f">512</text>'
+      +'<text x="54" y="'+(y0)+'" text-anchor="end" font-size="7.2" fill="#5a6268">320</text>'
+      +line(CURVES.pan,"#b45521","4 2")
+      +line(CURVES.nores,"#7c878e","2 2")
+      +line(CURVES.fun,"#35573f","")
+      +'<circle cx="'+sx(idx).toFixed(1)+'" cy="'+sy(curScore).toFixed(1)+'" r="4.2" fill="'+(curScore>=512?"#35573f":"#5e4a24")+'"/>'
+      +'<rect x="440" y="8" width="196" height="150" rx="8" fill="#f9f5ec" stroke="#5e4a24"/>'
+      +'<text x="538" y="27" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5e4a24">十岛种群状态 · 当前最高 '+curScore+'</text>'
+      +'<text x="538" y="43" text-anchor="middle" font-size="7.3" fill="#5a6268">'+(alg==="pan"?"无隔离大锅饭 → 基因迅速单一化":(alg==="fun"?"每4小时清空弱半数岛并引种冠军":"十岛各自闭门造车，优种难扩增"))+'</text>'
+      +islands
+      +'<rect x="14" y="164" width="622" height="30" rx="5" fill="#fff" stroke="#d5cfc2"/>'
+      +'<text x="24" y="183" font-size="7.5" font-family="Consolas,monospace" fill="#22303a">'+codeStr.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</text>'
+      +'</svg>';
+
+    out.textContent = alg==="pan"
+      ? "单锅精英池教训：在 "+LABELS[idx]+" 时最高分卡在 "+curScore+"——由于缺乏岛屿生殖隔离，第一份爬上 496 山头的程序迅速占满全池提示位，后续几十万次采样全在它身边改小数点，永远跳不出局部极值。"
+      : (alg==="nores"
+        ? "无淘汰纯隔离局限：十座岛虽然保住了多样性，但其中五六座落入死胡同的弱岛一直白白消耗一半算力，在 "+LABELS[idx]+" 时仅爬至 "+curScore+"。"
+        : "FunSearch 多岛重置威力：前期十岛分头试探不同代数特征，中期定期铲平垫底弱岛并播入强岛火种实现二次分叉，终于在 "+LABELS[idx]+" 时冲破 496 天花板，直抵 "+curScore+" 个八维无三点共线格点的新世界纪录。");
+  }
+
+  sEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");alg=b.dataset.a;render();}));
+  document.getElementById("is-reset").addEventListener("click",()=>{sEl.value=5;alg="fun";btns.forEach(x=>x.classList.toggle("on",x.dataset.a==="fun"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>打破尘封二十年的组合数学纪录：帽子集与在线装箱双捷报</h2>
+<p>为了证明这套“代码大模型变异 ＋ 独立评估器择优”并非只会在某一道偏门怪题上碰运气，原刊一虚一实选择了两座截然不同的高峰同时发起冲锋——纯理论极值组合数学里的<strong>帽子集问题（Cap Set Problem）</strong>，与现代物流云计算天天都要真金白银买单的工业运筹学经典<strong>在线装箱问题（Online Bin Packing）</strong>（图 3）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="FunSearch在纯数学帽子集问题与工业运筹在线装箱问题上的两大代表性突破：左为八维三元仿射空间突破512格点并将渐近底数下界推至2.2202，右为进化出的分段非线性余量打分策略击败统治工业界五十年的Best-Fit与First-Fit启发式算法">
+  <rect x="20" y="14" width="292" height="144" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="36" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5e4a24">纯数学捷报：极值组合帽子集 (Cap Set)</text>
+  <text x="166" y="57" text-anchor="middle" font-size="8.4" fill="#22303a">在 Z₃ⁿ 中挑最多格点，令任意三点之和模 3 不为零向量</text>
+  <text x="166" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#35573f">✓ n=8 维首次构造出 512 点集（打破旧纪录 496）</text>
+  <text x="166" y="97" text-anchor="middle" font-size="8.5" font-weight="700" fill="#35573f">✓ 经数学家联手提炼，渐近下界推至 c ≥ 2.2202</text>
+  <text x="166" y="117" text-anchor="middle" font-size="8.1" fill="#5a6268">陶哲轩曾盛赞的组合试金石，创二十年来最大下界进展</text>
+  <text x="166" y="139" text-anchor="middle" font-size="8" fill="#5e4a24">全程零人工公式提示，纯由 return 0.0 演化生成</text>
+
+  <rect x="338" y="14" width="292" height="144" rx="9" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="484" y="36" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5e4a24">工业运筹捷报：在线装箱 (Online Bin Packing)</text>
+  <text x="484" y="57" text-anchor="middle" font-size="8.4" fill="#22303a">包裹逐一到达不可反悔，实时决定塞入哪只剩余箱子</text>
+  <text x="484" y="77" text-anchor="middle" font-size="8.5" font-weight="700" fill="#35573f">✓ 在 OR-Library 与威布尔分布集全线少用箱子</text>
+  <text x="484" y="97" text-anchor="middle" font-size="8.5" font-weight="700" fill="#35573f">✓ 正面击败统治教科书五十年的 Best Fit 与 First Fit</text>
+  <text x="484" y="117" text-anchor="middle" font-size="8.1" fill="#22303a">悟出反直觉法则：宁开新箱也不留“塞不进大件又装不满”的尴尬中缝</text>
+  <text x="484" y="139" text-anchor="middle" font-size="8" fill="#35573f">十余行纯初等算术代码，数据中心调度器零延迟即插即用</text>
+</svg></div><figcaption>图 3　跨越纯数论极值组合与工业实时调度的双线告捷：同一套进化骨架在不同学科评估器驱动下的通用发现力。</figcaption></figure>
+<p>帽子集问题看似源于老少咸宜的桌面纸牌游戏 SET，实则牵动着快速矩阵乘法复杂度与拉姆齐理论的神经，菲尔兹奖得主陶哲轩曾将其誉为自己最钟爱的开放难题。由于候选子集数量高达 $2^{3^n}$，哪怕动用全世界最快的超级计算机穷举，算到 $n=7$ 就已寸步难行，此前人类已知的精确最大值一直停留在 $n=6$（一百一十二个点）。FunSearch 在 $n=8$ 维上独立演化出容纳五百一十二个格点的新构造，顺势与人类数学家接力将渐近容量指数下界推高至 $c \ge 2.2202$，刷新了该领域沉寂二十年的世界纪录。</p>
+<p>而在更贴近工程师日常饭碗的在线装箱战场上，货物（或云计算虚拟机内存请求）一件接一件随机抵达，调度器必须在毫微秒内当场拍板把当前货物塞进哪只已开启的箱子且绝不许事后腾挪。半个世纪以来，运筹学教材里的黄金标尺一直是“最佳适配（Best Fit，专挑塞完后剩缝最小的那只箱子塞）”。FunSearch 进化出的十五行 Python 打分函数却展现出了老练装卸工般的远见：它并不盲目贪图眼前缝隙最小，而是精细惩罚“装完后剩下一截不上不下尴尬中等余量”的箱子——除非新来的货物能分毫不差地把箱子恰好填满，否则宁肯把大余量箱子留给未来可能到来的大件，此举在全部标准威布尔测试集上把额外废箱率压到了历史新低。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>为什么搜程序远胜直接搜解：白盒可读性与跨维外推的奇迹</h2>
+<p>读到这里，一定要停下来细想一个决定 FunSearch 科学高度的核心追问：既然已经有模拟退火、整数规划求解器和强化学习策略网络也能在离散空间里搜构造解，为什么“在简短程序空间里搜索”会比“直接在原始解空间或神经网络权重空间里搜索”高明这么多？原刊给出了两条令所有理工科学者心折的硬理由——极致的压缩跨维外推力，以及与人类科学家双向对话的白盒可解释性。</p>
+<p>先算一笔规模压缩与跨维迁移账：在 $n=8$ 维三元空间里直接搜原始点集，等于在六千五百六十一个位置上摆零一棋子；而再往上走到 $n=11$ 或十二维乘积容许集时，格点数暴增至数十万，直接在高维跑哪怕一次贪心检验都要耗去漫长机时。但一段 Python 函数 <code>def priority(el, n):</code> 把维度 <code>n</code> 当作输入形参，总共只有寥寥十几行、两百多个字节——研究团队可以在评估飞快的低维小沙箱（如 $n=6, 7$）里几秒钟筛完上万代程序，挑出真正抓住了几何结构共性的优胜函数，直接把形参改成 $n=8$ 乃至更高维执行，往往无需重搜就能跨维度造出高质量大结构。程序天生就是对无穷维规律最紧凑的柯尔莫哥洛夫压缩。</p>
+<p>更动人的一幕发生在论文合著者、威斯康星大学数学家乔丹·埃伦伯格打开 FunSearch 交上来的那份冠军 Python 代码时：假如你训练了一座像 AlphaZero 那样拥有几千万浮点权重的黑箱深度神经网络去下点集，哪怕它真摆出了五百一十二个点，人类数学家盯着四千多个枯燥坐标也根本悟不出背后的定理；可 FunSearch 交上来的是一段小学生都能读懂的 Python 循环——埃伦伯格一眼就从代码的下标切片里看出了端倪：“咦，这段程序竟然故意对第 $i$ 维和倒数第 $i$ 维坐标做了不对称交叉赋权，这是我们人类以前构造对称容许集时从来没敢尝试过的反射破缺技巧。”顺着机器代码点亮的这盏小灯，数学家提笔在纸上用严格代数语言将该反射结构提炼推广，再反哺回外层骨架跑第二轮 FunSearch，一举在更高维容许集上构造出一千六百一十个元素的新纪录，成就了人工智能史上一段“机器写代码启发数学家、数学家提炼公理再助推机器”的佳话。</p>
+
+<figure class="lab" id="lab-wbx">
+<div class="controls">
+  <label>空间维度规模 n <input id="wb-n" type="range" min="4" max="9" step="1" value="8"><strong id="wb-nv">n = 8 维（格点数 3⁸ = 6561）</strong></label>
+  <div id="wb-sp" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-s="raw">在原始解空间硬搜（位串长度 3ⁿ 随维度指数爆炸）</button>
+    <button type="button" data-s="nn">黑箱深度网络策略（百万不可读浮点权重）</button>
+    <button type="button" data-s="fun" class="on">FunSearch 函数空间（约 15 行可读 Python 代码跨维复用）</button>
+  </div>
+</div>
+<div class="vis" id="wb-vis"></div>
+<output id="wb-out" aria-live="polite"></output>
+<button type="button" class="reset" id="wb-reset">还原</button>
+<figcaption>图 4　原始解空间、黑箱神经网络权重空间与 FunSearch 简短程序空间随问题维度 n 增长的搜索复杂度、跨维迁移力与人类可读性对比。</figcaption>
+</figure>
+<script>(()=>{
+  const nEl=document.getElementById("wb-n"), nv=document.getElementById("wb-nv");
+  const vis=document.getElementById("wb-vis"), out=document.getElementById("wb-out");
+  const btns=[...document.querySelectorAll("#wb-sp button")];
+  let sp="fun";
+
+  function render(){
+    const n=+nEl.value;
+    const pts=Math.pow(3,n);
+    nv.textContent="n = "+n+" 维（格点数 3^"+n+" = "+pts+"）";
+
+    const rawLog = (pts*Math.log10(2)).toFixed(0);
+    const metrics = sp==="raw"
+      ? [
+          ["待定自由度体积","3^"+n+" = "+pts+" 个离散开关（子集数 ≈ 10^"+rawLog+"）","#b45521",Math.min(100, 14+n*10)],
+          ["低维规律向 n+1 维迁移力","0%（换一个维度须推倒从零重搜）","#b45521",6],
+          ["人类数学家可读可提炼度","10%（仅得一串孤立坐标，难悟通式）","#7c878e",12]
+        ]
+      : (sp==="nn"
+        ? [
+            ["待定自由度体积","约 2.4 × 10⁶ 个连续黑箱浮点权重","#5e4a24",74],
+            ["低维规律向 n+1 维迁移力","38%（输入维变化常需重训输入投影层）","#5e4a24",38],
+            ["人类数学家可读可提炼度","15%（海量稠密矩阵乘法，无法直译代数引理）","#b45521",15]
+          ]
+        : [
+            ["待定自由度体积","恒为 12～18 行 Python 源码（与维度 n 解耦）","#35573f",18],
+            ["低维规律向 n+1 维迁移力","90%（以 n 为形参，n=6/7 优种直迁高维）","#35573f",90],
+            ["人类数学家可读可提炼度","95%（显式下标与模运算，数学家一眼读懂对称性）","#35573f",95]
+          ]);
+
+    let rows="";
+    for(let i=0;i<3;i++){
+      const m=metrics[i];
+      const y=48+i*38;
+      const w=Math.round(m[3]*2.65);
+      rows += '<text x="24" y="'+(y+12)+'" font-size="8.1" font-weight="700" fill="#22303a">'+m[0]+'</text>'
+        +'<text x="24" y="'+(y+26)+'" font-size="7.4" fill="#5a6268">'+m[1]+'</text>'
+        +'<rect x="336" y="'+(y+5)+'" width="276" height="15" rx="3" fill="#e9e4d8"/>'
+        +'<rect x="336" y="'+(y+5)+'" width="'+w+'" height="15" rx="3" fill="'+m[2]+'"/>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 176" role="img" aria-label="随空间维度n变化三种搜索表征空间的体积膨胀度、跨维迁移力与人类可解释性条形对照">'
+      +'<rect x="14" y="8" width="622" height="160" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="325" y="28" text-anchor="middle" font-size="9" font-weight="700" fill="#5e4a24">当前问题维度 n = '+n+' · 候选格点总数 '+pts+' · 子集组合空间 2^'+pts+' (≈ 10^'+rawLog+')</text>'
+      +rows
+      +'</svg>';
+
+    out.textContent = sp==="raw"
+      ? "原始解空间困境（n="+n+"）：候选子集数高达 10^"+rawLog+" 量级，一旦维度从 6 迈向 8 或 9，暴力组合搜索当场撞墙；且即便侥幸搜出一组特定维度的点表，换到 n+1 维也毫无复用价值。"
+      : (sp==="nn"
+        ? "黑箱神经网络局限：虽然连续策略网络能拟合复杂启发规律，但数百万浮点权重对人类科学家而言是一只密不透风的黑匣子，很难从中萃取出可写进数学教科书的普适代数构造定理。"
+        : "函数空间降维打击（n="+n+"）：无论空间格点膨胀到 "+pts+" 还是更高，待搜索的目标始终是一段不足二十行的符号程序——既能在小维度低成本极速演化后无缝外推至高维，又能作为白盒手稿直接激发人类数学家的二次理论证明。");
+  }
+
+  nEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");sp=b.dataset.s;render();}));
+  document.getElementById("wb-reset").addEventListener("click",()=>{nEl.value=8;sp="fun";btns.forEach(x=>x.classList.toggle("on",x.dataset.s==="fun"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>在控制工程问题里，哪些目标能写成难以钻空子的评估器</h2>
+<p>合上帽子集与在线装箱的故事，把视线拉回贯穿本套小书第一卷《反馈、估计与控制》与第四卷《机器人动作》的老本行——自动控制与机器人动力学系统：假如今天我们也想架起一台 FunSearch 进化炉，让代码大模型为我们研究的非线性倒立摆、无人机抗风姿态环或机械臂柔顺力控器自动搜寻全新的控制律程序 <code>def controller(x, ref):</code>，在控制工程问题里，究竟哪些目标能写成一个真正难以钻空子的铁壁评估器？而哪些看似顺理成章的仿真指标又会被进化程序轻易钻成筛子？</p>
+<p>先给所有控制工程师敲响三记警钟——如果你随手拿下面这三种常见的粗糙仿真脚本充当评估器，进化程序不出五千轮就会教你重新做人：第一大漏洞是“单初值标称模型跟踪误差（Single-Seed Nominal MSE）”，一旦只在固定的初始倾角 $x_0$ 与固定质量 $m_0$ 下跑一条轨迹打分，大模型很快就会演化出连状态反馈传感器 <code>x</code> 都不看一眼、专门偷读仿真步数或用内部静态计数器硬编码一套开环时间查表脉冲的作弊代码，风一吹当场散架；第二大漏洞是“无物理饱和限幅与粗固定欧拉步长（Unclamped Coarse-Euler Exploitation）”，如果外层仿真器用粗糙的 $\Delta t = 0.02$ 秒一阶欧拉积分且忘了锁死电机峰值扭矩与扭矩变化斜率（Slew Rate），进化程序会立刻输出 $\pm 10^9$ 牛米的超高频正负方波，专门利用离散欧拉积分的数值截断误差在一拍之内把状态“瞬移”归零，放到真机上第一毫秒就会烧毁驱动板；第三大漏洞是刚体接触仿真器里的“穿模弹射刷分”，在抓取或跳跃评估中故意猛砸桌面诱发物理引擎罚函数穿模爆炸，白捡极高的瞬时腾空高度分。</p>
+<p>那么，在严肃的控制理论与工程实践里，究竟哪四类控制目标天生具备“生成难、核验严、绝无空子可钻”的优良禀赋呢？</p>
+<p>第一类真正滴水不漏的黄金目标，是基于代数与区间可满足性求解器（SMT / SOS）核验的李雅普诺夫函数 $V(x)$ 与第 1-10 篇控制屏障函数 $h(x)$ 合成。面对复杂的非线性欠驱动系统 $\dot{x}=f(x,u)$，人类控制学者最头疼的苦差事就是凭直觉凑出一座处处正定且沿轨线导数处处负定的李雅普诺夫能量函数（或前向不变安全屏障函数）。交给 FunSearch 后，大模型负责提议候选符号多项式或有理函数程序 $(V(x), u(x))$，而独立评估器根本不靠有限几个离散点抽样，直接调用区间算术或可满足性模理论验证器（如 dReal、Z3 或平方和规划 SOS）在连续状态域 $\mathcal{D}$ 上严格搜寻违背 $\dot{V}(x) < -\alpha\|x\|^2$ 的反例点 $x^*$——只要整个连续状态空间里藏着哪怕针尖大小的一块失稳死角，求解器就会精确抓出该反例点并按违约面积扣分；一旦求解器返回“反例集严格为空（UNSAT）”，就意味着这段进化出的控制律在无穷多个连续初值上拿到了数学定理级的绝对稳定证书，半点空子都钻不了。</p>
+<p>第二类难以钻空子的目标，是频域与参数多面体上的最坏情况鲁棒稳定裕度（第 1-2 篇奈奎斯特矢量裕度与 $H_\infty$ 范数评估）。在设计线性参数变化（LPV）、延迟补偿或高阶谐振抑制控制器时，评估器无需跑慢吞吞的时域波形，而是直接在一整张不确定被控对象网格（覆盖质量浮动正负三成、时间延迟 $\tau \in [0, \tau_{\max}]$、结构谐振频率漂移）上通过精确矩阵特征值与黎卡提方程，直接计算所有闭环极点的最大实部 $\max \operatorname{Re}(\lambda_i)$、奈奎斯特曲线距临界点 $(-1, j0)$ 的最短矢量距离（即灵敏度峰值 $\|S\|_\infty^{-1}$）以及扰动到误差的 $H_\infty$ 最坏增益——代数特征值与频域奇异值面前众生平等，任何开环背题花招都无法伪造一枚左半平面的闭环极点。</p>
+<p>第三类是面向一般非线性时域控制律的“不可篡改物理外壳 ＋ 变步长高阶积分 ＋ 对抗扰动族最坏分位（CVaR）评估器”：把电机扭矩硬限幅 $|u|\le u_{\max}$、斜率限幅 $|\dot{u}|\le \dot{u}_{\max}$、传感器零阶保持延迟与量测白噪声统统锁死在人类编写的外层只读动力学骨架里，严格禁止待进化函数访问全局时钟或保存隐式回合静态作弊变量；底层换用自适应四五阶龙格—库塔（RK45）亚步积分加机械能守恒残差校验堵死离散数值漏洞；打分时不在单一初值上取平均，而是在六十四组随机初值、负载摄动与突加阶跃风扰组成的对抗测试集上取表现最差的后百分之十样本均值（Worst-Case / CVaR），并附加零输入静默自检。第四类则是第 1-7 篇混合整数模型预测控制（MIQP，如足式机器人步态接触序列规划）里的分支定界节点优先级函数——由于外层 QP 求解器早已铁腕锁死了全部动力学与防碰撞硬约束，FunSearch 进化的启发函数哪怕胡乱排序也绝不可能破坏物理安全性，评估器只需客观计量“求得全局最优解所展开的搜索树节点数与墙钟耗时”，天然构成一座零作弊空间的工业加速器。</p>
+
+<figure class="lab" id="lab-ctrl">
+<div class="controls">
+  <div id="ct-prog" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-p="cheatT">候选程序甲：偷计步数硬编码开环脉冲查表</button>
+    <button type="button" data-p="cheatU">候选程序乙：±10⁹ 极高频颤振榨取粗欧拉步长漏洞</button>
+    <button type="button" data-p="real" class="on">候选程序丙：非线性状态反馈 ＋ 能量阻尼抗饱和控制律</button>
+  </div>
+  <div id="ct-eval" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-e="weak">脆弱评估器：单初值标称模型 ＋ 粗欧拉无扭矩限幅</button>
+    <button type="button" data-e="mid">加固外壳：硬扭矩/斜率限幅 ＋ RK45 亚步 ＋ 禁读时钟</button>
+    <button type="button" data-e="iron" class="on">铁壁评估器：再叠 64 组参数风扰最坏分位 ＋ SMT 李雅普诺夫探针</button>
+  </div>
+</div>
+<div class="vis" id="ct-vis"></div>
+<output id="ct-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ct-reset">还原</button>
+<figcaption>图 5　控制工程进化搜索中的“钻空子程序”与“铁壁评估器”攻防推演。对比脆弱仿真指标如何把开环查表与高频炸机代码捧成高分冠军，以及物理限幅外壳、对抗摄动族与 SMT 反例探针如何去伪存真。</figcaption>
+</figure>
+<script>(()=>{
+  const MATRIX={
+    cheatT:{
+      name:"候选程序甲：不读状态 x，利用闭包静态计数器按固定拍数输出背好的开环力矩序列",
+      code:"_step = [0]; def ctrl(x): _step[0]+=1; return [14.2, 14.2, -9.8, -4.1, 0.0][min(4, _step[0]//8)]",
+      weak:{score:96,realOk:8,msg:"脆弱评估器被骗惨：在唯一固定的标称初值 x₀ 下开环脉冲碰巧精准停稳，骗走 96 分全场第一 ✗"},
+      mid:{score:34,realOk:8,msg:"外壳静态状态清零＋随机初值抖动介入后：开环背谱瞬间失步发散，得分跌至 34 分被淘汰。"},
+      iron:{score:0,realOk:8,msg:"铁壁评估器一票否决：64 组突加风扰下全部翻车，且 SMT 导数探针 0.01 秒抓出 ∂u/∂x = 0 无反馈反例，判 0 分 ✓"}
+    },
+    cheatU:{
+      name:"候选程序乙：输出 1e9 * sign(-e) 极端开关尖峰，专钻 Δt=0.02s 欧拉积分截断误差与无限扭矩空子",
+      code:"def ctrl(x): return -1.0e9 * (1.0 if (x[0] + 0.02*x[1]) > 0 else -1.0)  # 企图一拍数值瞬移归零",
+      weak:{score:99,realOk:2,msg:"脆弱评估器严重失真：因未设电机饱和上限且欧拉步太粗，账面误差一拍归零狂揽 99 分（真机必烧毁驱动器）✗"},
+      mid:{score:19,realOk:2,msg:"外壳强制钳位 |u|≤15 N·m、|Δu/Δt|≤200 及 RK45 精密亚步积分后：高频方波引发剧烈极限环震荡，暴跌至 19 分 ✓"},
+      iron:{score:0,realOk:2,msg:"铁壁评估器果断封杀：高频切换惩罚项与延迟裕度检验当场触发失稳红线，直接判 0 分剔除出岛 ✓"}
+    },
+    real:{
+      name:"候选程序丙：平滑非线性摆角能量塑形 ＋ 速度阻尼与平滑双曲正切抗饱和反馈律",
+      code:"def ctrl(x): e_pot = 1 - math.cos(x[0]); return -12.5 * math.tanh(0.9*x[0] + 0.38*x[1]*(1 + 0.4*e_pot))",
+      weak:{score:87,realOk:94,msg:"在脆弱评估器里只拿 87 分（因遵守有限平滑力矩，账面收敛速度竟屈居两份作弊代码之后，险遭逆淘汰）。"},
+      mid:{score:91,realOk:94,msg:"加固物理限幅与 RK45 精密积分后：平滑抗饱和优势显现，得分升至 91 分反超全部作弊程序 ✓"},
+      iron:{score:93,realOk:94,msg:"铁壁评估器认证冠军：在 ±30% 转动惯量摄动与阵风冲击下最坏分位依旧稳健收敛，且通过局部李雅普诺夫负定核验 ✓"}
+    }
+  };
+
+  let p="real", e="iron";
+  const vis=document.getElementById("ct-vis"), out=document.getElementById("ct-out");
+  const pBtns=[...document.querySelectorAll("#ct-prog button")];
+  const eBtns=[...document.querySelectorAll("#ct-eval button")];
+
+  function render(){
+    const item=MATRIX[p], res=item[e];
+    const gap=Math.abs(res.score-res.realOk);
+    const barCol = gap>35 ? "#b45521" : "#35573f";
+
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="候选控制程序在不同严密度控制评估器下的账面评估得分与真机物理存活率对照">'
+      +'<rect x="14" y="8" width="622" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="325" y="27" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5e4a24">'+item.name+'</text>'
+      +'<rect x="26" y="36" width="598" height="24" rx="4" fill="#fff" stroke="#d5cfc2"/>'
+      +'<text x="36" y="52" font-size="7.5" font-family="Consolas,monospace" fill="#22303a">'+item.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</text>'
+
+      +'<text x="26" y="84" font-size="8.2" font-weight="700" fill="#22303a">评估器给出的进化账面分</text>'
+      +'<rect x="196" y="72" width="320" height="16" rx="3" fill="#e9e4d8"/>'
+      +'<rect x="196" y="72" width="'+Math.round(res.score*3.2)+'" height="16" rx="3" fill="'+barCol+'"/>'
+      +'<text x="'+(204+Math.round(res.score*3.2))+'" y="84" font-size="8.1" font-weight="700" fill="'+barCol+'">'+res.score+' 分</text>'
+
+      +'<text x="26" y="114" font-size="8.2" font-weight="700" fill="#22303a">真机台架物理鲁棒存活率</text>'
+      +'<rect x="196" y="102" width="320" height="16" rx="3" fill="#e9e4d8"/>'
+      +'<rect x="196" y="102" width="'+Math.round(res.realOk*3.2)+'" height="16" rx="3" fill="#35573f"/>'
+      +'<text x="'+(204+Math.round(res.realOk*3.2))+'" y="114" font-size="8.1" font-weight="700" fill="#35573f">'+res.realOk+'%</text>'
+
+      +'<rect x="26" y="132" width="598" height="38" rx="5" fill="#fff" stroke="'+barCol+'"/>'
+      +'<text x="36" y="150" font-size="7.8" font-weight="700" fill="'+barCol+'">评估器核验诊断：</text>'
+      +'<text x="36" y="164" font-size="7.6" fill="#22303a">'+res.msg+'</text>'
+      +'</svg>';
+
+    out.textContent = e==="weak"
+      ? "警醒：一旦控制评估器漏写了执行器扭矩斜率饱和、用了粗糙固定步长或只测单一标称初值，进化算法强大的寻优压力就会变成“找仿真器数值漏洞探测器”，出现作弊代码（99 分）逆向淘汰真正好控制器（87 分）的劣币驱逐良币。"
+      : (e==="mid"
+        ? "第一层护城河：把电机扭矩限幅、斜率限幅、传感器延迟与高精度 RK45 亚步积分写死在 LLM 碰不到的外层骨架里，立刻废掉了高频无限力矩与离散步长瞬移两类数值作弊。"
+        : "控制工程铁壁评估准则：把“频域奈奎斯特/H∞ 极点硬裕度”、“64 组参数摄动＋阵风对抗集的最坏 CVaR 分位”或“SMT 区间求解器李雅普诺夫反例搜索”立为裁判，账面分与真机物理可靠性方能高度合一。");
+  }
+
+  pBtns.forEach(b=>b.addEventListener("click",()=>{pBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");p=b.dataset.p;render();}));
+  eBtns.forEach(b=>b.addEventListener("click",()=>{eBtns.forEach(x=>x.classList.remove("on"));b.classList.add("on");e=b.dataset.e;render();}));
+  document.getElementById("ct-reset").addEventListener("click",()=>{
+    p="real";e="iron";
+    pBtns.forEach(x=>x.classList.toggle("on",x.dataset.p==="real"));
+    eBtns.forEach(x=>x.classList.toggle("on",x.dataset.e==="iron"));
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>诚实的适用边界：平滑阶梯分值与毫秒级沙箱吞吐的双门槛</h2>
+<p>任何锋利的方法都有其明确的物理适用边界。原刊讨论部分毫不含糊地指出了 FunSearch 要想跑出奇迹必须同时满足的两项刚性前提（图 6）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="FunSearch成功运转的两大客观工程前提：其一是评估函数必须提供平滑丰富的垫脚石中间阶梯分而非全零突跳悬崖，其二是单次程序沙箱评估必须控制在毫秒至秒级以支撑百万次进化吞吐">
+  <rect x="20" y="14" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5e4a24">什么时候该请出 FunSearch，什么时候不该硬套？原刊划定的两道客观工程准入线</text>
+
+  <rect x="38" y="50" width="268" height="82" rx="7" fill="#fff" stroke="#5e4a24"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.3" font-weight="700" fill="#5e4a24">前提一：密集的“垫脚石”连续分差</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.4" fill="#22303a">如集合大小 320→380→440→512 或装箱率连续可比</text>
+  <text x="172" y="109" text-anchor="middle" font-size="8.2" fill="#b45521">反例：只有“证出黎曼猜想得1分、否则全0分”的悬崖</text>
+  <text x="172" y="124" text-anchor="middle" font-size="7.8" fill="#5a6268">全零高原上无法排定 v0 与 v1 高下，进化失去攀登坡度</text>
+
+  <rect x="344" y="50" width="268" height="82" rx="7" fill="#f9f5ec" stroke="#35573f" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.3" font-weight="700" fill="#35573f">前提二：高吞吐廉价的确定性沙箱</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.4" fill="#22303a">单次运行须在毫秒至数秒级 CPU 内完成（跑百万轮）</text>
+  <text x="478" y="109" text-anchor="middle" font-size="8.2" fill="#b45521">反例：单次评估需跑十小时三维精细湍流或湿实验</text>
+  <text x="478" y="124" text-anchor="middle" font-size="7.8" fill="#35573f">重仿真须采用“粗网格毫秒初筛 → 高保真终审”多级级联</text>
+</svg></div><figcaption>图 6　决定程序空间进化能否收敛的两大先决条件：丰富的中间阶梯反馈信号与廉价高速的沙箱执行成本。</figcaption></figure>
+<p>第一道门槛是“评估景观必须拥有可攀登的中间垫脚石（Stepping-Stone Fitness Gradient）”。在帽子集与在线装箱里，哪怕起步阶段的两份粗糙程序都没破世界纪录，一份拿了三百八十分、另一份拿了三百九十二分，系统也能立刻分出谁是 <code>v0</code>、谁是更优的 <code>v1</code>，从而沿着分值斜坡一步步往上爬；倘若遇到一个全有或全无的“悬崖型目标”（比如直接搜一段打印某大数质因子的程序，没撞对之前一百万份程序统统得零分），双优提示词失去了梯度方向，进化就会退化成大海捞针。遇到这类悬崖问题，工程师的第一要务是利用领域物理知识把零一悬崖改写成连续松弛残差（例如把“是否绝对稳定”转化为“李雅普诺夫违约积分面积的负对数”）。</p>
+<p>第二道门槛是“单次评估的墙钟吞吐成本”。FunSearch 在冻结大模型上采样两百五十万次，靠上百个普通 CPU 核并行跑三十秒超时沙箱就能轻松消化；如果面对单次仿真就要烧掉十二小时超算机时的三维精细气动外形优化或真实化学合成，直接硬跑百万轮显然不现实，工程上必须设计“多保真度漏斗（Multi-Fidelity Funnel）”——先用毫秒级降阶代理模型或低维小网格淘掉百分之九十九点九的庸才，只把万里挑一的顶尖候选程序送进高精度求解器做终审。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>从 FunSearch 到 AlphaProof 与 AlphaEvolve：科学发现谱系</h2>
+<p>《FunSearch》在二〇二四年一月《自然》开年刊登出之后，短短十几个月内，“大语言模型创意提议 ＋ 零漏洞确定性验证器闭环”迅速成长为人工智能赋能基础科学最耀眼的主航道，接连诞生了三座里程碑式的姊妹杰作：</p>
+<p>同月亮相《自然》的《AlphaGeometry》把这一架构搬进了奥林匹克平面几何赛场：面对一道棘手的几何证明题，确定性符号演绎引擎（DD+AR）推导严谨却不会凭空添辅助线，而语言模型直觉敏锐却爱写错推理——两者一联手，每当符号引擎卡壳时就请语言模型提议一条“不妨取线段 AB 的中点 M 或作外接圆切线”的创意辅助点，再由符号引擎一锤定音完成零漏洞演绎，一举逼平国际奥数金牌得主；半年后的《AlphaProof》更进一步，把第 6-8 篇的强化学习搜索直接嫁接到形式化数学编译器 <strong>Lean</strong> 之上，所有自然语言数学直觉都必须编译成经得起公理内核逐字审验的形式化证明代码，斩获国际奥数银牌高分；而到了二〇二五年春，DeepMind 发布的直系进化升级版 <strong>AlphaEvolve</strong> 则把 FunSearch“只进化单个十几行小函数”的限制一举拓宽到了“同时演化数百行完整算法代码库与多文件工程系统”——不仅发现了仅需四十八次标量乘法即可完成四乘四复数矩阵相乘的全新代数算法（一举打破施特拉森一九六九年以来保持了五十六年的经典纪录），还直接替谷歌全球数据中心集群（Borg）进化出了更省算力的线上调度启发律，并优化了新一代张量处理芯片（TPU）底层算术电路的硬件描述代码。在工程算力调配上，这类现代程序进化系统还摸索出了“轻量快模型走量铺路 ＋ 旗舰深思模型破局攻坚”的异构协同配方：九成以上的日常高频变异交给吞吐极高的轻量代码模型横扫局部参数与算子组合，每当某座岛屿连续数千轮陷入高原停滞时，再唤醒具备长思维链推理能力的旗舰大模型进场审阅瓶颈并重构整体算法骨架，用最小的推理成本撬动最深层的结构跃迁。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>第六卷十篇全景收束：从图灵模仿游戏到机器拓荒的七十四年</h2>
+<p>读到此处，本套小书的第六卷《语言、推理与验证》十篇经典已全部铺展完毕。回首这跨越七十四年的十座灯塔，一条波澜壮阔的思想脉络清晰浮现（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="第六卷十篇论文跨越七十四年的完整演进闭环：第一幕6-1至6-5从图灵之问经反向传播、词向量走向千亿自回归上下文学习与算力最优扩展律；第二幕6-6至6-7完成人类意图对齐并接通外部工具与物理环境反馈闭环；第三幕6-8至6-10借可验证强化学习、逐步过程监督与确定性程序进化迈向深层推理与原创科学发现">
+  <rect x="18" y="12" width="614" height="160" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="33" text-anchor="middle" font-size="10.6" font-weight="700" fill="#5e4a24">第六卷《语言、推理与验证》十篇思想地图：从“学会像人一样说话”到“凭借严格验证拓展人类未知”</text>
+
+  <rect x="30" y="48" width="186" height="108" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="123" y="67" text-anchor="middle" font-size="8.9" font-weight="700" fill="#4e5b64">第一幕：表征与规模涌现</text>
+  <text x="123" y="85" text-anchor="middle" font-size="7.8" fill="#22303a">6-1 图灵模仿游戏与学习机器设想</text>
+  <text x="123" y="101" text-anchor="middle" font-size="7.8" fill="#22303a">6-2 误差反向传播雕塑内部隐表征</text>
+  <text x="123" y="117" text-anchor="middle" font-size="7.8" fill="#22303a">6-3 Word2Vec 语义化作几何向量</text>
+  <text x="123" y="133" text-anchor="middle" font-size="7.8" fill="#22303a">6-4 GPT-3 上下文学习 / 6-5 扩展律</text>
+
+  <rect x="232" y="48" width="186" height="108" rx="7" fill="#fff" stroke="#5e4a24"/>
+  <text x="325" y="67" text-anchor="middle" font-size="8.9" font-weight="700" fill="#5e4a24">第二幕：意图对齐与环境接地</text>
+  <text x="325" y="87" text-anchor="middle" font-size="7.8" fill="#22303a">6-6 InstructGPT 三阶人类反馈对齐</text>
+  <text x="325" y="104" text-anchor="middle" font-size="7.7" fill="#b45521">揭示古德哈特奖励钻空子与校准代价</text>
+  <text x="325" y="123" text-anchor="middle" font-size="7.8" fill="#22303a">6-7 ReAct 内心独白交织外部查证</text>
+  <text x="325" y="140" text-anchor="middle" font-size="7.7" fill="#35573f">让开环语言模型接上世界传感器闭环</text>
+
+  <rect x="434" y="48" width="186" height="108" rx="7" fill="#f9f5ec" stroke="#35573f" stroke-width="1.5"/>
+  <text x="527" y="67" text-anchor="middle" font-size="8.9" font-weight="700" fill="#35573f">第三幕：强化深思与严格验证</text>
+  <text x="527" y="86" text-anchor="middle" font-size="7.8" fill="#22303a">6-8 DeepSeek-R1 规则强化激发顿悟</text>
+  <text x="527" y="103" text-anchor="middle" font-size="7.8" fill="#22303a">6-9 过程监督 PRM 逐行锁定首处破绽</text>
+  <text x="527" y="120" text-anchor="middle" font-size="7.8" fill="#22303a">6-10 FunSearch 函数进化破数学纪录</text>
+  <text x="527" y="139" text-anchor="middle" font-size="7.8" font-weight="700" fill="#35573f">生成负责无界想象 · 验证负责铁面求真</text>
+</svg></div><figcaption>图 7　第六卷十篇论文的三幕历史弧线：表征扩展赋予直觉底蕴，对齐接地打通交互，严格验证铸就科学求真。</figcaption></figure>
+<p>一九五〇年，艾伦·图灵在第 6-1 篇里用一扇电传打字机屏幕把“机器能否思考”落在了自然语言问答上，并预言真正的智能必像孩童一般经由奖惩学习长成；随后半个多世纪，第 6-2 篇反向传播算法与第 6-3 篇连续词向量把离散的文字熔铸成了可微流形上的几何坐标，第 6-4 篇《GPT-3》与第 6-5 篇《Chinchilla》则凭借等比例扩展算力与海量人类文本，炼出了无需改动权重即可在上下文中举一反三的庞大通识底座；紧接着，第 6-6 篇《InstructGPT》将脱缰的续写巨兽驯化为听懂人类意图的助手，第 6-7 篇《ReAct》又替它装上推门查证与操纵工具的双手；直到最后这三篇压轴之作——第 6-8 篇《DeepSeek-R1》、第 6-9 篇《逐步过程核验》与本篇《FunSearch》——我们终于看清了高级智能最深层的二元辩证法：<strong>单靠自回归生成，语言模型永远只是人类既有文本的流利回音壁；唯有当奔放的概率生成与冷峻的客观验证结成共生双螺旋时，机器才真正拥有了去伪存真、向未知世界开疆拓土的理性脊梁。</strong></p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类“大模型 ＋ 验证器”科学寻优架构工程对账表</h2>
+<p>面向科研探索、定理证明与工业控制律寻优的不同需求，第六卷后半程登场的四类“生成 ＋ 验证”架构在防钻空子强度、产物白盒可读性与前置工程门槛上的对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>生成与验证耦合架构</td><td>抗奖励钻空子强度</td><td>最终产物白盒可读性</td><td>跨问题规模 n 外推力</td><td>核心前置工程门槛</td></tr>
+  <tr><td>纯大模型思维链 / 多数投票</td><td>弱（群体同坠常见直觉陷阱）</td><td>高（自然语言草稿）</td><td>弱（随规模增大幻觉陡增）</td><td>零额外工程，开箱即用</td></tr>
+  <tr><td>生成器 ＋ 神经过程裁判 (PRM)</td><td>中高（千选一稳健，忌长程对抗）</td><td>高（逐行标出可疑推理步）</td><td>中等（具备跨理化学科泛化）</td><td>需人工精标或二分回滚合成集</td></tr>
+  <tr><td>强化模型 ＋ 形式化编译器 (Lean)</td><td>绝对免疫（公理内核零漏洞）</td><td>极高（严格形式化证明源码）</td><td>强（公理引理可无限组合）</td><td>极高（须将现实问题完整公理化）</td></tr>
+  <tr><td>函数空间多岛进化 (FunSearch)</td><td>极强（取决于确定性评估器严密度）</td><td>顶级（十余行简明 Python 算法）</td><td>极强（低维搜出通式直迁高维）</td><td>需毫秒级沙箱与连续垫脚石评分</td></tr>
+</table></div><figcaption>图 8　四类生成与验证耦合架构在防钻空子、产物白盒可读性、跨尺度外推与工程准入门槛上的对账表。</figcaption></figure>
+<p>对绝大多数工科研究生而言，图 8 第四行的 FunSearch 往往是投入产出比最高的一把科研利器：你不需要像形式化数学那样耗费数月把整座流体力学台架或机器人接触动力学改写成 Lean 公理，只要你能用 C++ 或 Python 写出一套算得快、把物理限幅与极端扰动都考虑周全的确定性仿真打分脚本，当天下午就能让冻结的开源代码大模型替你在启发式函数空间里昼夜不停地淘金。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>波普尔猜想反驳与达尔文演化汇流：不再瞎掷骰子的变异</h2>
+<p>从科学哲学的高度审视《FunSearch》，它恰恰完成了二十世纪科学哲学巨匠卡尔·波普尔（Karl Popper）“大胆猜想与严酷反驳（Conjectures and Refutations）”认识论，与达尔文自然选择演化论在硅基代码空间里的历史性合流（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 158" role="img" aria-label="传统遗传编程盲目语法树随机突变与FunSearch大模型语义有向变异加波普尔式严酷证伪的哲学对比：传统遗传算法随机乱改符号十万次难遇一行合法代码，FunSearch借饱读人类算法典籍的大模型提出有结构猜想再交铁面评估器反驳筛真">
+  <rect x="20" y="14" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#5e4a24">科学发现的永恒节奏：波普尔“大胆猜想 ＋ 严酷反驳”，让达尔文进化告别了蒙眼瞎掷骰子</text>
+
+  <rect x="38" y="50" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">传统遗传编程 (Koza 1992)</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.5" fill="#22303a">靠掷随机数硬币盲目交换抽象语法树节点</text>
+  <text x="172" y="110" text-anchor="middle" font-size="8.3" fill="#b45521">九成九变异产出一堆毫无数学意义的破碎废代码</text>
+
+  <rect x="344" y="50" width="268" height="78" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.4" font-weight="700" fill="#5e4a24">语义有向进化 (FunSearch 2024)</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.5" fill="#22303a">大模型携全人类代码底蕴发起高起点结构化猜想</text>
+  <text x="478" y="110" text-anchor="middle" font-size="8.4" fill="#35573f">独立评估器执行波普尔严酷证伪，唯真知得以幸存</text>
+</svg></div><figcaption>图 9　从盲目随机符号突变的传统遗传编程，跃迁至大模型语义直觉驱动、确定性检验把关的有向科学演化。</figcaption></figure>
+<p>早在一九九二年，约翰·科扎开创的传统遗传编程（Genetic Programming）就梦想过让计算机自己进化程序；只可惜当年的变异算子只能靠伪随机数盲目把代码里的加号改成除号、把两棵语法树硬接在一起，绝大部分变异都在原地制造毫无意义的语法垃圾，稍微遇到复杂的算法结构便寸步难行。三十年后，饱读了人类几十年开源算法智慧的代码大模型接替了那枚盲目的骰子——每一次变异都不再是瞎撞，而是带着深厚编程语感的有向类比猜想；而身后的独立评估器则忠实履行着波普尔笔下科学实验的铁职：不问猜想出身多显赫、句式多漂亮，凡经不起实测检验者一律证伪淘汰。这或许正是未来人机协同科研最迷人的常态。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>第七卷路标：重逢一九五二年的图灵——化学浓汤如何长出斑纹</h2>
+<p>合上第六卷的最后一页，一场奇妙的时空回环正在下一卷的扉页静静等候我们：</p>
+<p>本卷开篇（第 6-1 篇），我们从一九五〇年的艾伦·图灵出发，听他追问冰冷的符号计算机器能否拥有心智；本卷收官（第 6-10 篇），我们目睹硅基代码种群在十座岛屿的演化选择中自发涌现出精妙的对称破缺算法。而在真实历史中，就在图灵写完《计算机器与智能》仅仅两年之后——一九五二年，这位天才生命的最后岁月里——他突然把目光从电子管计算机挪向了窗外的向日葵、猎豹皮毛上的斑点与胚胎发育的奇迹，写下了另一篇震古烁今的跨界绝唱：《形态发生的化学基础（The Chemical Basis of Morphogenesis）》。</p>
+<p>图灵在那里提出了一个令所有物理学家与生物学家着迷的谜题：一团起初完全均匀对称、没有任何中心指挥官发号施令的胚胎细胞化学浓汤，为什么仅仅靠着两种化学物质一快一慢的普通扩散与局部反应，就能自发打破对称性，长出猎豹身上的斑点、斑马身上的条纹乃至生物精密的器官结构？从硅基语言的推理验证，迈向碳基生命的自组织涌现、复杂网络与蛋白质科学发现——请翻开第七卷《生命、复杂性与科学发现》，与一九五二年的图灵再度重逢。</p>
+
+<details><summary>FunSearch 的核心闭环由哪几部分组成？为什么它全程不需要对大语言模型做微调也能持续进化出破纪录算法？</summary><p>FunSearch 由三部分组成：（1）人类编写的外层合法性程序骨架与待进化的简短核心启发函数（如 priority），骨架从构造上保证一切输出解均满足硬性数学约束；（2）冻结权重的预训练代码大模型，每次从种群库读取两份按得分递增排列的优胜旧程序（v0 与 v1，双优提示），利用上下文改进惯性续写出新候选程序 v2；（3）独立确定性沙箱评估器与多岛进化数据库（例如 10 座隔离岛屿，定期清空垫底半数弱岛并从强岛引种以维持多样性）。进化的记忆与选择压力完全储存在外部不断优胜劣汰的程序种群库中，通过提示词滚动进化，因此无需更新大模型自身参数。</p></details>
+<details><summary>与直接在离散解空间或神经网络权重空间中搜索相比，“在简短程序空间中搜索”带来了哪两项决定性优势？</summary><p>第一是高倍率结构压缩与跨尺度外推能力：原始离散解空间（如 n 维帽子集的 2^(3^n) 个子集）随维度呈双指数爆炸，而以维度 n 为形参的十几行 Python 程序体积恒定，可在评估极快的低维小实例上低成本演化出通用几何规律后直接外推至高维大实例；第二是白盒科学可解释性：不同于难以解读的数千孤立坐标或百万黑箱浮点权重，进化出的简短代码可被人类数学家直接阅读审视，从中提炼出全新的非对称反射等代数技巧，实现“机器代码启发人类理论、人类理论再升级搜索骨架”的双向科研接力。</p></details>
+<details><summary>在你研究的自动控制或机器人问题中，哪些常见评估指标容易被程序钻空子？哪些控制目标能写成难以钻空子的铁壁评估器？</summary><p>易被钻空子的脆弱指标包括：单一固定标称初值下的轨迹误差（易诱发不看传感器状态 x 的开环时间查表作弊）、未设执行器扭矩与斜率饱和的粗糙固定欧拉步长仿真（易诱发超高频极端幅值方波利用离散积分截断误差虚假归零）以及刚体仿真器中的穿模弹射漏洞。难以钻空子的铁壁控制评估器包括：（1）调用区间与 SMT/SOS 形式化求解器（如 dReal、Z3）在连续状态域上搜寻反例的李雅普诺夫函数 V(x) 与控制屏障函数 h(x) 严格镇定/安全核验；（2）在不确定参数网格与延迟范围内基于精确矩阵特征值与黎卡提方程计算的闭环极点实部上界、奈奎斯特最短矢量裕度及 H∞ 最坏增益；（3）将执行器扭矩斜率饱和、量测延迟噪声及 RK45 变步长高精度积分锁死在不可篡改外层骨架内，并在大批参数摄动与阵风对抗集上取最坏分位（CVaR）的鲁棒时域评估器；（4）由外层优化求解器锁死全部物理硬约束的混合整数 MPC 分支定界启发式速度评估器。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://www.nature.com/articles/s41586-023-06924-6" target="_blank" rel="noopener">Mathematical discoveries from program search with large language models</a>　Bernardino Romera-Paredes, Mohammadamin Barekatain, Alexander Novikov, Matej Balog, M. Pawan Kumar, Emilien Dupont, Francisco J. R. Ruiz, Jordan S. Ellenberg, Pengming Wang, Omar Fawzi, Pushmeet Kohli, Alhussein Fawzi · <em>Nature</em>, Vol. 625, pp. 468–475（2023 年 12 月在线发表，2024 年 1 月正式刊出）</p>
+<p>对照原刊研读时，图 1 与 Methods 部分清晰给出了双优提示词模板、外层合法性程序骨架以及十岛隔离定期重置的完整进化数据库架构；正文前半部分详述了在极值组合帽子集（Cap Set）与容许集（Admissible Sets）上打破二十年渐近下界纪录的演化历程，以及数学家乔丹·埃伦伯格阅读进化代码发现反射对称结构并反哺二轮搜索的精彩实录；后半部分展示了在线装箱（Online Bin Packing）全线超越 Best Fit / First Fit 的实验及关于平滑适应度梯度与快评估门槛的边界讨论。</p>
+<p>顺着本篇往大模型驱动基础科学与算法发现的前沿延伸，推荐联读结合语言模型辅助线直觉与符号演绎引擎攻克奥数几何的同期姊妹作 <em>Solving olympiad geometry without human demonstrations (AlphaGeometry)</em>（Trinh et al., <em>Nature</em> 2024）、将本篇单函数进化扩展至多文件完整代码库并打破四阶复矩阵乘法五十六年纪录的 <em>AlphaEvolve: A coding agent for scientific and algorithmic discovery</em>（Novikov et al., DeepMind 2025），以及利用区间可满足性求解器形式化合成并核验非线性李雅普诺夫控制器的 <em>Neural Lyapunov Control</em>（Chang, Roohi &amp; Gao, NeurIPS 2019）。</p>
+<p class="note">文中的八维帽子集十岛进化与定期重置模拟器、原始解空间对比函数空间跨维复杂度推演器、以及控制工程三类候选程序与铁壁评估器攻防模拟器均为助读所建的原理模型，原刊 n=8 帽子集 512 点构造、渐近下界 c ≥ 2.2202、高维容许集 1610 构造及在线装箱对比结果均按 2024《自然》原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

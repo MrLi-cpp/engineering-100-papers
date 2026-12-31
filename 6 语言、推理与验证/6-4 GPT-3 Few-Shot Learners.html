@@ -1,0 +1,533 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6-4 · 冻死一千七百五十亿颗参数仅靠几行例题临场应变，怎知它是真悟出新规矩还是认出了老题型？ · GPT-3</title><style>
+:root{--c:#5e4a24;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="64" width="122" height="128" rx="8" stroke="#ffe4af" stroke-width="2" fill="rgba(255,228,175,.14)"/>
+    <text x="83" y="84" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffe4af" stroke="none">上下文提示窗 (2048词元)</text>
+    <line x1="34" y1="93" x2="132" y2="93" stroke="#ffe4af" stroke-opacity=".4"/>
+    <text x="34" y="110" font-size="8" fill="#fff" stroke="none">例1：水獭 ⇒ otter</text>
+    <text x="34" y="127" font-size="8" fill="#fff" stroke="none">例2：薄荷 ⇒ peppermint</text>
+    <text x="34" y="144" font-size="8" fill="#fff" stroke="none">例3：长颈鹿 ⇒ giraffe</text>
+    <rect x="32" y="156" width="102" height="24" rx="4" stroke="#ffe4af" fill="rgba(255,255,255,.12)"/>
+    <text x="83" y="172" text-anchor="middle" font-size="8.3" font-weight="700" fill="#ffe4af" stroke="none">新题：海象 ⇒ ？</text>
+
+    <rect x="172" y="76" width="126" height="104" rx="9" stroke="#f3efe4" stroke-width="2" fill="rgba(243,239,228,.09)"/>
+    <text x="235" y="99" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff" stroke="none">GPT-3 (175B 权重冻结)</text>
+    <text x="235" y="119" text-anchor="middle" font-size="8.2" fill="#ffe4af" stroke="none">梯度更新 Δθ ≡ 0</text>
+    <text x="235" y="138" text-anchor="middle" font-size="8" fill="#f3efe4" stroke="none">96 层因果自注意力前向推理</text>
+    <text x="235" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe4af" stroke="none">直接续写：walrus</text>
+
+    <line x1="144" y1="128" x2="172" y2="128" stroke="#ffe4af" stroke-width="2.2"/>
+    <text x="160" y="40" text-anchor="middle" font-size="9.8" fill="#ffe4af" stroke="none">外层三千亿词自回归预训练 × 内层零梯度上下文元学习</text>
+    <text x="160" y="216" text-anchor="middle" font-size="8.4" fill="#f3efe4" stroke="none">跨越三个数量级参数扩展 · 开启提示工程与通用大模型纪元</text>
+  </g>
+</svg>
+<span class="kicker">6-4　语言、推理与验证</span>
+<h1>冻死一千七百五十亿颗参数仅靠几行例题临场应变，<br>怎知它是真悟出新规矩还是认出了老题型？</h1>
+<p>在二〇二〇年夏天之前，哪怕手握再强大的预训练语言底座，每接手一项新任务依旧逃不过“搜集几千条标注样本、跑反向传播修改全网权重”的微调老路；而人类孩童只需看一眼黑板上写下的两道示范例题，不必重塑半颗脑细胞突触就能当场举一反三。汤姆·布朗、亚历克·拉德福德、伊尔亚·苏茨克维与达里奥·阿莫代伊等三十一位学者将第 0-1 篇的自回归解码器一口气推上一千七百五十亿参数的珠穆朗玛峰：训练完把全部权重悉数锁死，只往输入框里塞进寥寥数行示例，单凭一次前向续写便在数十项基准上追平乃至反超了苦训多日的精调专才。</p>
+<small><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners (GPT-3) ↗</a><br>Tom B. Brown · Benjamin Mann · Nick Ryder · Jared Kaplan · Alec Radford · Ilya Sutskever · Dario Amodei et al. · NeurIPS 2020 Best Paper (arXiv:2005.14165)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>微调时代的三大裂缝：为什么人类学新活儿不用刷梯度</a>
+<a href="#s1"><span>二</span>外层慢进化与内层快推理：千亿参数催生的上下文学习</a>
+<a href="#s2"><span>三</span>三千亿词沙里淘金与污染审计：大力出奇迹背后的洁癖</a>
+<a href="#s3"><span>四</span>怎样分清它是当场学会了新规则，还是只认出了老题型</a>
+<a href="#s4"><span>五</span>四十二座赛场的得失全貌：哪里封神，哪里折戟沉沙</a>
+<a href="#s5"><span>六</span>单向无草稿心算的紧箍咒：为何五位数进位会频频失手</a>
+<a href="#s6"><span>七</span>提示窗里的暗礁：示例顺序偏置、近因复读与续写错位</a>
+<a href="#s7"><span>八</span>从文本少样本到具身轨迹少样本：点燃第四卷的火种</a>
+<a href="#s8"><span>九</span>四类大模型任务适配与迁移路线工程对账表</a>
+<a href="#s9"><span>十</span>压缩即预测的哲学回响：下一个词里为何藏着半座世界</a>
+<a href="#s10"><span>十一</span>下一站路标：盲目堆到千亿参数，真的是最划算的算力账吗</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>微调时代的三大裂缝：为什么人类学新活儿不用刷梯度</h2>
+<p>顺着第六卷的时间轴往回看：第 6-2 篇《误差反向传播》给了神经网络修改权重的微积分引擎，第 6-3 篇《Word2Vec》加上本套书开篇第 0-1 篇《Transformer》又把人类语言化作了深层动态自注意力表征。到了二〇一八至二〇一九年，以谷歌 BERT、RoBERTa 与 T5 为代表的“无监督预训练 ＋ 下游有监督微调（Pre-train, then Fine-tune）”范式一统江湖——无论你要做机器翻译、合同审查还是医疗问答，标准动作都是先下载一座几亿参数的预训练底座，在顶上焊一层新分类头，再喂进几千到几万条人工标注的专有样本跑上几千步反向传播。</p>
+<p>表面上看这套流水线风光无限，可 OpenAI 的汤姆·布朗（Tom B. Brown）与达里奥·阿莫代伊、伊尔亚·苏茨克维团队在原刊开篇便敏锐地指出了横亘在通用人工智能门前的三道深层裂缝：</p>
+<p>第一道裂缝是数据门槛太高。现实生活中人类随时随地都在发明五花八门的临时小任务——“帮我把这封生硬的催款信改写得既委婉又不失原则”“把下面三行杂乱的传感器串口报错转成表格”——谁也不可能为了每件临时差事专门雇人先标一万条训练样本。第二道裂缝是微调带来的“窄分布投机捷径”：当你拿一座容量庞大的预训练网络在区区几千条特定数据集上反复刷梯度时，网络极易抓住只在这套题库里奏效的字面巧合与标注癖好，在测试集上刷出超越人类的虚高分数，一换到真实场景却漏洞百出（这与我们在第 5-8 篇《CLIP》第五节看到的微调损害分布外鲁棒性如出一辙）。第三道裂缝最发人深省：人类自己在日常生活里切换任务时，从来不需要做几千道题来重刷大脑皮层的突触权重——只消听一句简短说明、看两道现成例题，当场就能心领神会。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="传统任务微调与GPT-3零样本单样本少样本上下文学习的机制对比：传统微调需数千标注样本逐批算反向传播修改模型权重，而GPT-3权重全程冻结零梯度更新仅在2048词元输入窗口内拼接几道自然语言示范即一次前向续写出新任务答案">
+  <rect x="18" y="16" width="292" height="154" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="164" y="38" text-anchor="middle" font-size="10.3" font-weight="700" fill="#4e5b64">旧范式：有监督任务微调 (Fine-Tuning)</text>
+  <text x="164" y="63" text-anchor="middle" font-size="9" fill="#22303a">每遇新任务须备齐 10³~10⁵ 条精标样本</text>
+  <text x="164" y="86" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 逐批运行反向传播改写全网权重 Δθ ≠ 0</text>
+  <text x="164" y="106" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 100 项任务须存 100 份沉重模型副本</text>
+  <text x="164" y="126" text-anchor="middle" font-size="8.9" fill="#b45521">✕ 极易过拟合窄数据集特有的表面标注捷径</text>
+  <text x="164" y="150" text-anchor="middle" font-size="8.4" fill="#5a6268">脱离了人类“看两道例题即上手”的敏捷本领</text>
+
+  <rect x="326" y="16" width="306" height="154" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.6"/>
+  <text x="479" y="38" text-anchor="middle" font-size="10.3" font-weight="700" fill="#5e4a24">新范式：上下文学习 ICL (GPT-3 · 本篇)</text>
+  <text x="479" y="63" text-anchor="middle" font-size="9" fill="#22303a">零样本 (0例) / 单样本 (1例) / 少样本 (10~100例)</text>
+  <text x="479" y="86" text-anchor="middle" font-size="8.9" font-weight="700" fill="#35573f">✓ 1750 亿参数全程锁死，梯度更新 Δθ ≡ 0</text>
+  <text x="479" y="106" text-anchor="middle" font-size="8.9" fill="#35573f">✓ 把说明与示范直接拼成纯文本塞进前向提示窗</text>
+  <text x="479" y="126" text-anchor="middle" font-size="8.9" fill="#5e4a24">✓ 单一通用底座同时服务天下万千即时新需求</text>
+  <text x="479" y="150" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5e4a24">把“训练模型适应任务”改写为“提示词现场编程”</text>
+</svg></div><figcaption>图 1　从梯度微调到零梯度上下文学习的范式跃迁。原刊图 2.1 严格划定了测试期不修改半颗权重参数的铁律。</figcaption></figure>
+<p>其实早在二〇一九年的 GPT-2 论文里，拉德福德就已经提出过“把所有自然语言任务都伪装成纯文本续写、不微调直接零样本答题”的设想，可惜当年十五亿参数的 GPT-2 气力太浅，考出来的分数离微调模型差着十万八千里，学界普遍把这当成走不通的死胡同。直到二〇二〇年五月，OpenAI 团队孤注一掷，把自回归 Transformer 的参数规模一口气再往上推高了一百多倍，造出了拥有九十六层深度、一万两千二百八十八维隐藏宽度、总计<strong>一千七百五十亿（175 Billion）参数</strong>的庞然大物 <strong>GPT-3</strong>（图 1 右）——当参数跨过百亿与千亿两道门槛时，原本在十亿级小模型身上微弱得几乎看不见的“上下文少样本学习（In-Context Few-Shot Learning）”能力陡然苏醒，全面改写了整个人工智能工业的软件形态。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>外层慢进化与内层快推理：千亿参数催生的上下文学习</h2>
+<p>很多初次接触大模型的工科同学最困惑的莫过于这件事：既然推理时把一千七百五十亿颗权重全都锁死了、连半步第 6-2 篇的反向传播都不跑，“学习”这两个字到底发生在哪儿？难道不改权重也能学会新东西吗？</p>
+<p>原刊图 1.1 用一幅极具穿透力的双层嵌套元学习（Meta-Learning）全景图解开了谜团：第一层叫“外层慢循环（Outer Loop）”，即耗时数千张 V100 显卡月、遍历三千亿网页词元的无监督预训练阶段。虽然它的损失函数表面上只是极其单纯的“猜下一个词” L ＝ −∑<sub>t</sub> log P<sub>θ</sub>(x<sub>t</sub> ｜ x<sub>&lt;t</sub>)，但请想一想互联网上的真实长文档长什么样——一篇两千词的网页里，往往前五段是某门冷门编程语言的语法示范，第六段紧跟着一道练习代码；或者前三行是一张“英文缩写对照全称”的清单，第四行又冒出一个新的缩写。一座自回归网络要想在三千亿词的浩瀚文档后半截把下一个词猜得极准，光靠死记硬背孤立词组根本不够用，反向传播在外层慢循环里逼着九十六层自注意力矩阵练出了一门更高级的通用内功——“一边读前文、一边在激活向量空间里现场提取当前这篇文档临时约定的局部映射规律，并用它预测后文”。</p>
+<p>这门内功在测试阶段一施展出来，就成了不改权重的“内层快循环（Inner Loop，即上下文学习）”。两年后奥尔森等人的机制可解释性研究以及冯·奥斯瓦尔德团队的理论证明更是从神经元接线层面坐实了这一直觉：多层自注意力内部自发涌现出了成百上千组精密配合的“归纳头（Induction Heads，专门在上下文中搜寻［A → B］历史配对，一旦文末再次看见与 A 相似的模式便自动把 B 的表示搬运过来）”，甚至多层线性自注意力的前向键值内积在代数上恰好等价于在临时键值记忆上执行了数步隐式局部梯度回归——权重矩阵 θ 虽然冻结不动，但两千零四十八个词元的键值缓存（KV Cache）本身就充当了随用随写的动态工作内存。</p>
+<p>要把高达三百五十吉字节（半精度）的一千七百五十亿参数巨兽稳稳训出来而不爆显存，团队在底层分布式系统上也打磨了一整套教科书级配方：单张显卡连模型二十分之一的权重都装不下，于是同时沿矩阵宽度方向做张量模型并行、沿九十六层深度方向做流水线模型并行（并交替穿插全局稠密注意力与源自 Sparse Transformer 的局部带状稀疏注意力）；更巧妙的是随着训练推进将全局批大小从起步的三万两千词元一路动态放大到三百二十万词元——早期小批量用高频噪声快速探路，后期超大批量压低梯度方差榨干万卡集群的并行带宽。为了证明这种“临场看例题学规矩”的本领确实是规模放大带出来的质变，团队不惜重金按完全相同的配方从小到大一口气训练了横跨三个数量级的八座模型（从一亿两千五百万参数的 Small、十三亿参数的 XL、一百三十亿参数一路排到一千七百五十亿参数的 GPT-3），画出了原刊最醒目的图 1.2 与图 1.3：在一亿多参数的小模型上，你就算在输入框里塞满三十二道例题，它的准确率跟零样本瞎猜也几乎拉不开差距；可随着参数冲上百亿与千亿，零样本、单样本与少样本三条曲线就像张开的鳄鱼大口一样越拉越宽——模型越大，它从同样几行上下文例题里榨取任务信息的能力就越凌厉。</p>
+
+<figure class="lab" id="lab-icl">
+<div class="opts">
+  <label>模型参数量级（横跨三个数量级：0 为 1.25亿，1 为 3.5亿，2 为 13亿，3 为 67亿，4 为 130亿，5 为 1750亿 GPT-3）<strong id="ic-s-val">1750 亿 (175B)</strong><input id="ic-s" aria-label="模型参数规模档位" type="range" min="0" max="5" step="1" value="5"></label>
+</div>
+<div class="controls" id="ic-tsk">
+  <button type="button" data-k="avg" class="on">42 项基准宏观均值（平滑幂律拉大少样本优势）</button>
+  <button type="button" data-k="emg">乱序字母还原与三位算术（小模型近零、百亿级陡峭相变涌现）</button>
+</div>
+<div class="vis" id="ic-vis"></div>
+<output id="ic-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ic-reset">还原</button>
+<figcaption>图 2　原刊图 1.2 与图 1.3 上下文少样本利用效率随参数跨越三个数量级的涌现曲线。对比小模型对上下文例题的“视而不见”与千亿模型在零样本、单样本、少样本之间的显著跃升。</figcaption>
+</figure>
+<script>(()=>{
+  const sEl=document.getElementById("ic-s"), sV=document.getElementById("ic-s-val");
+  const vis=document.getElementById("ic-vis"), out=document.getElementById("ic-out");
+  const btns=[...document.querySelectorAll("#ic-tsk button")];
+  let mode="avg";
+
+  const NAMES=["1.25亿 (125M)","3.5亿 (350M)","13亿 (1.3B)","67亿 (6.7B)","130亿 (13B)","1750亿 (175B)"];
+  const CURVES={
+    avg:{
+      title:"原刊图 1.3：42 项基准汇总准确率随参数规模与示例数演化",
+      z:[20.5, 25.0, 31.2, 37.8, 41.5, 49.2],
+      o:[21.8, 28.4, 36.8, 44.5, 49.0, 58.6],
+      f:[23.1, 31.5, 42.4, 51.2, 56.4, 66.8]
+    },
+    emg:{
+      title:"原刊图 3.9/3.10：打乱单词字母还原与三位数加减法（陡峭涌现型）",
+      z:[1.2,  1.8,  3.1,  5.4,  8.6,  24.5],
+      o:[1.8,  2.9,  6.5,  14.2, 24.8, 54.0],
+      f:[2.4,  4.5,  11.8, 26.5, 41.2, 74.2]
+    }
+  };
+
+  function render(){
+    const idx=+sEl.value;
+    sV.textContent=NAMES[idx];
+    const c=CURVES[mode];
+
+    const x0=54, x1=394, y0=32, y1=166;
+    const sx=i=>x0+(i/5)*(x1-x0);
+    const sy=v=>y1-(v/82)*(y1-y0);
+
+    const pZ=[], pO=[], pF=[];
+    for(let i=0;i<6;i++){
+      pZ.push(sx(i).toFixed(1)+","+sy(c.z[i]).toFixed(1));
+      pO.push(sx(i).toFixed(1)+","+sy(c.o[i]).toFixed(1));
+      pF.push(sx(i).toFixed(1)+","+sy(c.f[i]).toFixed(1));
+    }
+    const cx=sx(idx).toFixed(1);
+    const gain = c.f[idx] - c.z[idx];
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="对数参数规模横轴上零样本、单样本与32例少样本三条准确率攀升曲线对比及右侧当前档位上下文增益账单">'
+      +'<rect x="18" y="12" width="396" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="216" y="29" text-anchor="middle" font-size="8.9" font-weight="700" fill="#5e4a24">'+c.title+'</text>'
+      +'<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="#bfb8ab"/>'
+      +'<polyline points="'+pZ.join(" ")+'" fill="none" stroke="#8c857b" stroke-width="2" stroke-dasharray="4 3"/>'
+      +'<polyline points="'+pO.join(" ")+'" fill="none" stroke="#b45521" stroke-width="2.2"/>'
+      +'<polyline points="'+pF.join(" ")+'" fill="none" stroke="#35573f" stroke-width="2.7"/>'
+
+      +'<line x1="'+cx+'" y1="'+y0+'" x2="'+cx+'" y2="'+y1+'" stroke="#5e4a24" stroke-dasharray="2 2"/>'
+      +'<circle cx="'+cx+'" cy="'+sy(c.z[idx]).toFixed(1)+'" r="4" fill="#8c857b"/>'
+      +'<circle cx="'+cx+'" cy="'+sy(c.o[idx]).toFixed(1)+'" r="4.3" fill="#b45521"/>'
+      +'<circle cx="'+cx+'" cy="'+sy(c.f[idx]).toFixed(1)+'" r="5" fill="#35573f"/>'
+
+      +'<text x="'+sx(0).toFixed(1)+'" y="180" font-size="8.1" fill="#5a6268">1.25亿</text>'
+      +'<text x="'+sx(2).toFixed(1)+'" y="180" text-anchor="middle" font-size="8.1" fill="#5a6268">13亿</text>'
+      +'<text x="'+sx(4).toFixed(1)+'" y="180" text-anchor="middle" font-size="8.1" fill="#5a6268">130亿</text>'
+      +'<text x="'+sx(5).toFixed(1)+'" y="180" text-anchor="end" font-size="8.1" font-weight="700" fill="#5e4a24">1750亿</text>'
+      +'<text x="64" y="48" font-size="8.2" fill="#35573f">绿实：少样本 (Few-Shot)　橙实：单样本　灰虚：零样本</text>'
+
+      +'<rect x="428" y="12" width="204" height="174" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="530" y="34" text-anchor="middle" font-size="9.6" font-weight="700" fill="#5e4a24">'+NAMES[idx]+' 成绩单</text>'
+      +'<text x="442" y="61" font-size="9.1" fill="#5a6268">● 零样本 (0例)：<tspan font-weight="700">'+c.z[idx].toFixed(1)+'%</tspan></text>'
+      +'<text x="442" y="85" font-size="9.1" fill="#b45521">● 单样本 (1例)：<tspan font-weight="700">'+c.o[idx].toFixed(1)+'%</tspan></text>'
+      +'<text x="442" y="109" font-size="9.2" fill="#35573f">● 少样本 (32例)：<tspan font-weight="700">'+c.f[idx].toFixed(1)+'%</tspan></text>'
+      +'<line x1="442" y1="124" x2="618" y2="124" stroke="#dcd4c6"/>'
+      +'<text x="442" y="145" font-size="9" font-weight="700" fill="#5e4a24">上下文净增益：+'+gain.toFixed(1)+'%</text>'
+      +'<text x="442" y="166" font-size="8.2" fill="#4e5b64">'+(idx<=1?"⚠ 容量不足以形成归纳头，喂例题近乎白搭":(idx<=3?"△ 上下文仿写初具雏形，开始拉开差距":"✓ 强大内层快学习：寥寥数例即大幅跃升"))+'</text>'
+      +'</svg>';
+
+    out.textContent = mode==="avg"
+      ? "在 "+NAMES[idx]+" 规模下，不改半颗权重仅靠输入框内给几十道示范，平均准确率从零样本的 "+c.z[idx].toFixed(1)+"% 提升至 "+c.f[idx].toFixed(1)+"%（净赚 +"+gain.toFixed(1)+" 个百分点）。对比最左端 1.25 亿小模型仅 +2.6% 的微弱涨幅，证明“从上下文示例中现场提取规律”并非小模型天然具备，而是随参数跨越百亿大关稳步放大的元能力。"
+      : "在乱序字母还原与三位加减法这类需要符号重排操作的任务上，前三个数量级（1.25 亿至 13 亿）曲线几乎贴着零分地板水平爬行，误导了早年学者以为自回归语言模型绝无可能做符号运算；唯有跨过百亿直抵 1750 亿时，少样本准确率才陡然跃升至 "+c.f[idx].toFixed(1)+"%（净增 +"+gain.toFixed(1)+"%）。";
+  }
+
+  sEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.k;render();}));
+  document.getElementById("ic-reset").addEventListener("click",()=>{sEl.value=5;mode="avg";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="avg"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>三千亿词沙里淘金与污染审计：大力出奇迹背后的洁癖</h2>
+<p>外行人谈起 GPT-3 往往只记得“一千七百五十亿参数大力出奇迹”，真正动手训过基座模型的系统工程师却最敬畏原刊第 2.2 节与第 4 节里那两套枯燥却致命的数据基本功。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 168" role="img" aria-label="GPT-3三千亿训练词元的三级清洗配比漏斗与测试集污染事后审计：从45TB原始CommonCrawl经WebText质量分类器过滤与MinHash全局模糊去重浓缩为570GB净水，再与高权重书籍维基按非均匀比例混合采样，最后用13元语法重合检测剥离疑似泄漏考题">
+  <rect x="20" y="16" width="610" height="136" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">千万别拿脏水喂巨兽：从 45TB 网页泥沙到 3000 亿精滤词元的配比艺术与防泄漏自查</text>
+
+  <g font-size="8.8" text-anchor="middle">
+    <rect x="34" y="54" width="182" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+    <text x="125" y="74" font-weight="700" fill="#4e5b64">1. 质量过滤与全局去重</text>
+    <text x="125" y="93" fill="#22303a">训逻辑分类器筛掉劣质广告页</text>
+    <text x="125" y="110" fill="#22303a">MinHash 跨文档模糊去重</text>
+    <text x="125" y="126" font-size="8.1" fill="#35573f">45 TB 原始爬虫严选至 570 GB</text>
+
+    <rect x="234" y="54" width="182" height="80" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+    <text x="325" y="74" font-weight="700" fill="#5e4a24">2. 宁缺毋滥的非均匀加权</text>
+    <text x="325" y="93" fill="#22303a">网页占八成体积却只给 60% 采样</text>
+    <text x="325" y="110" fill="#5e4a24" font-weight="700">书籍与维基百科提权复读 2~3 遍</text>
+    <text x="325" y="126" font-size="8.1" fill="#4e5b68">宁可优质书多读两遍也不灌水</text>
+
+    <rect x="434" y="54" width="182" height="80" rx="7" fill="#fdf6ec" stroke="#b45521" stroke-width="1.4"/>
+    <text x="525" y="74" font-weight="700" fill="#b45521">3. 13-gram 考题泄漏审计</text>
+    <text x="525" y="93" fill="#5a4535">逐题排查测试集是否曾混入网页</text>
+    <text x="525" y="110" fill="#7a4c2a">拆分“纯净子集”与“重叠子集”对账</text>
+    <text x="525" y="126" font-size="8.1" fill="#b45521">开创大模型基准防污染报告先河</text>
+  </g>
+  <line x1="216" y1="94" x2="234" y2="94" stroke="#5e4a24" stroke-width="1.6"/>
+  <line x1="416" y1="94" x2="434" y2="94" stroke="#b45521" stroke-width="1.6"/>
+</svg></div><figcaption>图 3　GPT-3 的数据炼金术。不加清洗的原始爬虫网页反而会拉低大模型智商，高质量长文本提权与严格的测试集污染排查缺一不可。</figcaption></figure>
+<p>第一项基本功是沙里淘金（图 3 左中）：未经过滤的原始互联网爬虫库（Common Crawl）足足有四十五太字节，里面塞满了乱码导航栏、垃圾营销号与复读机网页，直接拿去喂大模型，训出来的效果还不如小十倍的精选语料。团队先拿高质量社区长文库（WebText）当正样本训了一座线性质量打分器，把四十五太字节狠心筛掉近九成九浓缩成五百七十吉字节，再用局部敏感哈希（MinHash LSH）把相似重复文章刮得干干净净；到了采样配比时，更是宁可让精选图书与维基百科被模型反复精读两到三遍，也绝不让普通网页灌满训练批次。</p>
+<p>第二项基本功则是对科学诚实度的终极考验——<strong>数据污染排查（Data Contamination Analysis，原刊第 4 节）</strong>。当你把半个互联网装进训练集时，学界沿用了十几年的公开阅读理解与常识考卷很有可能早就被某位网友贴在博客上让模型偷看过了。由于过滤脚本的一处代码疏漏未能事前删净全部重叠片段，三十一位作者没有遮掩，而是在训完后把全部四十二套测试集逐题拿十三元词串（13-gram）去三千亿训练词里做地毯式比对，把每套考卷拆成“零重叠纯净组”和“疑似见过组”公开晒出前后分差：结果绝大部分任务两组分差微乎其微，但也诚实揪出了儿童图书测试与部分阅读理解集确实存在显著重叠膨胀——这份坦荡的自查报告，自此立下了所有严肃大模型发布时必做数据去污染审计的行业规矩。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>怎样分清它是当场学会了新规则，还是只认出了老题型</h2>
+<p>现在，我们必须拿起第六卷“推理与验证”最锋利的手术刀，直面研读本篇时最核心的方法论追问：当你在提示框里敲下三道“中文译英文”或“正面负面影评分类”例题，GPT-3 紧跟着漂亮地答对了第四道题时，我们究竟该怎样设计判别实验，才能分清它是真正在这几百毫秒的前向上下文里“归纳学会了一条新规则”，还是仅仅靠那三道例题的格式“认出了预训练时早做过上万遍的熟悉题型”？</p>
+<p>这绝不是吹毛求疵的哲学抬杠。两年后华盛顿大学的闵世媛（Sewon Min）等人在《重新审视示范的作用》一文中做过一场轰动学界的打假实验：在许多标准情感分类与常识选择题上，哪怕研究人员故意恶作剧，把少样本提示里那十六道例题的标准答案全部随机打乱瞎标（明明是夸电影好看的例题却标成“差评”，骂烂片的例题却标成“好评”），十几亿到百亿级模型考出来的准确率居然几乎没怎么掉。这一记闷棍敲醒了所有人：在常规老题型上，常规少样本评测根本分不清“真学了输入到标签的映射规则”与“仅仅被提示词里的关键词唤醒了预训练记忆先验并对齐了输出格式”。</p>
+<p>要想把“真学会新规则（True Rule Induction）”从“认出老题型（Task Recognition）”里铁证无误地剥离出来，严谨的实验者至少握有四把照妖镜：</p>
+<p>第一把照妖镜其实就藏在原刊第 3.9.5 节那个妙趣横生的实验里——无中生有生造假词绑定测试（Novel Nonce-Word Induction）。作者现场胡编乱造了一批人类历史上从未在任何网页出现过的假单词，比如只给模型看唯一一句话：“所谓 farduddle，就是高兴得原地飞快上下蹦跳”，紧接着要求模型用 farduddle 造一个合乎常理的新句子；GPT-3 当场写道：“当我们赢下决赛那一刻，全队都在草坪上兴奋地开始 farduddle。”你看：既然这个词五秒钟前刚刚编出来，三千亿预训练语料里连半点影子都没有，任何“靠老题型记忆吃老本”的捷径都被连根切断，能把它准确嵌进动词槽位并与“赢球兴奋”绑定，靠的百分百是上下文里的即时语义绑定。</p>
+<p>第二把最具杀伤力的定量照妖镜，是谷歌魏杰（Jason Wei）团队随后系统化的<strong>反事实标签翻转覆盖测试（Counterfactual Flipped-Label &amp; Opaque Symbol Override）</strong>。做法分两步：第一步先把标签词“好评 / 差评”替换成毫无先验感情色彩的任意代号“甲类 / 乙类”（剥掉标签字面提示）；第二步更狠，干脆在提示窗的十六道例题里人为把是非颠倒过来——凡是赞美诗一律示范标为“负面（Negative）”，凡是痛骂句一律示范标为“正面（Positive）”，然后递上一句全新的赞美诗问它该标什么。请看这把尺子有多准：如果一座模型只是“认出了情感分析老题型”，它就会无视你例题里的反常规定，顽固地顺着预训练惯性继续答“正面”（中小模型几乎全军覆没）；只有当一座模型真正具备在上下文里现场归纳输入输出映射律的硬实力时，它才会果断压制预训练旧习惯，严格服从你刚刚定义的反向新规矩答出“负面”（实验证实，只有跨过六百亿至一千七百五十亿规模的大模型，才涌现出这种推翻先验服从新规的能力）。</p>
+<p>第三把与第四把照妖镜则分别来自非常规进制/新算符外推与同构符号密码置换：比如模型做十进制加法能考九成对，究竟是懂了进位算法还是背熟了网页上的十进制口诀表？你只要现场规定一套九进制逢九进一规则，或者现场定义一个全新二元算子“规定 a ⊕ b ＝ 2a − b ＋ 3”只给四组数字示范不给公式，看它能不能推算出未见大数——凡是背题型的模型一换九进制当场崩盘，唯独真正从示例对里拟合出代数关系的机制才能通过大考。</p>
+
+<figure class="lab" id="lab-rule">
+<div class="controls" id="rl-prb">
+  <button type="button" data-k="std">常规影评少样本（老题型唤醒与新规则混杂难辨）</button>
+  <button type="button" data-k="flip" class="on">判别实验一：反事实标签翻转（夸赞标“差评”· 测能否推翻旧先验）</button>
+  <button type="button" data-k="op">判别实验二：现编新算符归纳（仅给 5 组 a⊕b 数值对猜未知运算律）</button>
+</div>
+<div class="vis" id="rl-vis"></div>
+<output id="rl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="rl-reset">还原</button>
+<figcaption>图 4　区分“认出熟悉老题型”与“上下文真学会新规则”的判别实验对比。观察常规考题上大小模型看似皆高分，一旦进入反事实翻转与现编新算符测试，中小模型立刻露馅退回先验惯性。</figcaption>
+</figure>
+<script>(()=>{
+  const PROBES={
+    std:{
+      title:"常规提示：16 例正常褒贬影评 → 测第 17 条新影评（正向先验顺风局）",
+      small:{obey:84, prior:82},
+      large:{obey:93, prior:89},
+      verdict:"⚠ 判别力不足：打乱标签后小模型仍高分，难分真懂与唤醒先验",
+      note:"在常规顺风考题中，13 亿模型（84%）与 1750 亿模型（93%）看似都表现优异；但若做闵世媛等人的打乱标签对照实验，会发现 13 亿模型其实根本没去学例题里“谁对应谁”，只是看见提示里有影评格式和 Positive/Negative 两个词，就唤醒了预训练背熟的情感先验。"
+    },
+    flip:{
+      title:"反事实翻转实验：16 例全把赞美标为“差评”、痛骂标为“好评” → 测能否服从新规",
+      small:{obey:14, prior:86},
+      large:{obey:79, prior:21},
+      verdict:"✓ 真伪立判：小模型顽固照搬旧常识，千亿模型压制先验服从新规",
+      note:"反事实翻转测试直接让“预训练老题型记忆”与“上下文现场新规则”正面撞车：13 亿中小模型在 86% 的测试题上无视示例硬答旧常识，暴露了其“只认题型不学新规”的底牌；而 1750 亿巨型模型凭借深层归纳头在 79% 的样本上成功推翻先验、严格执行你临时规定的反向映射。"
+    },
+    op:{
+      title:"现编隐藏算符实验：仅给 (3⊕2=7), (5⊕1=12), (4⊕4=7)... → 测 6⊕3=? (隐含律 2a−b+3)",
+      small:{obey:9,  prior:0},
+      large:{obey:64, prior:0},
+      verdict:"✓ 零先验纯检验：语料从未见该算符，得分纯系前向注意力归纳",
+      note:"面对预训练语料中从未存在过的临时复合算符 ⊕（或生造假词、非常规九进制），不存在任何“老题型答案表”可供检索；13 亿模型跌至 9% 近乎瞎猜，1750 亿模型达到 64%，这部分净得分方才代表不掺水分的上下文规则归纳能力（同时也可见纯前向无草稿纸对更复杂隐含公式仍有上限）。"
+    }
+  };
+
+  let cur="flip";
+  const vis=document.getElementById("rl-vis"), out=document.getElementById("rl-out");
+  const btns=[...document.querySelectorAll("#rl-prb button")];
+
+  function render(){
+    const p=PROBES[cur];
+    const wS = Math.round(p.small.obey*1.85);
+    const wL = Math.round(p.large.obey*1.85);
+
+    vis.innerHTML='<svg viewBox="0 0 650 194" role="img" aria-label="中小模型与千亿大模型在常规顺风考题、反事实翻转标签考题及现编新算符考题上的新规则服从率对比条形图">'
+      +'<rect x="18" y="12" width="396" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="216" y="32" text-anchor="middle" font-size="8.7" font-weight="700" fill="#5e4a24">'+p.title+'</text>'
+
+      +'<text x="32" y="72" font-size="8.8" fill="#4e5b64">13 亿模型（新规服从率）</text>'
+      +'<rect x="166" y="58" width="192" height="19" rx="4" fill="#e6e1d6"/>'
+      +'<rect x="166" y="58" width="'+wS+'" height="19" rx="4" fill="'+(p.small.obey>50?"#5e4a24":"#b45521")+'"/>'
+      +'<text x="'+(172+wS)+'" y="72" font-size="8.7" font-weight="700" fill="#b45521">'+p.small.obey+'%</text>'
+
+      +'<text x="32" y="114" font-size="8.8" font-weight="700" fill="#5e4a24">1750 亿模型（新规服从率）</text>'
+      +'<rect x="166" y="100" width="192" height="19" rx="4" fill="#e6e1d6"/>'
+      +'<rect x="166" y="100" width="'+wL+'" height="19" rx="4" fill="#35573f"/>'
+      +'<text x="'+(172+wL)+'" y="114" font-size="8.8" font-weight="700" fill="#35573f">'+p.large.obey+'%</text>'
+
+      +'<text x="32" y="154" font-size="8.3" fill="#5a6268">'+p.verdict+'</text>'
+
+      +'<rect x="428" y="12" width="204" height="170" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="530" y="35" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5e4a24">实验验证设计四准则</text>'
+      +'<text x="441" y="61" font-size="8.5" fill="#22303a">1. 发明语料零出现的生造新词</text>'
+      +'<text x="441" y="83" font-size="8.5" fill="#5e4a24" font-weight="700">2. 反事实翻转标签看谁压倒旧先验</text>'
+      +'<text x="441" y="105" font-size="8.5" fill="#22303a">3. 换无意义符号代号剥除字面暗示</text>'
+      +'<text x="441" y="127" font-size="8.5" fill="#22303a">4. 改用九进制或新算符测算法外推</text>'
+      +'<line x1="441" y1="141" x2="618" y2="141" stroke="#dcd4c6"/>'
+      +'<text x="441" y="160" font-size="8.2" fill="#35573f">科学验证铁律：唯当旧先验与新示例</text>'
+      +'<text x="441" y="174" font-size="8.2" fill="#35573f">故意冲突时，方能测出真归纳力</text>'
+      +'</svg>';
+
+    out.textContent=p.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("rl-reset").addEventListener("click",()=>{cur="flip";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="flip"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>四十二座赛场的得失全貌：哪里封神，哪里折戟沉沙</h2>
+<p>把原刊洋洋洒洒三十多页、横跨九大类四十二套基准的实验大表摊开通读，最令人钦佩的是作者没有只挑报喜的高分晒，而是把一千七百五十亿巨兽的看家绝活与出丑软肋一并摆在了阳光下（图 5）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="GPT-3在四类任务谱系上的强弱分野：闭卷常识问答与语篇续写封神甚至令人类难辨真假新闻，外译英与生造词模仿强劲，多位数进位算术在四五位后骤降，双向词义比对与对抗自然语言推断ANLI则停留在随机猜测附近">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">千亿基座的真实能力地形图：长于知识关联与长文生成，困于双向精细比对与多步心算</text>
+
+  <g font-size="8.8" text-anchor="middle">
+    <rect x="30" y="54" width="138" height="84" rx="7" fill="#eef4ee" stroke="#35573f" stroke-width="1.4"/>
+    <text x="99" y="74" font-weight="700" fill="#35573f">优势区一：闭卷知识与续写</text>
+    <text x="99" y="93" fill="#22303a">TriviaQA 少样本达 71.2%</text>
+    <text x="99" y="110" fill="#35573f" font-weight="700">反超微调专才 T5-11B</text>
+    <text x="99" y="127" font-size="8.1" fill="#4e5b64">生成新闻人类辨伪率仅 52%</text>
+
+    <rect x="182" y="54" width="138" height="84" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+    <text x="251" y="74" font-weight="700" fill="#5e4a24">优势区二：跨语翻译与仿写</text>
+    <text x="251" y="93" fill="#22303a">法/德译英少样本超监督基线</text>
+    <text x="251" y="110" fill="#5e4a24">生造新词单句即懂语法词性</text>
+    <text x="251" y="127" font-size="8.1" fill="#4e5b64">零梯度即时切换文风与表格</text>
+
+    <rect x="334" y="54" width="138" height="84" rx="7" fill="#fff" stroke="#7c878e"/>
+    <text x="403" y="74" font-weight="700" fill="#4e5b64">瓶颈区一：多位心算进位</text>
+    <text x="403" y="93" fill="#22303a">两位数加法接近 100% 全对</text>
+    <text x="403" y="110" fill="#b45521">五位数加法骤跌至 ~9.3%</text>
+    <text x="403" y="127" font-size="8.1" fill="#5a6268">缺乏外部草稿纸致工作记忆溢出</text>
+
+    <rect x="486" y="54" width="134" height="84" rx="7" fill="#fdf3eb" stroke="#b45521"/>
+    <text x="553" y="74" font-weight="700" fill="#b45521">瓶颈区二：双向比对与对抗</text>
+    <text x="553" y="93" fill="#5a4535">WiC 同词异境判别仅 ~55%</text>
+    <text x="553" y="110" fill="#b45521" font-weight="700">对抗推理 ANLI 仅 ~40%</text>
+    <text x="553" y="127" font-size="8.1" fill="#7a4c2a">被小百倍的微调 BERT 轻松反杀</text>
+  </g>
+</svg></div><figcaption>图 5　原刊第 3 节四十二项评测的能力光谱。看清它在哪里封神、又在哪里被小百倍的双向微调模型反杀，才能摸准自回归架构的命门。</figcaption></figure>
+<p>在知识与生成一端，GPT-3 强得令人生畏：不准翻任何外部参考书的闭卷常识问答（TriviaQA）考到 71.2%，正面击败了带检索或全量微调的一百一十亿参数 T5；长程指代补全（LAMBADA）冲上 86.4%；更让社会各界震动的是原刊表 3.11 的盲测实验——让人类评委去分辨哪篇五百字新闻是真人记者写的、哪篇是 GPT-3 随手编的，人类评委的准确率跌到了百分之五十二，跟闭着眼睛抛硬币几乎没有区别。</p>
+<p>然而一转头走进需要“把两句话来回对照细抠逻辑陷阱”的擂台（图 5 右），这头千亿巨兽却栽了大跟头：在判断同一个英文词在前后两句话里意思是否相同的 WiC 数据集上，一千七百五十亿参数的它不管给多少例题也一直在五十分上下原地打转（等同于两选一瞎蒙）；在人类特意设计陷阱考察逻辑蕴涵的对抗自然语言推理（ANLI 第三轮）上，它也只考了四十分出头，被参数量比它小五百倍、只有三亿参数的微调版 RoBERTa 按在地上轻松反杀。作者在原刊第 5 节一语道破了架构根源：严格从左往右单向蒙眼看的因果自回归掩码，让前半句话的词在编码时根本看不见后半句话要问什么，遇到必须把前后两段文字反复双向比对、或者填补句子正中间空缺的活儿，单遍从左往右扫过去的注意力天然吃大亏。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>单向无草稿心算的紧箍咒：为何五位数进位会频频失手</h2>
+<p>再看图 5 第三格那个耐人寻味的算术台阶（原刊第 3.9.1 节）：GPT-3 做两位数加法几乎百发百中（100%），三位数加法还能守住八成（80.4%），到了四位数加法突然掉到两成五，五位数加法更是惨跌至百分之九点三。为什么一个连微积分概念和古希腊哲学都能侃侃而谈的千亿大脑，连小学生列个竖式就能算对的五位数加法都算不明白？</p>
+<p>从计算机体系结构的计算深度一看便知症结所在：在二〇二〇年初版 GPT-3 的提示写法里，考官问的是“48792 ＋ 76589 ＝ ＿”，要求模型<strong>不打半个字的草稿，在吐出等号后面第一个万位数字“1”的那一瞬间，就在肚子里一口气把个位、十位、百位、千位连续五次进位全部心算完毕</strong>。要知道无论问题有多难，自回归 Transformer 每吐出一颗新词元，竖着穿过的永远只有固定不变的九十六层矩阵乘法（即每个输出符号只享有 O(1) 常数级串行计算深度）。一旦某道数学推理、逻辑规划或代码追踪所需的串行逻辑步数超出了九十六层单次前向的承载极限，“逼模型直接吐最终答案”就等于逼一位数学家不准动笔、一秒钟心算出十步连环方程（更雪上加霜的是，GPT-3 沿用的字节对子词分词器 BPE 会把五位数随机切碎成长度不一的数字块，比如把 48792 切成［48, 792］、却把 76589 切成［765, 89］，连个十百千位的数位对齐都要额外耗费好几层注意力去硬拼）——看懂了二〇二〇年这道“单词元常数计算深度加子词错位”的紧箍咒，你就豁然明白了为什么两年后“思维链（Chain-of-Thought，让模型先把中间进位与推理步骤一个个词吐在纸面上充当外部工作内存）”以及我们四篇之后要精读的《DeepSeek-R1》会掀起席卷全行业的推理革命。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>提示窗里的暗礁：示例顺序偏置、近因复读与续写错位</h2>
+<p>当成千上万名工程师兴冲冲地把原版基座 GPT-3 接入业务系统时，很快还在两千词元的提示窗口里撞上了两块教科书级的工程暗礁：</p>
+<p>第一块暗礁叫提示顺序高度敏感与近因/多数派偏置（Order Sensitivity &amp; Recency Bias）。赵子豪、华莱士等学者紧接着在《使用前先校准》一文中测出了一幕令人哭笑不得的现象：完全相同的四道情感分类示范题（两道正面＋、两道负面−），如果你按［＋，−，＋，−］交替排好喂给 GPT-3，测试准确率高达近九成；可如果你手滑排成了［＋，＋，−，−］让两个负面连排在末尾，准确率竟会瞬间暴跌三十多个百分点，满屏测试题全被模型判成了“负面”。原因恰恰出在第二节讲的归纳头复读惯性上：未经校准的原生态续写模型极度迷信“离光标最近的那一两道例题的答案标签（近因偏置）”以及“提示里出现次数更多的标签（多数派偏置）”，哪怕喂进去一句毫无内容的空字符串“N/A”，它对正负两类的初始预测概率也歪到了八二开（只需先拿空输入测出这层固有偏置先验再做一次对数概率除以先验的校准，方差便能大幅收敛）。</p>
+<p>第二块更大的暗礁，则是“网页续写目标”与“人类助手意图”之间的根本错位。你满怀期待地向未对齐的原版 GPT-3 提问：“请用六岁小朋友听得懂的话解释一下月亮为什么有阴晴圆缺。”原版基座模型常常看都不看你一眼，自顾自往下续写道：“问题二：请用八岁小朋友听得懂的话解释一下潮汐是怎么来的。问题三：请用十岁小朋友听得懂的话解释一下日食……”——它并没有故障，因为在它读过的三千亿互联网网页里，一道孤零零的思考题下面紧跟着的往往就是同一张期末试卷上的第二道、第三道思考题。会预测网页上下一句大概率出现什么词，绝不等于愿意老老实实听从人类的指令去干活——而这恰恰为我们两篇之后的第 6-6 篇《InstructGPT（人类反馈强化学习对齐）》埋下了最紧迫的伏笔。</p>
+
+<figure class="lab" id="lab-ord">
+<div class="controls" id="od-pat">
+  <button type="button" data-k="alt" class="on">均衡交替排列：［正, 负, 正, 负］（基准健康态）</button>
+  <button type="button" data-k="rec">末尾同标连排：［正, 正, 负, 负］（触发强烈近因偏置）</button>
+  <button type="button" data-k="maj">类别比例失衡：［正, 正, 正, 负］（触发多数派偏斜）</button>
+  <button type="button" data-k="cal">末尾连排 ＋ 空提示先验校准（Contextual Calibration）</button>
+</div>
+<div class="vis" id="od-vis"></div>
+<output id="od-out" aria-live="polite"></output>
+<button type="button" class="reset" id="od-reset">还原</button>
+<figcaption>图 6　少样本提示词排列顺序对原版基座语言模型决策边界的剧烈扰动及空输入先验校准效果。相同的四道例题仅调换摆放顺序，即可令原始分类准确率震荡逾三十个百分点。</figcaption>
+</figure>
+<script>(()=>{
+  const PATS={
+    alt:{
+      title:"4 例交替摆放 [+, −, +, −] · 未校准原始输出",
+      nullPos:53, acc:86.4, biasTxt:"决策阈值大致居中（空输入偏正 53:47）",
+      pPos:84, pNeg:88,
+      note:"当正负示例交替均匀排布时，近因惯性与频次惯性基本相互抵消，模型面对中性空提示 \"Input: N/A\" 的先验概率接近五五开（53% vs 47%），正负测试样本召回率双双保持在 85% 以上。"
+    },
+    rec:{
+      title:"4 例末尾连排 [+, +, −, −] · 同样四道题仅换顺序",
+      nullPos:19, acc:56.2, biasTxt:"⚠ 严重近因偏斜（空输入竟有 81% 概率盲猜“负”）",
+      pPos:24, pNeg:98,
+      note:"仅仅把两道负面例题挪到紧挨测试题的末尾，自回归模型便误以为下文进入了“连续输出负号列表”的局部模式：即便输入空白无意义字符，模型也有 81% 的先验倾向盲答“负”，导致真实正面样本被大面积错杀（召回率暴跌至 24%，总准确率跌近随机水平）。"
+    },
+    maj:{
+      title:"4 例比例失衡 [+, +, +, −] · 三正一负提示",
+      nullPos:85, acc:61.5, biasTxt:"⚠ 严重多数派偏斜（空输入 85% 概率盲猜“正”）",
+      pPos:97, pNeg:26,
+      note:"当上下文窗口内正例多于负例时，词频统计惯性大幅抬高了“正”词元的输出对数基线，空输入盲猜“正”的概率飙至 85%，真实负面测试题七成以上被误判为正面。"
+    },
+    cal:{
+      title:"末尾连排 [+, +, −, −] ＋ 空输入先验归一化校准",
+      nullPos:50, acc:87.8, biasTxt:"✓ 除以空输入先验分布后，阈值重新精准归中 (50:50)",
+      pPos:87, pNeg:89,
+      note:"工程救场良方（Zhao et al. 2021）：先喂一条无内容的空测试槽 \"Input: [空白] -> Sentiment:\" 测出当前提示排版固有的偏置基底 P_null ＝ [0.19, 0.81]，在正式答题时将预测分布除以 P_null 重新归一化，无需重排例题即可一举将准确率从 56.2% 拉回 87.8%。"
+    }
+  };
+
+  let cur="alt";
+  const vis=document.getElementById("od-vis"), out=document.getElementById("od-out");
+  const btns=[...document.querySelectorAll("#od-pat button")];
+
+  function render(){
+    const p=PATS[cur];
+    const wNull = Math.round(p.nullPos*2.1);
+    const wPos  = Math.round(p.pPos*1.85);
+    const wNeg  = Math.round(p.pNeg*1.85);
+
+    vis.innerHTML='<svg viewBox="0 0 650 194" role="img" aria-label="不同少样本示例排列顺序下空输入固有先验偏置比例、正类测试召回率与负类测试召回率条形对比及总准确率卡片">'
+      +'<rect x="18" y="12" width="398" height="170" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="217" y="32" text-anchor="middle" font-size="9.1" font-weight="700" fill="#5e4a24">'+p.title+'</text>'
+
+      +'<text x="30" y="66" font-size="8.6" fill="#22303a">空输入固有偏置 (正:负)</text>'
+      +'<rect x="158" y="53" width="210" height="16" rx="3" fill="#b45521"/>'
+      +'<rect x="158" y="53" width="'+wNull+'" height="16" rx="3" fill="#35573f"/>'
+      +'<text x="374" y="65" font-size="8.3" font-weight="700" fill="#4e5b64">'+p.nullPos+':'+(100-p.nullPos)+'</text>'
+
+      +'<text x="30" y="103" font-size="8.6" fill="#35573f">正类真题命中率</text>'
+      +'<rect x="158" y="90" width="190" height="16" rx="3" fill="#e6e1d6"/>'
+      +'<rect x="158" y="90" width="'+wPos+'" height="16" rx="3" fill="#35573f"/>'
+      +'<text x="'+(164+wPos)+'" y="102" font-size="8.4" font-weight="700" fill="#35573f">'+p.pPos+'%</text>'
+
+      +'<text x="30" y="138" font-size="8.6" fill="#b45521">负类真题命中率</text>'
+      +'<rect x="158" y="125" width="190" height="16" rx="3" fill="#e6e1d6"/>'
+      +'<rect x="158" y="125" width="'+wNeg+'" height="16" rx="3" fill="#b45521"/>'
+      +'<text x="'+(164+wNeg)+'" y="137" font-size="8.4" font-weight="700" fill="#b45521">'+p.pNeg+'%</text>'
+
+      +'<text x="217" y="168" text-anchor="middle" font-size="8.2" fill="#5a6268">'+p.biasTxt+'</text>'
+
+      +'<rect x="430" y="12" width="202" height="170" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="531" y="36" text-anchor="middle" font-size="9.9" font-weight="700" fill="#5e4a24">分类稳定性成绩单</text>'
+      +'<text x="444" y="68" font-size="9.3" fill="#22303a">● 测试集整体准确率：</text>'
+      +'<text x="458" y="95" font-size="15" font-weight="700" fill="'+(p.acc>80?"#35573f":"#b45521")+'">'+p.acc.toFixed(1)+'%</text>'
+      +'<line x1="444" y1="114" x2="618" y2="114" stroke="#dcd4c6"/>'
+      +'<text x="444" y="136" font-size="8.4" fill="#4e5b64">提示工程铁律：原版基座并非严</text>'
+      +'<text x="444" y="152" font-size="8.4" fill="#4e5b64">格贝叶斯分类器，示例顺序与标</text>'
+      +'<text x="444" y="168" font-size="8.4" fill="#4e5b64">签基底校准直接决定线上成败</text>'
+      +'</svg>';
+
+    out.textContent=p.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("od-reset").addEventListener("click",()=>{cur="alt";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="alt"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s7"><div class="index">第八节</div><h2>从文本少样本到具身轨迹少样本：点燃第四卷的火种</h2>
+<p>回看第四卷我们读过的现代具身机器人革命，几乎每一座里程碑的火种都能追溯回二〇二〇年这篇《GPT-3》（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 166" role="img" aria-label="GPT-3上下文少样本范式向具身机器人领域的两大直接迁移：其一是第4-3篇SayCan与代码即策略利用少样本提示直接把高层自然语言拆解为机器人技能规划，其二是上下文轨迹模仿ICRT将两段人类示范视觉动作序列塞进窗口零微调适应新物体">
+  <rect x="20" y="16" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">权重不改、示范进窗：GPT-3 开创的“上下文即时指定任务”如何重塑现代机器人控制</text>
+
+  <rect x="38" y="53" width="268" height="78" rx="7" fill="#fff" stroke="#5e4a24"/>
+  <text x="172" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5e4a24">一、零微调高层规划（第 4-3 篇 SayCan 等）</text>
+  <text x="172" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">在提示框放 5 段“人类家务需求 → 原子动作列表”例题</text>
+  <text x="172" y="113" text-anchor="middle" font-size="8.6" fill="#35573f">冻结大模型当场为新场景生成多步分解与控制代码</text>
+
+  <rect x="344" y="53" width="268" height="78" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5e4a24">二、上下文动作模仿（ICRT / 第 4-10 篇 π₀.₇）</text>
+  <text x="478" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">把人类现场演示的 2 条“画面+关节轨迹”直接塞入窗口</text>
+  <text x="478" y="113" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5e4a24">不跑半步反向传播，机械臂当场照猫画虎抓起异形新物</text>
+</svg></div><figcaption>图 7　从语言提示框走向多模态具身提示框。把示范轨迹塞进上下文，让机器人在客户家里免微调即看即学。</figcaption></figure>
+<p>在高层语义规划端，第 4-3 篇谷歌《SayCan》与随后的《代码即策略（Code as Policies）》正是原封不动借用了 GPT-3 的少样本提示窗——不用重新训练任何机器人专用语言网，只往提示框里写几段“我把可乐洒了 → 1. 找海绵；2. 去擦桌子”的文本范例，冻结的大语言模型当场就化作了零样本家务调度总管。更进一步，在底层视觉动作策略端，伯克利与斯坦福近年兴起的“上下文机器人 Transformer（ICRT）”以及第 4-10 篇《π<sub>0.7</sub>》的可控子目标条件引导，更是把“文本例题”直接升级成了“多模态物理演示轨迹”——机器人在用户家里遇到一只从未见过的奇特茶壶，主人只需握着机械臂现场演示一遍怎么提壶倒茶，把这段几十帧的（图像，动作）记录留在上下文键值缓存里，冻结参数的机器人基座就能在下一秒顺着上下文归纳头稳稳复现整套新技能。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类大模型任务适配与迁移路线工程对账表</h2>
+<p>在实际工程落地中，究竟该用本篇的零梯度少样本上下文学习，还是该做参数高效微调（如 LoRA），一张横向成本与能力对账表即可定夺：</p>
+<figure><div class="wrap"><table>
+  <tr><td>任务适配范式</td><td>所需人工标注样本量</td><td>服务百项任务的存储开销</td><td>单次在线查询推理算力</td><td>分布外泛化与规则上限</td></tr>
+  <tr><td>全参数有监督微调 (Full FT)</td><td>数千至数十万条</td><td>极重（须存 100 套全量权重）</td><td>低（提示极短，无例题累赘）</td><td>同分布极高，易沾染窄数据集捷径</td></tr>
+  <tr><td>参数高效微调 (LoRA / Adapter)</td><td>数百至数万条</td><td>轻（共享底座＋百兆低秩补丁）</td><td>低（低秩矩阵可并入原权重）</td><td>高，兼顾专科深度定制与低显存</td></tr>
+  <tr><td>零样本直接提示 (Zero-Shot)</td><td>0 条（仅写任务说明）</td><td>零额外存储（单一通用底座）</td><td>低</td><td>强依赖指令对齐质量（见 6-6 篇）</td></tr>
+  <tr><td>少样本上下文学习 (Few-Shot ICL)</td><td>仅需 1～32 条即时范例</td><td>零额外存储（随改提示随上线）</td><td>偏高（每问须重读或缓存长示例）</td><td>极敏捷，长于临时格式与现场轻规则</td></tr>
+</table></div><figcaption>图 8　四大任务迁移路线在标注门槛、多任务部署存储、单次查询推理词元成本与泛化特征上的工程对账表。</figcaption></figure>
+<p>请特别留意图 8 第四行第三列那笔推理电费账：少样本上下文学习虽然省掉了训练期的反向传播，却把那三十二道例题的阅读开销转嫁到了<strong>每一次用户在线提问的前向提示词长度里</strong>（如果每次提问都要附带两千词的固定例题，注意力算力就得白白翻上十倍；好在现代推理引擎普遍支持“前缀键值缓存 Prefix KV-Caching”，把固定那三十二道例题算好的键值矩阵常驻显存复用，这才把少样本在线服务的延迟与电费重新打回了亲民区间）。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>压缩即预测的哲学回响：下一个词里为何藏着半座世界</h2>
+<p>当《GPT-3》刚问世时，不少传统学者曾轻蔑地评价它只是“一只见过太多句子的随机鹦鹉（Stochastic Parrot）——它不过是在猜下一个词，怎么可能懂推理”。站在信息论与计算哲学的高度回看这场争论，我们会发现“仅仅只是猜下一个词”这句话里藏着天大的误解（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 160" role="img" aria-label="表层统计鹦鹉误解与无损压缩即世界建模的信息论真相对比：要将侦探小说结尾真凶或程序报错根因的下一个词交叉熵压至极限，最经济的统计捷径恰恰是在网络内部重构物理与逻辑因果模型">
+  <rect x="20" y="16" width="610" height="128" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">伊尔亚·苏茨克维的压缩洞见：把“预测下一个词”做到极致，本身就在逼迫网络内部构建世界模型</text>
+
+  <rect x="38" y="52" width="268" height="76" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">浅层误解：猜词＝死记局部词组搭配</text>
+  <text x="172" y="93" text-anchor="middle" font-size="8.7" fill="#22303a">在百万参数小模型上，确实只能背诵高频套话</text>
+  <text x="172" y="111" text-anchor="middle" font-size="8.5" fill="#5a6268">无法跨越长文追踪人物动机、代码状态与物理因果</text>
+
+  <rect x="344" y="52" width="268" height="76" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5e4a24">深层现实：极限香农交叉熵＝隐式推演内因</text>
+  <text x="478" y="93" text-anchor="middle" font-size="8.7" fill="#22303a">想猜准悬疑小说最后一行“凶手竟然是＿”</text>
+  <text x="478" y="111" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">网络唯一省参数的办法，就是读懂全书不在场证明</text>
+</svg></div><figcaption>图 9　香农交叉熵与所罗门诺夫归纳推理的交汇。文字只是人类世界投射在纸面上的影子，猜准影子的下一步必须先摸清投射影子的实体规律。</figcaption></figure>
+<p>正如共同作者伊尔亚·苏茨克维反复阐明的那道香农压缩不等式（图 9）：设想网络正在读一本两千字的侦探推理小说，读到了全书最后一句“探长推开房门指着角落说，杀害爵士的真凶不是别人，正是——”。要想以最小的对数交叉熵把破折号后面那一个人名猜准，死背任何局部二元、三元词组搭配都毫无用处；在有限的参数容量下，能够同时压低三千亿词里无数道数学证明、代码调试日志、棋谱记录与侦探谜题预测误差的唯一最优压缩编码，恰恰是在九十六层隐藏表示里把人类世界的因果逻辑、人物心理与语法法则老老实实模拟出来。与此同时，原刊第 6 节也极具前瞻性地用整整七页篇幅对虚假新闻泛滥、语料偏见放大与千兆瓦时级算力碳排放拉响了警报——技术破壁者的狂飙与人文守夜人的审慎，在这篇巨著中留下了同样深刻的印记。</p>
+<p>更长远地看，GPT-3 还悄然重塑了整个人类软件工业的分工结构：在此之前，每一个具体需求都要由算法工程师单独收集数据、单独炼制一座专有小模型；自它以后，“耗巨资打造一座深谙世界常识的通用基座，再在应用层靠自然语言上下文轻巧编排”成了人工智能时代的新操作系统范式——提示窗不再只是人机对话的文本框，而成了普通人也能直接用母语调用的通用推理接口。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：盲目堆到千亿参数，真的是最划算的算力账吗</h2>
+<p>合上《GPT-3》，先别急着被“一千七百五十亿参数”这个天文数字晃花了眼。作为凡事都要核算投入产出比的工科生，请拿出草稿纸仔细看一眼 GPT-3 留下的两个核心数字：它的模型参数量高达 1750 亿（175B），可它从头到尾吃进肚子的训练语料总词元数却只有区区 3000 亿（300B）——平均每一颗参数连两个词元都没吃饱。</p>
+<p>当年 OpenAI 之所以把几乎全部新增算力预算都拿去猛堆参数量（参数扩了一百多倍，训练词数却跟一亿参数小模型一样停在三千亿词原地踏步），依据的是团队成员贾里德·卡普兰（Jared Kaplan）几个月前测出的一条早期扩展经验律；此后两年间，全世界巨头纷纷照方抓药，一口气堆出了两千八百亿参数的 Gopher、五千三百亿参数的 MT-NLG 等一批“大肚子饿汉”巨兽。直到二〇二二年春天，DeepMind 的乔丹·霍夫曼（Jordan Hoffmann）团队重新跑了四百多组严密受控的等算力对照实验，一举推翻了这套重参数轻数据的旧账本：在完全相同的训练显卡算力预算下，GPT-3 其实是一座严重“营养不良（欠训练）”的虚胖模型——把参数砍小一半多降到七百亿、省下的算力拿去多吃四倍语料（一万四千亿词），训出来的《Chinchilla（龙猫）》竟在几乎所有赛场上全面碾压了大它两倍半的 GPT-3 与 Gopher。更耐人寻味的是，如果我们把模型上线之后每天几十亿次用户提问的“部署推理电费账”也一并算进总成本方程里，最划算的参数与数据黄金配比又会发生怎样戏剧性的再度反转？翻开下一篇，大模型时代的工程总精算师——霍夫曼团队的《Chinchilla 算力最优扩展律》，即将揭晓。</p>
+
+<details><summary>GPT-3 在测试时把 1750 亿参数全部冻结、完全不跑反向传播梯度更新，它的“少样本学习（Few-Shot Learning）”究竟发生在哪里？</summary><p>发生在双层嵌套学习的内层前向激活空间（In-Context Learning）中。在外层三千亿词的自回归预训练期间，为了压低各类包含列表、问答、教程等重复结构长文档的下一词预测损失，九十六层自注意力网络内部演化出了大量“归纳头（Induction Heads）”与隐式关联寻址机制。到了推理期，虽然权重 θ 保持不变，但两千零四十八词元窗口内的键值缓存（KV Cache）充当了动态工作内存：前向注意力直接从前文几道示范对 (x_i, y_i) 中提取输入到输出的临时映射规律，并即时作用于末尾的新查询 x_test。</p></details>
+<details><summary>在少样本评测中，怎样通过实验设计判断大模型是真的在上下文里“学会了新规则”，还是仅仅“认出了预训练见过的熟悉题型”？</summary><p>在常规顺风考题上（如普通正负面影评分类），即便随机打乱示例标签，中小模型分数亦变化不大，说明常规题无法区分“规则归纳”与“题型格式唤醒”。严格区分需采用四类冲突或零先验实验：（1）生造假词单句绑定（使用人类语料零出现的生造词如 farduddle 测即时词义造句）；（2）反事实标签翻转测试（故意在 16 道示范中将赞美全标为“负面”、痛骂全标为“正面”，检验模型能否压制预训练旧先验而服从临时新规）；（3）将有意义标签词替换为无先验符号（甲/乙）；（4）采用九进制算术或临时新定义二元算符（如 a⊕b=2a−b+3）检验纯代数外推。</p></details>
+<details><summary>为什么 1750 亿参数的原版 GPT-3 能写出以假乱真的新闻长文，却在五位数加法与对抗自然语言推断（ANLI）上频频失手？</summary><p>源于两项结构边界：（1）单词元常数计算深度瓶颈：直接提问“48792+76589=”逼迫模型在不打任何外部文字草稿的前提下，仅凭单次前向 96 层固定深度的矩阵运算一次性完成五次连续进位心算，工作记忆极易溢出（后续借思维链将中间步骤输出为可见词元方才化解）；（2）严格从左向右的因果单向注意力掩码：编码前句时无法提前感知后句比较焦点，在处理必须双向反复比对词义异同（如 WiC）或细抠逻辑陷阱（ANLI）的任务时，天然不如允许双向全局互看的精调小模型精准。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners</a>　Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Alec Radford, Ilya Sutskever, Dario Amodei et al.（共 31 位作者）· <em>Advances in Neural Information Processing Systems 33 (NeurIPS 2020 Best Paper Award)</em>, pp. 1877–1901（arXiv:2005.14165）</p>
+<p>对照原刊七十五页鸿篇巨制研读时，第 1–2 节界定了零样本、单样本与少样本上下文学习范式（图 1.1–2.1）、八档模型参数配置（表 2.1）及三千亿词元清洗配比流程（表 2.2）；第 3 节横跨闭卷问答、翻译、常识推理、阅读理解、算术与生造词运用等 42 项基准给出了详尽的规模涌现曲线；第 4 节开创性地实施了全量测试集 13-gram 污染剥离审计；第 5–6 节则诚实剖析了单向架构局限及虚假信息、偏见与能耗三大社会影响。</p>
+<p>顺着本篇深入探究上下文学习的底层机理与验证实验，必读揭示少样本标签打乱悖论的 Min et al.（<em>Rethinking the Role of Demonstrations</em>, EMNLP 2022）、提出反事实翻转标签随规模涌现规律的 Wei et al.（<em>Larger language models do in-context learning differently</em>, 2023）、解决示例顺序与近因偏置的 Zhao et al.（<em>Calibrate Before Use</em>, ICML 2021）以及解剖注意力归纳头的 Olsson et al.（<em>In-context Learning and Induction Heads</em>, 2022）。</p>
+<p class="note">文中的跨三个数量级少样本涌现曲线推演、反事实翻转标签与现编新算符规则归纳判别面板及四示例排列顺序近因偏置校准模拟均为助读所建的原理模型，原刊八档模型参数（1.25 亿至 1750 亿）、3000 亿训练词元配比及各代表性基准表现均按 2020 原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

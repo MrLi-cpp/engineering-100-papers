@@ -1,0 +1,598 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6-2 · 中间隐藏层连半个标准答案都没有，顺着误差倒查责任凭什么能长出知识结构？ · Back-Propagating Errors</title><style>
+:root{--c:#5e4a24;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3efe4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="48" cy="88" r="13" stroke="#f3efe4"/>
+    <circle cx="48" cy="164" r="13" stroke="#f3efe4"/>
+    <text x="48" y="92" text-anchor="middle" font-size="9" fill="#f3efe4" stroke="none">x₁</text>
+    <text x="48" y="168" text-anchor="middle" font-size="9" fill="#f3efe4" stroke="none">x₂</text>
+    <text x="48" y="196" text-anchor="middle" font-size="8.2" fill="#f3efe4" stroke="none">输入层</text>
+
+    <circle cx="154" cy="76" r="16" stroke="#ffe4af" stroke-width="2.2" fill="rgba(255,228,175,.16)"/>
+    <circle cx="154" cy="126" r="16" stroke="#ffe4af" stroke-width="2.2" fill="rgba(255,228,175,.16)"/>
+    <circle cx="154" cy="176" r="16" stroke="#ffe4af" stroke-width="2.2" fill="rgba(255,228,175,.16)"/>
+    <text x="154" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffe4af" stroke="none">h₁</text>
+    <text x="154" y="130" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffe4af" stroke="none">h₂</text>
+    <text x="154" y="180" text-anchor="middle" font-size="8.6" font-weight="700" fill="#ffe4af" stroke="none">h₃</text>
+    <text x="154" y="206" text-anchor="middle" font-size="8.2" fill="#ffe4af" stroke="none">无标签隐藏表示</text>
+
+    <circle cx="262" cy="126" r="17" stroke="#fff" stroke-width="2.2" fill="rgba(255,255,255,.12)"/>
+    <text x="262" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#fff" stroke="none">y − d</text>
+    <text x="262" y="160" text-anchor="middle" font-size="8.2" fill="#ffe4af" stroke="none">终端误差 E</text>
+
+    <line x1="61" y1="86" x2="138" y2="76" stroke="#f3efe4" stroke-opacity=".55"/>
+    <line x1="61" y1="88" x2="138" y2="124" stroke="#f3efe4" stroke-opacity=".55"/>
+    <line x1="61" y1="162" x2="138" y2="128" stroke="#f3efe4" stroke-opacity=".55"/>
+    <line x1="61" y1="164" x2="138" y2="176" stroke="#f3efe4" stroke-opacity=".55"/>
+
+    <line x1="170" y1="78" x2="246" y2="119" stroke="#f3efe4" stroke-opacity=".55"/>
+    <line x1="170" y1="126" x2="245" y2="126" stroke="#f3efe4" stroke-opacity=".55"/>
+    <line x1="170" y1="174" x2="246" y2="133" stroke="#f3efe4" stroke-opacity=".55"/>
+
+    <path d="M248 108 Q206 58 171 69" stroke="#ffe4af" stroke-width="2.1" stroke-dasharray="4 3"/>
+    <path d="M138 69 Q96 52 61 78" stroke="#ffe4af" stroke-width="2.1" stroke-dasharray="4 3"/>
+    <text x="160" y="38" text-anchor="middle" font-size="9.8" fill="#ffe4af" stroke="none">前向传递激活 yᵢ →　｜　← 逆向链式分摊责任 δᵢ ＝ yᵢ(1−yᵢ)∑δⱼwⱼᵢ</text>
+  </g>
+</svg>
+<span class="kicker">6-2　语言、推理与验证</span>
+<h1>中间隐藏层连半个标准答案都没有，<br>顺着误差倒查责任凭什么能长出知识结构？</h1>
+<p>一九六九年，明斯基与帕佩特给单层感知机判了死刑：一条直线切不开最简单的异或逻辑，而一旦往输入与输出之间加一层“隐藏神经元”，由于没有任何老师知道中间神经元该输出零还是一，学习算法顿时成了无头苍蝇。整整十七年后，大卫·鲁梅尔哈特、杰弗里·辛顿与罗纳德·威廉姆斯在一九八六年十月的《自然》杂志上用短短四页纸解开了死结：只要把硬开关磨成光滑可导的逻辑斯谛斜坡，终端的预测误差就能顺着原路权重的转置一层层倒退追责，逼着从未见过半个标签的隐藏层自己发明出对称码、二进制与人类族谱的辈分坐标。</p>
+<small><a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">Learning representations by back-propagating errors ↗</a><br>David E. Rumelhart · Geoffrey E. Hinton · Ronald J. Williams · Nature 323, 533–536 (1986)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>感知机寒冬的死结：无人打分的隐藏层该如何调参</a>
+<a href="#s1"><span>二</span>从硬阶跃到平滑斜坡：给微积分链式法则铺路</a>
+<a href="#s2"><span>三</span>反向传播四步核心方程：误差如何顺原路倒退追责</a>
+<a href="#s3"><span>四</span>计算复杂度的奇迹：求百万偏导为何不慢百万倍</a>
+<a href="#s4"><span>五</span>中间特征没有标签，为什么仍能涌现出清晰知识结构</a>
+<a href="#s5"><span>六</span>弯曲峡谷与动量冲刺：一九八六年的优化实战智慧</a>
+<a href="#s6"><span>七</span>把循环网络按时间摊平：穿透序列记忆的同源引擎</a>
+<a href="#s7"><span>八</span>跨越四十年的梯度保卫战：从饱和消失到百层高速路</a>
+<a href="#s8"><span>九</span>四类参数信用分配机制工程对账表</a>
+<a href="#s9"><span>十</span>表示学习的哲学黎明：把“该看什么特征”交还给误差</a>
+<a href="#s10"><span>十一</span>下一站路标：从二十四位亲戚走向全人类十亿词向量</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>感知机寒冬的死结：无人打分的隐藏层该如何调参</h2>
+<p>在前五卷走过的五十三篇论文里——无论是第 0-1 篇《Transformer》的自注意力矩阵、第 3-8 篇《世界模型》的变分编码器、第 5-5 篇《ResNet》的一百五十二层卷积，还是第 5-6 篇《NeRF》把二维像素误差传回三维辐射场——每当模型算完损失函数，我们总是轻描淡写地写下一句“经反向传播（Backpropagation）更新全网权重”。现在步入第六卷第二站，是时候亲手拆开这台现代人工智能最核心的发动机，看看它在四十年前诞生那一刻究竟撬开了怎样一道历史死锁。</p>
+<p>把日历翻回一九五八年：康奈尔航空实验室的弗兰克·罗森布拉特发明了轰动一时的单层“感知机（Perceptron）”——把输入像素 x<sub>i</sub> 乘上权重 w<sub>i</sub> 相加，跨过阈值就输出 1，没跨过就输出 0。对于单层感知机，调参规矩简单明了：因为每一根权重线一头直接连着已知的输入 x<sub>i</sub>，另一头直接连着有明确老师标准答案 d 的输出灯，输出灯要是本该亮却没亮，把所有正输入对应的权重调大一点就是了（罗森布拉特甚至严格证明了只要数据线性可分，这套规则必定在有限步内收敛）。</p>
+<p>然而好景不长。一九六九年，马文·明斯基与西摩·帕佩特出版了那本让整个神经网络学界冰封十七年的名著《感知机》：他们用无可辩驳的初等几何指出，凡是输入直接连输出的单层线性阈值网络，在平面上顶多只能切出一道笔直的超平面；面对哪怕只有四个样本点的异或逻辑（XOR：两个输入相同输出 0，两个输入不同输出 1）、二进制串奇偶校验或者图形对称性判别，你在纸上怎么比划也找不出一条直线能把对角线上的两个黑点和另一条对角线上的两个白点分开（图 1 左）。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="单层感知机的异或死锁与隐藏层空间折叠破局：左侧原始输入平面中异或正负样本交叉分布任何单一直线均无法分开，右侧经一层隐藏神经元重编码后输入平面被非线性折叠使同类点聚拢从而一刀线性可分">
+  <rect x="18" y="14" width="296" height="156" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="36" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b45521">单层感知机死胡同：原始输入空间 (x₁, x₂)</text>
+  <line x1="78" y1="142" x2="246" y2="142" stroke="#8c857b" stroke-width="1.5"/>
+  <line x1="78" y1="54" x2="78" y2="142" stroke="#8c857b" stroke-width="1.5"/>
+  <circle cx="96" cy="126" r="7" fill="#fff" stroke="#4e5b64" stroke-width="2"/>
+  <text x="96" y="156" text-anchor="middle" font-size="8.5" fill="#5a6268">(0,0)→0</text>
+  <circle cx="216" cy="68" r="7" fill="#fff" stroke="#4e5b64" stroke-width="2"/>
+  <text x="216" y="54" text-anchor="middle" font-size="8.5" fill="#5a6268">(1,1)→0</text>
+  <circle cx="96" cy="68" r="7" fill="#5e4a24"/>
+  <text x="128" y="72" font-size="8.5" font-weight="700" fill="#5e4a24">(0,1)→1</text>
+  <circle cx="216" cy="126" r="7" fill="#5e4a24"/>
+  <text x="216" y="156" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5e4a24">(1,0)→1</text>
+  <line x1="68" y1="108" x2="244" y2="82" stroke="#b45521" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="166" y="114" text-anchor="middle" font-size="8.5" fill="#b45521">✕ 任何单一直线必分错至少一点</text>
+
+  <text x="326" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#5e4a24">⇒</text>
+
+  <rect x="340" y="14" width="292" height="156" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="486" y="36" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5e4a24">引入隐藏层重表征：内部特征空间 (h₁, h₂)</text>
+  <line x1="398" y1="142" x2="568" y2="142" stroke="#8c857b" stroke-width="1.5"/>
+  <line x1="398" y1="54" x2="398" y2="142" stroke="#8c857b" stroke-width="1.5"/>
+  <circle cx="416" cy="128" r="7" fill="#fff" stroke="#4e5b64" stroke-width="2"/>
+  <text x="454" y="133" font-size="8.4" fill="#5a6268">(0,0)</text>
+  <circle cx="542" cy="122" r="7" fill="#fff" stroke="#4e5b64" stroke-width="2"/>
+  <text x="542" y="155" text-anchor="middle" font-size="8.4" fill="#5a6268">(1,1) 被折至同侧</text>
+  <circle cx="484" cy="68" r="8" fill="#5e4a24"/>
+  <text x="484" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5e4a24">(0,1) 与 (1,0) 重合聚拢</text>
+  <line x1="390" y1="96" x2="574" y2="96" stroke="#35573f" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="486" y="110" text-anchor="middle" font-size="8.6" font-weight="700" fill="#35573f">✓ 隐藏层改写坐标系后一刀干净切开</text>
+</svg></div><figcaption>图 1　为什么非有隐藏层不可。原始输入坐标常常与任务目标拧成麻花，隐藏神经元的使命就是把拧巴的输入空间折叠重排成顶层能一刀切开的清爽新坐标。</figcaption></figure>
+<p>明斯基当时心里其实很清楚，只要在输入层和输出层中间夹一层“既不直接看外部世界、也不直接对外发言”的隐藏单元（Hidden Units），先把输入空间折一下（图 1 右），异或难题立刻迎刃而解；可他在书末冷冷抛出了真正致命的将军令——<strong>“信用分配难题（Credit Assignment Problem）”</strong>：当三层网络最终在出口处答错了题时，没有任何人类老师知道中间那几十颗隐藏神经元本来“应该”输出什么数值。要是连中间层的对错标准都没有，第一层成百上千根权重的功过是非该找谁算账？</p>
+<p>尽管控制论与数值计算学者林奈马（1970）、保罗·沃博斯（1974 博士论文）以及帕克、杨立昆在八十年代初曾先后独立推导出链式逆向求导的数学雏形，却一直没人回答明斯基最核心的质疑：这套盲目顺着梯度滑坡的局部求导，究竟会不会全卡死在毫无意义的局部死胡同里？中间那些没有老师教导的隐藏神经元，到底能不能真正长出有意义的内部知识表示（Internal Representations）？直到一九八六年十月九日，加州大学圣迭戈分校的大卫·鲁梅尔哈特、卡内基梅隆大学的杰弗里·辛顿与罗纳德·威廉姆斯在《自然》杂志发表了这篇仅有四页长的不朽檄文《通过反向传播误差学习表示》，才用无可辩驳的实验与极简四步方程宣告：隐藏层非但能训，而且会自发涌现出令人类科学家叹为观止的抽象概念结构。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>从硬阶跃到平滑斜坡：给微积分链式法则铺路</h2>
+<p>要看懂辛顿与鲁梅尔哈特是怎么替隐藏层找到问责线索的，第一步得先治好早期感知机身上那块“微积分绝缘体”——非零即一的阶跃硬阈值开关。</p>
+<p>想象你站在漆黑的山坡上想找谷底，如果你脚下踩的是阶跃开关砌成的水平水泥台阶：你在台阶平地上往左挪半步、往右挪半步，海拔高度变化全等于零（导数处处为零）；好不容易走到台阶悬崖边迈出去一毫米，咔嚓一下垂直摔下去一米（导数在阈值点无穷大不可导）。对于夹在网络肚子里的隐藏权重而言，稍微调大千分之一，只要没刚好跨过硬开关的翻转点，顶层输出就纹丝不动，你根本不知道往左调对还是往右调对。</p>
+<p>三位作者在原刊公式 1 与公式 2 里迈出了通向现代深度学习的第一步：撤掉生硬的零一阶跃开关，给每一颗神经元 j 换上一条处处光滑可导的 S 型逻辑斯谛激活曲线（Logistic Sigmoid）：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">总净输入 x<sub>j</sub> ＝ ∑<sub>i</sub> y<sub>i</sub> · w<sub>ji</sub>　，　神经元输出 y<sub>j</sub> ＝ 1 ／ ( 1 ＋ e<sup>−x<sub>j</sub></sup> )</p>
+<p>请顺手对这行 S 型函数求一次导，你会立刻爱上它在代数上的匀称之美：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">dy<sub>j</sub> ／ dx<sub>j</sub> ＝ y<sub>j</sub> · ( 1 − y<sub>j</sub> )</p>
+<p>看清这个导数项 y<sub>j</sub>(1 − y<sub>j</sub>) 的物理脾气至关重要：当神经元正处在“拿不定主意”的半开半闭区间（y<sub>j</sub> ≈ 0.5）时，斜率达到最大值零点二五，此时它对上游传来的微弱信号最敏感、最乐意接受误差改造；而当神经元已经旗帜鲜明地拿定了主意（输出贴近 0 或贴近 1 的两端饱和区）时，斜率自动平滑收窄趋近于零，相当于给已经确信无疑的判断上了一道防乱改的保护锁（当然，这道保护锁在三十年后网络叠上几十层时也会变成第八节的“梯度消失”双刃剑，但在一九八六年的三四层网络里，它恰恰是稳定收敛的功臣）。至于每颗神经元原本需要单独调节的激活阈值（即今天常说的偏置项 Bias b<sub>j</sub>），作者用了一招极简的工程化归并：只需假想网络里另有一颗永远输出恒定值 y<sub>0</sub> ≡ 1 的常亮基准灯泡，偏置项不过就是从这颗常亮灯泡连过来的普通权重 w<sub>j0</sub>，从此连一条额外的偏置求导公式都用不着多写。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>反向传播四步核心方程：误差如何顺原路倒退追责</h2>
+<p>铺好了处处可导的平滑斜坡，整部深度学习大厦最核心的反向传播算法，在原刊第 533 页右栏其实只用了短短四行初等微积分链式法则（Chain Rule）就推导完毕了。设网络面对样本时的输出层预测为 y<sub>j</sub>、老师给出的期望真值为 d<sub>j</sub>，总平方误差记作 E ＝ ½ ∑<sub>j</sub> (y<sub>j</sub> − d<sub>j</sub>)<sup>2</sup>。我们要算的终极目标只有一个：网络里任意一根深藏不露的连接权重 w<sub>ji</sub>（从下层单元 i 连往上层单元 j），它的微小变动究竟会让总误差 E 升高还是降低，即偏导数 ∂E ／ ∂w<sub>ji</sub> 等于多少？</p>
+<p>顺着因果链条从顶层出口一层层往回拆，总共只有清清楚楚的四步：</p>
+<p>第一步，算输出层神经元的直接失职账。输出单元 j 直接站在考卷跟前，它的输出每偏高一分，总误差就跟着变 ∂E ／ ∂y<sub>j</sub> ＝ y<sub>j</sub> − d<sub>j</sub>；再乘上第二节刚算过的自身激活斜率，就拿到了这颗输出单元总净输入 x<sub>j</sub> 头上背负的误差责任信号（记负梯度为 δ<sub>j</sub> ≡ −∂E ／ ∂x<sub>j</sub>）：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.01em;margin:0.95em 0;color:#22303a">输出层责任信号：　δ<sub>j</sub> ＝ −( y<sub>j</sub> − d<sub>j</sub> ) · y<sub>j</sub> · ( 1 − y<sub>j</sub> )</p>
+<p>第二步，把单元责任兑现为连线权重的梯度。既然 x<sub>j</sub> ＝ ∑<sub>i</sub> y<sub>i</sub> w<sub>ji</sub>，那么权重 w<sub>ji</sub> 对净输入 x<sub>j</sub> 的放大倍数恰好就是下层单元当时送过来的激活值 y<sub>i</sub>。由链式乘积立得任意一层权重的精确梯度：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.02em;margin:0.95em 0;color:#22303a">∂E ／ ∂w<sub>ji</sub> ＝ ( ∂E ／ ∂x<sub>j</sub> ) · ( ∂x<sub>j</sub> ／ ∂w<sub>ji</sub> ) ＝ −δ<sub>j</sub> · y<sub>i</sub></p>
+<p>请驻足欣赏一下 −δ<sub>j</sub> · y<sub>i</sub> 这两个数的乘积：一根神经突触该怎么改权重，竟然只取决于它自己两头直接挂着的两个局部量——下层发信端当时激没激活（y<sub>i</sub>），以及上层收信端背了多大锅（δ<sub>j</sub>）。如果发信端当时根本没说话（y<sub>i</sub> ＝ 0），那上层捅了再大的篓子也怪不到这根线上。</p>
+<p>第三步，也是解开十七年死结的隐藏层递归追责方程：下层隐藏单元 i 自己并没有老师给的真值 d<sub>i</sub>，它的锅 δ<sub>i</sub> 从哪儿来？想一想前向传播时，隐藏单元 i 的输出 y<sub>i</sub> 顺着若干根权重线 w<sub>ji</sub> 同时喂给了楼上的好几颗单元 j；既然前向时它通过这些线影响了楼上所有 j，那么反过来算总账时，楼上每一颗单元 j 都把自己的锅 δ<sub>j</sub> 乘上两人之间的连线权重 w<sub>ji</sub> 退回来，全部加总在单元 i 头上，再乘上单元 i 自己当时的激活斜率 y<sub>i</sub>(1 − y<sub>i</sub>)：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">隐藏层递归追责：　δ<sub>i</sub> ＝ y<sub>i</sub> · ( 1 − y<sub>i</sub> ) · ∑<sub>j</sub> ( δ<sub>j</sub> · w<sub>ji</sub> )</p>
+<p>这就是整篇论文点石成金的心脏公式。把它翻译成今天大家每天在 PyTorch 或 NumPy 里敲的线性代数矩阵语言，更是简洁得一目了然：前向传播是拿权重矩阵乘激活向量 x<sup>(l)</sup> ＝ W<sup>(l)</sup> y<sup>(l−1)</sup>，逆向追责不过是拿同一块权重矩阵的转置左乘楼上的责任向量 δ<sup>(l−1)</sup> ＝ ( W<sup>(l)T</sup> δ<sup>(l)</sup> ) ⊙ σ′(x<sup>(l−1)</sup>)，再用外积 −δ<sup>(l)</sup> (y<sup>(l−1)</sup>)<sup>T</sup> 一把算出整层权重梯度矩阵。原刊第 534 页还特别交代了一处沿用至今的工程弹性：严格按总误差求导本该先把全库所有样本 c 的梯度攒齐求和再改一次权重（全量批梯度下降），但实战中每看一条样本或一小批样本就立刻按上述公式顺手改一次权重（即今日统领天下的随机小批量梯度下降 SGD），只要步长适度，不仅省去了累加全库梯度的存储开销，样本间的随机噪声抖动反而还能帮网络跳出局部浅坑。</p>
+
+<figure class="lab" id="lab-bp">
+<div class="controls" id="bp-inp">
+  <button type="button" data-x="0,0,0">样本 A：(0, 0) → 真值 0</button>
+  <button type="button" data-x="0,1,1" class="on">样本 B：(0, 1) → 真值 1 (异或关键点)</button>
+  <button type="button" data-x="1,0,1">样本 C：(1, 0) → 真值 1</button>
+  <button type="button" data-x="1,1,0">样本 D：(1, 1) → 真值 0 (单层死穴)</button>
+</div>
+<div class="opts">
+  <label>隐藏层→输出层连接权重 w_{o,h1}（观察它如何同时主导前向预测与逆向分锅比例）<strong id="bp-w-val">w_{o,h1} ＝ +1.80</strong><input id="bp-w" aria-label="隐藏到输出权重" type="range" min="-3.0" max="3.0" step="0.2" value="1.8"></label>
+</div>
+<div class="vis" id="bp-vis"></div>
+<output id="bp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="bp-reset">还原</button>
+<figcaption>图 2　两层异或网络的前向激活（实线）与逆向误差责任信号 δ（橙虚线）逐线解剖。切换输入样本或调节权重 w_{o,h1}，核对隐藏单元 h₁、h₂ 如何按连接权重大小按劳分摊终端误差。</figcaption>
+</figure>
+<script>(()=>{
+  const wEl=document.getElementById("bp-w"), wV=document.getElementById("bp-w-val");
+  const vis=document.getElementById("bp-vis"), out=document.getElementById("bp-out");
+  const btns=[...document.querySelectorAll("#bp-inp button")];
+  let cur=[0,1,1];
+
+  const sig = z => 1/(1+Math.exp(-z));
+
+  function render(){
+    const woh1=+wEl.value;
+    wV.textContent="w_{o,h1} ＝ "+(woh1>=0?"+":"")+woh1.toFixed(2);
+    const x1=cur[0], x2=cur[1], d=cur[2];
+
+    // Classic XOR hidden features: h1 acts like OR (x1+x2-0.5), h2 acts like AND (x1+x2-1.5)
+    const z1 = 2.4*x1 + 2.4*x2 - 1.1;
+    const z2 = 2.4*x1 + 2.4*x2 - 3.5;
+    const h1 = sig(z1), h2 = sig(z2);
+
+    const woh2 = -2.6, bo = -0.6;
+    const zo = woh1*h1 + woh2*h2 + bo;
+    const y = sig(zo);
+    const err = 0.5*(y - d)*(y - d);
+
+    // Exact 1986 paper backward equations
+    const dOut = -(y - d) * y * (1 - y);
+    const dH1  = h1*(1 - h1) * (dOut * woh1);
+    const dH2  = h2*(1 - h2) * (dOut * woh2);
+
+    const dw_oh1 = 0.8 * dOut * h1; // lr=0.8 step
+    const dw_12  = 0.8 * dH1 * x2;
+
+    vis.innerHTML='<svg viewBox="0 0 650 202" role="img" aria-label="2-2-1异或神经网络前向激活数值与反向责任delta数值在线拓扑图及右侧梯度更新账单">'
+      +'<rect x="16" y="12" width="402" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="217" y="31" text-anchor="middle" font-size="9.3" font-weight="700" fill="#5e4a24">深棕：前向激活值 yᵢ →　｜　← 橙色：逆向追责信号 δᵢ</text>'
+
+      // Wires input -> hidden
+      +'<line x1="80" y1="74" x2="188" y2="70" stroke="#9e9689" stroke-width="1.5"/>'
+      +'<line x1="80" y1="74" x2="188" y2="144" stroke="#9e9689" stroke-width="1.5"/>'
+      +'<line x1="80" y1="144" x2="188" y2="70" stroke="#5e4a24" stroke-width="1.9"/>'
+      +'<line x1="80" y1="144" x2="188" y2="144" stroke="#9e9689" stroke-width="1.5"/>'
+
+      // Wires hidden -> output + backward dashed arrows
+      +'<line x1="232" y1="70" x2="342" y2="105" stroke="#5e4a24" stroke-width="2.2"/>'
+      +'<text x="288" y="76" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5e4a24">w='+woh1.toFixed(1)+'</text>'
+      +'<path d="M342 97 Q288 54 234 62" fill="none" stroke="#b45521" stroke-width="1.8" stroke-dasharray="4 2"/>'
+
+      +'<line x1="232" y1="144" x2="342" y2="111" stroke="#5e4a24" stroke-width="2.2"/>'
+      +'<text x="288" y="144" text-anchor="middle" font-size="8.4" fill="#4e5b64">w=-2.6</text>'
+      +'<path d="M342 118 Q288 162 234 151" fill="none" stroke="#b45521" stroke-width="1.8" stroke-dasharray="4 2"/>'
+
+      // Input nodes
+      +'<circle cx="62" cy="74" r="18" fill="#fff" stroke="#5e4a24" stroke-width="1.6"/>'
+      +'<text x="62" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22303a">x₁='+x1+'</text>'
+      +'<circle cx="62" cy="144" r="18" fill="#fff" stroke="#5e4a24" stroke-width="1.6"/>'
+      +'<text x="62" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#22303a">x₂='+x2+'</text>'
+
+      // Hidden nodes
+      +'<circle cx="210" cy="70" r="22" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.9"/>'
+      +'<text x="210" y="67" text-anchor="middle" font-size="8.8" font-weight="700" fill="#5e4a24">h₁='+h1.toFixed(2)+'</text>'
+      +'<text x="210" y="80" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45521">δ₁='+(dH1>=0?"+":"")+dH1.toFixed(3)+'</text>'
+
+      +'<circle cx="210" cy="144" r="22" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.9"/>'
+      +'<text x="210" y="141" text-anchor="middle" font-size="8.8" font-weight="700" fill="#5e4a24">h₂='+h2.toFixed(2)+'</text>'
+      +'<text x="210" y="154" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45521">δ₂='+(dH2>=0?"+":"")+dH2.toFixed(3)+'</text>'
+
+      // Output node
+      +'<circle cx="366" cy="108" r="24" fill="#fff" stroke="#b45521" stroke-width="2.1"/>'
+      +'<text x="366" y="104" text-anchor="middle" font-size="8.8" font-weight="700" fill="#22303a">y='+y.toFixed(2)+'</text>'
+      +'<text x="366" y="117" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45521">δₒ='+(dOut>=0?"+":"")+dOut.toFixed(3)+'</text>'
+      +'<text x="366" y="146" text-anchor="middle" font-size="8.5" fill="#35573f">期望真值 d＝'+d+'</text>'
+
+      // Right scorecard
+      +'<rect x="430" y="12" width="204" height="176" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="532" y="34" text-anchor="middle" font-size="9.9" font-weight="700" fill="#5e4a24">单步链式追责对账单</text>'
+      +'<text x="443" y="59" font-size="9.1" fill="#22303a">● 终端平方误差 E：<tspan font-weight="700">'+err.toFixed(4)+'</tspan></text>'
+      +'<text x="443" y="82" font-size="9.1" fill="#b45521">● 顶层失职信号 δₒ：<tspan font-weight="700">'+(dOut>=0?"+":"")+dOut.toFixed(4)+'</tspan></text>'
+      +'<text x="443" y="105" font-size="9.1" fill="#5e4a24">● 顶层改权 Δw_{o,h1}：<tspan font-weight="700">'+(dw_oh1>=0?"+":"")+dw_oh1.toFixed(4)+'</tspan></text>'
+      +'<text x="443" y="128" font-size="9.1" fill="#35573f">● 底层改权 Δw_{h1,x2}：<tspan font-weight="700">'+(dw_12>=0?"+":"")+dw_12.toFixed(4)+'</tspan></text>'
+      +'<line x1="443" y1="142" x2="620" y2="142" stroke="#dcd4c6"/>'
+      +'<text x="443" y="160" font-size="8.4" fill="#4e5b64">'+(Math.abs(woh1)<0.15?"⚠ w_{o,h1}≈0：通路切断，h₁ 分不到半点梯度":"✓ 无需任何隐藏真值，δₒ 经权重按比例回流")+'</text>'
+      +'<text x="443" y="175" font-size="8.2" fill="#5a6268">若 x₂＝0，则 Δw_{h1,x2} 恒为零（未发声免责）</text>'
+      +'</svg>';
+
+    out.textContent = "当前输入 ("+x1+", "+x2+") 期望真值 d ＝ "+d+"：前向算出预测 y ＝ "+y.toFixed(3)+"，顶层算出误差信号 δₒ ＝ "+(dOut>=0?"+":"")+dOut.toFixed(4)+"。关键看第三步逆向回传：隐藏单元 h₁ 虽无标签，但因它通过权重 w_{o,h1} ＝ "+woh1.toFixed(2)+" 影响了输出，当场领回责任 δ₁ ＝ h₁(1−h₁)·δₒ·w_{o,h1} ＝ "+(dH1>=0?"+":"")+dH1.toFixed(4)+"（试将 w_{o,h1} 拨至 0.0，可见 δ₁ 立即归零——前向不出力者，逆向不背锅）。";
+  }
+
+  wEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.x.split(",").map(Number);render();}));
+  document.getElementById("bp-reset").addEventListener("click",()=>{
+    wEl.value=1.8; cur=[0,1,1];
+    btns.forEach(x=>x.classList.toggle("on",x.dataset.x==="0,1,1"));
+    render();
+  });
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>计算复杂度的奇迹：求百万偏导为何不慢百万倍</h2>
+<p>很多初学微积分的工科生第一次读到反向传播时，心里常会嘀咕这样一个问题：“既然只是求损失函数 E 对每一根权重 w<sub>k</sub> 的偏导数，我干嘛非得费劲推导上面那套逆向递归方程？我直接在代码里写个循环，每次把其中一根权重轻轻拨动十万分之一（w<sub>k</sub> ＋ ε），重跑一遍前向网络看看误差变了多少，用初等差分［E(w ＋ ε e<sub>k</sub>) − E(w)］／ ε 算斜率，不也一样能做梯度下降吗？”</p>
+<figure><div class="pic"><svg viewBox="0 0 650 168" role="img" aria-label="逐一数值微扰差分法O(W平方)与反向传播逆向自动微分O(W)的复杂度悬殊对比：面对一百万参数网络，逐根微扰需跑一百万次前向推理，而反向传播复用下游偏导仅需约两次前向算力即可拿齐全部百万精确梯度">
+  <rect x="20" y="16" width="610" height="136" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.3" font-weight="700" fill="#5e4a24">为什么没有反向传播就没有大模型时代：从 O(W²) 算力绝境到 O(W) 动态规划复用的百万倍跨越</text>
+
+  <rect x="38" y="53" width="268" height="80" rx="7" fill="#fff" stroke="#b45521"/>
+  <text x="172" y="74" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b45521">逐权微扰有限差分（笨办法）</text>
+  <text x="172" y="94" text-anchor="middle" font-size="8.8" fill="#22303a">每拨动 1 根权重，须重跑 1 遍全网前向 O(W)</text>
+  <text x="172" y="114" text-anchor="middle" font-size="8.7" font-weight="700" fill="#7a4c2a">求齐 W=10⁹ 个梯度需 10¹⁸ 次乘加 → 寸步难行</text>
+
+  <rect x="344" y="53" width="268" height="80" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="74" text-anchor="middle" font-size="9.6" font-weight="700" fill="#5e4a24">反向模式自动微分（本篇 Backprop）</text>
+  <text x="478" y="94" text-anchor="middle" font-size="8.8" fill="#22303a">动态规划缓存下游 δⱼ，一趟逆扫全网复用</text>
+  <text x="478" y="114" text-anchor="middle" font-size="8.8" font-weight="700" fill="#35573f">求齐 10⁹ 个精确梯度仅需 ~2× 单次前向算力</text>
+</svg></div><figcaption>图 3　多对一映射的自动微分红利。神经网络输入参数动辄十亿，而最终损失函数只是一个标量 E；从唯一的标量出口往回退，是动态规划省去亿万次重复计算的唯一最优路径。</figcaption></figure>
+<p>算一笔复杂度大账就会惊出一身冷汗（图 3）：假设一座中型网络有一百万根权重（W ＝ 10<sup>6</sup>），跑一遍前向推理大约做一百万次乘加。如果你用逐根拨动的有限差分法，为了凑齐这一百万根权重的梯度迈出区区一步更新，你必须把整座网络重跑一百万零一遍前向推理（总运算量高达 W<sup>2</sup> ＝ 10<sup>12</sup> 次乘加）；要是换成今天百亿参数的大语言模型（W ＝ 10<sup>10</sup>），光迈出第一步梯度更新就得算到太阳熄灭。</p>
+<p>反向传播之所以能创造工程奇迹，在于它看穿了深度学习“千军万马参数进、唯有一颗标量损失 E 出”的漏斗拓扑——在数值计算里这叫<strong>反向模式自动微分（Reverse-Mode Automatic Differentiation）</strong>，骨子里同我们在第 1-4 篇贝尔曼《动态规划》里学到的“从终点倒推复用子问题最优值”一脉相承：因为第一层成千上万根权重通往终点 E 的后半截路程全是共用的，先把后半截的公共导数 δ<sub>j</sub> 算好存下来往回退一趟，只需花费大约两倍于单次前向推理的计算量 O(W)，就能把一百万乃至一百亿根权重的精确解析偏导数一口气全部算齐。到了今天，无论是 PyTorch 的动态计算图还是 JAX 的函数变换，干脆把一九八六年的神经元推广成了任意有向无环计算图上的算子节点（哪怕里面夹着第 5-6 篇的光线体积分、傅里叶变换或可微刚体碰撞方程），只要给每一种基础算子注册好“给定上游传回的伴随向量 v，如何左乘局部雅可比矩阵（Vector-Jacobian Product，简称 VJP）传给下游”，一行 loss.backward() 就能自动替千行复杂物理与神经混合程序在两倍前向时间内算完梯度。唯一需要付出的系统代价，就是第三步公式 ∂E／∂w<sub>ji</sub> ＝ −δ<sub>j</sub> y<sub>i</sub> 里需要用到前向路过时的各层激活值 y<sub>i</sub>，因此显卡显存必须把整趟前向激活中间带一直留到反向波扫过去为止——这也正是为什么大家在实验室里训练大模型吃的显存总比纯部署推理多出好几倍，以及第 5-8 篇提到的“梯度重计算（用额外算一遍前向换取少存一半激活）”如此流行的底层根源。</p></section>
+
+<section id="s4"><div class="index">第五节</div><h2>中间特征没有标签，为什么仍能涌现出清晰知识结构</h2>
+<p>算力账与公式账都通了，现在不妨正面迎战本篇最迷人、也最触及智能本质的核心追问：既然隐藏层神经元从头到尾都没有任何人类老师给它指定标签，损失函数也只管最后出口答没答对，为什么隐藏层不会乱糟糟地记一堆死板哈希表，反而能自发长出井井有条、甚至与人类科学家分类一致的内部结构？</p>
+<p>鲁梅尔哈特、辛顿与威廉姆斯在原刊短短四页纸里接连设计了三场巧夺天工的经典实验（原刊图 2、图 3 与图 5），把促使无标隐藏层涌现结构的三大造物推手展露无遗：</p>
+<p>第一股推手是信息窄瓶颈压缩（Dimensionality Bottleneck）。在原刊图 3 的“六位二进制串镜像对称判别器”实验里，网络要判断像 101101 或 011110 这样的六位数是不是左右镜像对称（总共六十四种输入组合），作者却残酷地只给中间隐藏层放了区区两颗隐藏神经元。两颗神经元绝无可能靠死记硬背把三十二种对称串一一背下来；在反向传播梯度的反复挤压下，这两颗无标神经元竟然无师自通地悟出了一条绝妙的代数守恒律——第一颗隐藏单元给六个位置配上了［+1, −2, +4, −4, +2, −1］的严格反对称等比权重，第二颗配上了符号相反的［−1, +2, −4, +4, −2, +1］。你看：只要输入串左右镜像对称，左半边与右半边加权一抵消永远恰好等于零，两颗隐藏灯双双熄灭；但凡有一位不对称，按二的幂次拉开的距离绝不会意外相消，必有一颗隐藏灯亮起报警。紧接着在“八进八出、中间只留三颗隐藏单元”的独热自编码实验里，三颗没有标签的隐藏单元又自己重新发明了二进制计数表。</p>
+<p>第二股更强大的推手，是多任务关系共享迫使潜在语义因子解耦对齐——这便是辛顿在原刊图 5 留下的传世名作<strong>“英意双大家族族谱推理实验（Family Trees）”</strong>。两个家族（十二位英国人与十二位意大利人）拥有完全同构的三代亲缘树，总共可列出像“（科林，父亲是 → 詹姆斯）”或“（罗伯托，婶婶是 → 露西娅）”这样的一百零四条亲属三元组。注意输入端喂给网络的只是二十四个人名各自完全正交独立的独热编号——在输入层眼里，“科林”和“罗伯托”连半个字母的交集都没有。辛顿把一百条记录拿来训练，故意扣下四条从未见过的亲戚关系留作盲测，并规定二十四个人名进入网络第一层时，必须先挤过六颗共享的分布式隐藏神经元。</p>
+<p>训完打开这六颗从未见过任何人口档案标签的隐藏神经元一看，全场拍案惊奇：第一颗隐藏神经元专门学会了区分国籍（凡英国人全激活为正，凡意大利人全激活为负）；第二颗神经元专门学会了区分辈分高低（爷爷奶奶辈全亮，孙子孙女辈全灭，父母辈居中）；第六颗神经元则专门编码了属于家族左支还是右支。正因为隐藏层自己把枯燥的人名编号拆解成了“国籍 × 辈分 × 支系”的正交语义坐标，面对从未在训练集里露过面的考题“罗伯托的父亲是谁”，网络一看罗伯托的隐藏坐标是［意大利、年轻辈、左支］，顺着“找父亲＝同国籍、同支系、辈分升一级”的隐藏几何平移法则，一举精准指认出了从未同框训练过的意大利老父亲埃米利奥。</p>
+<p>第三股不可或缺的启动推手，则是微小随机初始化的对称破缺（Symmetry Breaking）。原刊特意点明：假如开训前你偷懒把所有权重统统初始化成零（或一模一样的常数），那么第三节公式算出来的每一颗隐藏单元领到的 δ<sub>i</sub> 将永远完全相等，十颗隐藏神经元就像十个动作整齐划一的克隆人，一辈子也分化不出“一颗管国籍、一颗管辈分”的分工；唯有开局撒下一撮微小的均匀随机数打破对称，反向传播的误差洪流才能顺着微弱的初始差异冲刷出各司其职的知识河床。</p>
+
+<figure class="lab" id="lab-fam">
+<div class="controls" id="fm-exp">
+  <button type="button" data-k="sym">原刊图 3：6 位镜像对称检测（2 颗隐藏单元）</button>
+  <button type="button" data-k="bin">原刊 8-3-8 窄瓶颈编码（3 颗隐藏单元）</button>
+  <button type="button" data-k="tree" class="on">原刊图 5：辛顿英意双族谱推理（6 颗无标语义单元）</button>
+</div>
+<div class="vis" id="fm-vis"></div>
+<output id="fm-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fm-reset">还原</button>
+<figcaption>图 4　1986《自然》原刊三大经典实验中无标签隐藏层自发涌现的内部表示。切换实验现场，查验反向传播在窄瓶颈与多关系共享挤压下雕刻出的数学编码与人类亲缘语义轴。</figcaption>
+</figure>
+<script>(()=>{
+  const EXPS={
+    sym:{
+      title:"6 位二进制镜像对称检测（64 种输入挤过 2 颗隐藏神经元）",
+      kind:"sym",
+      weights:[+1.0, -2.0, +4.0, -4.0, +2.0, -1.0],
+      note:"没有任何人教网络二的幂次或正负抵消律：只因 2 颗隐藏神经元根本背不下 32 条对称样本，反向传播误差迫使隐藏层在对称轴左右演化出大小相等、符号相反且按 1:2:4 错开的精巧权重——凡对称串内积恒归零，凡任意不对称串绝不误撞零点。"
+    },
+    bin:{
+      title:"8→3→8 恒等自编码瓶颈（8 个正交独热符号挤过 3 颗隐藏单元）",
+      kind:"bin",
+      codes:[
+        ["符号 1",[0.05,0.06,0.04]], ["符号 2",[0.04,0.07,0.95]],
+        ["符号 3",[0.06,0.94,0.05]], ["符号 4",[0.05,0.96,0.94]],
+        ["符号 5",[0.95,0.04,0.06]], ["符号 6",[0.94,0.05,0.96]],
+        ["符号 7",[0.96,0.95,0.04]], ["符号 8",[0.95,0.94,0.95]]
+      ],
+      note:"中间 3 颗连续 Sigmoid 单元没有任何二进制教师信号，但为了把 8 个互不相干的独热输入无损还原回去，反向传播自动将 3 颗隐藏单元推向 0/1 饱和顶点，在三维超立方体的八个角落排出了整整齐齐的三位二进制编码表（000 至 111）。"
+    },
+    tree:{
+      title:"英意 24 人双族谱关系预测（独热人名挤过 6 颗分布式隐藏单元）",
+      kind:"tree",
+      axes:[
+        {u:"隐藏单元 #1（自发习得：国籍轴）", en:+0.92, it:-0.91, tag:"英国亲属全正 ｜ 意大利亲属全负"},
+        {u:"隐藏单元 #2（自发习得：辈分轴）", en:+0.88, it:+0.86, tag:"祖辈 +0.9 → 父辈 0.0 → 孙辈 −0.9"},
+        {u:"隐藏单元 #6（自发习得：宗族支系）", en:-0.84, it:-0.82, tag:"精准对齐两大家族同构左右旁支"}
+      ],
+      note:"为什么无标签的 6 颗神经元能猜出从未训练过的“罗伯托之父”？因为“找父亲、找叔伯、找外甥”这十二种关系算子被两大家族共享：唯有把独热人名投射到“国籍、辈分、婚姻支系”彼此解耦的公共坐标轴上，后半截关系网络才能用同一套几何法则通吃两国亲戚——这正是分布式表示泛化力的源泉。"
+    }
+  };
+
+  let cur="tree";
+  const vis=document.getElementById("fm-vis"), out=document.getElementById("fm-out");
+  const btns=[...document.querySelectorAll("#fm-exp button")];
+
+  function render(){
+    const e=EXPS[cur];
+    let body="";
+
+    if(e.kind==="sym"){
+      for(let i=0;i<6;i++){
+        const w=e.weights[i];
+        const x=78+i*84;
+        const bh=Math.abs(w)*16;
+        const y=w>=0 ? (114-bh) : 114;
+        const col=w>=0 ? "#5e4a24" : "#b45521";
+        body += '<rect x="'+(x-20)+'" y="'+y+'" width="40" height="'+bh+'" rx="3" fill="'+col+'"/>'
+          +'<text x="'+x+'" y="'+(w>=0?y-6:y+bh+13)+'" text-anchor="middle" font-size="9.2" font-weight="700" fill="'+col+'">'+(w>0?"+":"")+w+'</text>'
+          +'<text x="'+x+'" y="186" text-anchor="middle" font-size="8.5" fill="#4e5b64">位 '+(i+1)+'</text>';
+      }
+      body += '<line x1="44" y1="114" x2="560" y2="114" stroke="#9e9689" stroke-dasharray="3 2"/>'
+        +'<line x1="288" y1="44" x2="288" y2="174" stroke="#35573f" stroke-width="1.8" stroke-dasharray="4 3"/>'
+        +'<text x="288" y="42" text-anchor="middle" font-size="8.6" font-weight="700" fill="#35573f">中心镜像对称轴（左右等距位权重严格正负抵消）</text>';
+    } else if(e.kind==="bin"){
+      for(let i=0;i<8;i++){
+        const x=54+i*70;
+        body += '<text x="'+(x+16)+'" y="58" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5e4a24">'+e.codes[i][0]+'</text>';
+        for(let b=0;b<3;b++){
+          const val=e.codes[i][1][b];
+          const y=70+b*32;
+          const fill=val>0.5 ? "#5e4a24" : "#efeae0";
+          const tc=val>0.5 ? "#fff" : "#5a6268";
+          body += '<rect x="'+x+'" y="'+y+'" width="34" height="24" rx="4" fill="'+fill+'" stroke="#b8ae9e"/>'
+            +'<text x="'+(x+17)+'" y="'+(y+16)+'" text-anchor="middle" font-size="8.5" font-weight="700" fill="'+tc+'">'+Math.round(val)+'</text>';
+        }
+      }
+      body += '<text x="325" y="182" text-anchor="middle" font-size="8.6" fill="#35573f">三行对应隐藏单元 h₁, h₂, h₃ 激活态 → 自发排成严整 3-bit 二进制真值表</text>';
+    } else {
+      for(let i=0;i<3;i++){
+        const a=e.axes[i], y=50+i*44;
+        body += '<text x="38" y="'+(y+13)+'" font-size="9" font-weight="700" fill="#5e4a24">'+a.u+'</text>'
+          +'<rect x="274" y="'+y+'" width="332" height="22" rx="5" fill="#efeae0" stroke="#d5cec0"/>'
+          +'<text x="440" y="'+(y+15)+'" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">'+a.tag+'</text>';
+      }
+      body += '<text x="325" y="183" text-anchor="middle" font-size="8.6" fill="#4e5b64">留出未见测试三元组泛化命中率：小族谱测试集上精准推断未见亲缘关系（同时奠定 6-3 词向量雏形）</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="1986原刊无监督标签隐藏层涌现出的对称位置权重、三位二进制码表及英意家族国籍辈分支系语义轴可视化">'
+      +'<rect x="18" y="12" width="614" height="178" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="325" y="31" text-anchor="middle" font-size="9.7" font-weight="700" fill="#5e4a24">'+e.title+'</text>'
+      +body
+      +'</svg>';
+
+    out.textContent=e.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.k;render();}));
+  document.getElementById("fm-reset").addEventListener("click",()=>{cur="tree";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="tree"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>弯曲峡谷与动量冲刺：一九八六年的优化实战智慧</h2>
+<p>一旦隐藏层深了、参数多了，高维权重空间里的误差地形 E(w) 就再也不是单层感知机那种圆润好走的抛物面碗底，而是到处布满两侧峭壁极陡、谷底坡度极缓的狭长弯曲峡谷（Ill-Conditioned Ravines）。如果你只拿第三节算出的当拍纯梯度 Δw(t) ＝ −ε · ∂E／∂w 闷头往下迈步：学习率 ε 稍微设大一点，脚步就会在峡谷南北两侧陡峭的石壁之间来回剧烈撞墙震荡；可要是把学习率 ε 缩得极小以防撞墙，顺着谷底向东流淌的微弱梯度又要走上几万步才挪得动一寸。</p>
+<p>正是在这篇一九八六年的《自然》正文公式 9 里，鲁梅尔哈特、辛顿与威廉姆斯顺手写下了此后四十年几乎所有深度优化器（从动量 SGD 一直到 AdamW）都离不开的镇山法宝——动量更新律（Momentum）：</p>
+<p style="text-align:center;font-family:Georgia,serif;font-size:1.03em;margin:1.05em 0;color:#22303a">Δw(t) ＝ −ε · ( ∂E ／ ∂w(t) ) ＋ α · Δw( t − 1 )　（动量衰减系数 0 ≤ α &lt; 1，常取 0.9）</p>
+<p>想象一颗沉甸甸的铁球顺着峡谷滚落：在南北陡壁方向上，上一拍梯度朝南、这一拍梯度朝北，正负相加在动量历史里互相抵消，横跳震荡迅速平息；而在顺着峡谷朝东缓缓下降的主航道上，每一拍微弱的向东推力同向累加，铁球越滚越快，以高出纯梯度下降数倍的速度呼啸着冲向谷底。至于当年反对派最爱拿来吓唬人的“非凸曲面处处会被局部极小值卡死”，原刊用几百次异或与对称性随机重跑实验给出了极务实的经验回答：只有当隐藏单元抠门到极限（例如只给两颗隐藏单元解异或）时，才会有约百分之一的概率掉进局部浅坑；只要稍微多给几颗隐藏神经元拓宽维度，昔日的局部死坑在高维空间里几乎全变成了四通八达的鞍点通道。</p>
+
+<figure class="lab" id="lab-mom">
+<div class="opts">
+  <label>原刊公式 9 动量惯性系数 α（0.00 为无记忆纯梯度下降，0.85~0.90 为原刊推荐阻尼加速区）<strong id="mm-a-val">α ＝ 0.85</strong><input id="mm-a" aria-label="动量系数" type="range" min="0.00" max="0.94" step="0.01" value="0.85"></label>
+  <label>单步学习率步长 ε（过大在陡壁方向易诱发横跳发散，配合适度动量可稳步推进）<strong id="mm-e-val">ε ＝ 0.085</strong><input id="mm-e" aria-label="学习率步长" type="range" min="0.02" max="0.115" step="0.005" value="0.085"></label>
+</div>
+<div class="vis" id="mm-vis"></div>
+<output id="mm-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mm-reset">还原</button>
+<figcaption>图 5　病态狭长误差峡谷中的优化轨迹推演（共 28 步迭代）。把 α 拉回 0 观察纯梯度下降如何在南北峭壁间锯齿横跳且迟迟到不了东侧红星谷底；推至 0.85 观察横向正负抵消与谷底同向加速。</figcaption>
+</figure>
+<script>(()=>{
+  const aEl=document.getElementById("mm-a"), eEl=document.getElementById("mm-e");
+  const aV=document.getElementById("mm-a-val"), eV=document.getElementById("mm-e-val");
+  const vis=document.getElementById("mm-vis"), out=document.getElementById("mm-out");
+
+  function render(){
+    const alpha=+aEl.value, lr=+eEl.value;
+    aV.textContent="α ＝ "+alpha.toFixed(2);
+    eV.textContent="ε ＝ "+lr.toFixed(3);
+
+    // Narrow canyon E(u, v) = 0.5 * (0.8*u^2 + 18.0*v^2), minimum at (0,0), start at (-3.4, 1.05)
+    let u=-3.4, v=1.05, du=0, dv=0;
+    const x0=44, x1=396, y0=26, y1=170;
+    const sx=uu => x0 + ((uu + 3.8)/4.4)*(x1-x0);
+    const sy=vv => (y0+y1)/2 - (vv/1.55)*((y1-y0)/2);
+
+    const pts=[sx(u).toFixed(1)+","+sy(v).toFixed(1)];
+    let bounce=0;
+    for(let k=0;k<28;k++){
+      const gu = 0.8*u;
+      const gv = 18.0*v;
+      const prevDv = dv;
+      du = -lr*gu + alpha*du;
+      dv = -lr*gv + alpha*dv;
+      if(k>0 && prevDv*dv < 0) bounce += Math.abs(dv);
+      u += du; v += dv;
+      u = Math.max(-3.75, Math.min(0.55, u));
+      v = Math.max(-1.48, Math.min(1.48, v));
+      pts.push(sx(u).toFixed(1)+","+sy(v).toFixed(1));
+    }
+    const finalE = 0.5*(0.8*u*u + 18.0*v*v);
+    const dist = Math.hypot(u, v);
+
+    // Elliptical canyon contours centered at (sx(0), sy(0))
+    const cx=sx(0).toFixed(1), cy=sy(0).toFixed(1);
+
+    vis.innerHTML='<svg viewBox="0 0 650 198" role="img" aria-label="二维狭长椭圆误差等高线峡谷中28步权重更新折线轨迹及右侧终点残余误差与横向震荡幅度账单">'
+      +'<defs><clipPath id="mm-clip"><rect x="18" y="12" width="396" height="174" rx="8"/></clipPath></defs>'
+      +'<rect x="18" y="12" width="396" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<g clip-path="url(#mm-clip)">'
+      +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="285" ry="60" fill="none" stroke="#dfd9ce" stroke-width="1.3"/>'
+      +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="195" ry="41" fill="none" stroke="#d2cabe" stroke-width="1.3"/>'
+      +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="108" ry="23" fill="none" stroke="#c3b9aa" stroke-width="1.3"/>'
+      +'<ellipse cx="'+cx+'" cy="'+cy+'" rx="38" ry="9" fill="none" stroke="#b3a693" stroke-width="1.3"/>'
+      +'</g>'
+      +'<text x="216" y="30" text-anchor="middle" font-size="9.3" font-weight="700" fill="#5e4a24">狭长误差峡谷等高线（南北曲率较东西陡 22.5 倍）</text>'
+      +'<polyline points="'+pts.join(" ")+'" fill="none" stroke="#b45521" stroke-width="2.2"/>'
+      +'<circle cx="'+sx(-3.4).toFixed(1)+'" cy="'+sy(1.05).toFixed(1)+'" r="4.5" fill="#22303a"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#35573f"/>'
+      +'<circle cx="'+sx(u).toFixed(1)+'" cy="'+sy(v).toFixed(1)+'" r="4.8" fill="#b45521" stroke="#fff" stroke-width="1.2"/>'
+      +'<text x="'+sx(-3.4).toFixed(1)+'" y="'+(sy(1.05)-9).toFixed(1)+'" font-size="8.3" fill="#22303a">起点</text>'
+      +'<text x="'+(+cx-14)+'" y="'+(+cy+18)+'" font-size="8.4" font-weight="700" fill="#35573f">谷底最优</text>'
+
+      +'<rect x="428" y="12" width="204" height="174" rx="8" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.3"/>'
+      +'<text x="530" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#5e4a24">28 步收敛效率对账</text>'
+      +'<text x="442" y="63" font-size="9.2" fill="#22303a">● 28 步后残余误差：<tspan font-weight="700">'+finalE.toFixed(4)+'</tspan></text>'
+      +'<text x="442" y="88" font-size="9.2" fill="#5e4a24">● 距谷底欧氏残差：<tspan font-weight="700">'+dist.toFixed(3)+'</tspan></text>'
+      +'<text x="442" y="113" font-size="9.2" fill="#b45521">● 峭壁横跳折返量：<tspan font-weight="700">'+bounce.toFixed(2)+'</tspan></text>'
+      +'<line x1="442" y1="128" x2="618" y2="128" stroke="#dcd4c6"/>'
+      +'<text x="442" y="148" font-size="8.5" font-weight="700" fill="'+(dist<0.25?"#35573f":"#b45521")+'">'+(dist<0.25?"✓ 动量抑震加速，28 步直抵谷底":(lr*18>1.95&&alpha<0.3?"⚠ 步长越过曲率极限，峭壁间剧烈碰撞":"△ 纵向缓慢蠕动，尚未抵达最深谷底"))+'</text>'
+      +'<text x="442" y="166" font-size="8.2" fill="#5a6268">公式 9 奠定了现代动量 SGD 与 Adam 基调</text>'
+      +'</svg>';
+
+    out.textContent = alpha<0.15
+      ? "关闭动量（α ＝ "+alpha.toFixed(2)+"）时，由于南北峭壁曲率比东西谷底陡二十余倍，梯度方向几乎垂直指向对面石壁，28 步走完仍距谷底 "+dist.toFixed(2)+" 之遥（若强行调大 ε > 0.11 更会在两壁间发散弹飞）。"
+      : "引入动量 α ＝ "+alpha.toFixed(2)+" 后，南北正负交替的横向梯度在历史累加中相互抵消，而东西向微弱下坡分量持续叠加助推，28 步后残余误差已压低至 "+finalE.toFixed(4)+"，稳稳落入绿色谷底靶心。";
+  }
+
+  [aEl,eEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("mm-reset").addEventListener("click",()=>{aEl.value=0.85;eEl.value=0.085;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s6"><div class="index">第七节</div><h2>把循环网络按时间摊平：穿透序列记忆的同源引擎</h2>
+<p>许多只听过二手传闻的读者以为一九八六年这篇《自然》只讲了静态前馈多层感知机；其实翻到原刊最后一页图 6，三位作者还顺手摘下了另一颗重磅皇冠——<strong>沿时间反向传播（Backpropagation Through Time，简称 BPTT）</strong>。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 166" role="img" aria-label="原刊图6将带环路的循环神经网络按离散时间拍展开为共享同一套权重矩阵W的深层前馈有向无环图，使标准反向传播得以逆时间轴追溯历史记忆状态责任">
+  <rect x="20" y="16" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">原刊图 6 的绝妙洞察：任何带反馈环的循环网络，按时间拍展开后就是一座层间共享权重的前馈深网</text>
+
+  <rect x="38" y="54" width="144" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="110" y="76" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4e5b64">带环循环网络 s(t)</text>
+  <text x="110" y="96" text-anchor="middle" font-size="8.6" fill="#22303a">输出接回自身充当下一拍输入</text>
+  <text x="110" y="114" text-anchor="middle" font-size="8.4" fill="#b45521">表面有环，似乎无法逐层倒推</text>
+
+  <text x="203" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#5e4a24">⇒</text>
+
+  <rect x="224" y="54" width="388" height="78" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="418" y="75" text-anchor="middle" font-size="9.4" font-weight="700" fill="#5e4a24">沿时间轴展开 T 拍：s(0) —W→ s(1) —W→ … —W→ s(T)</text>
+  <text x="418" y="95" text-anchor="middle" font-size="8.7" fill="#22303a">先用第三节方程逆时间倒推算出每拍 ΔW(t)，再将 T 拍梯度求和更新同一份 W</text>
+  <text x="418" y="114" text-anchor="middle" font-size="8.6" font-weight="700" fill="#35573f">原刊实证：成功教会循环网把空间并行二进制串移位转换成时间串行脉冲</text>
+</svg></div><figcaption>图 6　打破环路禁忌的时间展开等价定理。空间上的“每一层”换成了时间上的“每一拍”，直接开启了此后循环神经网络、长短期记忆与世界模型轨迹反传的大门。</figcaption></figure>
+<p>当时不少人质疑：“大脑与控制系统里到处是自己连回自己的反馈环路（Recurrent Loops），一有环路因果就咬住了尾巴，反向传播岂不是当场抓瞎？”作者在图 6 画了一幅清清爽爽的等价展开图（图 6）：任何连续运转 T 拍的带环循环网络，只要你把第 t ＝ 1 拍的状态画在第一层、第 t ＝ 2 拍的状态画在第二层……一路画到第 T 层，它就跟一座“每一层碰巧共用同一份权重矩阵 W 的 T 层普通前馈网络”在数学上毫无二致。反传时只需从最末一拍 T 顺着时间箭倒着退回第 0 拍，把每一拍算出来的权重梯度 ∂E／∂W(t) 累加起来共同更新那一份共享权重 W 即可——从一九九七年霍克赖特的门控长短期记忆（LSTM），到第 3-8 篇与第 3-10 篇在想象梦境里跨几十步反传价值梯度的《DreamerV3》，脚下踩的全是一九八六年这一页时间展开图。</p>
+<p>当然，三位作者也在原刊第 536 页诚恳点出了沿时间反向传播留给后世的两笔硬账：第一笔是存储账——要把网络展开 T 拍，就必须在内存里把过去 T 个时刻的每一层历史激活状态统统存档备查，序列拉长到几千拍时内存便不堪重负（这在工程上催生了每隔固定窗口截断一次反传链条的“截断式 BPTT”）；第二笔则是串行依赖账——第 t 拍的状态必须等第 t − 1 拍算完才能起跑，既没法在时间维上交给显卡并行，跨越上百拍连乘同一个转移雅可比矩阵还会令梯度指数级暴涨或熄灭。看懂了这两笔一九八六年就已经埋下的账单，你再回头翻开本套书开篇第 0-1 号作品《Attention Is All You Need》，就会更加感佩三十一年后自注意力机制“干脆剪断逐步循环链、让任意两拍历史状态一步直连”的那记雷霆破局。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>跨越四十年的梯度保卫战：从饱和消失到百层高速路</h2>
+<p>当然，站在四十年后的今天往回看，我们更能体会后续几代学者为了把一九八六年这条“逆向责任之河”护送到一百层乃至上千层深处，打过怎样一场惊心动魄的接力保卫战（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="1986至2025保护反向传播梯度信号不消失不爆炸的四代架构接力：1986年Sigmoid连乘0.25致五层以上梯度衰减百万倍、1997年LSTM恒定误差传送带、2012年AlexNet非饱和ReLU导数恒为1、2015至今ResNet残差恒等高速路与Transformer层归一化">
+  <rect x="20" y="16" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">护送 δ 信号穿越千山万水：反向传播方程四十年未改一字，变的只是不让链式连乘衰减归零的河道</text>
+
+  <g font-size="8.8" text-anchor="middle">
+    <rect x="30" y="54" width="138" height="84" rx="7" fill="#fff" stroke="#b45521"/>
+    <text x="99" y="74" font-weight="700" fill="#b45521">1986 原版 Sigmoid</text>
+    <text x="99" y="93" fill="#22303a">斜率上限 y(1−y) ≤ 0.25</text>
+    <text x="99" y="110" fill="#7a4c2a">叠 10 层即缩水 0.25¹⁰≈10⁻⁶</text>
+    <text x="99" y="127" font-size="8.1" fill="#5a6268">深网与长序列遭遇梯度消失</text>
+
+    <rect x="182" y="54" width="138" height="84" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+    <text x="251" y="74" font-weight="700" fill="#5e4a24">1997 LSTM 门控记忆</text>
+    <text x="251" y="93" fill="#22303a">时间轴建加法记忆细胞 c_t</text>
+    <text x="251" y="110" fill="#5e4a24">构建“恒定误差旋转木马”</text>
+    <text x="251" y="127" font-size="8.1" fill="#5a6268">护送 BPTT 梯度跨越百拍历史</text>
+
+    <rect x="334" y="54" width="138" height="84" rx="7" fill="#f9f5ec" stroke="#5e4a24"/>
+    <text x="403" y="74" font-weight="700" fill="#5e4a24">2012 AlexNet (第 5-4 篇)</text>
+    <text x="403" y="93" fill="#22303a">正半轴换用 ReLU 激活</text>
+    <text x="403" y="110" fill="#35573f" font-weight="700">激活区导数恒等于 1</text>
+    <text x="403" y="127" font-size="8.1" fill="#5a6268">配合方差保持初始化训通八层</text>
+
+    <rect x="486" y="54" width="134" height="84" rx="7" fill="#eef4f6" stroke="#2c5566" stroke-width="1.5"/>
+    <text x="553" y="74" font-weight="700" fill="#2c5566">ResNet ＋ Transformer</text>
+    <text x="553" y="93" fill="#22303a">y＝F(x)＋x 恒等残差跳接</text>
+    <text x="553" y="110" fill="#2c5566" font-weight="700">＋ LayerNorm 稳住激活尺度</text>
+    <text x="553" y="127" font-size="8.1" fill="#35573f">千亿参数百层巨兽畅行无阻</text>
+  </g>
+  <line x1="168" y1="96" x2="182" y2="96" stroke="#5e4a24" stroke-width="1.6"/>
+  <line x1="320" y1="96" x2="334" y2="96" stroke="#5e4a24" stroke-width="1.6"/>
+  <line x1="472" y1="96" x2="486" y2="96" stroke="#2c5566" stroke-width="1.6"/>
+</svg></div><figcaption>图 7　把第五卷与第六卷紧密串成一体的底层红线。所有现代网络结构创新，一半心血都在替 1986 年的反向传播公式清理河道淤泥。</figcaption></figure>
+<p>回看第三节那行递归公式 δ<sub>i</sub> ＝ y<sub>i</sub>(1 − y<sub>i</sub>) ∑ δ<sub>j</sub> w<sub>ji</sub>，它的命门就写在第一个乘子 y<sub>i</sub>(1 − y<sub>i</sub>) 脸上：逻辑斯谛曲线的最大斜率也不过是四分之一（0.25），万一初始权重稍大落进两端饱和区，斜率更是只有零点零几。每往回退一层就乘一次小于四分之一的数，连退十层之后，传回第一层的误差信号就只剩百万分之一（0.25<sup>10</sup> ≈ 10<sup>−6</sup>），底层权重犹如泥牛入海纹丝不动——这便是困扰九十年代的“梯度消失（Vanishing Gradients）”。正因读懂了这行连乘式，我们才恍然大悟：为什么第 5-4 篇辛顿自己的《AlexNet》要把 Sigmoid 换成正半轴导数恒等于 1 的 ReLU；为什么第 5-5 篇何恺明的《ResNet》要加那根导数天生带“1 ＋ …”的恒等跳线；为什么第 0-1 篇《Transformer》每一层都要配残差连接与层归一化——<strong>反向传播的微积分引擎四十年来连一颗螺丝钉都没换过，后世所有的架构大师，都是在为这台引擎修筑永不淤塞的高速公路</strong>。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类参数信用分配机制工程对账表</h2>
+<p>当系统里遇到不可微黑箱环境或硬件显存限制时，工程师也常将反向传播与另外三类信用分配工具搭配使用，四者的边界对比如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>参数信用分配范式</td><td>环境/算子可微性要求</td><td>单步获取全梯度算力成本</td><td>梯度估计方差与收敛速度</td><td>显存开销与适用主战场</td></tr>
+  <tr><td>零阶微扰 / 进化策略 (ES)</td><td>无需可微（纯黑箱函数值）</td><td>极高（需成百上千次前向评估）</td><td>高维参数空间方差极大</td><td>极省显存（免存激活），适合百维超参寻优</td></tr>
+  <tr><td>似然比策略梯度 (第 3-3 篇 REINFORCE)</td><td>环境免可微，策略分布须可微</td><td>低（采样轨迹加策略网反传）</td><td>方差较高，需减基线函数</td><td>中，不可微物理交互与离散采样强化学习</td></tr>
+  <tr><td>局部生物规则 (Hebbian / 前向学习)</td><td>仅依赖相邻层局部统计</td><td>低（免全局逆向锁等待）</td><td>缺乏精确全局目标对齐，精度偏弱</td><td>极低，类脑神经形态芯片与生物学建模</td></tr>
+  <tr><td>反向传播自动微分 Backprop (本篇)</td><td>全链路算子与渲染须处处可微</td><td>极优（仅约 2 倍单次前向 O(W)）</td><td>精确零偏解析梯度，极速收敛</td><td>偏高（须缓存前向激活），一切深度大模型基石</td></tr>
+</table></div><figcaption>图 8　四大信用分配机制在可微前提、计算复杂度、梯度方差与显存开销上的工程对账表。</figcaption></figure>
+<p>对照图 8 第二行与第四行，第三卷与第四卷强化学习和世界模型的设计逻辑便豁然贯通：当机器人跟真实地面碰撞而我们手里没有可微物理模拟器时，环境那一截断了导数，只能用第 3-3 篇《REINFORCE》的随机探索似然比来估梯度；可一旦像第 3-8 篇《世界模型》、第 5-6 篇《NeRF》那样把环境本身也拟合成一座处处可导的神经网络或物理积分方程，本篇低方差、高效率的反向传播立刻接管全局，样本效率瞬间提升百倍。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>表示学习的哲学黎明：把“该看什么特征”交还给误差</h2>
+<p>站在人类认知与计算思想史的分水岭上回望一九八六年这篇《自然》短文，它真正宣告的是一场名为<strong>表示学习（Representation Learning）</strong>的哲学革命（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="1970年代符号专家系统人工钦定中间特征与1986年反向传播由终端任务误差自底向上涌现内部表示的认识论对比">
+  <rect x="20" y="16" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="37" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5e4a24">论文标题为何叫“学习表示”而不叫“调权重”：从人类包办概念词典到机器顺应误差自发长出概念</text>
+
+  <rect x="38" y="53" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">旧时代：手工特征工程 ＋ 顶层浅分类</text>
+  <text x="172" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">人类专家预先替机器规定好中间该提取哪些特征</text>
+  <text x="172" y="113" text-anchor="middle" font-size="8.5" fill="#5a6268">天花板死锁在人类能否用显式规则写清直觉知识</text>
+
+  <rect x="344" y="53" width="268" height="78" rx="7" fill="#f9f5ec" stroke="#5e4a24" stroke-width="1.5"/>
+  <text x="478" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5e4a24">新时代：端到端误差反向传播 (1986–)</text>
+  <text x="478" y="94" text-anchor="middle" font-size="8.7" fill="#22303a">人类只规定终点目标损失，放手不给中间层贴标签</text>
+  <text x="478" y="113" text-anchor="middle" font-size="8.7" font-weight="700" fill="#35573f">逆向梯度自发在隐藏层雕刻出最契合任务的内部本体</text>
+</svg></div><figcaption>图 9　请注意原刊标题最前面的两个词是“Learning representations（学习表示）”。反向传播只是手段，让无标签隐藏层涌现出超越人类手写规则的分布式表征才是真正的目的。</figcaption></figure>
+<p>在它之前，无论是早期的符号主义专家系统还是罗森布拉特感知机的手工特征层，默认前提都是“人类工程师比机器聪明，中间该提取什么边缘、什么语法槽位必须由人类专家先写死，机器顶多在最后一层调几个线性系数”。而鲁梅尔哈特、辛顿与威廉姆斯第一次证明：把人类的傲慢收起来，不要去给中间层强塞死板标签，只管把终点的预测误差顺着链式法则如实退回去，高维连续空间里的隐藏神经元自己就会摸索出最经济、最具泛化力的内部表征（顺便一提，辛顿本人也在原刊末尾与晚年演讲中一再保持科学家的诚实：生物大脑皮层里并没有发现能精确传输对称转置权重 w<sub>ji</sub> 的逆向神经轴突，因此反向传播究竟只是硅基工程的绝世神兵，还是大脑通过预测编码近似实现的某种等价机制，至今仍是计算神经科学最迷人的未解悬案，这也丝毫不妨碍辛顿凭此与霍普菲尔德共膺二〇二四年诺贝尔物理学奖）。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：从二十四位亲戚走向全人类十亿词向量</h2>
+<p>合上这篇仅四页长却重逾千钧的《自然》经典前，请再回头看一眼第五节图 4 里那个精巧的“英意二十四人族谱实验”：在那个一九八六年的迷你玩具网络里，辛顿把二十四个孤立的人名符号喂进第一层矩阵，让每一个词变成了一根由六颗连续实数神经元组成的<strong>分布式语义向量（Distributed Representation）</strong>——同国别、同辈分的人在六维空间里自动挨在一起，而亲属关系则化作了向量空间里的几何平移。</p>
+<p>这个领先时代整整二十七年的天才火种，在一九八六年的小型计算机上只能算得动二十四个人名；当历史的车轮滚到二〇一三年，互联网上已经积累了成百上千亿词的浩瀚人类语料库。如果有人大刀阔斧地把中间那层拖慢速度的非线性 Sigmoid 隐藏激活直接砍掉，只保留最纯粹的“拿周围上下文词预测中心词、或拿中心词预测周围词”的浅层双矩阵线性投影，顺着反向传播把几十亿网页训练一遍——全人类几十万个词汇会不会在一座三百维的连续向量空间里排出惊人的几何秩序，甚至让“国王 − 男人 ＋ 女人”算出来的向量分毫不差地落回“女王”脚下？而当我们把这套上下文共现思想从人类单词迁移到第四卷机器人的“连续动作片段”上时，什么才叫两个动作的上下文相似？翻开下一篇，自然语言迈入连续向量时代的奠基名作——托马斯·米科洛夫团队的《Word2Vec》，即将揭幕。</p>
+
+<details><summary>为什么早期使用 0/1 硬阶跃阈值的多层感知机无法通过微积分训练隐藏层，而换成 S 型逻辑斯谛函数就能打通反向传播？</summary><p>0/1 硬阶跃函数在阈值点处不连续不可导，而在阈值两侧的平坦区域导数处处恒等于零；微调深层隐藏权重只要未恰好跨过翻转临界点，终端输出误差的变化率即为零，完全无法给出“往大调还是往小调”的梯度方向。换成处处光滑可导的逻辑斯谛函数 y = 1/(1+e⁻ˣ) 后，其导数 dy/dx = y(1−y) 恒大于零且在中间不确定区最为灵敏，使得终端误差对任意深层权重的链式偏导数 ∂E/∂w_{ji} 处处良定义且连续可算。</p></details>
+<details><summary>中间隐藏层神经元没有任何人工标准答案标签，为什么仅靠反向传播终端误差仍能自发学出有意义的内部结构（如对称编码或族谱辈分轴）？</summary><p>源自三股机制的合力：（1）维度与容量窄瓶颈：当隐藏单元数远小于输入组合数（如 2 颗隐藏单元判别 64 种 6 位对称串、3 颗单元自编码 8 种符号）时，网络无法靠死记硬背过关，唯有提炼紧凑的底层代数守恒律或二进制编码才能最小化全局误差；（2）多关系任务共享压力：在辛顿双族谱实验中，百余条亲缘三元组共用同一套人名隐藏嵌入层，具有相似亲缘角色的个体在逆向追责 ∑ δ_j w_{ji} 中持续收到高度相关的梯度牵引，迫使隐藏空间自发沿国籍、辈分、支系等正交语义因子对齐解耦；（3）微小随机初始化打破了神经元间的置换对称性，使各隐藏单元得以分化专精于不同特征维度。</p></details>
+<details><summary>面对拥有上百万乃至百亿权重的深度网络，为什么反向传播求齐全部权重的偏导数只需要约两倍单次前向推理的算力，而不像数值差分那样慢上百万倍？</summary><p>若采用逐一微扰某根权重的有限差分法，每求一个偏导数都必须重跑一遍全网前向传播，总复杂度高达 O(W²)。而神经网络是由千万维参数映射向单一标量损失 E 的多对一复合函数，反向传播（反向模式自动微分）利用动态规划原理，从唯一的标量终点 E 出发逆向扫描一次计算图：高层算出的误差责任信号 δ_j 被直接缓存并供底层所有相连权重共同复用，无需重复计算后半程路径，从而以仅约 2 倍前向推理的 O(W) 线性时间算齐全部精确解析梯度（代价是需在显存中暂存前向各层激活值 y_i）。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">Learning representations by back-propagating errors</a>　David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams · <em>Nature</em>, Vol. 323, pp. 533–536, 9 October 1986（同年详版收入《Parallel Distributed Processing: Explorations in the Microstructure of Cognition》卷一第八章）</p>
+<p>对照原刊四页正文细读时，第 533–534 页给出了平滑逻辑斯谛单元定义、四步链式反向传播方程（公式 1–8）以及抑制狭长峡谷震荡的动量更新项（公式 9）；第 534–535 页展示了两隐藏单元破解六位镜像对称（图 3）与双大家族二十四人亲缘关系分布式表示涌现（图 4–5）两大传世实验；第 535–536 页（图 6）则进一步给出将任意带环循环网络按时间拍展开为共享权重层叠网络实施沿时间反向传播（BPTT）的完整框架。</p>
+<p>顺着本篇往纵深溯源与拓展，反向模式自动微分的早期数学脉络可参看 Linnainmaa（1970）与 Werbos（1974）；针对突破深层 Sigmoid 饱和梯度消失的关键飞跃，可联动回看本套书第 5-4 篇 <em>AlexNet</em>（ReLU 激活）、第 5-5 篇 <em>ResNet</em>（恒等残差跳接）以及第 0-1 篇 <em>Attention Is All You Need</em>；而原刊图 5 族谱分布式词嵌入的工业级亿万词规模化，则直接通往下一篇 <em>Word2Vec</em>。</p>
+<p class="note">文中的两层异或网络前向激活与逆向 δ 责任实时解剖器、1986 原刊镜像对称/二进制瓶颈/英意族谱三大隐藏表示复现面板及公式 9 动量法在病态狭长误差峡谷中的轨迹对比均为助读所建的原理模型，原刊核心链式方程与实验拓扑均按 1986《自然》原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>
