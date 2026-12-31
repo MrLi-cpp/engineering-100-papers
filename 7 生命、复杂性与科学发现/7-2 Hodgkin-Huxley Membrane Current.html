@@ -1,0 +1,624 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-2 · 用电压钳拆开一毫秒的神经电雪崩，当方程重现脉冲波形后怎样进一步检验内部机制？ · Hodgkin-Huxley Membrane Current</title><style>
+:root{--c:#2c5a55;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3f1ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="28" y1="54" x2="292" y2="54" stroke="#ffe4af" stroke-width="2"/>
+    <line x1="28" y1="138" x2="292" y2="138" stroke="#f3f1ea" stroke-width="2"/>
+    <text x="34" y="47" font-size="7.4" fill="#ffe4af" stroke="none">胞内轴质 V(t)</text>
+    <text x="34" y="152" font-size="7.4" fill="#f3f1ea" stroke="none">胞外海水 0 mV</text>
+
+    <line x1="68" y1="54" x2="68" y2="88"/><line x1="54" y1="88" x2="82" y2="88" stroke-width="2.2"/>
+    <line x1="54" y1="98" x2="82" y2="98" stroke-width="2.2"/><line x1="68" y1="98" x2="68" y2="138"/>
+    <text x="68" y="118" text-anchor="middle" font-size="7.2" fill="#fff" stroke="none">C_m</text>
+
+    <rect x="122" y="72" width="32" height="32" rx="4" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <line x1="138" y1="54" x2="138" y2="72"/><line x1="138" y1="104" x2="138" y2="138"/>
+    <path d="M120 98 L156 76" stroke="#ffe4af" stroke-width="1.6"/>
+    <text x="138" y="92" text-anchor="middle" font-size="7.2" font-weight="700" fill="#ffe4af" stroke="none">m³h</text>
+    <text x="138" y="124" text-anchor="middle" font-size="7" fill="#ffe4af" stroke="none">g_Na</text>
+
+    <rect x="196" y="72" width="32" height="32" rx="4" stroke="#f3f1ea" fill="rgba(255,255,255,.08)"/>
+    <line x1="212" y1="54" x2="212" y2="72"/><line x1="212" y1="104" x2="212" y2="138"/>
+    <path d="M194 98 L230 76" stroke="#f3f1ea" stroke-width="1.6"/>
+    <text x="212" y="92" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff" stroke="none">n⁴</text>
+    <text x="212" y="124" text-anchor="middle" font-size="7" fill="#fff" stroke="none">g_K</text>
+
+    <rect x="262" y="76" width="22" height="24" rx="3" stroke="#f3f1ea" stroke-opacity=".7"/>
+    <line x1="273" y1="54" x2="273" y2="76"/><line x1="273" y1="100" x2="273" y2="138"/>
+    <text x="273" y="124" text-anchor="middle" font-size="7" fill="#f3f1ea" stroke="none">g_L</text>
+
+    <path d="M44 196 L92 196 Q106 196 116 158 L124 148 L138 206 Q152 212 184 196 L276 196" stroke="#ffe4af" stroke-width="2.4" fill="none"/>
+    <text x="168" y="182" font-size="7.6" fill="#ffe4af" stroke="none">手摇计算机零调参预言波速 18.8 m/s（实测 21.2 m/s）</text>
+
+    <text x="160" y="30" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">计算神经科学奠基巨著 · 1963 年诺贝尔生理学或医学奖</text>
+    <text x="160" y="228" text-anchor="middle" font-size="8.2" fill="#f3f1ea" stroke="none">用负反馈电压钳剪断正反馈雪崩 · 从开环电导重组全或无生命电脉冲</text>
+  </g>
+</svg>
+<span class="kicker">7-2　生命、复杂性与科学发现</span>
+<h1>用电压钳拆开一毫秒的神经电雪崩，<br>当方程重现脉冲波形后怎样进一步检验内部机制？</h1>
+<p>在你读下这行文字的一眨眼间，数以亿计的百毫伏级电脉冲正以每秒数十米的速度顺着你的视神经轴突呼啸奔涌，既不随距离衰减，也不会在半途走样。在此前整整一百年里，生理学家一碰到这道只有千分之一秒宽的“动作电位”便束手无策：电位一变，细胞膜通透性跟着变；通透性一变，涌入的离子电流又反过来把电位推向更猛烈的正反馈雪崩。一九五二年八月，剑桥大学的艾伦·霍奇金与安德鲁·赫胥黎借来控制工程的负反馈放大器，造出一把强行锁死膜电位的“电压钳”，硬生生把这场电雪崩拆成了钠、钾两股可精确计量的独立离子流，再凭手摇机械计算机摇出了人类历史上第一道算出来的神经脉冲。</p>
+<small><a href="https://doi.org/10.1113/jphysiol.1952.sp004764" target="_blank" rel="noopener">A Quantitative Description of Membrane Current and its Application to Conduction and Excitation in Nerve ↗</a><br>Alan Lloyd Hodgkin · Andrew Fielding Huxley · The Journal of Physiology 117, 500–544 (1952)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>一毫秒的正反馈雪崩：自由放电时为什么没人测得准神经膜</a>
+<a href="#s1"><span>二</span>空间钳、电压钳与胆碱换钠术：把混杂电流剪成两股净水</a>
+<a href="#s2"><span>三</span>四次幂与三次乘一次的来历：从延迟拐点推出虚拟门控粒子</a>
+<a href="#s3"><span>四</span>撤去钳制重联电缆：手摇计算机三周摇出的脉冲与波速</a>
+<a href="#s4"><span>五</span>当模型漂亮重现了波形，怎样进一步检验它的内部机制</a>
+<a href="#s5"><span>六</span>伟大模型的诚实瑕疵：当单通道门控电流回看独立粒子假设</a>
+<a href="#s6"><span>七</span>快慢时间尺度分离：菲茨休—南云相平面上的阈值几何</a>
+<a href="#s7"><span>八</span>从乌贼巨轴突到虚拟心脏与脉冲芯片：跨越七十年的工程血脉</a>
+<a href="#s8"><span>九</span>四代神经元电动力学建模粒度工程对账表</a>
+<a href="#s9"><span>十</span>控制论反哺生命科学的典范：破环辨识与闭环涌现</a>
+<a href="#s10"><span>十一</span>下一站路标：当纳米级的分子机器插不进电极，如何靠两代密度破案</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>一毫秒的正反馈雪崩：自由放电时为什么没人测得准神经膜</h2>
+<p>十九世纪中叶至二十世纪三十年代，神经生理学界一直被德国学者伯恩斯坦提出的“膜短路崩溃假说”统治着：人们知道安静的神经细胞内部富含钾离子、外部富含钠离子，静息状态下细胞膜只放钾离子微弱外流，从而在膜内外维持着内负外正约负六十五毫伏的静息电位；伯恩斯坦猜测，所谓神经兴奋脉冲，无非是细胞膜受到刺激后瞬间变得像筛子一样对所有离子不加阻拦——既然膜发生全通透“短路崩溃”，膜电位最多也就从负六十五毫伏跳回零毫伏为止。</p>
+<p>一九三九年夏天，二十五岁的霍奇金带着二十一岁的学生赫胥黎在英格兰普利茅斯海边找到了大自然赐给电生理学家的无价之宝——<strong>大西洋枪乌贼的逃生巨型神经轴突（Squid Giant Axon）</strong>。普通哺乳动物的神经纤维细得只有几微米，一扎就破；而枪乌贼指挥喷水逃命的这根巨轴突直径竟然粗达近一毫米，肉眼清晰可见，足够把一根极细的玻璃微电极顺着管腔笔直穿进细胞内部直接读取真实跨膜电压。然而示波器荧光屏跳出的第一道波形就把传承了近四十年的短路崩溃假说击得粉碎：动作电位冲破零毫伏后根本没有停步，而是一鼓作气反超冲上了正三十五至正四十毫伏的超射峰（Overshoot），随后在一两毫秒内迅猛跌回负值，甚至短暂跌得比静息电位更负（后超极化），才缓缓归于平静。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 176" role="img" aria-label="自由放电状态下神经膜闭环因果死结与电压钳开环解耦对比：自由放电时电压改变电导、电导产生离子流、离子流给膜电容充电又剧烈推高电压且沿轴突空间传播，四重变量锁死在1毫秒正反馈雪崩中；空间钳加负反馈电压钳强行令dV/dt=0且d2V/dx2=0，直接读出纯净时变电导">
+  <rect x="20" y="14" width="290" height="148" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="36" text-anchor="middle" font-size="9.9" font-weight="700" fill="#4e5b64">自由动作电位：闭环正反馈因果死结</text>
+  <text x="165" y="58" text-anchor="middle" font-size="8.5" fill="#22303a">膜电位 V 上升 → 钠电导 g_Na 暴涨 → 钠电流涌入</text>
+  <text x="165" y="78" text-anchor="middle" font-size="8.5" fill="#22303a">→ 给膜电容 C_m 充电令 V 进一步狂飙（正反馈雪崩）</text>
+  <text x="165" y="99" text-anchor="middle" font-size="8.4" fill="#b45521">✕ 电容电流 C_m(dV/dt) 与多路离子流混成一锅粥</text>
+  <text x="165" y="119" text-anchor="middle" font-size="8.4" fill="#b45521">✕ 脉冲以 20 m/s 沿轴向飞奔，邻段轴向电流互相拉扯</text>
+  <text x="165" y="142" text-anchor="middle" font-size="8.1" fill="#5a6268">犹如想在炸药引爆的那一毫秒里静态测量火药电阻</text>
+
+  <rect x="340" y="14" width="290" height="148" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="485" y="36" text-anchor="middle" font-size="9.9" font-weight="700" fill="#2c5a55">空间钳 ＋ 负反馈电压钳：外科手术式破环</text>
+  <text x="485" y="58" text-anchor="middle" font-size="8.5" fill="#22303a">1. 轴心穿长银丝短路轴向电阻 → 消灭空间偏导 ∂²V/∂x²</text>
+  <text x="485" y="78" text-anchor="middle" font-size="8.5" fill="#22303a">2. 高增益运放实时注入反向补偿电流锁死 V(t) ≡ V_cmd</text>
+  <text x="485" y="99" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">✓ 阶跃过后 dV/dt ≡ 0，膜电容充电电流归零退场</text>
+  <text x="485" y="119" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">✓ 放大器输出的补偿电流 100% 等于该电压下纯净离子流</text>
+  <text x="485" y="142" text-anchor="middle" font-size="8.1" fill="#2c5a55">用外部更快的电子负反馈，驯服了生物内部的正反馈</text>
+</svg></div><figcaption>图 1　自由放电时电压、电导、电容与空间电缆四重纠缠的测量死结，以及空间钳配电压钳的开环解耦之道。</figcaption></figure>
+<p>二战雷达研发归来后（霍奇金在空军做机载厘米波雷达，赫胥黎在海军做火炮自动瞄准伺服控制——两人恰好练就了一身顶尖的电子负反馈控制本领），他们敏锐地猜到：正四十毫伏的超射峰非常接近膜外高浓度钠离子的能斯特平衡电位（E<sub>Na</sub> ≈ +55 mV），莫非兴奋瞬间细胞膜专门向钠离子敞开了大门？可要想在实验上测出细胞膜对钠和钾的电导随电压、随时间变化的定量规律，横亘在眼前的是一道令所有物理学家头皮发麻的闭环测量死结（图 1 左）：一旦刺激跨过阈值，电压微升引起钠门微开，钠离子涌入又把电压顶得更高，在一毫秒之内触发雪崩式跳变；与此同时，相邻未兴奋轴突段的电缆电流与膜电容充电电流 C<sub>m</sub> dV/dt 搅在一起，电压 V 和电导 g 互为因果同步狂奔，谁也分不清某一微秒测到的电流究竟是电压变的果、还是时间拖延的因。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>空间钳、电压钳与胆碱换钠术：把混杂电流剪成两股净水</h2>
+<p>一九四八至一九五二年间，霍奇金、赫胥黎与卡茨在美国同行科尔与马蒙特早期构想的基础上，打造出了一套足以载入控制工程与生物物理史册的三步解耦实验装置（原刊系列第一至第四篇铺垫，第五篇即本文完成总成）：</p>
+<p>第一步叫“空间钳（Space Clamp）”——治空间的乱。他们把两根涂绝缘漆仅裸露工作段的长银丝顺着乌贼巨轴突轴心一直穿到底，银丝极低的金属电阻瞬间把整段数厘米长的轴突内部等电位短路。如此一来，轴突各处再也不会出现“东头先放电、西头还没动”的行波传播，空间二阶导数项 (∂<sup>2</sup> V)/(∂ x<sup>2</sup>) 严格清零，整截圆管细胞膜变成了一颗空间高度同步的集中参数大电容。</p>
+<p>第二步叫“电压钳（Voltage Clamp）”——治正反馈与电容的乱。他们把第一根测量银丝读到的真实跨膜电位 V(t) 与实验员设定的方波指令电压 V<sub>cmd</sub> 送入高增益差分负反馈电子管放大器，放大器输出端接第二根电流注入银丝：每当钠离子试图往细胞里冲、想把膜电位往上顶哪怕零点一毫伏时，外部电子放大器立刻以微秒级的压倒性速度从银丝抽走等量电荷，把膜电位死死钉在预设台阶 V<sub>cmd</sub> 上纹丝不动。因为方波跳变完成后的每一刻都有 dV/dt = 0，讨厌的膜电容电流 I<sub>C</sub> = C<sub>m</sub> dV/dt 在最初几微秒充完电后便干干净净归零退场；同时电压不再随电流乱跑，正反馈环路被一刀剪断，实验员只需读出放大器为了锁住电压而被迫喂进去的补偿电流表读数，拿到的就是固定电压 V<sub>cmd</sub> 下随时间演化的百分之百纯净跨膜离子总电流 I<sub>ion</sub>(t; V<sub>cmd</sub>)。</p>
+<p>第三步叫“胆碱离子置换差减术”——拆钠与钾的乱。在标准海水里把膜电位从静息态阶跃钳制到零毫伏附近时，电流表画出了一条奇妙的“先内后外”双相曲线：头一毫秒出现一股迅猛向细胞内涌的负向内流峰，两毫秒后内流自动熄灭，转而升起一股持久不衰的正向外流平台。为了证明前一股是钠、后一股是钾，他们配制了一缸“无钠人工海水”——用个头太大钻不过钠通道、化学性质又惰性的<strong>胆碱离子（Choline）</strong>把海水里的钠离子等渗透压替换掉。再拍一次电压钳方波：头一毫秒那股迅猛的内流峰奇迹般消失得无影无踪，只剩下后半截平滑升起的持久钾外流 I<sub>K</sub>(t)；拿刚才标准海水的总电流减去无钠海水的钾电流，一股先急剧开启、紧接着在恒定高电压下又自行关闭失活的纯净钠电流 I<sub>Na</sub>(t) 便分毫不差地显影出来。更漂亮的是，当他们把钳制电压一路往上调到越过钠平衡电位 E<sub>Na</sub> ≈ +55 mV（相对静息态去极化逾一百一十五毫伏）时，头一毫秒的早期钠电流真的从“向内流”精准翻转成了“向外流”，直接坐实了欧姆驱动力公式 I<sub>Na</sub> = g<sub>Na</sub>(t)(V - E<sub>Na</sub>) 与 I<sub>K</sub> = g<sub>K</sub>(t)(V - E<sub>K</sub>)。</p>
+
+<figure class="lab" id="lab-vc">
+<div class="controls">
+  <label>电压钳阶跃去极化幅度 ΔV（静息 -65 mV 起算） <input id="vc-v" type="range" min="15" max="130" step="5" value="65"><strong id="vc-vv">钳制于 0 mV（ΔV = +65 mV）</strong></label>
+  <div id="vc-bath" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-b="sea" class="on">标准海水：实测总电流 I_Na + I_K（先内涌后外流）</button>
+    <button type="button" data-b="cho">胆碱替钠海水：消去钠流，单独显影纯净钾电流 I_K</button>
+    <button type="button" data-b="cond">差减换算电导：瞬态开闭 g_Na(t) 对比持久延迟 g_K(t)</button>
+  </div>
+</div>
+<div class="vis" id="vc-vis"></div>
+<output id="vc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="vc-reset">还原</button>
+<figcaption>图 2　电压钳阶跃实验与胆碱置换电流分离推演。调高钳制电压直至越过钠能斯特反转电位 +50 mV（ΔV &gt; 115 mV），观察早期钠电流如何由内流翻转为外流，以及差减还原出的时变电导曲线。</figcaption>
+</figure>
+<script>(()=>{
+  const vEl=document.getElementById("vc-v"), vv=document.getElementById("vc-vv");
+  const vis=document.getElementById("vc-vis"), out=document.getElementById("vc-out");
+  const btns=[...document.querySelectorAll("#vc-bath button")];
+  let bath="sea";
+
+  function render(){
+    const dV=+vEl.value;
+    const Vabs = -65 + dV;
+    const ENa=50, EK=-77; // absolute mV
+    vv.textContent="钳制于 "+(Vabs>=0?"+":"")+Vabs+" mV（去极化 ΔV = +"+dV+" mV）";
+
+    const act = 1/(1+Math.exp(-(dV-32)/9));
+    const tauM = Math.max(0.18, 0.75 - dV*0.0045);
+    const tauH = Math.max(0.85, 3.8 - dV*0.022);
+    const tauN = Math.max(0.9, 3.4 - dV*0.018);
+
+    const x0=62, x1=438, yTop=36, yBot=162;
+    const sx=t=>x0+(t/8.0)*(x1-x0);
+
+    let pTot="", pNa="", pK="", peakNa=0, steadyK=0;
+    const N=120;
+
+    if(bath!=="cond"){
+      const yZero=98;
+      const sy=cur=>Math.max(yTop, Math.min(yBot, yZero - cur*13));
+      for(let i=0;i<=N;i++){
+        const t=8.0*i/N;
+        const m=act*(1-Math.exp(-t/tauM));
+        const h=Math.exp(-t/tauH);
+        const n=act*(1-Math.exp(-t/tauN));
+        const gNa=36*m*m*m*h;
+        const gK=18*Math.pow(n,4);
+        const iNa = gNa*(Vabs-ENa)/1000; // mA/cm^2
+        const iK  = gK*(Vabs-EK)/1000;
+        const iTot = (bath==="cho" ? 0 : iNa) + iK;
+        if(Math.abs(iNa)>Math.abs(peakNa)) peakNa=iNa;
+        if(i===N) steadyK=iK;
+        const px=sx(t).toFixed(1);
+        pTot += px+","+sy(iTot).toFixed(1)+" ";
+        pNa  += px+","+sy(iNa).toFixed(1)+" ";
+        pK   += px+","+sy(iK).toFixed(1)+" ";
+      }
+
+      vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="电压钳恒定阶跃下跨膜总离子电流、钾电流与钠电流随时间变化曲线">'
+        +'<rect x="14" y="8" width="442" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+        +'<text x="235" y="26" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2c5a55">跨膜离子电流密度 I(t)（mA/cm² · 零轴下方为正电荷内涌，上方为外流）</text>'
+        +'<line x1="'+x0+'" y1="'+yZero+'" x2="'+x1+'" y2="'+yZero+'" stroke="#8a8275" stroke-dasharray="3 3"/>'
+        +'<text x="'+(x0-6)+'" y="'+(yZero+3)+'" text-anchor="end" font-size="7.2" fill="#5a6268">0</text>'
+        +'<text x="'+(x0-6)+'" y="'+(yTop+8)+'" text-anchor="end" font-size="7.1" fill="#2c5a55">外流 +</text>'
+        +'<text x="'+(x0-6)+'" y="'+(yBot-4)+'" text-anchor="end" font-size="7.1" fill="#b45521">内涌 -</text>'
+        +'<line x1="'+x0+'" y1="'+yTop+'" x2="'+x0+'" y2="'+yBot+'" stroke="#8a8275"/>'
+        +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+        +'<text x="'+x0+'" y="175" text-anchor="middle" font-size="7.2" fill="#5a6268">0 ms (阶跃)</text>'
+        +'<text x="'+sx(4).toFixed(1)+'" y="175" text-anchor="middle" font-size="7.2" fill="#5a6268">4 ms</text>'
+        +'<text x="'+x1+'" y="175" text-anchor="middle" font-size="7.2" fill="#5a6268">8 ms</text>'
+        +(bath==="sea" ? '<polyline points="'+pNa+'" fill="none" stroke="#b45521" stroke-width="1.5" stroke-dasharray="4 2"/><polyline points="'+pK+'" fill="none" stroke="#7c878e" stroke-width="1.4" stroke-dasharray="2 2"/>' : '')
+        +'<polyline points="'+pTot+'" fill="none" stroke="#2c5a55" stroke-width="2.6"/>'
+
+        +'<rect x="468" y="8" width="168" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+        +'<text x="552" y="29" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">电压钳读数面板</text>'
+        +'<text x="552" y="52" text-anchor="middle" font-size="7.8" fill="#22303a">钳制电位：'+(Vabs>=0?"+":"")+Vabs+' mV</text>'
+        +'<text x="552" y="72" text-anchor="middle" font-size="7.7" fill="#5a6268">钠反转电位 E_Na = +50 mV</text>'
+        +'<line x1="484" y1="86" x2="620" y2="86" stroke="#cde0dd"/>'
+        +'<text x="552" y="106" text-anchor="middle" font-size="7.9" font-weight="700" fill="#b45521">早期钠峰：'+(bath==="cho"?"0.00 (已置换)":(peakNa>=0?"+":"")+peakNa.toFixed(2))+' mA</text>'
+        +'<text x="552" y="128" text-anchor="middle" font-size="7.9" font-weight="700" fill="#2c5a55">稳态钾流：+'+steadyK.toFixed(2)+' mA</text>'
+        +'<text x="552" y="154" text-anchor="middle" font-size="7.4" fill="#22303a">'+(Vabs>ENa?"已越过 E_Na：钠流翻转为外向":(Vabs===ENa?"恰处 E_Na：钠净驱动力为零":"低于 E_Na：钠离子顺电势内涌"))+'</text>'
+        +'</svg>';
+    }else{
+      const syG=g=>Math.max(yTop, Math.min(yBot, yBot - (g/32)*(yBot-yTop)));
+      let gNaPts="", gKPts="", maxGNa=0, endGK=0;
+      for(let i=0;i<=N;i++){
+        const t=8.0*i/N;
+        const m=act*(1-Math.exp(-t/tauM));
+        const h=Math.exp(-t/tauH);
+        const n=act*(1-Math.exp(-t/tauN));
+        const gNa=36*m*m*m*h;
+        const gK=18*Math.pow(n,4);
+        if(gNa>maxGNa) maxGNa=gNa;
+        if(i===N) endGK=gK;
+        const px=sx(t).toFixed(1);
+        gNaPts += px+","+syG(gNa).toFixed(1)+" ";
+        gKPts  += px+","+syG(gK).toFixed(1)+" ";
+      }
+      vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="由欧姆驱动力换算得到的时变钠电导g_Na与延迟钾电导g_K曲线">'
+        +'<rect x="14" y="8" width="442" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+        +'<text x="235" y="26" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2c5a55">差减还原膜电导 g(t) = I(t)/(V - E)（mS/cm² · 橙：瞬态钠 g_Na ｜ 青：持久钾 g_K）</text>'
+        +'<line x1="'+x0+'" y1="'+yTop+'" x2="'+x0+'" y2="'+yBot+'" stroke="#8a8275"/>'
+        +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+        +'<text x="'+x0+'" y="175" text-anchor="middle" font-size="7.2" fill="#5a6268">0 ms (可见 S 形起步拐点)</text>'
+        +'<text x="'+x1+'" y="175" text-anchor="middle" font-size="7.2" fill="#5a6268">8 ms</text>'
+        +'<polyline points="'+gNaPts+'" fill="none" stroke="#b45521" stroke-width="2.5"/>'
+        +'<polyline points="'+gKPts+'" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+        +'<rect x="468" y="8" width="168" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+        +'<text x="552" y="29" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">两大电导动力学特征</text>'
+        +'<text x="552" y="55" text-anchor="middle" font-size="7.8" font-weight="700" fill="#b45521">钠峰 g_Na = '+maxGNa.toFixed(1)+' mS/cm²</text>'
+        +'<text x="552" y="73" text-anchor="middle" font-size="7.4" fill="#22303a">极快升起，但恒压下自行失活归零</text>'
+        +'<line x1="484" y1="90" x2="620" y2="90" stroke="#cde0dd"/>'
+        +'<text x="552" y="112" text-anchor="middle" font-size="7.8" font-weight="700" fill="#2c5a55">钾台 g_K = '+endGK.toFixed(1)+' mS/cm²</text>'
+        +'<text x="552" y="130" text-anchor="middle" font-size="7.4" fill="#22303a">起步呈明显 S 形延迟拐点</text>'
+        +'<text x="552" y="148" text-anchor="middle" font-size="7.4" fill="#22303a">只要维持去极化便持久敞开不关</text>'
+        +'</svg>';
+    }
+
+    out.textContent = bath==="cond"
+      ? "电导真相大白：哪怕膜电压一直维持在 "+(Vabs>=0?"+":"")+Vabs+" mV 不变，钠电导 g_Na（橙线）也在 1 毫秒冲顶后自己关门失活；而钾电导 g_K（青线）慢半拍呈 S 形延迟开启并一直保持高位——正是这“快开自关的油门”配“慢开常驻的刹车”，铸就了动作电位干脆利落的起落。"
+      : (bath==="cho"
+        ? "胆碱置换海水：门外没有钠离子可进，早期内涌峰完全抹除，仪器直接录得单调平滑上升的纯粹钾离子外流 I_K(t)，为精确差减出钠电流提供了铁打的基准。"
+        : (Vabs>=ENa
+          ? "反转电位铁证（钳制于 +"+Vabs+" mV ≥ E_Na +50 mV）：当内部正电位高过钠离子的化学浓度梯度推力时，头 1 毫秒的早期钠电流当场掉头变成了向细胞外流的正向峰，无可辩驳地证实钠跨膜运动服从被动电化学势驱动而非耗能主动泵。"
+          : "标准海水双相流（钳制于 "+(Vabs>=0?"+":"")+Vabs+" mV）：实线总电流先向下深蹲（钠离子顺电化学势猛烈内涌），1.5 毫秒后翻转向上攀升（钠门自关＋钾离子大举外流）。"));
+  }
+
+  vEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");bath=b.dataset.b;render();}));
+  document.getElementById("vc-reset").addEventListener("click",()=>{vEl.value=65;bath="sea";btns.forEach(x=>x.classList.toggle("on",x.dataset.b==="sea"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>四次幂与三次乘一次的来历：从延迟拐点推出虚拟门控粒子</h2>
+<p>拿到了不同钳制电压台阶下一整族干净的电导曲线 g<sub>K</sub>(t) 与 g<sub>Na</sub>(t)，接下来该怎么把它们写成微分方程？外行翻开生理学课本看到霍奇金—赫胥黎方程（简称 H-H 方程）里突兀冒出来的四次方 n<sup>4</sup> 与三次方乘一次方 m<sup>3</sup> h，常以为那是随便拿多项式凑出来的经验指数；熟读原刊第一、二节的建模推导才会恍然大悟——每一个幂次背后都对应着曲线上一处无法用一阶线性系统解释的几何硬特征：</p>
+<div class="eq">C<sub>m</sub> dV/dt = I<sub>ext</sub> - ḡ<sub>K</sub> n<sup>4</sup> (V - E<sub>K</sub>) - ḡ<sub>Na</sub> m<sup>3</sup> h (V - E<sub>Na</sub>) - ḡ<sub>L</sub> (V - E<sub>L</sub>)</div>
+<div class="eq">dx/dt = α<sub>x</sub>(V)(1 - x) - β<sub>x</sub>(V)x, x ∈ {n, m, h}</div>
+<p>先看钾电导 g<sub>K</sub>(t) 为什么非得写成四次方 n<sup>4</sup>（图 3 左）：霍奇金与赫胥黎最初也想偷懒用最简单的一阶常微分方程直接拟合 g<sub>K</sub>，可一画图立刻撞上了一道几何矛盾——任何一阶指数响应 1 - e<sup>-t/τ</sup> 在 t=0 阶跃起跳那一瞬间的斜率都是全场最大值（昂首直冲），而实验拍到的钾电导在 t=0 附近却总是先平贴着横轴慢吞吞滑行一小段、再陡然向上翘起的 S 形拐点曲线（零初始斜率）；更古怪的是，当你把电压阶跃撤回负静息电位让钾门关闭时，它又毫无延迟拐点，干脆利落地按单指数 e<sup>-4t/τ<sub>n</sub></sup> 一滑到底。怎么能让同一个门“开门时慢半拍呈 S 形拐弯、关门时却一秒顺滑单指数切断”？两人灵光一闪：想象细胞膜里每一个钾离子通道门口都串联站着四个彼此独立听令于电压的带电门控粒子，每个单粒子到位开锁的概率 n(t) 都严格服从最简单的一阶方程；只有当四个守门员同时到位（联合概率 n<sup>4</sup>）通道才导通——于是从全关态（n<sub>0</sub> ≈ 0）起步开门时，(1 - e<sup>-t/τ<sub>n</sub></sup>)<sup>4</sup> ≈ (t/τ<sub>n</sub>)<sup>4</sup> 在零时刻的一、二、三阶导数尽数为零，天然长出精准的 S 形延迟起步；而从全开态（n<sub>0</sub> ≈ 1）撤电关门时，四个守门员里只要任意一个率先撤步通道就立刻断流，(e<sup>-t/τ<sub>n</sub></sup>)<sup>4</sup> = e<sup>-4t/τ<sub>n</sub></sup> 自然退化回干净利落的单指数衰减。试过平方、立方与五次方比对实验曲线斜率后，四次方 n<sup>4</sup> 严密吻合。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 170" role="img" aria-label="原刊图3与图6幂次动力学几何推导：左示一阶指数n1在t=0斜率最大而四次幂n4精确重现钾电导起步S形零斜率延迟拐点且关闭仍为单指数；右示快激活m3与慢失活h相乘造就钠电导瞬态开启自关与不应期锁死">
+  <rect x="20" y="14" width="292" height="142" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="35" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5a55">为什么钾门是 n⁴？起步 S 形拐点 vs 关闭单指数</text>
+  <line x1="48" y1="132" x2="284" y2="132" stroke="#8a8275"/>
+  <line x1="48" y1="52" x2="48" y2="132" stroke="#8a8275"/>
+  <path d="M48 132 Q72 68 180 58" fill="none" stroke="#b45521" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <path d="M48 132 C76 132 88 64 180 58" fill="none" stroke="#2c5a55" stroke-width="2.4"/>
+  <path d="M180 58 Q206 124 278 131" fill="none" stroke="#2c5a55" stroke-width="2.2"/>
+  <text x="116" y="76" font-size="7.6" fill="#b45521">一阶 n¹：t=0 斜率最大 ✗</text>
+  <text x="128" y="114" font-size="7.7" font-weight="700" fill="#2c5a55">四次 n⁴：4 门全开才通 → S 形起步 ✓</text>
+  <text x="236" y="96" font-size="7.5" fill="#5a6268">任一门关即断 → 单指数衰减</text>
+
+  <rect x="338" y="14" width="292" height="142" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="484" y="35" text-anchor="middle" font-size="9.6" font-weight="700" fill="#2c5a55">为什么钠门是 m³h？三枚快油门 × 一枚慢防盗栓</text>
+  <line x1="366" y1="132" x2="602" y2="132" stroke="#8a8275"/>
+  <line x1="366" y1="52" x2="366" y2="132" stroke="#8a8275"/>
+  <path d="M366 132 C376 132 384 58 430 56 L596 56" fill="none" stroke="#2c5a55" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <path d="M366 60 Q416 126 596 131" fill="none" stroke="#7c878e" stroke-width="1.6" stroke-dasharray="4 2"/>
+  <path d="M366 132 C374 132 384 68 396 68 Q422 68 470 126 L596 131" fill="none" stroke="#b45521" stroke-width="2.5"/>
+  <text x="520" y="52" font-size="7.5" fill="#2c5a55">快激活 m³(t) (0.2 ms)</text>
+  <text x="526" y="118" font-size="7.5" fill="#5a6268">慢失活栓 h(t) (2 ms)</text>
+  <text x="454" y="94" font-size="7.8" font-weight="700" fill="#b45521">乘积 m³h：脉冲自限幅与不应期之源</text>
+</svg></div><figcaption>图 3　从宏观电导曲线的起落几何不对称性反推微观串联门控阶数（n⁴ 与 m³h）的建模逻辑。</figcaption></figure>
+<p>同理，钠电导更快的 S 形暴涨配恒压自动熄火，则由三枚亚毫秒级快激活粒子 m<sup>3</sup> 乘以一枚毫秒级慢失活防盗栓 h 一举擒获（图 3 右）：安静时 m ≈ 0 而防盗栓敞开 h ≈ 0.6；去极化号令一响，m 在零点二毫秒内冲向一，打出凌厉的钠内流尖峰；约一毫秒后慢吞吞的防盗栓 h 掉下来跌向零，哪怕电压仍高悬在正值，乘积 m<sup>3</sup> h 也被强制掐断归零——而且只要膜电位不先退回负值休息几毫秒把 h 重新拉回高位，任凭你再加多大的二次电击，钠通道都死活打不开。生理学界描述了一百年的“绝对不应期（Absolute Refractory Period）”与神经脉冲单向向前传播不倒流的奥秘，就这样化作了变量 h(t) 清晰可读的恢复时间常数。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>撤去钳制重联电缆：手摇计算机三周摇出的脉冲与波速</h2>
+<p>真正检验这套四维微分方程成色的巅峰时刻到来了。请注意一条铁打的科学纪律：前文方程里全部十二个速率函数参数（α<sub>m</sub>, β<sub>m</sub>, α<sub>h</sub>, β<sub>h</sub>, α<sub>n</sub>, β<sub>n</sub> 以及最大电导 ḡ<sub>Na</sub>, ḡ<sub>K</sub>, ḡ<sub>L</sub>），统统是在电压被死死锁住、根本没有动作电位脉冲发生的静态阶跃实验里测算敲定的。现在，霍奇金与赫胥黎不许再改其中任何一个小数点，直接在方程里拔掉外部电压钳补偿源（令 I<sub>ext</sub> = 0），并接回开尔文一维轴突电缆偏微分方程 a/2R<sub>2</sub>(∂<sup>2</sup> V)/(∂ x<sup>2</sup>) = C<sub>m</sub>(∂ V)/(∂ t) + I<sub>ion</sub>，看看这四个方程自己能不能在纸上“活”过来吐出真实的神经冲动。</p>
+<p>偏偏天不作美：一九五一年三月他们准备做数值积分时，剑桥大学那台早期电子计算机 EDSAC 恰好停机大修半年。性急的赫胥黎干脆搬来一台布伦斯维加手摇机械台式计算机（Brunsviga Mechanical Calculator）坐到书桌前，用哈特里预估—校正差分格式每隔零点〇一毫秒一步，右手摇曲柄做乘除、左手在表格上抄写 V, m, h, n 的四位有效数字。为了求出沿轴突匀速传播的行波解，他还必须像打靶一样反复试猜行波速度常数 c（稍微猜偏一点积分到两毫秒就会发散到正无穷或负无穷）——整整三个星期、摇动曲柄上百万圈之后，奇迹从密密麻麻的手算表格里跃然而出：不仅分毫不差地长出了全或无激发阈值、正三十五毫伏超射峰、陡峭复极化与后超极化凹槽，而且纯理论算出来的十八点五摄氏度轴突行波传导速度定格在每秒十八点八米——与真乌贼轴突上实测的每秒二十一点二米仅相差一成，连每发出一记脉冲跨膜交换的钠钾离子皮摩尔数都同放射性同位素示踪实验严密对上。</p>
+
+<figure class="lab" id="lab-hh">
+<div class="controls">
+  <label>短促刺激电流脉冲强度 I_stim（持续 1.5 ms） <input id="hh-i" type="range" min="2" max="24" step="0.5" value="14"><strong id="hh-iv">14.0 µA/cm²（越过阈值 → 爆发全幅脉冲）</strong></label>
+  <div id="hh-prot" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-p="single" class="on">单脉冲：检验阈下衰减与阈上“全或无”激发</button>
+    <button type="button" data-p="pair">双脉冲（间隔 4 ms）：亲历 h 未恢复导致的绝对不应期哑火</button>
+    <button type="button" data-p="anode">阳极断电激发（先抽负电流再松手，零正刺激反跳出全幅脉冲）</button>
+  </div>
+</div>
+<div class="vis" id="hh-vis"></div>
+<output id="hh-out" aria-live="polite"></output>
+<button type="button" class="reset" id="hh-reset">还原</button>
+<figcaption>图 4　原版四维霍奇金—赫胥黎常微分方程（RK4 数值求解）自由膜电位与门控开度同步演化。把刺激拉低至 5 µA/cm² 以下观察阈下局部微澜，或切换双脉冲不应期与阳极断电反跳奇观。</figcaption>
+</figure>
+<script>(()=>{
+  const iEl=document.getElementById("hh-i"), iv=document.getElementById("hh-iv");
+  const vis=document.getElementById("hh-vis"), out=document.getElementById("hh-out");
+  const btns=[...document.querySelectorAll("#hh-prot button")];
+  let prot="single";
+
+  // Classic 1952 H-H rate functions shifted so V_rest = -65 mV (u = V + 65)
+  function rates(V){
+    const u = V + 65.0;
+    const am = Math.abs(25-u)<1e-4 ? 1.0 : 0.1*(25-u)/(Math.exp((25-u)/10)-1);
+    const bm = 4.0*Math.exp(-u/18);
+    const ah = 0.07*Math.exp(-u/20);
+    const bh = 1.0/(Math.exp((30-u)/10)+1);
+    const an = Math.abs(10-u)<1e-4 ? 0.1 : 0.01*(10-u)/(Math.exp((10-u)/10)-1);
+    const bn = 0.125*Math.exp(-u/80);
+    return {am,bm,ah,bh,an,bn};
+  }
+
+  function simulate(Iamp, mode){
+    let V=-65.0;
+    const r0=rates(V);
+    let m=r0.am/(r0.am+r0.bm), h=r0.ah/(r0.ah+r0.bh), n=r0.an/(r0.an+r0.bn);
+    const dt=0.025, steps=640; // 16 ms total
+    const Cm=1.0, gNa=120.0, gK=36.0, gL=0.3, ENa=50.0, EK=-77.0, EL=-54.387;
+
+    function stim(t){
+      if(mode==="single") return (t>=1.0 && t<=2.5) ? Iamp : 0;
+      if(mode==="pair") return ((t>=1.0 && t<=2.5) || (t>=6.0 && t<=7.5)) ? Math.max(Iamp,15) : 0;
+      // anode break: hyperpolarizing negative current for 6.0 ms, then release to 0
+      return (t>=0.5 && t<=6.5) ? -Math.max(Iamp, 18) : 0;
+    }
+
+    function deriv(s, t){
+      const [v,mm,hh,nn]=s;
+      const r=rates(v);
+      const INa=gNa*mm*mm*mm*hh*(v-ENa);
+      const IK=gK*nn*nn*nn*nn*(v-EK);
+      const IL=gL*(v-EL);
+      const dv=(stim(t)-INa-IK-IL)/Cm;
+      return [dv, r.am*(1-mm)-r.bm*mm, r.ah*(1-hh)-r.bh*hh, r.an*(1-nn)-r.bn*nn];
+    }
+
+    const tr=[];
+    for(let k=0;k<=steps;k++){
+      const t=k*dt;
+      if(k%2===0) tr.push({t, V, pNa:m*m*m*h, pK:n*n*n*n, h});
+      const s=[V,m,h,n];
+      const k1=deriv(s,t);
+      const k2=deriv(s.map((x,j)=>x+0.5*dt*k1[j]), t+0.5*dt);
+      const k3=deriv(s.map((x,j)=>x+0.5*dt*k2[j]), t+0.5*dt);
+      const k4=deriv(s.map((x,j)=>x+dt*k3[j]), t+dt);
+      V+=dt*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6;
+      m+=dt*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6;
+      h+=dt*(k1[2]+2*k2[2]+2*k3[2]+k4[2])/6;
+      n+=dt*(k1[3]+2*k2[3]+2*k3[3]+k4[3])/6;
+    }
+    return tr;
+  }
+
+  function render(){
+    const Iamp=+iEl.value;
+    const tr=simulate(Iamp, prot);
+    const vmax=Math.max(...tr.map(d=>d.V));
+    const fired = vmax > 0;
+
+    iv.textContent = prot==="anode"
+      ? "-"+Math.max(Iamp,18).toFixed(1)+" µA/cm² 负超极化抽流（6.5 ms 松手归零）"
+      : Iamp.toFixed(1)+" µA/cm²（"+(fired?"越过阈值 → 爆发 +"+vmax.toFixed(0)+" mV 全幅脉冲":"低于阈值 → 局部微澜自行平息")+"）";
+
+    const x0=56, x1=622, yVTop=28, yVBot=112, yGTop=130, yGBot=186;
+    const sx=t=>x0+(t/16.0)*(x1-x0);
+    const syV=v=>yVBot - ((v+85)/135)*(yVBot-yVTop);
+    const syG=p=>yGBot - Math.min(1, p/0.42)*(yGBot-yGTop);
+
+    let ptsV="", ptsNa="", ptsK="", ptsH="";
+    tr.forEach(d=>{
+      const px=sx(d.t).toFixed(1);
+      ptsV  += px+","+syV(d.V).toFixed(1)+" ";
+      ptsNa += px+","+syG(d.pNa).toFixed(1)+" ";
+      ptsK  += px+","+syG(d.pK).toFixed(1)+" ";
+      ptsH  += px+","+(yGBot - d.h*(yGBot-yGTop)).toFixed(1)+" ";
+    });
+
+    vis.innerHTML='<svg viewBox="0 0 650 206" role="img" aria-label="四维霍奇金赫胥黎方程实时积分膜电位波形V(t)与底部m3h、n4及失活门h动态轨迹">'
+      +'<rect x="14" y="8" width="622" height="190" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="64" y="23" font-size="8.2" font-weight="700" fill="#2c5a55">上轨：自由跨膜电位 V(t)（mV · 虚线为 0 mV 超射分界线）</text>'
+      +'<line x1="'+x0+'" y1="'+syV(0).toFixed(1)+'" x2="'+x1+'" y2="'+syV(0).toFixed(1)+'" stroke="#b45521" stroke-dasharray="3 3"/>'
+      +'<text x="48" y="'+(syV(0)+3).toFixed(1)+'" text-anchor="end" font-size="7.1" fill="#b45521">0 mV</text>'
+      +'<text x="48" y="'+(syV(-65)+3).toFixed(1)+'" text-anchor="end" font-size="7.1" fill="#5a6268">-65</text>'
+      +'<line x1="'+x0+'" y1="'+yVTop+'" x2="'+x0+'" y2="'+yVBot+'" stroke="#8a8275"/>'
+      +'<polyline points="'+ptsV+'" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+
+      +'<text x="64" y="126" font-size="8" font-weight="700" fill="#5a6268">下轨：内部门控粒子开度 — 橙：钠开度 m³h ｜ 青：钾开度 n⁴ ｜ 灰虚线：防盗栓可用度 h(t)</text>'
+      +'<line x1="'+x0+'" y1="'+yGBot+'" x2="'+x1+'" y2="'+yGBot+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+yGTop+'" x2="'+x0+'" y2="'+yGBot+'" stroke="#8a8275"/>'
+      +'<polyline points="'+ptsH+'" fill="none" stroke="#7c878e" stroke-width="1.4" stroke-dasharray="3 2"/>'
+      +'<polyline points="'+ptsNa+'" fill="none" stroke="#b45521" stroke-width="2.1"/>'
+      +'<polyline points="'+ptsK+'" fill="none" stroke="#2c5a55" stroke-width="2.1"/>'
+      +'<text x="'+x0+'" y="196" text-anchor="middle" font-size="7.1" fill="#5a6268">0 ms</text>'
+      +'<text x="'+sx(5).toFixed(1)+'" y="196" text-anchor="middle" font-size="7.1" fill="#5a6268">5 ms</text>'
+      +'<text x="'+sx(10).toFixed(1)+'" y="196" text-anchor="middle" font-size="7.1" fill="#5a6268">10 ms</text>'
+      +'<text x="'+x1+'" y="196" text-anchor="middle" font-size="7.1" fill="#5a6268">16 ms</text>'
+      +'</svg>';
+
+    out.textContent = prot==="single"
+      ? (fired
+        ? "全或无激发（I_stim = "+Iamp.toFixed(1)+" µA/cm²）：短促刺激将 V 推过约 -55 mV 分水岭，快激活门 m³ 触发正反馈雪崩把电位直送上 +"+vmax.toFixed(1)+" mV 超射峰；紧接着防盗栓 h 跌落、钾门 n⁴ 滞后盛开，联手把电位拉回 -75 mV 后超极化谷底。"
+        : "阈下平息（I_stim = "+Iamp.toFixed(1)+" µA/cm² < 1.5 ms 脉冲阈值 7.8 µA/cm²）：微弱去极化刚打开一丝钠门就被漏电导与钾外流压了回去，膜电位仅起一道不足十毫伏的小涟漪便重归静息——生动再现了神经脉冲“要么不响、要响就满幅”的数字逻辑品格。")
+      : (prot==="pair"
+        ? "双脉冲绝对不应期验证：第 1 记脉冲过后到第 6.0 ms 施加同等强度的第 2 记强电击时，请看下轨灰色虚线 h(t) 仍趴在低位且钾电导 n⁴ 尚未退潮，第 2 记强刺激撞上锁死的钠防盗栓只激起一丁点哑火鼓包，证实脉冲绝不会沿轴突倒退回传。"
+        : "反直觉预言成真——阳极断电激发（Anode-Break）：全程没给过半微安正向刺激，只是先抽了 6.0 ms 负电流把膜拉到深负值，这一拉竟悄悄把静息时半掩的钠防盗栓 h 拉开到了接近 1.0、同时把钾刹车 n⁴ 关到零；6.5 ms 松手归零瞬间，卸去刹车的膜在静息电位附近自己引爆了一发完整动作电位，与真轴突实验丝毫不差。");
+  }
+
+  iEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");prot=b.dataset.p;render();}));
+  document.getElementById("hh-reset").addEventListener("click",()=>{iEl.value=14;prot="single";btns.forEach(x=>x.classList.toggle("on",x.dataset.p==="single"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>当模型漂亮重现了波形，怎样进一步检验它的内部机制</h2>
+<p>看着图 4 里理论算出来的动作电位同真实乌贼示波器照片几乎叠成一条线，年轻学子最容易激动地拍板：“波形全都对上了，膜里面肯定就住着四个 n 粒子和三个 m 粒子。”然而翻开原刊第五百四十一页，霍奇金与赫胥黎本人却写下了一段令后世无数科研工作者汗颜的冷静警告：“方程与实验曲线的高度吻合，绝不能被当成证明我们假设的物理机制就是唯一真相的证据……换一套形式迥异的经验方程，无疑也能同样满意地拟合这些电压钳数据。”</p>
+<p>这句话直指一切工程系统辨识与科学建模的灵魂核心：宏观输出波形的复现只是必要条件，远非内部机制正确的充分条件（例如拿一个二维三次多项式振子或一座六十四隐层的黑箱神经常微分方程去拟合单脉冲 V(t)，波形重合度同样能刷到百分之九十九以上，但里面根本没有半个钠钾离子通道）。那么，当一座数学模型已经重现了目标波形之后，科学家究竟该怎样设计下一步实验，去严酷拷问它的“内部机制”是不是真的物理实体？生理学界在此后四十年里围绕 H-H 方程打出的五记正交机制检验重拳，为我们立下了跨学科通用的黄金范本：</p>
+<p>第一记重拳是“跨工况零调参定量外推与反直觉奇异点预言”。唯象曲线拟合只能在训练见过的波形附近插值，一旦换一套完全不同的物理边界立刻露馅。H-H 方程完全用空间钳固定电压下的静态电流定参，随后分毫不改参数，一举定量算准了自由行波空间传导速度（18.8 m/s）、单次脉冲跨膜放射性 <sup>24</sup>Na<sup>+</sup> 同位素净流入摩尔量、冷热变温波形展宽率，以及第四节演示的“先通负电松手反而放电”的阳极断电反跳激发——能同时在空间偏微分方程、化学物质守恒与奇异边界刺激三座陌生战场上零调参命中靶心，假机制很难蒙混过关。</p>
+<p>第二记重拳是“靶向药理与酶切分子部件独立敲除（Modular Knockout）”。H-H 方程在内部大胆假设：钠电流与钾电流走的是两套物理上互不隶属的独立通道，甚至钠通道内部的激活门 m 与失活栓 h 也是两件独立机械零件。倘若它们只是同一块均质细胞膜在两个时间尺度上的耦合表观响应，世上就不可能存在只废掉其一而不伤其二的手术刀。十二年后，日本学者楢桥敏夫用致命的河豚毒素（TTX）滴在轴突外侧，钠电流 I<sub>Na</sub> 瞬间归零，而钾电流 n<sup>4</sup> 的幅值与时间常数竟毫发无损；反过来注入四乙基铵（TEA），钾门被精准堵死而钠门 m<sup>3</sup> h 照常开闭；更绝的是阿姆斯特朗团队一九七三年往轴突管腔内部灌入链霉蛋白酶（Pronase），酶剪刀只把朝向细胞内侧的失活球蛋白肽链咔嚓剪断，原本一毫秒就自动关闭的钠电流当场变成了只开不关的持久平顶流（h ≡ 1，只剩 m<sup>3</sup>）——模型的三个符号零件 g<sub>Na</sub>、g<sub>K</sub> 与 h 被物理手术刀一件件单独拎了出来。</p>
+<p>第三记重拳是“直接捕捉隐变量自身运动的物理副产物——门控电流（Gating Current I<sub>g</sub>）”。霍奇金与赫胥黎在原刊第五百〇三页留下一道惊人预言：如果 m 和 n 真是细胞膜内部带电荷的蛋白质门栓在电场力驱动下翻转移位，那么哪怕我们用河豚毒素加四乙基铵把所有通道孔洞堵死、再抽干海水里一切可穿膜的钠钾离子（令离子电流严格为零），只要给细胞膜施加一记电压阶跃，门栓自身的带电基团在膜内挪动位置的那一瞬间，也必然会在高灵敏度皮安表上感应出一股极其微弱的非对称电容位移电流 I<sub>g</sub>(t) ∝ dm/dt。一九七三年阿姆斯特朗与贝扎尼拉在平均了上千次微弱信号消除线性电容背景后，真的亲手捉到了这股先于钠离子流动的微安级“门控电流”——方程里原本看不见摸不着的隐状态导数 ṁ，自此变成了电表上直接跳动的物理电荷位移。</p>
+<p>第四记与第五记重拳则一路杀进纳米随机涨落与原子晶体结构底层：一九七六年厄温·内尔与伯特·萨克曼发明单通道膜片钳（Patch Clamp，1991 诺奖），把玻璃吸管口缩到一平方微米只罩住一两颗通道蛋白，亲眼看到了宏观平滑曲线底下竟然是一连串一皮安大小的方波随机跳变——而对几百次单通道方波求系综平均，重现出的概率包络恰恰就是 m<sup>3</sup> h，同时多通道电流方差与均值严格服从离散二项分布抛物线 σ<sub>I</sub><sup>2</sup> = iĪ - Ī<sup>2</sup>/N（一举粉碎了均质连续介质膜假说）；直到沼正作克隆出基因序列、罗德里克·麦金农（2003 诺奖）拍下钾离子通道的 X 射线原子晶体结构，人们数了数围成中心孔道的蛋白质亚基数目——不多不少，整整齐齐四个同源亚基、四根带正电精氨酸的 S4 电压感受器桨叶，与霍奇金和赫胥黎半个世纪前凭一条 S 形延迟拐点猜出的四次幂 n<sup>4</sup> 隔空击掌。</p>
+
+<figure class="lab" id="lab-mech">
+<div class="controls">
+  <div id="mc-exp" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-e="wave" class="on">表面波形对决：标准自由脉冲（真机制与多项式替身难分伯仲）</button>
+    <button type="button" data-e="drug">正交干预一：河豚毒素 TTX 封钠 ＋ 胞内蛋白酶剪除失活栓 h</button>
+    <button type="button" data-e="gate">正交干预二：堵死全部离子孔，高倍探查微弱门控位移电流 I_g</button>
+    <button type="button" data-e="patch">正交干预三：膜片钳百次激励方差—均值抛物线（离散分子探针）</button>
+  </div>
+</div>
+<div class="vis" id="mc-vis"></div>
+<output id="mc-out" aria-live="polite"></output>
+<button type="button" class="reset" id="mc-reset">还原</button>
+<figcaption>图 5　同波形唯象替身模型与真实门控物理机制的四步正交鉴别推演。展示两套模型在标准动作电位波形上高度重合，但在靶向药理酶切、无离子门控位移电流与单通道涨落方差检验下立刻现出原形。</figcaption>
+</figure>
+<script>(()=>{
+  let cur="wave";
+  const vis=document.getElementById("mc-vis"), out=document.getElementById("mc-out");
+  const btns=[...document.querySelectorAll("#mc-exp button")];
+
+  function render(){
+    let svgInner="", note="";
+    if(cur==="wave"){
+      svgInner='<text x="325" y="27" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">仅凭宏观自由动作电位波形 V(t)：H-H 双通道四粒子模型与唯象三次多项式振子重合度达 99.2%</text>'
+        +'<line x1="66" y1="152" x2="604" y2="152" stroke="#8a8275"/>'
+        +'<line x1="66" y1="42" x2="66" y2="152" stroke="#8a8275"/>'
+        +'<path d="M70 132 L140 132 Q162 130 176 52 L186 48 L216 146 Q256 150 320 132 L590 132" fill="none" stroke="#2c5a55" stroke-width="2.8"/>'
+        +'<path d="M70 132 L140 132 Q164 128 177 54 L188 50 L220 144 Q260 149 324 132 L590 132" fill="none" stroke="#b45521" stroke-width="2.1" stroke-dasharray="5 3"/>'
+        +'<text x="396" y="72" font-size="8.1" font-weight="700" fill="#2c5a55">━━ 模型甲：H-H 真实离子电导门控模型</text>'
+        +'<text x="396" y="92" font-size="8.1" font-weight="700" fill="#b45521">┅┅ 模型乙：唯象三次多项式黑箱拟合替身</text>'
+        +'<text x="396" y="114" font-size="7.7" fill="#5a6268">警示：单看这条输出曲线，根本无法裁决谁抓住了物理真相</text>';
+      note="系统辨识第一定律：在未施加结构性干预的基准轨迹上，“物理机制模型”与“高自由度唯象拟合替身”可以做到肉眼无法分辨的重合——因此绝不能拿拟合优度 R² 当作内部机制成立的证据。";
+    }else if(cur==="drug"){
+      svgInner='<text x="325" y="27" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">靶向部件敲除测试：内灌链霉蛋白酶（剪除失活球 h → 1）后在电压钳下的钠电流响应</text>'
+        +'<rect x="38" y="44" width="272" height="114" rx="7" fill="#fff" stroke="#2c5a55"/>'
+        +'<text x="174" y="63" text-anchor="middle" font-size="8.3" font-weight="700" fill="#2c5a55">H-H 模块化门控预言 ＆ 真实乌贼实测 ✓</text>'
+        +'<path d="M56 80 L86 80 Q96 142 126 140 L290 140" fill="none" stroke="#2c5a55" stroke-width="2.4"/>'
+        +'<path d="M56 80 L86 80 Q96 142 110 140 Q145 84 290 82" fill="none" stroke="#7c878e" stroke-width="1.5" stroke-dasharray="3 2"/>'
+        +'<text x="174" y="118" text-anchor="middle" font-size="7.5" fill="#2c5a55">酶切前 m³h 自动归零（虚线）；酶切后 h≡1 持续内流（实线）</text>'
+
+        +'<rect x="340" y="44" width="272" height="114" rx="7" fill="#fff" stroke="#b45521"/>'
+        +'<text x="476" y="63" text-anchor="middle" font-size="8.3" font-weight="700" fill="#b45521">唯象多项式替身模型当场崩盘 ✗</text>'
+        +'<text x="476" y="92" text-anchor="middle" font-size="7.8" fill="#22303a">内部只有一个笼统的慢恢复变量 w(t)</text>'
+        +'<text x="476" y="112" text-anchor="middle" font-size="7.8" fill="#b45521">一旦置零恢复项，钠失活与钾开启同步崩溃</text>'
+        +'<text x="476" y="132" text-anchor="middle" font-size="7.6" fill="#5a6268">无法解释为何 TTX、TEA 与蛋白酶能拆零件单修</text>';
+      note="正交干预一（模块化可分离性）：真实物理机制的不同子变量对应着独立大分子或结构域，因而能被河豚毒素（堵钠孔）、四乙基铵（堵钾孔）与胞内蛋白酶（单剪失活球肽链 h）逐一独立敲除而不伤其余，笼统唯象方程在此立判出局。";
+    }else if(cur==="gate"){
+      svgInner='<text x="325" y="27" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">隐变量物理现形记（Armstrong &amp; Bezanilla 1973）：抽空全部透膜离子后测到的“门控位移电流 I_g”</text>'
+        +'<line x1="66" y1="126" x2="412" y2="126" stroke="#8a8275"/>'
+        +'<path d="M72 126 L102 126 L108 56 Q128 122 220 126 L280 126 L286 156 Q312 128 396 126" fill="none" stroke="#2c5a55" stroke-width="2.4"/>'
+        +'<text x="158" y="68" font-size="7.6" font-weight="700" fill="#2c5a55">去极化瞬间：带电 S4 门栓外移 → 正向微尖峰 I_g ∝ dm/dt</text>'
+        +'<text x="300" y="166" font-size="7.5" fill="#5a6268">复极化瞬间：门栓回位 → 等电量反向回流峰</text>'
+        +'<rect x="430" y="46" width="190" height="112" rx="7" fill="#f2f7f6" stroke="#2c5a55"/>'
+        +'<text x="525" y="67" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">为什么这是铁证？</text>'
+        +'<text x="525" y="88" text-anchor="middle" font-size="7.5" fill="#22303a">1. 孔道已被 TTX+TEA 严密堵死</text>'
+        +'<text x="525" y="106" text-anchor="middle" font-size="7.5" fill="#22303a">2. 积分总电荷 Q_on = Q_off 守恒饱和</text>'
+        +'<text x="525" y="124" text-anchor="middle" font-size="7.5" font-weight="700" fill="#2c5a55">3. 波形恰等于方程隐变量导数 dm/dt</text>'
+        +'<text x="525" y="142" text-anchor="middle" font-size="7.3" fill="#b45521">纯数学状态变量在此显影为实体电荷位移</text>';
+      note="正交干预二（直接测量隐状态副作用）：如果 m(t) 只是纸上虚构的拟合符号，堵死离子孔后膜就只剩死板的线性电容；实测却抓到了电荷量严格守恒饱和的非对称门控位移电流 I_g，证明膜内真有带电门栓在物理翻转。";
+    }else{
+      svgInner='<text x="325" y="27" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">微观涨落检验（Neher &amp; Sakmann 膜片钳）：数百次重复激励下的电流方差 σ²(I) 对比均值 I 轨迹</text>'
+        +'<line x1="76" y1="148" x2="404" y2="148" stroke="#8a8275"/>'
+        +'<line x1="76" y1="48" x2="76" y2="148" stroke="#8a8275"/>'
+        +'<path d="M76 148 Q240 -26 404 148" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+        +'<line x1="76" y1="145" x2="404" y2="145" stroke="#b45521" stroke-width="2" stroke-dasharray="4 3"/>'
+        +'<text x="240" y="56" text-anchor="middle" font-size="7.8" font-weight="700" fill="#2c5a55">离散单通道二项分布抛物线：σ² = i·Ī - Ī²/N ✓</text>'
+        +'<text x="240" y="138" text-anchor="middle" font-size="7.5" fill="#b45521">连续均质膜假说预言：宏观热噪声平坦恒定 ✗</text>'
+        +'<text x="240" y="164" text-anchor="middle" font-size="7.4" fill="#5a6268">横轴：宏观平均电流 Ī（左端全关 p=0、中点半开 p=0.5 涨落最大、右端全开 p=1 涨落归零）</text>'
+        +'<rect x="426" y="48" width="196" height="106" rx="7" fill="#f2f7f6" stroke="#2c5a55"/>'
+        +'<text x="524" y="69" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">二阶矩揭示微观颗粒度</text>'
+        +'<text x="524" y="90" text-anchor="middle" font-size="7.5" fill="#22303a">抛物线初始斜率直接测出单孔电流 i≈1.5 pA</text>'
+        +'<text x="524" y="108" text-anchor="middle" font-size="7.5" fill="#22303a">右截距直接数出微区内总通道颗粒数 N</text>'
+        +'<text x="524" y="128" text-anchor="middle" font-size="7.5" font-weight="700" fill="#2c5a55">均值相同的两套模型，一测方差高下立判</text>';
+      note="正交干预三（二阶涨落与单分子探针）：两套宏观均值完全相同的确定性微分方程，其底层的微观随机涨落指纹截然不同。全关与全开时噪声最小、半开时方差冲顶的倒扣抛物线，确证电导平滑变化源自成千上万颗离散分子开关的概率跳变。";
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 182" role="img" aria-label="检验神经动力学模型内部真实机制的四项正交实验对比图">'
+      +'<rect x="14" y="8" width="622" height="166" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +svgInner
+      +'</svg>';
+    out.textContent=note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.e;render();}));
+  document.getElementById("mc-reset").addEventListener("click",()=>{cur="wave";btns.forEach(x=>x.classList.toggle("on",x.dataset.e==="wave"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>伟大模型的诚实瑕疵：当单通道门控电流回看独立粒子假设</h2>
+<p>更令科学史家津津乐道的是，上面这套严苛的机制检验非但没有把 H-H 方程捧成不可触碰的教条，反而精准揪出了原方程内部唯一一处物理近似偏差，推动离子通道生物物理学迈上了更精密的台阶（图 6）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 164" role="img" aria-label="1952年H-H独立门控粒子假设与1977年后门控电荷固定实验修正的变构耦合马尔可夫通道模型对比：钾通道四聚体晶体结构精准印证n4四桨叶，而钠通道失活球h实测必须在m激活门打开露出疏水口袋后才能塞入封堵">
+  <rect x="20" y="14" width="292" height="136" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4e5b64">1952 H-H 原始假设：m 与 h 统计独立</text>
+  <text x="166" y="57" text-anchor="middle" font-size="8.4" fill="#22303a">假设激活门 m 与失活栓 h 各自独立听从膜电压 V</text>
+  <text x="166" y="77" text-anchor="middle" font-size="8.3" fill="#b45521">推论：失活栓 h 自己本身必须携带大量跨膜感压电荷</text>
+  <text x="166" y="97" text-anchor="middle" font-size="8.3" fill="#b45521">反证（1977）：实测失活过程几乎不产生独立门控电流</text>
+  <text x="166" y="119" text-anchor="middle" font-size="8" fill="#5a6268">且先打开激活门 m 后，门控回流电荷竟被“卡住”了</text>
+
+  <rect x="338" y="14" width="292" height="136" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="484" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2c5a55">现代修正：状态耦合链球模型 (Coupled Markov)</text>
+  <text x="484" y="57" text-anchor="middle" font-size="8.4" fill="#22303a">激活门 S4 率先外移敞开内口 → 暴露出内侧停泊凹槽</text>
+  <text x="484" y="77" text-anchor="middle" font-size="8.4" fill="#2c5a55">胞内悬垂的失活“链球肽段”顺势塞入凹槽卡住激活门</text>
+  <text x="484" y="97" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">物理真相：失活本身几乎不感压，它的电压依赖借自 m 门</text>
+  <text x="484" y="119" text-anchor="middle" font-size="8" fill="#2c5a55">唯清晰可证伪的物理模型，方能指引实验捉住下一层真相</text>
+</svg></div><figcaption>图 6　好模型连“错在哪里”都清晰可测：从 H-H 的统计独立乘法 m<sup>3</sup> h 进化至构象耦合的链球多态马尔可夫链。</figcaption></figure>
+<p>在 1952 年方程里，霍奇金与赫胥黎为了书写简洁，假设钠通道的三枚激活粒子 m 与一枚失活粒子 h 互不认识、各自独立受膜电压指挥（联合概率直接相乘 m<sup>3</sup> h）。可阿姆斯特朗与贝扎尼拉在一九七七年精测门控电流时却抓到了一个微妙破绽：按独立假设，既然失活速率 α<sub>h</sub>(V), β<sub>h</sub>(V) 随电压剧烈变化，失活粒子 h 自身就必须携带不少感压电荷，关闭时理应产生一股独立的慢速门控电流；实测却发现失活本身几乎不带电荷，反倒是当通道发生失活之后，原先激活门打开时移出去的那笔快电荷像被一只塞子卡住了似的收不回来（电荷固定现象 Charge Immobilization）。谜底随之揭晓（图 6 右）：钠通道胞内侧挂着一团像浴缸橡皮塞一样的“链球肽段”，只有当三四根激活门 S4 率先移开、露出通道内口的疏水凹槽之后，这颗本身不怎么感压的橡皮塞才能顺势塞进去堵住孔道并卡住激活门——失活并非独立感压，而是<strong>状态耦合在激活开门之后的顺次变构事件</strong>。你看，一座真正直指物理机制的好模型，不仅在对的地方光芒万丈，哪怕在近似失准的角落，也能像路标一样精确指引后人去哪里挖出更深一层的分子真相。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>快慢时间尺度分离：菲茨休—南云相平面上的阈值几何</h2>
+<p>对动力系统与控制工程师而言，四维非线性常微分方程 (V, m, h, n) 跑仿真虽准，在四维相空间里却没法一眼画出直观的几何轨迹。一九六一至一九六二年，理查德·菲茨休与南云仁一敏锐地抓住了 H-H 方程内部天然存在的<strong>十倍快慢时间尺度分离</strong>，将其优雅地投影到了二维相平面上（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="霍奇金赫胥黎四维方程向二维菲茨休南云相平面的时间尺度分离降维：快子系统(V, m)在0.1毫秒级沿三次N形零倾线急速横跳，慢恢复子系统(n与1-h近似共线)在3毫秒级沿右左两支缓慢爬升滑落，清晰显现全或无分界鞍线与持续放电极限环">
+  <rect x="20" y="14" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.7" font-weight="700" fill="#2c5a55">四维降二维的动力系统慧眼：0.1 毫秒快激活组（V, m）与 3 毫秒慢恢复组（n ≈ 0.8 - h）的几何解耦</text>
+
+  <rect x="38" y="50" width="268" height="82" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4e5b64">快慢两组时间常数悬殊十余倍</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.3" fill="#22303a">快变量：膜电位 V 与钠激活 m（τ_m ≈ 0.1～0.3 ms）</text>
+  <text x="172" y="109" text-anchor="middle" font-size="8.3" fill="#22303a">慢变量：钾开启 n 与钠失活 1-h（τ ≈ 2～5 ms 且高度共线）</text>
+  <text x="172" y="125" text-anchor="middle" font-size="7.8" fill="#5a6268">令 m ≈ m_∞(V)，合并慢恢复变量 w，四维瞬间浓缩为二维</text>
+
+  <rect x="344" y="50" width="268" height="82" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">三次 N 形零倾线揭示“兴奋性”几何本质</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.3" fill="#22303a">微小扰动撞不上 N 形中支分水岭 → 原路滑回左支静息点</text>
+  <text x="478" y="109" text-anchor="middle" font-size="8.3" fill="#2c5a55">越过中支阈值 → 水平弹射至右支超射峰，绕大圈弛豫归位</text>
+  <text x="478" y="125" text-anchor="middle" font-size="7.8" fill="#b45521">恒定注入电流抬升交点过拐角 → 霍普夫分岔化作周期脉冲串</text>
+</svg></div><figcaption>图 7　从四维生物物理方程提炼出的二维快慢弛豫振荡相平面（FitzHugh-Nagumo 约化）。</figcaption></figure>
+<p>仔细观察图 4 下轨的三条门控曲线就会察觉：膜电位 V 与钠激活门 m 的响应快如闪电（亚毫秒级），几乎随时紧贴准稳态 m ≈ m_∞(V)；而钾开启 n(t) 与钠失活补数 1 - h(t) 不仅同属慢悠悠的三毫秒量级，还在整个脉冲周期里像一对影子一样满足近似线性守恒 n(t) + h(t) ≈ 0.8。抓住这两条不变量合并同类项后，四维方程瞬间化作一张画着倒 N 形三次曲线零倾线的二维相平面（图 7 右）：所谓“全或无激发阈值”，在几何上就是倒 N 形曲线中间那支不稳定斜坡构成的分水岭流形；所谓“阳极断电激发”，无非是负电流先把慢恢复变量压低，撤电瞬间水平向右弹射时恰好从倒 N 形左膝盖底下钻了过去，直接飞跃到了右侧超射分支；而当外部感觉刺激电流持续加大时，唯一平衡点滑入不稳定中支发生超临界或亚临界霍普夫分岔（Hopf Bifurcation），稳定的静息点失稳绽放为一圈周而复始旋转的极限环（Limit Cycle）——神经元就是这样把连续变化的外部光强或肌肉张力编码成了每秒几十次到几百次的脉冲发放频率（调频编码）。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从乌贼巨轴突到虚拟心脏与脉冲芯片：跨越七十年的工程血脉</h2>
+<p>七十多年过去，《Hodgkin-Huxley》早已超出一篇乌贼神经论文的范畴，长成了现代生物医学工程与类脑计算工业的两大根系：</p>
+<p>第一大根系是定量心脏电生理学与新药心脏毒性虚拟审评。一九六二年，英国生理学家丹尼斯·诺布尔把 H-H 方程搬进哺乳动物心脏浦肯野纤维，只需在快钠与延迟钾之外添上一路慢失活钙离子平台通道，便首次在计算机上算出了长达三百毫秒的心肌动作电位与窦房结自主起搏节律。今天，每一款准备上市的人类新药在接受监管审批（如 CiPA 国际心脏安全规范）时，都必须先测出它对心肌 hERG 钾通道与钠钙通道半数抑制浓度，输入拥有数十个 H-H 式门控方程的三维虚拟人类心室模型跑一遍仿真，排查它会不会诱发致命的尖端扭转型室速——无数潜在猝死风险在进入临床试验前就被一九五二年的这套微分方程拦在了门外。</p>
+<p>第二大根系则是神经形态超大规模集成电路（Neuromorphic VLSI）与脉冲神经网络。加州理工学院微电子先驱卡弗·米德在一九八九年惊奇地指出：当硅基 MOS 晶体管工作在极低功耗的亚阈值区（Subthreshold Regime）时，电子越过沟道势垒的源漏电流与栅极电压之间天然服从玻尔兹曼指数律 I<sub>ds</sub> ∝ e<sup>κ q V<sub>g</sub> / k<sub>B</sub> T</sup>——这与 H-H 方程里带电门控粒子翻越膜电场势垒的统计力学方程在物理底层完全同构。今天英特尔的 Loihi 与 IBM TrueNorth 等事件驱动脉冲神经芯片，正是效仿轴突“平时静默近零功耗、唯有越过阈值才射出一记一毫秒标准窄脉冲”的异步通信智慧，将端侧边缘感知的能效比推向了传统同步时钟显卡难以企及的高度。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四代神经元电动力学建模粒度工程对账表</h2>
+<p>在从事单分子药理研发、脑机接口解码或百万神经元全脑网络仿真时，四代不同抽象层级的神经元模型在物理保真度与算力开销上的工程权衡对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>神经元动力学建模层级</td><td>单神经元状态维数与算力</td><td>重现脉冲超射与不应期细节</td><td>预测通道毒素与基因突变力</td><td>核心工程主战场</td></tr>
+  <tr><td>耦合多态马尔可夫单通道模型</td><td>十余维随机跳变（算力极重）</td><td>顶级（含单通道热涨落噪声）</td><td>顶级（精确映射变构结合位点）</td><td>靶向离子通道新药分子动力学设计</td></tr>
+  <tr><td>霍奇金—赫胥黎电导模型 (4D H-H)</td><td>4 维非线性刚性 ODE（较重）</td><td>极高（含超射、后电位、阳极反跳）</td><td>强（可直接缩放各通道最大电导）</td><td>临床心脏起搏除颤仿真、精细神经环路</td></tr>
+  <tr><td>菲茨休—南云 / 伊日凯维奇二维模型</td><td>2 维代数多项式 ODE（极轻）</td><td>中高（保留分岔类别与簇状放电）</td><td>弱（慢变量已合并，难拆单通道）</td><td>十万至百万级皮层振荡与癫痫动力学</td></tr>
+  <tr><td>漏电积分点火模型 (1D LIF)</td><td>1 维线性积分＋硬阈值重置</td><td>弱（无真实脉冲波形，仅记时刻）</td><td>无（纯抽象开关，无离子电导）</td><td>低功耗脉冲神经网络芯片与事件视觉</td></tr>
+</table></div><figcaption>图 8　四代神经元电动力学模型在算力成本、波形分岔保真度、药理可干预性与工程应用场景上的对账表。</figcaption></figure>
+<p>图 8 清晰诠释了本卷第 7-7 篇安德森《多者异也》的多尺度建模智慧：并没有哪一层模型绝对最好——当你要排查某种麻醉剂为什么阻断痛觉神经时，绝不能用把钠钾通道全抹掉的一维 LIF 模型；而当你要在无人机芯片上实时跑十万颗脉冲神经元追踪高速避障光流时，扛着四维刚性指数 H-H 方程每毫秒算几十次指数函数则是毫无必要的算力浪费。懂得以 H-H 物理层为锚点按需向上约化或向下深潜，才是成熟工程师的标志。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>控制论反哺生命科学的典范：破环辨识与闭环涌现</h2>
+<p>站在整套百篇工程经典的高度回望《Hodgkin-Huxley》，它与第一卷第 1-2 篇奈奎斯特《再生理论》谱写了一曲控制工程与实验生物学跨界联姻的绝唱（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 158" role="img" aria-label="霍奇金与赫胥黎研究范式的三幕控制论方法论提炼：第一幕直面闭环正反馈因果混杂系统不可直接辨识；第二幕引入外部更高带宽的电子负反馈钳制主状态变量完成开环解耦测参；第三幕在数学上撤除外部钳制重闭环路以零自由参数预言宏观涌现行为">
+  <rect x="20" y="14" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2c5a55">一切复杂自激系统的通用破案三部曲：用更快的外部负反馈剪开闭环，测准零件后再撤钳验证涌现</text>
+
+  <rect x="32" y="50" width="182" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="123" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#4e5b64">第一幕：闭环混杂困局</text>
+  <text x="123" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">内部正反馈令状态瞬间雪崩</text>
+  <text x="123" y="108" text-anchor="middle" font-size="7.9" fill="#b45521">被动旁观永远分不清谁因谁果</text>
+
+  <rect x="234" y="50" width="182" height="78" rx="7" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">第二幕：负反馈钳制破环</text>
+  <text x="325" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">外挂高增益控制器锁死核心变量</text>
+  <text x="325" y="108" text-anchor="middle" font-size="7.9" fill="#2c5a55">逐一剥离并标定子通路开环传递律</text>
+
+  <rect x="436" y="50" width="182" height="78" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="527" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">第三幕：零调参闭环重联</text>
+  <text x="527" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">冻结全部开环参数撤除外部钳制</text>
+  <text x="527" y="108" text-anchor="middle" font-size="7.9" fill="#2c5a55">在全新时空工况下严验涌现真伪</text>
+</svg></div><figcaption>图 9　从乌贼轴突电压钳到现代航空气动颤振、等离子体磁约束辨识一脉相承的“钳制破环—重联检验”方法论。</figcaption></figure>
+<p>面对任何内部带强正反馈的不稳定复杂对象——无论是神经轴突的电雪崩、战斗机大迎角失速气动颤振，还是托卡马克核聚变等离子体撕裂模——站在一旁被动录波形永远解不开因果死结。霍奇金与赫胥黎示范了最高明的工程破局术：先外接一套带宽更高、劲头更猛的人造负反馈伺服环，把正在发狂的核心状态变量强行钳住在你指定的常数台阶上（把不稳定闭环剪成温顺的开环），加上正交化学置换把每条支路脾气摸得一清二楚；然后再在微分方程里撤掉脚手架把环路重新焊上，看它能不能靠零自由参数自己重现大自然的电闪雷鸣。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：当纳米级的分子机器插不进电极，如何靠两代密度破案</h2>
+<p>合上一九五二年的《生理学杂志》，请把目光投向仅仅一年之后同样在剑桥卡文迪许实验室爆出的另一声惊雷——一九五三年春天，沃森与克里克提出了脱氧核糖核酸（DNA）美丽的双螺旋结构模型，并在论文结尾意味深长地留下一句猜想：“我们注意到，这一特定碱基配对方式直接暗示了遗传物质可能存在一种复制机制。”</p>
+<p>可是猜想归猜想，怎么证明双螺旋真是“解开两股旧链、每股各配一条新链（半保留复制）”的呢？要知道，霍奇金和赫胥黎之所以能给神经膜上电压钳，多亏枪乌贼慷慨长出了一根直径一毫米的巨型轴突，粗得能穿进两根银丝；而大肠杆菌肚子里的 DNA 双螺旋直径只有<strong>两纳米</strong>（比乌贼轴突细五十万倍），在五十年代既没有单分子荧光摄像机，更没有任何微电极能伸进去钳住两条正在解旋的分子链。面对“半保留复制”“全保留复制”与“打碎重拼的分散式复制”三大针锋相对的竞争假说，年轻的梅塞尔森与斯塔尔用重氮同位素 <sup>15</sup>N 和超速离心机设计出了被誉为“生物学史上最美实验”的密度梯度追踪战——在翻开下一篇《7-3 DNA Replication》之前，不妨先想一想：当第一代离心管里只浮现出唯一一条居中杂合密度带时，哪一个假说已经当场出局？为什么仅凭第一代的这一条带还不足以结案，非得耐住性子再等细菌分裂出第二代不可？</p>
+
+<details><summary>为什么在自由动作电位发放过程中很难直接测准细胞膜的离子通透规律？空间钳与电压钳分别消除了什么干扰？</summary><p>自由放电时存在三重闭环混杂：（1）膜电位 V 升高使钠电导增大，涌入的钠电流又给膜电容充电进一步推高 V，在 1 毫秒内形成剧烈正反馈雪崩，电压与时间两个自变量无法分离；（2）总电流中混有巨额膜电容充电电流 C_m(dV/dt)；（3）脉冲沿轴突传播导致相邻位置产生轴向电缆电流 ∂²V/∂x²。空间钳沿轴突内部穿入低阻长银丝使全段等电位，令空间偏导 ∂²V/∂x² 归零；负反馈电压钳利用高增益放大器实时注入反向补偿电流将膜电位锁死在恒定阶跃值 V_cmd，不仅剪断了 V→g→V 正反馈环，更令阶跃后 dV/dt ≡ 0（电容电流归零），使放大器注入电流直接等于该恒定电压下的纯净跨膜离子流。</p></details>
+<details><summary>霍奇金—赫胥黎方程中的钾电导四次幂 n⁴ 与钠电导 m³h 是随便挑多项式凑出来的吗？它们各自解释了哪些关键实验现象？</summary><p>绝非随意凑数，而是由电导起落曲线的几何不对称性严格反推得出：实验测得钾电导在去极化起跳瞬间并非斜率最大的一阶指数曲线，而是具有明显零斜率延迟拐点的 S 形上升，但复极化关闭时却呈毫无延迟的单指数衰减。假设通道由 4 个独立一阶门控粒子串联控制（联合导通概率 n⁴），从全关（n≈0）开启时 (1-e^(-t/τ))⁴ 在零点前三阶导数为零，自然生成精确 S 形起步；从全开（n≈1）关闭时任一粒子关闭即断流，(e^(-t/τ))⁴ = e^(-4t/τ) 自然退化为单指数。同理，钠通道由 3 个亚毫秒快激活粒子 m³ 与 1 个毫秒级慢失活粒子 h 相乘，既解释了恒定高电压下钠电流的快速开启与自动熄火，又通过 h 必须在负电位下慢速恢复的机制定量解释了绝对不应期、单向传导及阳极断电反跳激发。</p></details>
+<details><summary>当一个动力学数学模型能够逼真重现神经脉冲的宏观波形时，怎样通过正交实验进一步检验它假设的内部机制是否真实成立？</summary><p>仅重现单一输出波形无法排除高自由度唯象拟合替身（如三次多项式振子），必须实施五类正交机制检验：（1）跨工况零调参定量外推：冻结全部电压钳静态参数，直接预测空间行波传导速度（18.8 vs 21.2 m/s）、单脉冲放射性同位素跨膜净通量及阳极断电激发等奇异边界响应；（2）靶向分子部件独立敲除：用河豚毒素（TTX）单堵钠孔、四乙基铵（TEA）单堵钾孔、胞内链霉蛋白酶单剪除钠失活肽链 h 而不伤其余，验证模型各符号子项对应物理上可分离的独立实体；（3）直接捕捉隐变量物理副产物：堵死全部离子流后精测带电门栓自身在膜电场内翻转产生的微弱非对称“门控位移电流” I_g ∝ dm/dt；（4）微观二阶涨落与单通道测量：利用膜片钳直接观测皮安级离散方波跳变并验证电流方差—均值二项分布抛物线；（5）结构生物学终审：钾通道晶体结构确证由四个同源亚基与四根 S4 感压桨叶组成（印证 n⁴），同时也精细修正了钠通道失活球 h 实为激活开门后构象耦合塞入而非完全统计独立。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1113/jphysiol.1952.sp004764" target="_blank" rel="noopener">A Quantitative Description of Membrane Current and its Application to Conduction and Excitation in Nerve</a>　Alan Lloyd Hodgkin, Andrew Fielding Huxley · <em>The Journal of Physiology</em>, Vol. 117, No. 4, pp. 500–544（1952 年 8 月与前四篇电压钳实验姊妹论文同卷连载，获 1963 年诺贝尔生理学或医学奖）</p>
+<p>对照原刊研读时，同卷前四篇（pp. 407–499）详述了枪乌贼巨轴突空间钳与负反馈电压钳电路、胆碱置换无钠海水分离钠钾电流及瞬时欧姆电流—电压线性律；本文（第五篇总成）第 1 节推导了钾 n⁴ 与钠 m³h 微分方程及十二项速率经验函数，第 2 节汇报了赫胥黎在手摇计算机上积分出的自由膜动作电位、不应期、阳极断电激发与 18.8 m/s 电缆行波速度，第 3 节（pp. 541–543）则写下了关于经验波形拟合与微观物理机制边界的经典科学哲学反思。</p>
+<p>顺着本篇往分子离子通道实证、非线性降维相平面与类脑计算延伸，推荐联读首次直接捕获钠通道门控位移电流与蛋白酶切除失活的 <em>Charge Movement Associated with the Opening and Closing of the Activation Gates of the Na Channels</em>（Armstrong &amp; Bezanilla, <em>Nature</em> 1973）、开创单离子通道电流直测的 <em>Single-Channel Currents Recorded from Membrane of Denervated Frog Muscle Fibres</em>（Neher &amp; Sakmann, <em>Nature</em> 1976），以及奠定神经兴奋性几何相平面分析的 <em>Impulses and Physiological States in Theoretical Models of Nerve Membrane</em>（Richard FitzHugh, <em>Biophysical Journal</em> 1961）。</p>
+<p class="note">文中的电压钳阶跃与胆碱置换电导分离器、基于 1952 原版四维速率方程的四阶龙格—库塔实时动作电位与不应期求解器、以及同波形唯象替身对比四步正交机制检验器均为助读所建的生物物理计算模型，原刊预测波速 18.8 m/s 对比实测 21.2 m/s 等定量史实均据原文呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

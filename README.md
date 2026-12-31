@@ -1,7 +1,7 @@
 # 工科生的第一座思想书架：从自动控制到具身智能的 100 篇原典精读
 
 > **把教科书里被抹去的“问题现场”还给工科生。**  
-> 目前已上线精读小书 **67 / 100 篇**（累计约 **72.6 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
+> 目前已上线精读小书 **75 / 100 篇**（累计约 **81.4 万字**，每篇约一万余字并内嵌可交互物理／算法推演图表，持续更新中）。
 
 ### 📖 在线阅读总入口（点开即读，无需下载）
 - **在线交互总书架**：[**https://MrLi-cpp.github.io/engineering-100-papers/**](https://MrLi-cpp.github.io/engineering-100-papers/)
@@ -197,30 +197,30 @@
 - **`6-10` FunSearch**（Romera-Paredes 等，2024）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/6%20%E8%AF%AD%E8%A8%80%E3%80%81%E6%8E%A8%E7%90%86%E4%B8%8E%E9%AA%8C%E8%AF%81/6-10%20FunSearch.html) · [原刊链接](https://doi.org/10.1038/s41586-023-06924-6)  
   *让大模型进化程序而非盲猜答案，在控制工程里哪些目标能写成难以钻空子的评估器？* —— 让语言模型生成候选程序，让独立评估器筛选并推动下一轮搜索。
 
-### 7 · 生命、复杂性与科学发现（已上线 2 / 10）
+### 7 · 生命、复杂性与科学发现（已上线 10 / 10）
 
 从图灵斑图、神经脉冲、DNA 半保留复制判别实验到混沌、涌现与 AlphaFold 2：简单局部规则如何长出宏观秩序，实验又如何一锤定音。
 
-- `7-1` **反应扩散**（Turing，1952）— *撰稿中* · [原刊: *The Chemical Basis of Morphogenesis*](https://doi.org/10.1098/rstb.1952.0012)  
-  让扩散与局部反应耦合，解释均匀系统如何自发形成花纹。（*想一想：向原本稳定的系统加入扩散，为什么反而能放大某些扰动？*）
-- `7-2` **神经动力学**（Hodgkin & Huxley，1952）— *撰稿中* · [原刊: *A Quantitative Description of Membrane Current and Its Application to Conduction and Excitation in Nerve*](https://doi.org/10.1113/jphysiol.1952.sp004764)  
-  用电压钳实验分离电流，再把动力学方程合起来预测神经脉冲。（*想一想：模型能重现波形，怎样进一步检验它的内部机制？*）
+- **`7-1` 反应扩散**（Turing，1952）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-1%20The%20Chemical%20Basis%20of%20Morphogenesis.html) · [原刊链接](https://doi.org/10.1098/rstb.1952.0012)  
+  *扩散明明是抹平浓度的搅拌勺，为什么加入原本稳定的系统反而能放大扰动长出豹纹？* —— 让扩散与局部反应耦合，解释均匀系统如何自发形成花纹。
+- **`7-2` 神经动力学**（Hodgkin & Huxley，1952）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-2%20Hodgkin-Huxley%20Membrane%20Current.html) · [原刊链接](https://doi.org/10.1113/jphysiol.1952.sp004764)  
+  *用电压钳拆开一毫秒的神经电雪崩，当方程重现脉冲波形后怎样进一步检验内部机制？* —— 用电压钳实验分离电流，再把动力学方程合起来预测神经脉冲。
 - **`7-3` 判别性实验**（Meselson & Stahl，1958）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-3%20DNA%20Replication.html) · [原刊链接](https://doi.org/10.1073/pnas.44.7.671)  
   *第一代只剩一道带，为什么还得再等一代？* —— 让几种复制假说对连续两代的密度分布作出不同预测。
-- `7-4` **基因调控**（Jacob & Monod，1961）— *撰稿中* · [原刊: *Genetic Regulatory Mechanisms in the Synthesis of Proteins*](https://doi.org/10.1016/S0022-2836%2861%2980072-7)  
-  用突变与调控现象区分制造产物的部分和决定何时制造的部分。（*想一想：只看输入输出，哪些不同的内部调控结构会表现得一样？*）
-- `7-5` **随机网络**（May，1972）— *撰稿中* · [原刊: *Will a Large Complex System Be Stable?*](https://doi.org/10.1038/238413a0)  
-  用随机矩阵建立复杂性与局部稳定性之间的基准关系。（*想一想：把真实生态网络的结构随机打乱，会丢掉哪些稳定机制？*）
-- `7-6` **混沌**（Lorenz，1963）— *撰稿中* · [原刊: *Deterministic Nonperiodic Flow*](https://doi.org/10.1175/1520-0469%281963%29020%3C0130%3ADNF%3E2.0.CO%3B2)  
-  用低维确定性方程展示长期轨迹对微小初值差异的敏感性。（*想一想：逐点预测已失效时，哪些统计量仍值得预测？*）
+- **`7-4` 基因调控**（Jacob & Monod，1961）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-4%20Genetic%20Regulatory%20Mechanisms.html) · [原刊链接](https://doi.org/10.1016/S0022-2836%2861%2980072-7)  
+  *把造蛋白质的车间与管何时开工的电闸分开，只看输入输出时哪些内部调控结构会表现得一样？* —— 用突变与调控现象区分制造产物的部分和决定何时制造的部分。
+- **`7-5` 随机网络**（May，1972）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-5%20Will%20a%20Large%20Complex%20System%20Be%20Stable.html) · [原刊链接](https://doi.org/10.1038/238413a0)  
+  *节点越多连线越密反而一触即溃？把真实生态网络随机打乱会丢掉哪些稳定机制？* —— 用随机矩阵建立复杂性与局部稳定性之间的基准关系。
+- **`7-6` 混沌**（Lorenz，1963）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-6%20Deterministic%20Nonperiodic%20Flow.html) · [原刊链接](https://doi.org/10.1175/1520-0469%281963%29020%3C0130%3ADNF%3E2.0.CO%3B2)  
+  *仅三条不含半点噪声的确定性方程为何粉碎长期预报？逐点预测失效时哪些统计量仍值得预测？* —— 用低维确定性方程展示长期轨迹对微小初值差异的敏感性。
 - **`7-7` 涌现**（Anderson，1972）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-7%20More%20Is%20Different.html) · [原刊链接](https://doi.org/10.1126/science.177.4047.393)  
   *多了，究竟哪里不一样？* —— 从对称性破缺讨论不同层次为什么需要新的描述变量。
-- `7-8` **联想记忆**（Hopfield，1982）— *撰稿中* · [原刊: *Neural Networks and Physical Systems with Emergent Collective Computational Abilities*](https://doi.org/10.1073/pnas.79.8.2554)  
-  用动力系统吸引子解释残缺输入如何恢复为完整记忆。（*想一想：网络收敛到稳定状态，为什么仍可能回忆出错误对象？*）
-- `7-9` **AlphaFold 2**（Jumper 等，2021）— *撰稿中* · [原刊: *Highly Accurate Protein Structure Prediction with AlphaFold*](https://doi.org/10.1038/s41586-021-03819-2)  
-  把进化线索、几何约束和反复修正结合到结构预测中。（*想一想：为何预测最终结构的成功不能直接解释折叠过程？*）
-- `7-10` **材料发现**（Merchant 等，2023）— *撰稿中* · [原刊: *Scaling Deep Learning for Materials Discovery*](https://doi.org/10.1038/s41586-023-06735-9)  
-  把图网络筛选和更昂贵的计算验证接成主动学习循环。（*想一想：从预测稳定到实验可合成，中间还差哪些证据？*）
+- **`7-8` 联想记忆**（Hopfield，1982）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-8%20Hopfield%20Networks.html) · [原刊链接](https://doi.org/10.1073/pnas.79.8.2554)  
+  *用能量山谷的重力滚落把残缺线索补成完整往事，网络收敛到稳态后为何仍可能回忆出错误对象？* —— 用动力系统吸引子解释残缺输入如何恢复为完整记忆。
+- **`7-9` AlphaFold 2**（Jumper 等，2021）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-9%20AlphaFold%202.html) · [原刊链接](https://doi.org/10.1038/s41586-021-03819-2)  
+  *把亿年共进化线索与三维三角不等式织进反复精修网络，为何预测终局结构的成功不能直接解释折叠过程？* —— 把进化线索、几何约束和反复修正结合到结构预测中。
+- **`7-10` 材料发现**（Merchant 等，2023）— [**在线精读 ↗**](https://MrLi-cpp.github.io/engineering-100-papers/7%20%E7%94%9F%E5%91%BD%E3%80%81%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/7-10%20Deep%20Learning%20for%20Materials%20Discovery.html) · [原刊链接](https://doi.org/10.1038/s41586-023-06735-9)  
+  *把图神经网络快筛与量子力学计算接成主动学习飞轮，从预测稳定到实验可合成，中间还差哪些证据？* —— 把图网络筛选和更昂贵的计算验证接成主动学习循环。
 
 ### 8 · 实验、因果与证据（已上线 1 / 10）
 

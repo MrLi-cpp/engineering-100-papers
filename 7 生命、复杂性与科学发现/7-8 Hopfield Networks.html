@@ -1,0 +1,596 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-8 · 用能量山谷的重力滚落把残缺线索补成完整往事，网络收敛到稳态后为何仍可能回忆出错误对象？ · Hopfield Networks</title><style>
+:root{--c:#2c5a55;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3f1ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 72 Q58 74 86 156 Q112 78 142 114 Q168 80 202 158 Q236 74 296 72" stroke="#ffe4af" stroke-width="2.3" fill="none"/>
+    <circle cx="56" cy="96" r="5" fill="#fff" stroke="none"/>
+    <path d="M62 106 L80 142" stroke="#fff" stroke-width="1.7" stroke-dasharray="3 2"/>
+    <circle cx="86" cy="152" r="5.5" fill="#ffe4af" stroke="none"/>
+    <text x="86" y="172" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffe4af" stroke="none">真记忆谷底 ξ¹</text>
+
+    <circle cx="142" cy="110" r="4.5" fill="#f3f1ea" stroke="none"/>
+    <text x="142" y="130" text-anchor="middle" font-size="7.1" fill="#f3f1ea" stroke="none">伪混合浅坑</text>
+
+    <circle cx="202" cy="154" r="5.5" fill="#ffe4af" stroke="none"/>
+    <text x="202" y="172" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffe4af" stroke="none">真记忆谷底 ξ²</text>
+
+    <rect x="40" y="186" width="240" height="28" rx="6" stroke="#ffe4af" stroke-opacity=".7" fill="rgba(255,255,255,.07)"/>
+    <text x="160" y="204" text-anchor="middle" font-size="7.6" font-weight="700" fill="#ffe4af" stroke="none">对称突触 J_ij = J_ji ⟹ 能量单调下降 ΔE ≤ 0 必达稳态吸引子</text>
+
+    <text x="160" y="34" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">统计物理与神经网络会师里程碑 · 2024 年诺贝尔物理学奖</text>
+    <text x="160" y="232" text-anchor="middle" font-size="8.2" fill="#f3f1ea" stroke="none">把记忆刻成高维能量地形的低谷 · 从伊辛磁体一路通向现代自注意力</text>
+  </g>
+</svg>
+<span class="kicker">7-8　生命、复杂性与科学发现</span>
+<h1>用能量山谷的重力滚落把残缺线索补成完整往事，<br>网络收敛到稳态后为何仍可能回忆出错误对象？</h1>
+<p>你用笔记本电脑查一份档案时，必须报出精确无误的内存十六进制地址，地址错了一位就会读出毫不相干的乱码；可你走在喧闹街头无意间听见三声模糊的旧旋律、或瞥见老友被雨伞遮住大半张的侧脸时，大脑却能在零点二秒内顺着这截残缺不全的碎片，把整首歌词、老友姓名乃至十年前的夏日午后一并鲜活复原出来。一九八二年四月，凝聚态物理学家约翰·霍普菲尔德在《美国科学院院刊》发表了仅有五页的传世经典：他将磁性物理里的伊辛自旋能量景观引入神经元集群，证明只要突触连接满足对称性，记忆就不再是贴着门牌号的抽屉，而是相空间里一座座自带引力斜坡的吸引子山谷——这一洞见不仅在寒冬中重新点燃了神经网络革命，更在四十二年后摘得二〇二四年诺贝尔物理学奖。</p>
+<small><a href="https://doi.org/10.1073/pnas.79.8.2554" target="_blank" rel="noopener">Neural networks and physical systems with emergent collective computational abilities ↗</a><br>John Joseph Hopfield · Proceedings of the National Academy of Sciences 79, 2554–2558 (1982)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>门牌号寻址与半句词找全曲：硅基内存与碳基大脑的分道扬镳</a>
+<a href="#s1"><span>二</span>伊辛自旋与赫布雕刻刀：对称突触如何给相空间装上重力下坡</a>
+<a href="#s2"><span>三</span>信号与串扰的统计力学账本：零点一三八存储容量大限的由来</a>
+<a href="#s3"><span>四</span>网络收敛到稳定状态，为什么仍可能回忆出错误对象</a>
+<a href="#s4"><span>五</span>连续运放电路与组合优化：把旅行商难题化作模拟退火滚球</a>
+<a href="#s5"><span>六</span>大脑突触并不严格对称：当放松对称假设时静态谷底如何变旋律</a>
+<a href="#s6"><span>七</span>四十年后的惊天重逢：现代霍普菲尔德网络就是自注意力机制</a>
+<a href="#s7"><span>八</span>海马体 CA3 区的活体印证：哺乳动物脑海里的真实吸引子</a>
+<a href="#s8"><span>九</span>四代存储与关联检索架构工程对账表</a>
+<a href="#s9"><span>十</span>二〇二四诺贝尔物理学奖的深意：把计算翻译成雕塑能量地形</a>
+<a href="#s10"><span>十一</span>下一站路标：当氨基酸链滚向天然折叠谷底，进化与几何如何破局</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>门牌号寻址与半句词找全曲：硅基内存与碳基大脑的分道扬镳</h2>
+<p>在冯·诺依曼设计的现代数字计算机里，“存储”与“计算”是泾渭分明的两套硬件：内存条就像一面排满上亿只铁皮信箱的邮政墙，每只信箱贴着唯一的二进制编号（如 `0x7FA2`）；中央处理器想取哪封信，必须先把一字不差的地址编号送上地址总线——哪怕地址线上有一根铜丝受电磁干扰翻转了一个比特，取回来的也是隔壁风马牛不相及的另一份文件，系统自己绝不会察觉报错。</p>
+<p>然而只要低头审视人类和动物的生物大脑，这套“按门牌号查柜子”的工程逻辑立刻碰得头破血流：你的大脑皮层里从来没有什么“第 89757 号记忆地址寄存器”。你想起大学同桌，靠的从来不是报出一串编号，而是凭着“戴黑框眼镜、爱踢右后卫、说话带四川口音”这几条残缺甚至夹杂着记错细节的内容碎片，顺藤摸瓜把他的全名和相貌一举唤醒。计算机科学家早就羡慕这种<strong>按内容寻址存储器（Content-Addressable Memory，简称联想记忆）</strong>，可更令电路设计师匪夷所思的是大脑恶劣至极的硬件工况：生物神经元没有全网统一的千兆赫兹石英同步时钟，每颗细胞的放电延迟快慢不一、随时掺杂着热涨落抖动，甚至人的一生中每天都有成千上万颗神经元老化凋亡——为什么在一台零件异步乱跳、局部连线不断损毁的潮湿生物机器里，整体记忆却稳如磐石？（图 1）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="冯诺依曼按地址寻址内存与霍普菲尔德动力系统吸引子按内容寻址记忆的本质对比：传统RAM地址错一位即读取完全错误数据且无纠错力，霍普菲尔德网络将每段记忆雕成高维相空间能量谷底，残缺带噪线索落在盆地斜坡任意处均随动力学演化自动滚入完整记忆谷底">
+  <rect x="20" y="14" width="290" height="144" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="36" text-anchor="middle" font-size="9.9" font-weight="700" fill="#4e5b64">传统计算机：门牌号地址索引 (RAM)</text>
+  <text x="165" y="58" text-anchor="middle" font-size="8.5" fill="#22303a">严格依赖中央同步时钟与精确二进制指针地址</text>
+  <text x="165" y="79" text-anchor="middle" font-size="8.4" fill="#b45521">✕ 地址线翻转 1 个比特 → 跳去十万八千里外的错格子</text>
+  <text x="165" y="99" text-anchor="middle" font-size="8.4" fill="#b45521">✕ 无法直接拿“撕破一半的照片”当钥匙去检索原图</text>
+  <text x="165" y="121" text-anchor="middle" font-size="8" fill="#5a6268">存储是静态死抽屉，纠错必须外挂昂贵的遍历搜索软件</text>
+
+  <rect x="340" y="14" width="290" height="144" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="485" y="36" text-anchor="middle" font-size="9.9" font-weight="700" fill="#2c5a55">霍普菲尔德网：能量吸引子按内容寻址 (1982)</text>
+  <text x="485" y="58" text-anchor="middle" font-size="8.5" fill="#22303a">无同步总时钟，各神经元按局部场异步随机先后翻转</text>
+  <text x="485" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">✓ 每段记忆都是高维能量地形上的一处深邃山谷吸引子</text>
+  <text x="485" y="99" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">✓ 残缺线索 ＝ 把小球丢在半山腰，重力自动引它滚回谷底</text>
+  <text x="485" y="121" text-anchor="middle" font-size="8" fill="#2c5a55">斩断单个突触仅略微垫浅山谷，集体涌现天然抗损容错</text>
+</svg></div><figcaption>图 1　从静态门牌号抽屉到动态能量吸引子流域：记忆检索本身就是一场高维动力系统自发滚入稳态谷底的物理弛豫。</figcaption></figure>
+<p>一九八二年，曾与本卷第 7-7 篇作者菲利普·安德森同在贝尔实验室深耕固体凝聚态理论的约翰·霍普菲尔德，一脚跨进神经生物学给出了惊艳全场的物理答案（图 1 右）：不要去单个神经元身上找记忆，<strong>记忆是成千上万颗相互作用的元件在相空间里集体涌现出的稳定吸引子（Collective Emergent Attractors）</strong>。正如雨水落在山坡任何一处，不需要谁拿地图导航就会顺着地形自己汇入山谷湖泊一样；只要用突触权重在高维状态空间里预先凿出几座分别对应不同往事的“能量低谷”，任何被噪声涂花或遮挡了三成的残缺输入状态，只要还没越过山脊分水岭，一松手就会顺着动力学斜坡自动滚回谷底，把缺失的那三成信息分毫不差地补全回来。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>伊辛自旋与赫布雕刻刀：对称突触如何给相空间装上重力下坡</h2>
+<p>怎样在一群只有“激活（记作 +1）”和“静默（记作 -1，与原刊二进制 V<sub>i</sub> ∈ {0,1} 仅差线性平移 s<sub>i</sub> = 2V<sub>i</sub> - 1）”两档状态的极简麦卡洛克—皮茨神经元上，把你想要保存的 P 幅黑白记忆图案 {<b>ξ</b><sup>1</sup>, <b>ξ</b><sup>2</sup>, …, <b>ξ</b><sup>P</sup>}（每幅图案都是一个 N 维正负一向量 <b>ξ</b><sup>μ</sup> ∈ {-1, +1}<sup>N</sup>）精准雕刻成山谷谷底呢？霍普菲尔德从铁磁体与自旋玻璃统计力学里借来了两件法宝：</p>
+<p>第一件法宝是神经心理学家唐纳德·赫布一九四九年提出的“共同放电则突触增强”学习律的外积矩阵写法（赫布雕刻刀）：对任意两颗不同的神经元 i 与 j，它们之间的连接突触权重 J<sub>ij</sub> 直接设为全部 P 幅记忆图案在该两位置同号或异号乘积的累加平均，且自身不连自身：</p>
+<div class="eq">J<sub>ij</sub> = 1/N∑<sub>μ=1</sub><sup>P</sup> ξ<sub>i</sub><sup>μ</sup> ξ<sub>j</sub><sup>μ</sup> (i ≠ j), J<sub>ii</sub> = 0</div>
+<p>直观极好懂：如果在某幅记忆照片里像素 i 和像素 j 同为亮（+1, +1）或同为暗（-1, -1），乘积就是 +1，突触就添一分铁磁正耦合鼓励它俩今后同进退；如果一亮一暗，乘积就是 -1，突触就添一分反铁磁负抑制逼它俩唱反调。请特别留心这张矩阵天生的两条代数品格：一是严格对称性 J<sub>ij</sub> = J<sub>ji</sub>，二是零对角元 J<sub>ii</sub> = 0。</p>
+<p>第二件法宝则是保证整个网络绝不会像上一篇《7-6 洛伦兹系统》那样无休止翻滚混沌的伊辛—李雅普诺夫能量函数（Ising Energy Function）：</p>
+<div class="eq">E(<b>s</b>) = -1/2∑<sub>i=1</sub><sup>N</sup>∑<sub>j ≠ i</sub> J<sub>ij</sub> s<sub>i</sub> s<sub>j</sub></div>
+<p>在回忆检索阶段，没有中央指挥官齐步喊口令，每一颗神经元各自按异步随机次序醒来，算一算周围所有邻居发给自己的总局部场（净输入电流）h<sub>i</sub> = ∑<sub>j ≠ i</sub> J<sub>ij</sub> s<sub>j</sub>，然后顺着局部场的正负号干脆翻转：s<sub>i</sub><sup>new</sup> = sgn(h<sub>i</sub>)。现在算一笔决定生死的大账——每当第 i 颗神经元发生一次状态翻转（改变量 Δ s<sub>i</sub> = s<sub>i</sub><sup>new</sup> - s<sub>i</sub><sup>old</sup> ∈ {-2, +2}）时，全网总能量 E(<b>s</b>) 变了多少？利用关键的对称性 J<sub>ij</sub> = J<sub>ji</sub> 与无自连 J<sub>ii</sub> = 0（消除二次自平方项），一减即得：</p>
+<div class="eq">Δ E = -1/2Δ s<sub>i</sub> ∑<sub>j ≠ i</sub> J<sub>ij</sub> s<sub>j</sub> - 1/2Δ s<sub>i</sub> ∑<sub>j ≠ i</sub> J<sub>ji</sub> s<sub>j</sub> = -Δ s<sub>i</sub> ∑<sub>j ≠ i</sub> J<sub>ij</sub> s<sub>j</sub> = -Δ s<sub>i</sub> h<sub>i</sub></div>
+<p>请看最后那两个字母的乘积 -Δ s<sub>i</sub> h<sub>i</sub>：只有当旧状态 s<sub>i</sub><sup>old</sup> 跟局部场 h<sub>i</sub> 拧着干（例如 h<sub>i</sub> &gt; 0 而旧态为 -1）时神经元才会翻转成 +1（Δ s<sub>i</sub> = +2 &gt; 0），因此只要发生翻转，Δ s<sub>i</sub> 就必定与 h<sub>i</sub> 同号，前面冠一个负号，意味着每一次单神经元异步翻转都严格令全网总能量下降 Δ E = -2|h<sub>i</sub>| &lt; 0。既然 N 颗二值神经元总共只有 2<sup>N</sup> 个有限顶点、总能量存在明确的有限下界，一条步步严格下坡的轨迹就绝无可能绕圈走出周期极限环，更绝无可能陷入奇怪吸引子混沌——它百分之百必须在有限步之内稳稳停在某座局部能量谷底（不动点吸引子）上。</p>
+<p>这里还藏着一处极见物理功力的细节——为什么霍普菲尔德非要规定神经元“一颗接一颗异步随机更新”，而不让全网所有神经元听同一个节拍器齐步同步翻转呢？因为一旦全网同步齐跳，能量差分 Δ E 里就会额外冒出一项交叉耦合二次项 -1/2∑<sub>i≠ j</sub>J<sub>ij</sub>Δ s<sub>i</sub> Δ s<sub>j</sub>，这一项未必为负，从而允许网络掉进“一拍全亮、下一拍全暗”的二周期乒乓闪烁死循环（即一九七四年利特尔同步模型的周期二极限环）；反而是看似散漫无序的生物异步更新，从根源上消除了乒乓振荡的可能，确保了单调落谷的绝对可靠性。</p>
+
+<figure class="lab" id="lab-cam">
+<div class="controls">
+  <div id="cm-pat" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-p="0" class="on">测试线索一：残缺带噪的字母「T」</button>
+    <button type="button" data-p="1">测试线索二：涂花受损的叉号「X」</button>
+    <button type="button" data-p="2">测试线索三：边缘破损的方框「O」</button>
+  </div>
+  <label>初始随机翻转损坏像素比例 <input id="cm-err" type="range" min="10" max="38" step="4" value="22"><span id="cm-errv" style="font-weight:700;color:var(--c);margin-left:6px">22% 像素受损（11 / 49 格翻转）</span></label>
+</div>
+<div class="vis" id="cm-vis"></div>
+<output id="cm-out" aria-live="polite"></output>
+<button type="button" class="reset" id="cm-reset">还原</button>
+<figcaption>图 2　49 神经元（7×7 点阵）霍普菲尔德联想记忆网络异步能量下降复原实测。预先存入 T、X、O 三幅低相关图案，调节初始像素噪声损坏率，观察状态如何沿能量阶梯单调滚落并自动修补错格。</figcaption>
+</figure>
+<script>(()=>{
+  // Three clean 7x7 bipolar patterns (+1 = filled, -1 = background) with near-zero pairwise overlap!
+  const STR_P=[
+    "11111111111111..111....111....111....111....111..", // T
+    "11...11.11.11...111.....111...11.11.11...111...11", // X
+    "..111...1...1.1.....11.....11.....1.1...1...111.."  // O (diamond/ring)
+  ];
+  const PATS=STR_P.map(s=>[...s].map(ch=>ch==="1"?1:-1));
+  const N=49;
+  const J=Array.from({length:N},()=>new Float64Array(N));
+  for(let i=0;i<N;i++){
+    for(let j=0;j<N;j++){
+      if(i===j) continue;
+      let sum=0;
+      for(let mu=0;mu<3;mu++) sum += PATS[mu][i]*PATS[mu][j];
+      J[i][j]=sum/N;
+    }
+  }
+
+  function energy(s){
+    let e=0;
+    for(let i=0;i<N;i++) for(let j=i+1;j<N;j++) e -= J[i][j]*s[i]*s[j];
+    return e;
+  }
+
+  let pIdx=0;
+  const eEl=document.getElementById("cm-err"), ev=document.getElementById("cm-errv");
+  const vis=document.getElementById("cm-vis"), out=document.getElementById("cm-out");
+  const btns=[...document.querySelectorAll("#cm-pat button")];
+
+  function drawGrid(arr, x0, y0, cell, orig){
+    let g="";
+    for(let r=0;r<7;r++){
+      for(let c=0;c<7;c++){
+        const k=r*7+c;
+        const isOn=arr[k]>0;
+        const wrong = orig && (arr[k]!==orig[k]);
+        const fill = isOn ? (wrong?"#b45521":"#2c5a55") : (wrong?"#f2c6ae":"#ece9df");
+        g += '<rect x="'+(x0+c*cell)+'" y="'+(y0+r*cell)+'" width="'+(cell-2)+'" height="'+(cell-2)+'" rx="2" fill="'+fill+'"/>';
+      }
+    }
+    return g;
+  }
+
+  function render(){
+    const pct=+eEl.value;
+    const nFlip=Math.round(N*pct/100);
+    ev.textContent=pct+"% 像素受损（"+nFlip+" / 49 格翻转）";
+
+    const target=PATS[pIdx];
+    const cue=target.slice();
+    // Deterministic pseudo-random distinct indices to flip
+    const order=[...Array(N).keys()].sort((a,b)=>((a*19+7)%49)-((b*19+7)%49));
+    for(let k=0;k<nFlip;k++) cue[order[k]] *= -1;
+
+    const s=cue.slice();
+    const eHist=[energy(s)];
+    // Asynchronous updates in sweeps
+    const updOrder=[...Array(N).keys()].sort((a,b)=>((a*31+11)%49)-((b*31+11)%49));
+    for(let pass=0;pass<4;pass++){
+      for(let idx=0;idx<N;idx++){
+        const i=updOrder[idx];
+        let h=0;
+        for(let j=0;j<N;j++) h += J[i][j]*s[j];
+        const ns = h>=0 ? 1 : -1;
+        if(ns!==s[i]){
+          s[i]=ns;
+          eHist.push(energy(s));
+        }
+      }
+    }
+
+    let remErr=0;
+    for(let i=0;i<N;i++) if(s[i]!==target[i]) remErr++;
+
+    // Energy curve on right [356..630]
+    const ex0=378, ex1=620, eyTop=48, eyBot=152;
+    const eMax=Math.max(...eHist)+0.4, eMin=Math.min(...eHist)-0.4;
+    let ePts="";
+    const L=Math.max(1, eHist.length-1);
+    eHist.forEach((val,idx)=>{
+      const px=ex0+(idx/L)*(ex1-ex0);
+      const py=eyBot - ((val-eMin)/Math.max(0.5,eMax-eMin))*(eyBot-eyTop);
+      ePts += px.toFixed(1)+","+py.toFixed(1)+" ";
+    });
+
+    const names=["「T」","「X」","「O」"];
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="7乘7点阵残缺输入线索经霍普菲尔德异步能量下降恢复完整字母的过程及单调递减能量阶梯">'
+      +'<rect x="14" y="8" width="326" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="92" y="28" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45521">残缺带噪输入线索 ('+nFlip+' 处错格)</text>'
+      +drawGrid(cue, 32, 38, 17, target)
+      +'<text x="176" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5a55">⇒</text>'
+      +'<text x="256" y="28" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">吸引子收敛终态 (余错 '+remErr+' 格)</text>'
+      +drawGrid(s, 198, 38, 17, target)
+      +'<text x="177" y="174" text-anchor="middle" font-size="7.3" fill="#5a6268">橙色块标示与原记忆不符的受损位；无中央比对器，纯靠局部突触场互锁纠偏</text>'
+
+      +'<rect x="350" y="8" width="286" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="493" y="28" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">伊辛李雅普诺夫能量单调滚落 E(t)</text>'
+      +'<line x1="'+ex0+'" y1="'+eyTop+'" x2="'+ex0+'" y2="'+eyBot+'" stroke="#8a8275"/>'
+      +'<line x1="'+ex0+'" y1="'+eyBot+'" x2="'+ex1+'" y2="'+eyBot+'" stroke="#8a8275"/>'
+      +'<polyline points="'+ePts+'" fill="none" stroke="#2c5a55" stroke-width="2.4"/>'
+      +'<circle cx="'+ex0+'" cy="'+(eyBot - ((eHist[0]-eMin)/Math.max(0.5,eMax-eMin))*(eyBot-eyTop)).toFixed(1)+'" r="3.5" fill="#b45521"/>'
+      +'<circle cx="'+ex1+'" cy="'+(eyBot - ((eHist[eHist.length-1]-eMin)/Math.max(0.5,eMax-eMin))*(eyBot-eyTop)).toFixed(1)+'" r="4" fill="#2c5a55"/>'
+      +'<text x="493" y="168" text-anchor="middle" font-size="7.4" fill="#22303a">共触发 '+(eHist.length-1)+' 次单神经元翻转：E 由 '+eHist[0].toFixed(1)+' 降至 '+eHist[eHist.length-1].toFixed(1)+'</text>'
+      +'</svg>';
+
+    out.textContent = remErr===0
+      ? "按内容寻址复原成功：输入图案"+names[pIdx]+"虽有 "+nFlip+" 颗像素被噪声反转（半山腰起点 E="+eHist[0].toFixed(1)+"），但仍落在该记忆吸引子的汇水盆地之内；经 "+(eHist.length-1)+" 次异步下坡翻转后，能量停在谷底 "+eHist[eHist.length-1].toFixed(1)+"，全部受损像素无一遗漏被邻居拉回正轨。"
+      : "临界边缘提示（损坏达 "+pct+"%）：当受损像素过多且图案间存在局部重叠时，初始点已逼近相邻记忆山谷的分水岭鞍脊，可能残留 "+remErr+" 格局部妥协伪稳态——这正引出了第四节关于错误回忆的核心追问。";
+  }
+
+  eEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");pIdx=+b.dataset.p;render();}));
+  document.getElementById("cm-reset").addEventListener("click",()=>{pIdx=0;eEl.value=22;btns.forEach(x=>x.classList.toggle("on",x.dataset.p==="0"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>信号与串扰的统计力学账本：零点一三八存储容量大限的由来</h2>
+<p>既然一张 N 神经元的对称突触网能同时挖出好几座记忆山谷，一位务实的系统工程师立刻要问：一座拥有一千颗神经元的霍普菲尔德网络，究竟最多能安安稳稳存下多少幅互不干扰的记忆图案 P<sub>max</sub>？十幅？五百幅？还是一万幅？</p>
+<p>我们可以当场用三行初中代数加中心极限定理算清这笔“真信号对比其他记忆背景串扰”的信噪比大账：假设网络已经按赫布公式存入了 P 幅彼此随机独立的记忆 {<b>ξ</b><sup>1</sup>, …, <b>ξ</b><sup>P</sup>}，现在我们把状态直接放在第一幅真记忆 <b>s</b> = <b>ξ</b><sup>1</sup> 上，检验第 i 颗神经元感受到的局部场 h<sub>i</sub> 能不能稳稳保住 ξ<sub>i</sub><sup>1</sup> 原有的正负号不翻车。把 J<sub>ij</sub> 代入 h<sub>i</sub> 并把 μ = 1（自家记忆）与 μ ≥ 2（其余 P-1 段他人记忆）拆成两项：</p>
+<div class="eq">h<sub>i</sub> = ∑<sub>j ≠ i</sub> J<sub>ij</sub>ξ<sub>j</sub><sup>1</sup> = ((N-1)/N ξ<sub>i</sub><sup>1</sup>)<sub>[自家真信号 ≈ ξ<sub>i</sub><sup>1</sup>]</sub> + (1/N∑<sub>μ=2</sub><sup>P</sup>∑<sub>j ≠ i</sub> ξ<sub>i</sub><sup>μ</sup> ξ<sub>j</sub><sup>μ</sup> ξ<sub>j</sub><sup>1</sup>)<sub>[其余 P-1 段记忆叠加串扰 C<sub>i</sub>]</sub></div>
+<figure><div class="pic"><svg viewBox="0 0 650 166" role="img" aria-label="霍普菲尔德网络记忆串扰高斯噪声分布与0.138N自旋玻璃雪崩容量极限：左示单神经元局部场中真信号位于正负1而其余P-1段记忆产生方差为P除以N的高斯串扰尾翼；右示负载率alpha=P/N越过0.138临界点时全部记忆山谷瞬间融化坍缩为无序自旋玻璃的零一相变">
+  <rect x="20" y="14" width="292" height="138" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="35" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5a55">单神经元局部场信噪比：真信号 ±1 vs 串扰高斯尾</text>
+  <line x1="48" y1="126" x2="284" y2="126" stroke="#8a8275"/>
+  <line x1="132" y1="46" x2="132" y2="126" stroke="#b45521" stroke-dasharray="3 2"/>
+  <path d="M96 126 Q156 124 182 82 Q198 52 206 52 Q214 52 230 82 Q256 124 282 126" fill="#2c5a55" fill-opacity=".18" stroke="#2c5a55" stroke-width="2.1"/>
+  <polygon points="96,126 132,126 132,113 116,122" fill="#b45521" fill-opacity=".55"/>
+  <text x="206" y="140" text-anchor="middle" font-size="7.5" fill="#2c5a55">均值 +1（真记忆目标符号）</text>
+  <text x="132" y="43" text-anchor="middle" font-size="7.3" font-weight="700" fill="#b45521">h_i=0 误翻红线</text>
+  <text x="98" y="102" font-size="7.3" fill="#b45521">串扰越界 σ=√(P/N)</text>
+
+  <rect x="338" y="14" width="292" height="138" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="484" y="35" text-anchor="middle" font-size="9.4" font-weight="700" fill="#2c5a55">AGS 统计物理严格解：α_c ≈ 0.138 灾难性失忆相变</text>
+  <line x1="374" y1="126" x2="602" y2="126" stroke="#8a8275"/>
+  <line x1="374" y1="48" x2="374" y2="126" stroke="#8a8275"/>
+  <path d="M376 54 L476 57 L484 65 L486 124 L596 124" fill="none" stroke="#2c5a55" stroke-width="2.6"/>
+  <line x1="485" y1="48" x2="485" y2="126" stroke="#b45521" stroke-dasharray="4 2"/>
+  <text x="485" y="140" text-anchor="middle" font-size="7.6" font-weight="700" fill="#b45521">临界负载 α_c = P/N ≈ 0.138</text>
+  <text x="424" y="76" text-anchor="middle" font-size="7.6" fill="#2c5a55">铁磁记忆相（高保真提取）</text>
+  <text x="546" y="104" text-anchor="middle" font-size="7.5" fill="#b45521">超载自旋玻璃相（全盘失忆）</text>
+</svg></div><figcaption>图 3　赫布外积网络的信噪比账本与阿米特—古特弗罗因德—松波林斯基（1985）严格解出的 α_c ≈ 0.138 容量悬崖。</figcaption></figure>
+<p>看清第二项串扰噪声 C<sub>i</sub> 的真面目（图 3 左）：由于 (ξ<sub>j</sub><sup>1</sup>)<sup>2</sup> ≡ 1 已经被第一项精确对齐消掉，而其余记忆之间彼此正交无关联，C<sub>i</sub> 其实就是 (P-1)(N-1) 次公平抛正负一硬币的总和再除以 N——由中心极限定理，这团背景串扰服从均值为零、方差为 σ<sub>C</sub><sup>2</sup> = P/N ≡ α 的高斯正态分布。只要存入的记忆数远小于神经元数（例如负载率 α = P/N = 0.10），串扰标准差只有 √(0.10) ≈ 0.32，极难把幅度为 1 的真信号掀翻过零轴；霍普菲尔德在一九八二年论文里通过百节点计算机仿真测出，一旦记忆数跨过约 0.15 N（三年后以色列物理学家阿米特、古特弗罗因德与松波林斯基用自旋玻璃复本对称破缺理论算出精确热力学极限值 α<sub>c</sub> ≈ 0.138，见图 3 右），串扰误翻引发的多米诺正反馈雪崩会令整张地形上的全部 P 座记忆山谷在一瞬间同时坍塌融化——不是最新存进去的那一条记不住，而是新旧所有记忆在一夜之间同归于尽，跌入乱码般的自旋玻璃失忆态（Blackout Catastrophe）。</p>
+<p>当然，真实大脑皮层并没有被 0.138 N 这道紧箍咒憋死——五年后苏联理论物理学家佐德克斯与费格尔曼算出了生物大脑扩容的第一把秘密钥匙：<strong>稀疏编码（Sparse Coding）</strong>。上面的 0.138 N 推导默认每幅记忆都有整整一半（百分之五十）的神经元同时扯着嗓子放电，彼此自然挤作一团；而在真实大脑新皮层与海马体里，任一时刻活跃放电的神经元比例 f 往往低至百分之一甚至千分之一。只要在赫布学习律里减去平均活跃基线，无串扰存储容量上限便会按 P<sub>max</sub> ∝ N/(f|ln f|) 发生百倍级跃升——稀疏性把每座山谷的占地面积缩到了极小，让同样一千颗生物神经元足以从容安放上万段鲜明往事。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>网络收敛到稳定状态，为什么仍可能回忆出错误对象</h2>
+<p>现在，我们终于来到了本篇最耐人寻味、也最考验动力系统直觉的核心问题面前：第二节我们明明已经用数学定理严格证明了“对称突触保证总能量 Δ E ≤ 0 单调下降，网络百分之百会停在一个稳如泰山的局部能量极小不动点上”；既然系统绝不发散、也已经顺顺当当地收敛到了稳定状态，为什么它最终端出来的那幅稳定画面，仍然常常是张冠李戴、甚至是从未发生过的错误对象？</p>
+<p>答案在于：“动力学上收敛到一座能量谷底（∇ E = 0）”与“这座谷底恰好是你想要找的那段真实记忆 <b>ξ</b><sup>μ</sup>”之间，隔着四道凶险的高维地形陷阱——用赫布雕刻刀在相空间这块大石头上凿出 P 座真山谷的同时，非线性的刀痕不可避免地在石头上顺带震出了成千上万个没人请它来的“野生假坑（Spurious Attractors 伪吸引子）”：</p>
+<p>第一类最隐蔽的错误谷底，是“百分之百镜像反转的底片双生谷（-<b>ξ</b><sup>μ</sup>）”。请看一眼能量公式 E(<b>s</b>) = -1/2∑ J<sub>ij</sub>s<sub>i</sub> s<sub>j</sub>：这是一个纯粹的二次齐次型——如果你把某幅真实记忆里的每一个 +1 都换成 -1、每一个 -1 都换成 +1（即整幅画黑白颠倒变成照相底片 -<b>ξ</b><sup>μ</sup>），负负得正之后算出来的能量值 E(-<b>ξ</b><sup>μ</sup>) 与真记忆 E(<b>ξ</b><sup>μ</sup>) 一分一毫都不差，并列全场最深谷底。假如你喂进去的残缺线索碰巧错过了半数（与真记忆的初始内积重叠度 m &lt; 0），小球顺着最陡下坡滚到底，一定会无比坚定地停在这张完全黑白颠倒的镜像假记忆上。</p>
+<p>第二类令早期神经网络研究者头疼不已的错误对象，是“奇数段真记忆拼接而成的弗兰肯斯坦混合嵌合体（Mixture Spurious States）”。哪怕总共只存了寥寥三五幅完全在安全容量以内的正交记忆，只要任取其中三幅真记忆按多数投票拼出一张“三合一四不像” <b>ξ</b><sub>mix</sub> = sgn(±<b>ξ</b><sup>1</sup> ± <b>ξ</b><sup>2</sup> ± <b>ξ</b><sup>3</sup>)（就像把张三的眉毛、李四的鼻子和王五的下巴拼成一张从未见过的怪脸），统计力学严格证明这张四不像在三座大山谷的正中央恰好构成一处局部稳定的浅能量凹坑。当外部输入的模糊线索碰巧离张三、李四、王五距离差不多时，零温度下的贪心滚球走到半山腰就会被这只混合浅坑死死卡住动弹不得，把一段拼凑出来的虚假记忆当成真事汇报上来。</p>
+<p>第三类在真实工程数据里最常踩中的陷阱，是“高相关性记忆引发的盆地吞并与张冠李戴（Correlated Basin Piracy）”。第三节算容量时假设所有记忆彼此正交独立（平均重叠为零）；可现实生活里我们要存的英文字母 `E` 和 `F`、或者两张相似的人脸，往往有八成以上的像素一模一样。当两段记忆靠得太近时，赫布外积律凿出的两座相邻山谷会打通山梁坍缩成一口偏心大锅（或令强势记忆的汇水盆地大幅蚕食弱势邻居）——结果你明明递进去一张只蹭掉一角的 `F`（汉明距离离 `F` 近得多），小球却顺着被吞并倾斜的坡面一路溜进了隔壁 `E` 的谷底，稳稳回忆出了错误的邻居。</p>
+<p>第四类则是第三节末尾见过的“自旋玻璃挫折暗坑（Spin-Glass Local Minima）”：当记忆数逼近或越过 0.138 N 时，正负冲突的突触（物理上称几何挫折 Frustration）在超立方体表面炸出指数级数量（约 e<sup>0.2N</sup> 个）与任何真记忆都毫无关系的无序死坑——网络依然老老实实单调降能收敛到了绝对稳态，吐出来的却是一屏雪花乱码。认清了这四类假谷底的物理成因，物理学家很快开出了三剂漂亮的解药：一剂是欣顿与谢诺夫斯基随后发明的玻尔兹曼机热退火（Thermal Annealing），给神经元翻转注入适度热涨落温度 T，用热抖动把卡在半山腰浅混合坑里的小球震出来、继续滚进更深的真记忆主谷；二剂是霍普菲尔德一九八三年与克里克探讨梦境功能时提出的“睡眠反赫布去学习（Unlearning）”，让网络在夜间从随机噪声自由滚落，凡滚进高频浅伪坑就轻轻削平一点点，醒来后真记忆反而更清澈；三剂则是用伪逆投影学习律预先对相关记忆做正交白化消去盆地吞并。</p>
+
+<figure class="lab" id="lab-spur">
+<div class="controls">
+  <div id="sp-case" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-c="mix" class="on">错误态一：卡死在半山腰奇次混合嵌合浅坑 sgn(ξ¹+ξ²+ξ³)</button>
+    <button type="button" data-c="inv">错误态二：初始错位过半，滚入等深反相底片双生谷 (-ξ¹)</button>
+    <button type="button" data-c="corr">错误态三：高相关记忆（E 与 F）山梁坍塌致邻谷错捕</button>
+    <button type="button" data-c="glass">错误态四：超载（P &gt; 0.138N）真谷融化坠入自旋玻璃乱码坑</button>
+  </div>
+  <label>玻尔兹曼热退火抖动温度 T（助跳浅伪坑） <input id="sp-t" type="range" min="0" max="1.2" step="0.1" value="0.0"><span id="sp-tv" style="font-weight:700;color:var(--c);margin-left:6px">T = 0.0（纯贪心零温下坡 → 遇浅坑即卡死）</span></label>
+</div>
+<div class="vis" id="sp-vis"></div>
+<output id="sp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="sp-reset">还原</button>
+<figcaption>图 4　“已收敛至稳态却回忆出错”的四类高维能量地形剖面与热退火脱困推演。切换四类伪稳态或错捕地形，并将热噪声温度 T 调至 0.4～0.6 观察小球如何跳出混合浅伪坑滚入深层真记忆主谷。</figcaption>
+</figure>
+<script>(()=>{
+  let mode="mix";
+  const tEl=document.getElementById("sp-t"), tv=document.getElementById("sp-tv");
+  const vis=document.getElementById("sp-vis"), out=document.getElementById("sp-out");
+  const btns=[...document.querySelectorAll("#sp-case button")];
+
+  function landscape(x, m){
+    // x in [-1.5, 1.5], return normalized energy E(x)
+    if(m==="mix"){
+      // Deep true valley at x = +1.0, medium valley at -1.0, shallow spurious mixture dimple at x = 0.05!
+      return 0.55*x*x*x*x - 1.05*x*x - 0.18*x + 0.36*Math.exp(-Math.pow((x+0.32)/0.18,2)) - 0.22*Math.exp(-Math.pow((x-0.05)/0.22,2));
+    }
+    if(m==="inv"){
+      // Perfectly symmetric twin deep valleys at x = -1 (-xi) and x = +1 (+xi)
+      return 0.65*(x*x - 1)*(x*x - 1) - 0.55;
+    }
+    if(m==="corr"){
+      // F should be at x = 0.15, E is at x = 0.95; high correlation erased barrier between F and E!
+      return 0.45*Math.pow(x-0.35,4) - 0.55*(x-0.1) - 0.42*Math.exp(-Math.pow((x-0.95)/0.38,2)) + 0.55*Math.exp(-Math.pow((x+0.85)/0.4,2));
+    }
+    // glass: bumpy frustrated multi-pothole terrain with no deep true memory!
+    return 0.18*x*x + 0.22*Math.sin(7.5*x) + 0.14*Math.cos(13*x) - 0.15;
+  }
+
+  function render(){
+    const T=+tEl.value;
+    tv.textContent = T===0 ? "T = 0.0（纯贪心零温下坡 → 遇任何局部小坑即永久停驻）"
+      : (T<=0.7 ? "T = "+T.toFixed(1)+"（适度热退火 → 足以跃出浅伪坑、稳留深真谷 ✓）" : "T = "+T.toFixed(1)+"（温度过高 → 热涨落连深真谷也留不住，顺磁随机乱跳）");
+
+    const x0=54, x1=438, yTop=36, yBot=158;
+    const sx=x=>x0+((x+1.45)/2.9)*(x1-x0);
+    const sy=e=>yBot - ((e+0.95)/1.75)*(yBot-yTop);
+
+    let pts="";
+    for(let i=0;i<=140;i++){
+      const x=-1.45 + 2.9*i/140;
+      const e=landscape(x, mode);
+      pts += sx(x).toFixed(1)+","+Math.max(yTop,Math.min(yBot,sy(e))).toFixed(1)+" ";
+    }
+
+    // Determine ball start x and settled x based on mode & temperature T
+    let xStart=0.0, xEnd=0.0, verdict="", ok=false;
+    if(mode==="mix"){
+      xStart=-0.08;
+      if(T<0.25){ xEnd=0.05; verdict="卡死于三记忆混合伪稳态 ✕"; ok=false; }
+      else if(T<=0.75){ xEnd=1.02; verdict="热抖动跃过浅障，落入真记忆主谷 ✓"; ok=true; }
+      else { xEnd=0.52; verdict="过热越界游荡，无法锁定谷底 ✕"; ok=false; }
+    }else if(mode==="inv"){
+      xStart=-0.35;
+      xEnd = T>0.95 ? 0.1 : -1.0;
+      verdict = T>0.95 ? "过热无序抖动 ✕" : "落入等深反相底片伪谷 (-ξ¹) ✕";
+      ok=false;
+    }else if(mode==="corr"){
+      xStart=0.15; // Cue is right on pattern F!
+      xEnd = T>0.95 ? 0.3 : 0.94;
+      verdict="F 谷山梁被吞并，一路滑入近邻 E 谷 ✕";
+      ok=false;
+    }else{
+      xStart=-0.2;
+      xEnd = T<0.3 ? -0.42 : 0.38;
+      verdict="全图真谷已融化，困于自旋玻璃乱码暗坑 ✕";
+      ok=false;
+    }
+
+    const eStart=landscape(xStart,mode), eEnd=landscape(xEnd,mode);
+
+    vis.innerHTML='<svg viewBox="0 0 650 190" role="img" aria-label="霍普菲尔德网络一维能量截面地形图、初始线索位置与最终停驻谷底对比">'
+      +'<rect x="14" y="8" width="440" height="174" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="234" y="26" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">高维相空间能量剖面 E(s)（空心圈：初始残缺线索 → 实心球：收敛停驻稳态）</text>'
+      +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<polyline points="'+pts+'" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+      +'<circle cx="'+sx(xStart).toFixed(1)+'" cy="'+sy(eStart).toFixed(1)+'" r="4.8" fill="#fff" stroke="#7c878e" stroke-width="1.8"/>'
+      +'<circle cx="'+sx(xEnd).toFixed(1)+'" cy="'+sy(eEnd).toFixed(1)+'" r="6" fill="'+(ok?"#2c5a55":"#b45521")+'"/>'
+      +(mode!=="glass" ? '<text x="'+sx(1.0).toFixed(1)+'" y="'+(yBot+13)+'" text-anchor="middle" font-size="7.2" font-weight="700" fill="#2c5a55">目标真谷 +ξ¹</text>' : '')
+      +(mode==="inv" ? '<text x="'+sx(-1.0).toFixed(1)+'" y="'+(yBot+13)+'" text-anchor="middle" font-size="7.2" font-weight="700" fill="#b45521">反相镜像谷 -ξ¹</text>' : '')
+      +(mode==="mix" ? '<text x="'+sx(0.05).toFixed(1)+'" y="'+(yBot+13)+'" text-anchor="middle" font-size="7.1" fill="#b45521">混合伪浅坑</text>' : '')
+      +(mode==="corr" ? '<text x="'+sx(0.15).toFixed(1)+'" y="'+(yBot+13)+'" text-anchor="middle" font-size="7.1" fill="#b45521">原线索 F 处无山梁</text>' : '')
+
+      +'<rect x="466" y="8" width="170" height="174" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="551" y="29" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2c5a55">稳态收敛诊断</text>'
+      +'<text x="551" y="52" text-anchor="middle" font-size="7.7" fill="#22303a">动力学是否收敛稳态：是 (ΔE=0)</text>'
+      +'<text x="551" y="73" text-anchor="middle" font-size="7.7" fill="#22303a">停驻点能量 E_end = '+eEnd.toFixed(2)+'</text>'
+      +'<rect x="476" y="88" width="150" height="28" rx="4" fill="'+(ok?"#2c5a55":"#b45521")+'"/>'
+      +'<text x="551" y="106" text-anchor="middle" font-size="7.3" font-weight="700" fill="#fff">'+verdict.slice(0,15)+'</text>'
+      +'<text x="551" y="136" text-anchor="middle" font-size="7.3" fill="#5a6268">破局药方：</text>'
+      +'<text x="551" y="153" text-anchor="middle" font-size="7.3" font-weight="700" fill="#2c5a55">'+(mode==="mix"?"调 T≈0.4 热退火／睡眠反赫布填坑":(mode==="inv"?"加非零偏置项破除 ±s 正负对称":(mode==="corr"?"伪逆正交投影／海马齿状回稀疏化":"扩容神经元 N 或升级现代指数能量")))+'</text>'
+      +'</svg>';
+
+    out.textContent = mode==="mix"
+      ? (ok
+        ? "热退火奏效（T="+T.toFixed(1)+"）：恰到好处的玻尔兹曼热涨落替小球垫了一脚，帮它翻过奇次混合浅坑的矮墙，顺利滚入右侧更深的真记忆主谷 +ξ¹——这正是从霍普菲尔德网迈向玻尔兹曼机的关键一步。"
+        : "奇次混合嵌合陷阱：虽然系统百分百收敛到了局部极小点（梯度为零），但因为 T="+T.toFixed(1)+(T<0.25?" 缺乏热扰动越障，小球死死卡在半山腰的“张三＋李四＋王五”三合一拼凑伪记忆里。":" 热噪声过猛，连真谷也锁不住了。"))
+      : (mode==="inv"
+        ? "正负对称双生陷阱：因二次能量函数满足 E(-s) ≡ E(s)，底片负像 -ξ¹ 拥有与真记忆分毫不差的全局最低能量；一旦受损线索翻转超过 50%，即使加温退火也救不回正像，工程上须引入偏置场或非零均值编码打破对称。"
+        : (mode==="corr"
+          ? "相关记忆盆地吞并：当存入的两幅图案高度相似（如字母 E 与 F 重叠达 85%）时，简单赫布外积无法在二者之间立起隔离山梁，原本属于 F 的线索顺着合并斜坡一路滑进了近邻 E 的怀抱，须靠伪逆解耦法则或先验正交稀疏化根治。"
+          : "容量超载自旋玻璃相：当存入记忆数超过 0.138N 后，各记忆间的随机串扰完全淹没真信号，相空间碎裂成无数深浅相近的无序玻璃暗坑，无论停在哪一个稳态都是毫无意义的乱码。"));
+  }
+
+  tEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.c;render();}));
+  document.getElementById("sp-reset").addEventListener("click",()=>{mode="mix";tEl.value=0;btns.forEach(x=>x.classList.toggle("on",x.dataset.c==="mix"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>连续运放电路与组合优化：把旅行商难题化作模拟退火滚球</h2>
+<p>一九八二年论文发表仅仅两年后，霍普菲尔德又在《美国科学院院刊》补发了著名的连续神经元续作（一九八四年），把硬邦邦的二值正负一跳变平滑化成了由电阻、电容与 S 形增益运算放大器搭成的连续模拟电子电路：C<sub>i</sub>du<sub>i</sub>/dt = -u<sub>i</sub>/R<sub>i</sub> + ∑<sub>j</sub> J<sub>ij</sub>tanh(β u<sub>j</sub>) + I<sub>i</sub>，证明只要突触电阻网对称，连续李雅普诺夫能量依然在每一微秒严格单调下降。</p>
+<p>紧接着在一九八五年，霍普菲尔德与贝尔实验室同事戴维·坦卡想出了一记轰动运筹学与芯片设计界的跨界妙招：既然对称电路天生最擅长“顺着复杂能量面飞速滚进谷底”，那我们何不把计算机科学里最棘手的 NP 难组合优化问题（如访问三十座城市求最短回路的旅行商问题 TSP、图着色、芯片布局布线）的目标代价函数与合法性约束，直接翻译成突触电阻矩阵 J<sub>ij</sub>？通上电源那一瞬间，几百颗模拟放大器无需任何中央 CPU 跑循环分支，在几微秒的电容放电弛豫时间内就并行滑入了一组极高质量的近似最优路线——这一思想直接孕育了今天量子计算与光子计算领域炙手可热的相干伊辛机（Coherent Ising Machines）与量子退火优化器（D-Wave）。当然，工程历史同样诚实地记录了初代模拟优化电路的成长烦恼：一九八八年威尔逊与波利通过大规模复现指出，当旅行商城市数从三十座扩展到一百座以上时，惩罚“禁止同时去两座城市”的硬约束项与“路程最短”的软目标项在固定电阻比下极易彼此掣肘，令放大器频繁跌入不合法的死胡同路线；正是为了攻克这一硬约束泥潭，当代激光相干伊辛机与东芝模拟分岔机（Simulated Bifurcation）引入了随时间动态泵浦爬升的拉格朗日乘子势垒与绝热哈密顿分岔，让古老的霍普菲尔德模拟滚球术在超大规模排程战场上重获新生。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>大脑突触并不严格对称：当放松对称假设时静态谷底如何变旋律</h2>
+<p>每次给神经生物学系的学生讲霍普菲尔德网络，台下立刻会有同学举手挑刺：“霍普菲尔德的能量证明全靠突触对称 J<sub>ij</sub> = J<sub>ji</sub>；可真实大脑遵守戴尔定律——甲神经元若是兴奋性谷氨酸神经元、乙若是抑制性中间神经元，甲传给乙是正号，乙回传给甲却是负号，真实生物突触根本不对称，整套吸引子理论岂不是空中楼阁？”</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="原刊末尾关于突触非对称性的两重动力学拓展：弱随机非对称仅给能量面添轻微横向旋度而不摧毁谷底稳态吸引域，而有向时间滞后非对称外积则将静态点吸引子串联成按节拍自动流转的情景序列与乐曲旋律回放通道">
+  <rect x="20" y="14" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5a55">当打破 J_ij = J_ji 理想对称假设会发生什么？原刊亲自验证的抗扰韧性与时间序列记忆升级</text>
+
+  <rect x="38" y="50" width="268" height="82" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#4e5b64">情形甲：掺入随机生物非对称噪声</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">如同给碗底滚球加了一点科里奥利横向旋风</text>
+  <text x="172" y="109" text-anchor="middle" font-size="8.1" fill="#2c5a55">实测：只要对称分量仍占主导，小球略打旋后照常进谷</text>
+
+  <rect x="344" y="50" width="268" height="82" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5a55">情形乙：有向时间错位非对称 ξ^(μ+1)·(ξ^μ)ᵀ</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">故意叠加“上一拍指向下一拍”的弱有向非对称突触</text>
+  <text x="478" y="109" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">静态照片册瞬间活过来，化作按序自动播放的旋律长河</text>
+</svg></div><figcaption>图 5　对称突触管“定格单帧画面修复”，有向非对称突触管“把单帧串成情景电影按序回放”。</figcaption></figure>
+<p>其实霍普菲尔德本人在一九八二年原刊倒数第二节就已经专门做实验回答了这记诘问（图 5）：物理学建模的精髓本就是“先拿无摩擦理想对称抓出主干骨架，再把非对称当作微扰加回去看骨架塌不塌”。第一，当他在对称赫布矩阵上随机砍断一半单向突触或叠加强度不小的随机反对称噪声时，吸引子山谷表现出极强的结构稳定性——小球只是螺旋打个转，照样稳稳落入原有记忆谷底，直到非对称反客为主才会诱发混沌游走；第二，更绝的是，如果你有目的地在对称突触 J<sub>ij</sub><sup>sym</sup> 上叠加一小项前后帧有向非对称突触 λ ∑<sub>μ</sub> ξ<sub>i</sub><sup>μ+1</sup>ξ<sub>j</sub><sup>μ</sup>，原本死死停在一张静态照片上的点吸引子就被挖开了一条通往下一拍记忆的平缓河道——网络刚把第一句歌词补全清楚，非对称推力便顺势推着它滑向第二句、第三句歌词，活脱脱重现了人类脑海里按时间先后流淌的情景记忆与动作序列。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>四十年后的惊天重逢：现代霍普菲尔德网络就是自注意力机制</h2>
+<p>在很长一段时间里，深度学习界的年轻工程师都把一九八二年的霍普菲尔德网络当成博物馆里的老古董——毕竟 0.138 N 的线性存储容量太寒酸了，一千颗神经元才存一百三十八张小图，哪比得上今天动辄千亿参数的大模型？谁也没料到，二〇一六至二〇二〇年间，年逾八旬的霍普菲尔德本人联手克罗托夫（Krotov &amp; Hopfield 2016），以及奥地利林茨大学霍赫赖特团队（Ramsauer 等 2020《Hopfield Networks is All You Need》），完成了一场贯通本套百篇小书全书第一篇《0-1 Attention Is All You Need》的世纪大合龙：</p>
+<p>为什么一九八二年的经典网络存到 0.138 N 就串扰崩盘？病根全出在第二节能量函数 E = -1/2∑<sub>μ</sub> (<b>ξ</b><sup>μ</sup> · <b>s</b>)<sup>2</sup> 里的那个平方项 (·)<sup>2</sup> 太过平缓宽阔——每座山谷的裙摆拖得太宽，几百座宽裙摆山谷叠在一起自然互相踩踏融化成了自旋玻璃。克罗托夫与霍普菲尔德大笔一挥：假如把能量函数里的二次方改成更陡峭的 n 次多项式 F(x) = x<sup>n</sup>（密集联想记忆 Dense Associative Memory），山谷瞬间收窄变陡，互不踩踏的容量直接从 0.138 N 跃升为超线性的 N<sup>n-1</sup>；紧接着，德米尔吉吉尔与拉姆绍尔团队干脆把相互作用陡峭度推向极限——改用指数相互作用加连续状态球约束写下现代霍普菲尔德能量函数：</p>
+<div class="eq">E<sub>modern</sub>(<b>s</b>) = -β<sup>-1</sup>ln(∑<sub>μ=1</sub><sup>P</sup>exp(β <b>ξ</b><sup>μ</sup> · <b>s</b>)) + 1/2‖<b>s</b>‖<sup>2</sup></div>
+<p>现在请屏住呼吸，对上面这座现代连续霍普菲尔德能量地形求一步凹凸过程（CCCP）最速能量下坡不动点迭代（令 ∇<sub><b>s</b></sub> E<sub>modern</sub> = <b>0</b>）：</p>
+<div class="eq"><b>s</b><sub>new</sub> = ∑<sub>μ=1</sub><sup>P</sup> <b>ξ</b><sup>μ</sup> (exp(β <b>ξ</b><sup>μ</sup> · <b>s</b>))/(∑<sub>ν=1</sub><sup>P</sup>exp(β <b>ξ</b><sup>ν</sup> · <b>s</b>)) = <b>Ξ</b> softmax(β <b>Ξ</b><sup>⊤</sup> <b>s</b>)</div>
+<p>盯着等号最右边那个算式看三秒钟：把当前残缺查询状态 <b>s</b> 改名叫查询向量 <b>q</b>（Query），把存满 P 条记忆的矩阵 <b>Ξ</b> 改名叫键与值矩阵 <b>K</b>, <b>V</b>（Keys &amp; Values），把逆温度陡峭度 β 设成 1/√(d<sub>k</sub>)——现代霍普菲尔德网络顺着指数能量山坡往下滚一步的精确物理动力学方程，竟然跟我们在全书开卷第 0-1 篇精读的 Transformer 自注意力公式 Attention(Q,K,V) = softmax(QK<sup>⊤</sup>/√(d<sub>k</sub>))V 一字不差。四十年沧海桑田，原来今天统治大语言模型与视觉大模型的每一层自注意力模块，在统计物理底层都是一座容量高达指数级 P<sub>max</sub> ∼ exp(c N)、一步就能滚入针尖般陡峭记忆谷底、且一举消灭了三合一混合伪吸引子的现代霍普菲尔德联想记忆网。</p>
+
+<figure class="lab" id="lab-mod">
+<div class="controls">
+  <label>特征／神经元维度规模 N <input id="md-n" type="range" min="32" max="256" step="32" value="128"><span id="md-nv" style="font-weight:700;color:var(--c);margin-left:6px">N = 128 维</span></label>
+  <div id="md-gen" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-g="quad">1982 经典二次能量 F(x)=x²（宽缓山谷易串扰）</button>
+    <button type="button" data-g="poly">2016 密集四次能量 F(x)=x⁴（陡坡超线性扩容）</button>
+    <button type="button" data-g="exp" class="on">2020 现代指数能量 exp(βx) ＝ Transformer Softmax 注意力</button>
+  </div>
+</div>
+<div class="vis" id="md-vis"></div>
+<output id="md-out" aria-live="polite"></output>
+<button type="button" class="reset" id="md-reset">还原</button>
+<figcaption>图 6　三代霍普菲尔德相互作用能量核从二次型、高次多项式到指数型（即 Transformer 自注意力）的山谷锐度与无差错存储容量跃迁推演。</figcaption>
+</figure>
+<script>(()=>{
+  const nEl=document.getElementById("md-n"), nv=document.getElementById("md-nv");
+  const vis=document.getElementById("md-vis"), out=document.getElementById("md-out");
+  const btns=[...document.querySelectorAll("#md-gen button")];
+  let gen="exp";
+
+  function render(){
+    const N=+nEl.value;
+    nv.textContent="N = "+N+" 维";
+
+    const capQuad = Math.max(2, Math.round(0.138*N));
+    const capPoly = Math.round(0.012*N*N*N);
+    const log10Exp = (0.14*N*Math.log10(Math.E)).toFixed(1);
+
+    // Draw valley cross-section sharpness around 3 nearby stored patterns at x = -0.7, 0.0, +0.7
+    const x0=54, x1=424, yTop=40, yBot=154;
+    const sx=x=>x0+((x+1.3)/2.6)*(x1-x0);
+    let pts="";
+    const centers=[-0.72, 0.0, 0.72];
+    for(let i=0;i<=150;i++){
+      const x=-1.3+2.6*i/150;
+      let depth=0; // depth > 0 means deeper valley downward toward yBot!
+      if(gen==="quad"){
+        // Broad overlapping parabolas -> merge into one blurry wide trough!
+        centers.forEach((c,idx)=>{ const sim=Math.max(0, 1-0.72*Math.abs(x-c)); depth += 0.36*sim*sim*(idx===1?0.95:0.82); });
+      }else if(gen==="poly"){
+        centers.forEach(c=>{ const sim=Math.max(0, 1-1.05*Math.abs(x-c)); depth += 0.78*Math.pow(sim,4); });
+      }else{
+        // Exponential log-sum-exp sharp isolated deep wells!
+        let sExp=1.0;
+        centers.forEach(c=>{ sExp += Math.exp(10.5 - 36*Math.pow(x-c,2)); });
+        depth = 0.86 * (Math.log(sExp)/10.5);
+      }
+      const py = (yTop + 16) + Math.min(0.95, Math.max(0, depth))*(yBot - yTop - 24);
+      pts += sx(x).toFixed(1)+","+py.toFixed(1)+" ";
+    }
+
+    const capText = gen==="quad" ? capQuad+" 条（0.138 N 线性瓶颈）"
+      : (gen==="poly" ? capPoly+" 条（∝ N³ 多项式扩容）" : "≈ 10^"+log10Exp+" 条（指数级海量词元库）");
+
+    vis.innerHTML='<svg viewBox="0 0 650 188" role="img" aria-label="三代霍普菲尔德能量核对三段相邻记忆雕刻出的山谷分离锐度与理论存储容量对比">'
+      +'<rect x="14" y="8" width="426" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="227" y="27" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">三段紧邻记忆（ξ¹、ξ²、ξ³）的能量谷分离度剖面</text>'
+      +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<polyline points="'+pts+'" fill="none" stroke="'+(gen==="quad"?"#b45521":"#2c5a55")+'" stroke-width="2.6"/>'
+      +centers.map((c,i)=>'<line x1="'+sx(c).toFixed(1)+'" y1="'+yTop+'" x2="'+sx(c).toFixed(1)+'" y2="'+yBot+'" stroke="#8a8275" stroke-dasharray="3 3"/><text x="'+sx(c).toFixed(1)+'" y="'+(yBot+13)+'" text-anchor="middle" font-size="7.3" font-weight="700" fill="#2c5a55">记忆 ξ'+(i+1)+'</text>').join("")
+
+      +'<rect x="452" y="8" width="184" height="172" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="544" y="29" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2c5a55">容量与收敛对账 (N='+N+')</text>'
+      +'<text x="544" y="53" text-anchor="middle" font-size="7.7" fill="#5a6268">无串扰可存记忆上限 P_max</text>'
+      +'<text x="544" y="73" text-anchor="middle" font-size="8.6" font-weight="700" fill="'+(gen==="quad"?"#b45521":"#2c5a55")+'">'+capText+'</text>'
+      +'<line x1="468" y1="88" x2="620" y2="88" stroke="#cde0dd"/>'
+      +'<text x="544" y="109" text-anchor="middle" font-size="7.6" fill="#22303a">收敛所需步数：'+(gen==="exp"?"单步 Softmax 直达谷底":"需多轮异步迭代翻转")+'</text>'
+      +'<text x="544" y="129" text-anchor="middle" font-size="7.6" fill="#22303a">相邻山谷串扰：'+(gen==="quad"?"严重（宽裙摆互相吞并）":(gen==="poly"?"显著降低":"指数级隔离，无混合伪谷"))+'</text>'
+      +'<text x="544" y="154" text-anchor="middle" font-size="7.5" font-weight="700" fill="#2c5a55">'+(gen==="exp"?"与 0-1 自注意力层严格数学同构 ✓":"统计物理向现代大模型演进阶梯")+'</text>'
+      +'</svg>';
+
+    out.textContent = gen==="quad"
+      ? "1982 经典二次能量（N="+N+"）：二次抛物线山谷开口太宽，三段紧邻记忆的裙摆糊成一团大浅坑，最多只能存下 "+capQuad+" 条正交图案便撞上自旋玻璃失忆红线。"
+      : (gen==="poly"
+        ? "2016 密集联想记忆（Krotov & Hopfield）：将能量核升至四次幂 F(x)=x⁴ 后，远端串扰尾翼被大幅压扁，三座山谷之间立起了陡峭隔离墙，在 N="+N+" 维空间可容纳约 "+capPoly+" 条记忆。"
+        : "2020 现代指数能量 ＝ Transformer 自注意力：指数函数把每一处记忆雕刻成针尖般独立互不干扰的深井，在 N="+N+" 维特征空间里足以无串扰容纳 10^"+log10Exp+" 量级的上下文键值词元，且一步凹函数投影 s_new = Ξ·softmax(βΞᵀs) 即完成按内容精准检索。");
+  }
+
+  nEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");gen=b.dataset.g;render();}));
+  document.getElementById("md-reset").addEventListener("click",()=>{nEl.value=128;gen="exp";btns.forEach(x=>x.classList.toggle("on",x.dataset.g==="exp"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s7"><div class="index">第八节</div><h2>海马体 CA3 区的活体印证：哺乳动物脑海里的真实吸引子</h2>
+<p>除了在硅基人工智能世界开花结果，霍普菲尔德一九八二年的吸引子模型还在哺乳动物大脑深处找到了如假包换的解剖学真身——<strong>海马体 CA3 区（Hippocampal CA3 Recurrent Network）</strong>（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 160" role="img" aria-label="哺乳动物海马体双级联记忆工程架构对霍普菲尔德理论短板的天然破解：上游齿状回DG用百万颗粒细胞极稀疏放电将高相关相似输入正交拉开防止盆地吞并，下游CA3区靠密集自回环侧支突触充当真实霍普菲尔德吸引子网完成残缺线索补全">
+  <rect x="20" y="14" width="610" height="132" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5a55">大自然如何根治第四节的“相关记忆盆地吞并”？海马体“先正交分离（DG）、再吸引子补全（CA3）”双级流水线</text>
+
+  <rect x="38" y="50" width="268" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#4e5b64">前级：海马齿状回 DG（模式分离器）</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">升维至百万颗粒细胞、仅容 &lt;2% 极稀疏激活</text>
+  <text x="172" y="109" text-anchor="middle" font-size="8.1" fill="#2c5a55">把昨日停车场与今日停车场强行投影为正交编码</text>
+
+  <rect x="344" y="50" width="268" height="80" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5a55">后级：海马 CA3 区（霍普菲尔德吸引子网）</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">锥体神经元发出极其稠密的回环侧支互相连接</text>
+  <text x="478" y="109" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">抹掉迷宫四分之三路标后，CA3 仍完整复原空间地图</text>
+</svg></div><figcaption>图 7　计算神经科学的经典验证：海马体用前级齿状回稀疏正交化消除串扰，为后级 CA3 吸引子网络铺平道路。</figcaption></figure>
+<p>神经解剖学家早就惊讶地注意到，大脑海马体 CA3 区的几十万颗锥体神经元不像视觉皮层那样一层层单向往前传，而是伸出密密麻麻的轴突回环侧支（Recurrent Collaterals）回头连接到彼此身上，构成了一张天然的高连接度赫布突触网；更妙的是，大自然甚至提前看穿了第四节“相似记忆容易互相吞并”的软肋，专门在 CA3 大门口前面安排了一座拥有上百万颗颗粒细胞、平时百分之九十八都保持静默的<strong>齿状回（Dentate Gyrus）充当前置正交白化器</strong>（图 7 左）——先把两段极相似的日常经历（比如昨天把车停在商场三楼东区、今天停在三楼西区）拆散投影成两组几乎不重叠的稀疏正交向量，再送进 CA3 吸引子网雕刻能量山谷。当代双光子钙成像与光遗传学实验证实：把小鼠熟悉的房间遮掉大半圈墙壁路标，CA3 神经元集群在几十毫秒短暂拉锯后便齐刷刷滚入完整的原房间位置细胞放电态；一旦用基因技术选择性敲除 CA3 回环突触的 NMDA 赫布可塑性受体，小鼠在灯光齐全时认路毫无障碍，可只要撤掉一半路标（只给残缺线索）便当场迷失方向——四十二年前写在一张纸上的统计物理吸引子，真真切切每天都在你的海马体里运转不息。如果再把视野从孤立的“点吸引子”稍微推宽半步：当大脑把一串紧密相邻的霍普菲尔德谷底沿圆环或二维平面平滑打通成一条等深度的“环形沟槽（连续吸引子 Continuous Attractor）”时，状态球在沟槽法向受重力严格约束、沿沟槽切向却能无摩擦自由滑动——这恰恰构成了金鱼眼球在漆黑水底依然能稳稳记住注视角度的眼动神经积分器，以及莫泽夫妇摘得诺贝尔奖的内嗅皮层“网格细胞（Grid Cells）”二维空间死算路径积分罗盘。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四代存储与关联检索架构工程对账表</h2>
+<p>将计算机硬件寻址、经典统计物理联想网络与现代深度学习注意力检索摆在同一张工程标尺下，四代架构的容量、伪稳态风险与动力学开销对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>存储与关联检索架构</td><td>检索寻址方式与容错品格</td><td>N 维空间无差错容量上限</td><td>伪吸引子与错捕风险</td><td>单次检索收敛步数</td></tr>
+  <tr><td>冯·诺依曼随机存取内存 (RAM)</td><td>精确地址编号（错一位全错）</td><td>精确存 N·M 比特（无串扰）</td><td>无动力学伪谷（但无联想补全）</td><td>1 拍硬件译码直读</td></tr>
+  <tr><td>1982 经典二次霍普菲尔德网</td><td>按残缺内容寻址、高抗损</td><td>线性极低（P_max ≈ 0.138 N）</td><td>高（含反相谷、奇次混合、玻璃坑）</td><td>多轮异步翻转单调降能</td></tr>
+  <tr><td>1985 玻尔兹曼机热退火网络</td><td>按内容概率采样生成与补全</td><td>线性级（配合受限层学习隐特征）</td><td>低（热涨落可跃出浅混合伪坑）</td><td>极慢（需漫长马尔可夫链退火）</td></tr>
+  <tr><td>2020 现代指数霍普菲尔德 / 注意力</td><td>连续查询向量按内容软寻址</td><td>指数级海量（P_max ∝ exp(cN)）</td><td>极低（指数深井隔离，消解混合态）</td><td>1 步矩阵 Softmax 极速收敛</td></tr>
+</table></div><figcaption>图 8　四代存储与关联检索架构在寻址容错、存储容量扩展阶数、伪吸引子风险与推理延迟上的工程对账表。</figcaption></figure>
+<p>审视图 8 的演进脉络，工科读者能清晰读懂硬件与算法螺旋上升的辩证法：一九八二年的经典网络牺牲了传统内存的存储密度，第一次换来了“残缺输入自动纠错补全”的生物级容错禀赋；而二〇二〇年的指数能量升级则在保留按内容联想寻址全部优点的同时，一举夺回了指数级的海量容量与单步矩阵并行吞吐。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>二〇二四诺贝尔物理学奖的深意：把计算翻译成雕塑能量地形</h2>
+<p>二〇二四年十月，当瑞典皇家科学院宣布将诺贝尔物理学奖授予约翰·霍普菲尔德与杰弗里·欣顿（第 6-2 篇《反向传播》作者）时，不少人好奇发问：“神经网络明明是计算机系的人工智能算法，为什么颁的却是物理学奖？”读透了一九八二年这篇开山之作，答案便不言自明（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 158" role="img" aria-label="霍普菲尔德能量景观范式贯穿四十年人工智能演进的物理学主轴：从1982年伊辛自旋离散能量谷吸引子，到1985年玻尔兹曼机热平衡概率分布p正比于exp负E，再到第5-7篇扩散生成模型沿对数概率梯度分数场将高斯白噪声滚回真实图像流形">
+  <rect x="20" y="14" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5a55">贯穿四十年的物理学计算范式：计算不必是一行行串行指令，计算可以是“在能量山谷里的自然滚落”</text>
+
+  <rect x="32" y="50" width="182" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="123" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4e5b64">1982 霍普菲尔德能量谷</text>
+  <text x="123" y="89" text-anchor="middle" font-size="8" fill="#22303a">E(s) = -½ sᵀJs 雕刻记忆盆地</text>
+  <text x="123" y="108" text-anchor="middle" font-size="7.8" fill="#2c5a55">残缺状态沿 -∇E 滚落自动复原</text>
+
+  <rect x="234" y="50" width="182" height="78" rx="7" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">1985 玻尔兹曼统计生成</text>
+  <text x="325" y="89" text-anchor="middle" font-size="8" fill="#22303a">p(x) ∝ exp(-E(x)/T) 连接概率</text>
+  <text x="325" y="108" text-anchor="middle" font-size="7.8" fill="#2c5a55">能量最低谷即数据最高概率流形</text>
+
+  <rect x="436" y="50" width="182" height="78" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="527" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">2020 扩散模型与注意力 (5-7/0-1)</text>
+  <text x="527" y="89" text-anchor="middle" font-size="8" fill="#22303a">扩散分数场 ∇ln p = -∇E 引路去噪</text>
+  <text x="527" y="108" text-anchor="middle" font-size="7.8" fill="#2c5a55">自注意力单步滚入现代指数能量井</text>
+</svg></div><figcaption>图 9　从伊辛磁体吸引子、玻尔兹曼能量模型一路延伸至第五卷扩散分数场与现代注意力的物理学脊梁。</figcaption></figure>
+<p>在霍普菲尔德之前，图灵机与冯·诺依曼传统把“计算”定义为按人为编排好的逻辑门链条一步步推演符号；霍普菲尔德则用纯粹物理学家的眼光告诉世界：<strong>任何一座高维耗散物理动力系统，只要你能通过学习规则雕塑它的势能地形 E(<b>x</b>)，让问题想要的答案恰好坐落在势能谷底，那么物理定律驱动状态往低处滚落的弛豫过程本身就是最强大的并行计算</strong>。回看第五卷第 5-7 篇《扩散生成模型（DDPM）》：把一团纯高斯雪花噪声一步步沿着分数场 ∇<sub><b>x</b></sub> ln p(<b>x</b>) = -∇<sub><b>x</b></sub> E(<b>x</b>) 牵引回一张高清逼真的人脸照片——那不正是把小球丢进高维相空间荒原，顺着霍普菲尔德能量地形一路滚进数据流形吸引子谷底的当代翻版吗？</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：当氨基酸链滚向天然折叠谷底，进化与几何如何破局</h2>
+<p>命运的巧合有时比小说更精妙：就在霍普菲尔德摘得二〇二四年诺贝尔物理学奖的第二天下午，二〇二四年诺贝尔化学奖随即揭晓，颁给了一举攻克五十年“蛋白质三维结构预测世纪难题”的谷歌 DeepMind 团队约翰·江珀（John Jumper）与德米斯·哈萨比斯——也就是我们紧接着要翻开的下一篇《7-9 AlphaFold 2》。</p>
+<p>这两座背靠背颁出的诺贝尔奖，在底层其实共享着同一幅“高维能量地形找谷底”的科学画卷：在真实活细胞里，一条由两百个氨基酸串成的线性多肽链一旦离开核糖体，理论上拥有高达 3<sup>200</sup> ≈ 10<sup>95</sup> 种空间扭转姿势（著名的莱文塔尔折叠悖论，比全宇宙原子总数还多），却能在短短几毫秒到几秒内分毫不差地滚进自由能最低的那唯一一座天然三维折叠谷底。整整五十年里，物理化学家试图直接用分子动力学力场模拟这颗小球滚下能量山坡，却像第四节的超载网络一样屡屡卡死在无数崎岖的局部伪极小坑里算不动。</p>
+<p>二〇二一年盛夏，江珀领衔设计的 <strong>AlphaFold 2</strong> 绕开了暴力硬滚物理力场的死胡同，把亿万年生物演化留下的多序列共进化线索（MSA）、第七节刚刚重逢的三角自注意力机制（Evoformer）与三维欧氏刚体等变点注意力（IPA）拧成一台反复自我修正的几何推理机，一举在盲测擂台上达到了同 X 射线实验晶体学难分轩轾的一埃原子级精度。然而在惊叹之余，请带着一道冷静的生物物理学问题翻开下一页：为什么 AlphaFold 2 能够如此精准地算出蛋白质最终停在谷底的静态三维天然结构，这一巨大成功却并不能直接解释蛋白质在真实细胞里究竟是按怎样一步步的动力学折叠路径滚下山坡的？《AlphaFold 2》大幕即启。</p>
+
+<details><summary>霍普菲尔德网络为什么需要假设突触连接矩阵满足对称性（J_ij = J_ji）且无自连接（J_ii = 0）？这保证了什么动力学性质？</summary><p>当突触矩阵对称（J_ij = J_ji）且对角元为零（J_ii = 0）时，系统可构造二次伊辛—李雅普诺夫能量函数 E(s) = -½ ∑_{i≠j} J_ij s_i s_j。在异步随机单神经元更新规则 s_i ← sgn(h_i)（其中局部场 h_i = ∑_{j≠i} J_ij s_j）下，任一神经元发生状态改变 Δs_i 时，能量变化量精确等于 ΔE = -Δs_i · h_i = -2|h_i| &lt; 0（严格单调递减）。由于 N 颗二值神经元的状态空间仅有 2^N 个有限顶点、能量存在有限下界，严格单调下坡从数学上严格排除了周期极限环振荡与洛伦兹式混沌游走，确保网络从任意残缺初值出发均在有限步内收敛至局部能量极小不动点（吸引子）。</p></details>
+<details><summary>既然对称霍普菲尔德网络在数学上保证收敛到稳定不动点，为什么它稳稳停下来之后仍可能回忆出错误对象？</summary><p>收敛仅保证停在某处局部能量极小点（∇E=0），但相空间中除了存入的 P 座真记忆谷底外，还存在四类导致错误回忆的陷阱：（1）反相底片双生谷（-ξ^μ）：因二次能量满足 E(-s) ≡ E(s)，每幅真记忆的黑白全反转负像都具有同等最深能量，初始损坏逾半即滚入负像；（2）奇次混合嵌合伪吸引子：任意三幅等权叠加 sgn(±ξ¹±ξ²±ξ³) 会在半山腰形成局部稳定浅凹坑，零温贪心更新极易卡死在拼凑出的假记忆上（需靠玻尔兹曼热退火抖动或反赫布睡眠去学习脱困）；（3）高相关记忆盆地吞并：当存入图案非正交高度相似时，赫布外积无法立起隔离山梁，原本离图案 F 更近的线索会顺着倾斜合并盆地滑入近邻 E 的谷底（需伪逆投影或前级稀疏正交化）；（4）容量超载自旋玻璃暗坑：当记忆数超越临界负载 P &gt; 0.138N 时，记忆间串扰压倒真信号，所有真谷坍缩碎裂为指数级数量的无序玻璃态局部极小值。</p></details>
+<details><summary>1982 年经典霍普菲尔德网络是如何一步步演化并与现代 Transformer 自注意力机制（Attention）在数学上实现统一的？</summary><p>经典霍普菲尔德网络容量受困于 0.138N，根源在于其能量函数对状态与记忆内积采用了过于平缓的二次函数 F(x)=x²，宽缓山谷极易互相串扰。2016 年克罗托夫与霍普菲尔德将其推广为高阶多项式 F(x)=x^n（密集联想记忆），大幅收窄谷壁使容量跃升至超线性 N^(n-1)；2020 年拉姆绍尔等人进一步将连续状态空间的相互作用核推向指数函数 E(s) = -β⁻¹ ln(∑ exp(β ξ^μ·s)) + ½‖s‖²，对其求一步凹凸过程能量极小化更新直接导出 s_new = Ξ · softmax(β Ξᵀ s)——令当前状态 s 为查询向量 Query、记忆库矩阵 Ξ 为键 Key 与值 Value，现代霍普菲尔德网络的一步能量下降与 Transformer 缩放点积自注意力层在代数上完全恒等，同时拥有指数级存储容量与单步并行收敛速度。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1073/pnas.79.8.2554" target="_blank" rel="noopener">Neural networks and physical systems with emergent collective computational abilities</a>　John Joseph Hopfield · <em>Proceedings of the National Academy of Sciences of the United States of America (PNAS)</em>, Vol. 79, No. 8, pp. 2554–2558（1982 年 4 月刊出，获 2024 年诺贝尔物理学奖）</p>
+<p>对照原刊研读时，开篇即点明集体涌现计算能力对异步时序与局部元件损毁的天然鲁棒性；随后引入伊辛自旋外积存储律与异步单调能量函数 E，通过百神经元数值实验测得约 0.15N 的容量上限并探讨了反相态、混合态及记忆超载行为；文末两节还前瞻性地检验了突触随机非对称容忍度以及叠加时间错位有向非对称项实现序列记忆回放的机制。</p>
+<p>顺着本篇往自旋玻璃严格统计力学、玻尔兹曼生成模型与现代注意力机制延伸，必读用复本法精确解出 α_c ≈ 0.138 相变图的 <em>Spin-glass models of neural networks</em>（Amit, Gutfreund &amp; Sompolinsky, <em>PRA/PRL</em> 1985）、引入温度退火跨越浅伪坑并开启深度能量学习的 <em>A Learning Algorithm for Boltzmann Machines</em>（Ackley, Hinton &amp; Sejnowski, 1985），以及证明指数现代霍普菲尔德能量下降等价于 Transformer 自注意力的 <em>Hopfield Networks is All You Need</em>（Ramsauer et al., ICLR 2021）。</p>
+<p class="note">文中的 49 神经元 7×7 字母点阵异步能量下降联想复原器、四类伪吸引子／盆地错捕能量剖面与玻尔兹曼热退火越障推演器、以及二次／高次多项式／指数现代霍普菲尔德能量核容量锐度对比器均为助读所建的统计物理与神经网络动力学模型，临界负载率 α_c ≈ 0.138 等定量结果均据经典文献呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

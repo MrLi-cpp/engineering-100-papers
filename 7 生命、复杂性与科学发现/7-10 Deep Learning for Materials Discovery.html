@@ -1,0 +1,551 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-10 · 把图神经网络快筛与量子力学计算接成主动学习飞轮，从预测稳定到实验可合成中间还差哪些证据？ · Deep Learning for Materials Discovery</title><style>
+:root{--c:#2c5a55;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3f1ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="52" width="122" height="54" rx="7" stroke="#ffe4af" fill="rgba(255,228,175,.14)"/>
+    <text x="81" y="71" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffe4af" stroke="none">GNoME 等变图网络快筛</text>
+    <text x="81" y="86" text-anchor="middle" font-size="7.2" fill="#fff" stroke="none">结构替代支路 ＋ 化学式支路</text>
+    <text x="81" y="99" text-anchor="middle" font-size="7" fill="#ffe4af" stroke="none">毫秒级评估上亿候选晶胞</text>
+
+    <rect x="178" y="52" width="122" height="54" rx="7" stroke="#f3f1ea" fill="rgba(255,255,255,.09)"/>
+    <text x="239" y="71" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff" stroke="none">第一性原理 DFT 弛豫</text>
+    <text x="239" y="86" text-anchor="middle" font-size="7.2" fill="#f3f1ea" stroke="none">量子力学电子云真值裁判</text>
+    <text x="239" y="99" text-anchor="middle" font-size="7" fill="#ffe4af" stroke="none">失败样本回灌重训 6 轮飞轮</text>
+
+    <path d="M142 71 L178 71" stroke="#ffe4af" stroke-width="2.1"/>
+    <path d="M178 88 L142 88" stroke="#f3f1ea" stroke-width="1.8" stroke-dasharray="3 2"/>
+
+    <rect x="34" y="136" width="252" height="56" rx="7" stroke="#ffe4af" stroke-width="2" fill="rgba(255,228,175,.15)"/>
+    <text x="160" y="155" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffe4af" stroke="none">发现 220 万新晶体 · 38.1 万颗刷新热力学下凸包</text>
+    <text x="160" y="171" text-anchor="middle" font-size="7.3" fill="#fff" stroke="none">命中率自 &lt;10% 跃升至 &gt;80%（将人类已知稳态晶体扩充近十倍）</text>
+    <text x="160" y="184" text-anchor="middle" font-size="7.1" fill="#ffe4af" stroke="none">0 K 凸包稳定 ≠ 烧炉可合成：仍需跨越熵、成核势垒与单相表征五关</text>
+
+    <path d="M160 106 L160 136" stroke="#ffe4af" stroke-width="2"/>
+    <text x="160" y="31" text-anchor="middle" font-size="9.4" fill="#ffe4af" stroke="none">无机晶体学的“主动学习探矿引擎” · 第七卷压轴篇</text>
+    <text x="160" y="218" text-anchor="middle" font-size="8.1" fill="#f3f1ea" stroke="none">当计算预言空前丰饶，动力学路径与实验证伪便成为最后的铁门槛</text>
+  </g>
+</svg>
+<span class="kicker">7-10　生命、复杂性与科学发现</span>
+<h1>把图神经网络快筛与量子力学计算接成主动学习飞轮，<br>从预测稳定到实验可合成，中间还差哪些证据？</h1>
+<p>人类每一次重大的工业文明跃迁，几乎都系于某几颗新无机晶体的诞生：没有高纯单晶硅就没有微电子时代，没有磷酸铁锂与层状镍钴锰氧化物就没有电动汽车浪潮，没有新型钙钛矿与高温超导陶瓷就难言下一代能源革命。然而纵观人类数千年采矿冶金，再加上过去十五年全球超级计算机昼夜不停地求解量子力学方程，全人类登记在册的热力学稳定无机晶体满打满算也只有四万八千种左右。二〇二三年十一月，阿米尔·默钱特与埃金·库布克领衔的团队在《自然》发表 GNoME 系统，把三维等变图神经网络与第一性原理密度泛函理论拧成六轮主动学习飞轮，一口气锁定了三十八万一千种全新的热力学稳定无机晶体——相当于把人类此前全部已知稳定无机材料的总和猛然扩充了近十倍；而这场席卷材料界的算力风暴，也把“纸面预测稳定距离实验室真正烧出新材料还差哪几步”推上了现代工程科学最核心的思辨舞台。</p>
+<small><a href="https://doi.org/10.1038/s41586-023-06735-9" target="_blank" rel="noopener">Scaling deep learning for materials discovery ↗</a><br>Amil Merchant · Simon Batzner · Samuel S. Schoenholz · Muratahan Aykol · Gowoon Cheon · Ekin Dogus Cubuk · Nature 624, 80–85 (2023)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>四万八千颗稳定晶体的天花板：没有进化账本的元素荒原</a>
+<a href="#s1"><span>二</span>什么叫热力学稳定：零开尔文相图下凸包与竞争分解判据</a>
+<a href="#s2"><span>三</span>双管探矿术与等变图网络：结构衍生支路与纯化学式盲搜</a>
+<a href="#s3"><span>四</span>六轮主动学习飞轮：把量子力学的失败判罚变成导航路标</a>
+<a href="#s4"><span>五</span>从预测稳定到实验可合成，中间究竟还差哪些关键证据</a>
+<a href="#s5"><span>六</span>三十八万新晶体的实战富矿：五万层状材料与固态锂导体</a>
+<a href="#s6"><span>七</span>快筛代理模型配昂贵物理裁判：科学计算通用的算力杠杆</a>
+<a href="#s7"><span>八</span>四类新材料探索与实验合成验证路线工程能力对账表</a>
+<a href="#s8"><span>九</span>第七卷十篇收官总览：从图灵斑图、遗传密码到科学智能</a>
+<a href="#s9"><span>十</span>给理工科研究者的清醒剂：预言越廉价，物理铁证越珍贵</a>
+<a href="#s10"><span>十一</span>跨卷路标：面对噪声与混淆，靠什么确立真因果与真证据</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>四万八千颗稳定晶体的天花板：没有进化账本的元素荒原</h2>
+<p>刚刚读完第 7-9 篇《AlphaFold 2》的读者，很容易产生一种乐观的顺推：“既然神经网络连几千颗原子扭成的蛋白质都能算准到零点九六埃，那算一块每个晶胞里只有十几颗原子的无机矿石晶体，岂不是小菜一碟？”然而真把战场挪到元素周期表上的八十多种金属与非金属元素之间，材料科学家面对的却是一片比蛋白质更加冷酷的无依荒原。</p>
+<p>差别就出在“进化先验”四个字上。蛋白质是生命传代演化的产物，大自然花了三十八亿年替每一颗重要功能蛋白繁衍出成千上万条同源亲戚序列（MSA），人类测序仪读基因的成本又比测晶体便宜十万倍，这才喂出了两亿条现成的序列密码本。反观无机固体晶体——无论是地下深处的硅酸盐岩石，还是坩埚里烧出来的锂镧锆氧固态电解质——它们不会生儿育女，不会留下任何跨物种突变对齐表；把周期表上常见的八十多种元素按三元、四元、五元比例抓一把塞进三维空间，再配上两百三十种空间对称群与千变万化的晶格常数，可能排列出的候选晶体构型高达百亿乃至万亿量级，其中绝大部分根本拼不成稳定固体。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="无机材料发现的历史瓶颈与GNoME数量级跃迁对比：左示人类千年实验ICSD仅积累约2.8万种稳定晶体，加上Materials Project等十余年超算DFT穷举仅增至4.8万种且盲搜命中率不足10%；右示2023年GNoME借主动学习飞轮将命中率推至80%以上并一举新增38.1万种稳定无机晶体">
+  <rect x="20" y="14" width="290" height="144" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="36" text-anchor="middle" font-size="9.7" font-weight="700" fill="#4e5b64">传统无机探矿瓶颈：算得准的太慢，算得快的太瞎</text>
+  <text x="165" y="58" text-anchor="middle" font-size="8.3" fill="#22303a">两百年实验晶体库 (ICSD)：仅约 2.8 万种稳态无机物</text>
+  <text x="165" y="78" text-anchor="middle" font-size="8.3" fill="#22303a">十余年全球超算 DFT 工程 (MP/OQMD)：扩至约 4.8 万种</text>
+  <text x="165" y="99" text-anchor="middle" font-size="8.3" fill="#b45521">第一性原理 DFT 弛豫：单晶胞耗费数小时至数天超算核时</text>
+  <text x="165" y="121" text-anchor="middle" font-size="8" fill="#5a6268">早期生成模型盲猜新晶体：真稳定命中率常低于 1%～10%</text>
+
+  <rect x="340" y="14" width="290" height="144" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="485" y="36" text-anchor="middle" font-size="9.7" font-weight="700" fill="#2c5a55">GNoME 主动学习破局（Merchant et al., 2023）</text>
+  <text x="485" y="58" text-anchor="middle" font-size="8.3" fill="#22303a">E(3) 等变图网络毫秒快筛 × VASP 量子力学弛豫闭环</text>
+  <text x="485" y="78" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">✓ 发现 220 万种相对旧库稳定的候选新无机晶体结构</text>
+  <text x="485" y="99" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">✓ 互相竞争淘洗后，38.1 万种稳居全新热力学下凸包</text>
+  <text x="485" y="121" text-anchor="middle" font-size="8" fill="#2c5a55">结构预测命中率突破 80%（纯化学式盲搜亦达 33%），十倍扩容</text>
+</svg></div><figcaption>图 1　从人类数千年实验与十五年超算累计的四万八千种稳定无机晶体，到 GNoME 主动学习飞轮的三十八万新稳态版图。</figcaption></figure>
+<p>在 GNoME 登场之前，人类探索未知无机晶体只有两条步履维艰的老路（图 1 左）：一条是泡在实验室里凭化学直觉配粉、压片、塞进上千摄氏度的马弗炉里烧上三天再测 X 射线衍射，两百年积攒下的无机晶体结构数据库（ICSD）经去重与热力学核验，真正稳定的无机化合物不过两万八千种上下；另一条是自二〇一一年“材料基因组计划（Materials Project、OQMD、AFLOW）”启动的高通量量子力学计算——用科恩—沈吕九密度泛函理论（DFT）在超级计算机上解电子薛定谔近似方程，虽然算出来的形成能相当可靠，但每弛豫一颗几十原子的陌生晶胞就要烧掉几百个 CPU 核时，全球材料学界苦算十余年，也只把稳定无机晶体的已知版图从两万八千种推进到约四万八千种。怎样才能在没有生物进化密码本的荒原上，把量子力学超算的命中率提上去十倍？一切得先从“什么才叫一颗真正稳定的晶体”说起。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>什么叫热力学稳定：零开尔文相图下凸包与竞争分解判据</h2>
+<p>外行初学者最容易踩的一个材料热力学误区，是以为“只要几种单质元素化合成新晶体时放出热量（即形成能 Δ<i>E<sub>f</sub></i> &lt; 0），这颗新晶体就能稳定存在”。事实并非如此：在残酷的固体化学世界里，<strong>你的真正对手从来不是单质原料，而是同一套元素能拼出来的所有其他二元、三元竞争化合物组合。</strong></p>
+<p>举一个最直观的二元合金或氧化物例子：假设元素 A 和元素 B 既能按一比一拼成现成的深谷化合物 AB（平均每颗原子放热 −0.70 电子伏特），现在你用计算机新捏出了一颗按一比二配比的候选晶体 AB<sub>2</sub>（平均每颗原子放热 −0.40 电子伏特）。虽然 AB<sub>2</sub> 相对于纯单质 A 和纯单质 B 确实放了热（−0.40 &lt; 0），但请算一笔拆伙账：假如三颗原子组成的 AB<sub>2</sub> 当场拆伙，变成两颗原子组成的“一分子 AB”外加“一颗纯单质 B”，系统的总能量就会变成 (2 × (−0.70) + 1 × 0) / 3 = −0.467 电子伏特每原子——比维持 AB<sub>2</sub> 整块晶体的 −0.40 还要低出 0.067 电子伏特（即 67 毫电子伏特每原子）。既然拆伙能让能量降得更低，AB<sub>2</sub> 在热力学上就是不稳定的：哪怕你硬把它凑出来，它也随时有自发分解成 AB 与单质 B 两相混合物的热力学冲动。</p>
+<p>把所有已知相在“组分比例—每原子能量”坐标系里标成点，再用一根从最底下往上托的橡皮筋把最低点连成折线（高维组分空间里则是多面体底壳），这层包络底壳就叫热力学相图下凸包（Lower Convex Hull），而一颗候选新相距离这根橡皮筋底壳的垂直高度差，正是整篇《自然》论文最核心的生死标尺——距凸包分解能 Δ<i>E</i><sub>hull</sub>：只有满足 Δ<i>E</i><sub>hull</sub> ≤ 0（不仅没悬在橡皮筋上方，反而把旧橡皮筋往更深处拽出了一个新折角）的晶体，才是零开尔文下无可争议的热力学基态稳定相；悬在凸包上方几十毫电子伏特之内的叫亚稳态相（像金刚石相对于石墨那样，有分解倾向但可能被室温势垒暂时冻住）；悬得太高的则直接判死刑。</p>
+
+<figure class="lab" id="lab-hull">
+<div class="controls">
+  <label>新候选晶体 AB₂（x = 0.67）预测每原子形成能 E(AB₂) <input id="hl-e" type="range" min="-0.80" max="-0.30" step="0.02" value="-0.56"><span id="hl-ev" style="font-weight:700;color:var(--c);margin-left:6px">-0.56 eV/atom</span></label>
+  <label>邻近已知二元强竞争相 AB（x = 0.50）深谷形成能 E(AB) <input id="hl-ab" type="range" min="-0.84" max="-0.48" step="0.04" value="-0.72"><span id="hl-abv" style="font-weight:700;color:var(--c);margin-left:6px">-0.72 eV/atom</span></label>
+</div>
+<div class="vis" id="hl-vis"></div>
+<output id="hl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="hl-reset">还原</button>
+<figcaption>图 2　二元体系 A₁₋ₓBₓ 热力学下凸包（Convex Hull）与竞争分解判据 ΔE_hull 推演：观察候选相何时分解、何时拽出新稳定顶点。</figcaption>
+</figure>
+<script>(()=>{
+  const eEl=document.getElementById("hl-e"), abEl=document.getElementById("hl-ab");
+  const ev=document.getElementById("hl-ev"), abv=document.getElementById("hl-abv");
+  const vis=document.getElementById("hl-vis"), out=document.getElementById("hl-out");
+
+  function render(){
+    const eCand=+eEl.value, eAB=+abEl.value;
+    ev.textContent=eCand.toFixed(2)+" eV/atom";
+    abv.textContent=eAB.toFixed(2)+" eV/atom";
+
+    // Pure A (x=0, E=0), Known AB (x=0.5, E=eAB), Candidate AB2 (x=2/3, E=eCand), Pure B (x=1, E=0)
+    // Competing tie-line at x=2/3 between AB (x=0.5) and Pure B (x=1.0):
+    // x = 2/3 is 2/3 of the way from x=1 to x=0.5 -> weight on AB is (1 - 2/3)/(1 - 0.5) = (1/3)/(1/2) = 2/3!
+    const eTie = (2/3)*eAB + (1/3)*0;
+    const dHullMeV = Math.round((eCand - eTie)*1000); // meV/atom relative to old hull!
+    const isStable = dHullMeV <= 0;
+    const isMeta = dHullMeV > 0 && dHullMeV <= 50;
+
+    // Also check if AB2 is so deep that it even pulls AB off the hull!
+    // Tie line between Pure A (0,0) and AB2 (2/3, eCand) at x=0.5 has energy (0.5 / (2/3))*eCand = 0.75*eCand
+    const demotesAB = (0.75*eCand) < eAB;
+
+    const x0=56, x1=394, yZero=46, yMin=160; // E from 0 to -0.90
+    const sx=x=>x0+x*(x1-x0);
+    const sy=e=>yZero+(Math.abs(e)/0.90)*(yMin-yZero);
+
+    let hullPts = sx(0)+","+sy(0)+" ";
+    if(!isStable){
+      hullPts += sx(0.5).toFixed(1)+","+sy(eAB).toFixed(1)+" "+sx(1)+","+sy(0);
+    }else if(!demotesAB){
+      hullPts += sx(0.5).toFixed(1)+","+sy(eAB).toFixed(1)+" "+sx(2/3).toFixed(1)+","+sy(eCand).toFixed(1)+" "+sx(1)+","+sy(0);
+    }else{
+      hullPts += sx(2/3).toFixed(1)+","+sy(eCand).toFixed(1)+" "+sx(1)+","+sy(0);
+    }
+
+    const col = isStable ? "#2c5a55" : (isMeta ? "#8c6d1f" : "#b45521");
+    const statusTxt = isStable
+      ? (demotesAB ? "超深新基态（甚至淘汰旧相 AB）" : "热力学稳定新晶体 (ΔE_hull ≤ 0)")
+      : (isMeta ? "亚稳态候选 (0 < ΔE_hull ≤ 50 meV)" : "热力学失稳分解 (ΔE_hull > 50 meV)");
+
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="二元成分空间能量下凸包折线与候选晶体AB2分解能高度差几何图解">'
+      +'<rect x="14" y="8" width="414" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="221" y="26" text-anchor="middle" font-size="8.3" font-weight="700" fill="#2c5a55">二元形成能相图 E_f(x) 与下凸包底壳（实折线 = 全局最低包络）</text>'
+      +'<line x1="'+x0+'" y1="'+yZero+'" x2="'+x1+'" y2="'+yZero+'" stroke="#b5afa3" stroke-dasharray="3 2"/>'
+      +'<line x1="'+x0+'" y1="'+yZero+'" x2="'+x0+'" y2="'+yMin+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+yMin+'" x2="'+x1+'" y2="'+yMin+'" stroke="#8a8275"/>'
+      +'<text x="48" y="'+(yZero+3)+'" text-anchor="end" font-size="6.9" fill="#5a6268">0.0</text>'
+      +'<text x="48" y="'+(sy(-0.45)+3)+'" text-anchor="end" font-size="6.9" fill="#5a6268">-0.45</text>'
+      +'<text x="48" y="'+(yMin)+'" text-anchor="end" font-size="6.9" fill="#5a6268">-0.90</text>'
+      +'<text x="'+x0+'" y="174" text-anchor="middle" font-size="7" fill="#5a6268">纯 A (x=0)</text>'
+      +'<text x="'+sx(0.5).toFixed(1)+'" y="174" text-anchor="middle" font-size="7" fill="#5a6268">AB (0.5)</text>'
+      +'<text x="'+sx(2/3).toFixed(1)+'" y="174" text-anchor="middle" font-size="7" fill="'+col+'" font-weight="700">AB₂ (0.67)</text>'
+      +'<text x="'+x1+'" y="174" text-anchor="middle" font-size="7" fill="#5a6268">纯 B (x=1)</text>'
+
+      // Old tie line between AB and B
+      +'<line x1="'+sx(0.5).toFixed(1)+'" y1="'+sy(eAB).toFixed(1)+'" x2="'+x1+'" y2="'+yZero+'" stroke="#9aa3a8" stroke-width="1.4" stroke-dasharray="4 3"/>'
+      // Actual lower convex hull
+      +'<polyline points="'+hullPts+'" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+
+      // Vertical gap segment at x=2/3 between eTie and eCand
+      +'<line x1="'+sx(2/3).toFixed(1)+'" y1="'+sy(eTie).toFixed(1)+'" x2="'+sx(2/3).toFixed(1)+'" y2="'+sy(eCand).toFixed(1)+'" stroke="'+col+'" stroke-width="2.2"/>'
+
+      +'<circle cx="'+x0+'" cy="'+yZero+'" r="4" fill="#2c5a55"/>'
+      +'<circle cx="'+x1+'" cy="'+yZero+'" r="4" fill="#2c5a55"/>'
+      +'<circle cx="'+sx(0.5).toFixed(1)+'" cy="'+sy(eAB).toFixed(1)+'" r="4.8" fill="'+(demotesAB?"#b45521":"#2c5a55")+'"/>'
+      +'<text x="'+(sx(0.5)-8).toFixed(1)+'" y="'+(sy(eAB)+14).toFixed(1)+'" text-anchor="end" font-size="7.1" fill="'+(demotesAB?"#b45521":"#2c5a55")+'">已知 AB'+(demotesAB?" (被踢出凸包)":"")+'</text>'
+
+      +'<circle cx="'+sx(2/3).toFixed(1)+'" cy="'+sy(eCand).toFixed(1)+'" r="5.5" fill="'+col+'"/>'
+      +'<text x="'+(sx(2/3)+9).toFixed(1)+'" y="'+(sy(eCand)+(isStable?12:-6)).toFixed(1)+'" font-size="7.3" font-weight="700" fill="'+col+'">候选 AB₂</text>'
+
+      +'<rect x="440" y="8" width="196" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="538" y="28" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">竞争拆伙热力学账单</text>'
+      +'<text x="538" y="50" text-anchor="middle" font-size="7.4" fill="#22303a">竞争混合物 (⅔ AB + ⅓ B) 能量：</text>'
+      +'<text x="538" y="66" text-anchor="middle" font-size="8.4" font-weight="700" fill="#4e5b64">'+eTie.toFixed(3)+' eV/atom</text>'
+      +'<text x="538" y="88" text-anchor="middle" font-size="7.4" fill="#22303a">相对旧凸包高度差 ΔE_hull：</text>'
+      +'<text x="538" y="107" text-anchor="middle" font-size="10.2" font-weight="700" fill="'+col+'">'+(dHullMeV>0?"+":"")+dHullMeV+' meV/atom</text>'
+      +'<rect x="454" y="121" width="168" height="24" rx="4" fill="'+col+'"/>'
+      +'<text x="538" y="137" text-anchor="middle" font-size="7.4" font-weight="700" fill="#fff">'+statusTxt+'</text>'
+      +'<text x="538" y="164" text-anchor="middle" font-size="7.0" fill="#5a6268">1 eV = 10³ meV（室温热运动 k_BT ≈ 26 meV）</text>'
+      +'</svg>';
+
+    out.textContent = isStable
+      ? (demotesAB
+        ? "全局凸包重构效应（极具启发性的原刊细节）：AB₂ 的能量低至 "+eCand.toFixed(2)+" eV/atom（比旧拆伙线低 "+Math.abs(dHullMeV)+" meV/atom），不仅自身稳坐下凸包新顶点，甚至连带着把原本以为稳定的邻近旧相 AB 顶到了新橡皮筋上方使其降格为亚稳相——这正是为什么 GNoME 发现的 220 万相对旧库稳定相在互相残酷淘洗后，最终留在新全局凸包上的精锐是 38.1 万种。"
+        : "命中热力学稳定新晶体（ΔE_hull = "+dHullMeV+" meV/atom ≤ 0）：整块 AB₂ 的能量比拆伙成“AB ＋ 单质 B”还要低 "+Math.abs(dHullMeV)+" meV/atom，把相图下凸包向下拽出了一座全新折角，在零开尔文下不存在任何自发分解的自由能驱动力。")
+      : "未上凸包（ΔE_hull = +"+dHullMeV+" meV/atom > 0）：尽管 AB₂ 相对纯单质放热 "+eCand.toFixed(2)+" eV/atom，但一旦拆伙变成“AB ＋ 单质 B”还能再多放热 "+dHullMeV+" meV/atom；若高出凸包几十毫电子伏以内尚有机会借动力学冻住成为亚稳相，高出太多则在平衡态下必然分解。";
+  }
+
+  [eEl,abEl].forEach(el=>el.addEventListener("input",render));
+  document.getElementById("hl-reset").addEventListener("click",()=>{eEl.value=-0.56;abEl.value=-0.72;render();});
+  render();
+})();</script>
+<p>图 2 还顺带揭示了原刊标题下两个常被媒体混为一谈的数字为什么差了近六倍：GNoME 一共找到了两百二十万种相对于人类原有旧数据库凸包满足稳定判据的新晶体结构；但因为这新冒出来的两百二十万名选手彼此之间也要在同一张相图上互相打擂台、把凸包橡皮筋越拽越深，等把全部新老选手放在一起重新拉紧全局下凸包之后，最终稳稳站在全新全局凸包底壳上的绝对胜出者，是三十八万一千种。</p></section>
+
+<section id="s2"><div class="index">第三节</div><h2>双管探矿术与等变图网络：结构衍生支路与纯化学式盲搜</h2>
+<p>看懂了热力学下凸包的严苛淘汰赛，接下来就要看默钱特与库布克团队是怎样在百亿种排列组合里既造得出大胆候选、又算得准毫电子伏特级能量差的。GNoME 的底层大脑是一座遵从三维欧氏空间旋转与平移对称性的 E(3) 等变消息传递图神经网络（脱胎于团队此前研发的 Nequip 原子间势架构）：它把每一颗无限周期重复的晶胞看作一张有向多重图——晶胞里的每颗原子是一个节点，半径截断球内（包括穿过周期性晶格边界连向隔壁晶胞镜像原子）的每一对近邻原子构成有向边，边上不仅带着距离标量，更直接携带着三维相对位移矢量 <i>r<sub>ij</sub></i>，在多层球谐张量消息传递中把每原子形成能的测试集平均绝对误差一举压到了惊人的 21 毫电子伏特每原子（比室温热涨落 <i>k<sub>B</sub>T</i> ≈ 26 meV 还要精细）。</p>
+<figure><div class="pic"><svg viewBox="0 0 650 170" role="img" aria-label="GNoME双管齐下候选晶体生成与筛选架构：上支路为结构管道，借已知晶型对称感知离子替换与AIRSS随机对称搜索生成近邻与全新晶型，末轮命中率超80%；下支路为纯组分管道，仅凭化合价电荷平衡化学式在无模板条件下将随机原子塞入晶盒经图网络梯度弛豫成形，将行业不足1%的盲搜命中率推升至33%">
+  <rect x="20" y="14" width="292" height="142" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="166" y="35" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2c5a55">支路一：结构衍生管道 (Structural Pipeline)</text>
+  <text x="166" y="56" text-anchor="middle" font-size="8.1" fill="#22303a">在已知晶体骨架上做“智慧移花接木”：</text>
+  <text x="166" y="74" text-anchor="middle" font-size="8" fill="#22303a">• 对称性感知的跨族离子替位 ＋ 部分占据位点枚举</text>
+  <text x="166" y="92" text-anchor="middle" font-size="8" fill="#22303a">• 结合 AIRSS 随机对称晶胞生成捕捉陌生态拓扑</text>
+  <text x="166" y="114" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">经 6 轮主动学习后：DFT 稳态命中率自 &lt;10% 跃至 &gt;80%</text>
+  <text x="166" y="134" text-anchor="middle" font-size="7.7" fill="#5a6268">主力战果：高效扫荡已知原型周边的广阔四元/五元富矿</text>
+
+  <rect x="338" y="14" width="292" height="142" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="484" y="35" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2c5a55">支路二：纯化学式管道 (Compositional Pipeline)</text>
+  <text x="484" y="56" text-anchor="middle" font-size="8.1" fill="#22303a">完全抛开已知晶体模板的“无图纸盲搜”：</text>
+  <text x="484" y="74" text-anchor="middle" font-size="8" fill="#22303a">• 仅凭氧化态电荷守恒筛出全新未知化学分子式</text>
+  <text x="484" y="92" text-anchor="middle" font-size="8" fill="#22303a">• 把原子随机撒进空盒子，用神经网络力场引导归位</text>
+  <text x="484" y="114" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">经 6 轮主动学习后：稳态命中率自 &lt;1% 飙升至 33%</text>
+  <text x="484" y="134" text-anchor="middle" font-size="7.7" fill="#2c5a55">战略价值：跳出人类既有晶体原型偏见，发现全新结构家族</text>
+</svg></div><figcaption>图 3　GNoME 互补并进的两条探矿支路：既有顺藤摸瓜的高命中结构替位，又有无模板从零拼晶胞的纯化学式开拓。</figcaption></figure>
+<p>为了既不错过已知优秀晶格附近的富矿、又不被人类已有数据库里的老晶型捆住手脚，原刊铺设了两条性格迥异的候选生成管道（图 3，原刊图 1a）：第一条叫结构管道（Structural Pipeline），先拿现有晶体骨架做移花接木，但不同于早年死板的一对一全晶胞同族元素替换（比如把所有钠全换成钾），团队引入了感知局部配位环境的非整比与对称破缺离子分步替换，并辅以从头随机晶体结构搜索（AIRSS）；第二条叫纯化学式管道（Compositional Pipeline），故意不给任何现成晶体模板，只按正负化合价电荷平衡生成一串人类从未见过的陌生四元或五元化学式（选用只读化学式不看坐标的图网络初筛），然后把几十颗原子像撒豆子一样随机丢进空晶盒里，靠可微图神经网络提供的原子受力梯度直接把乱豆子推挤弛豫成规整晶格。在过去，这种“无模板撒豆子猜新晶体”的量子力学验算成功率连百分之一都不到；而在 GNoME 的主动学习洗礼下，它竟然冲上了百分之三十三。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>六轮主动学习飞轮：把量子力学的失败判罚变成导航路标</h2>
+<p>如果只拿 Materials Project 现成的六万九千个历史晶体把图神经网络离线训练一遍，然后就放它出去筛选上亿个陌生候选结构，会发生什么灾难？做过分子模拟或强化学习（回忆第 3-6 篇离线 Q 值高估陷阱）的工程师一眼就能猜中结局：分布外对抗幻觉（Out-of-Distribution Adversarial Holes）——当搜索器在模型从未见过的新化学配比与奇异键长区域拼命寻找“预测能量最低点”时，它会专门钻进神经网络泛化盲区里的虚假深坑，挑出一堆两颗原子快挤到一块儿、在图网络眼里能量低得诱人、一送去跑真正的量子力学 DFT 却立刻炸出几电子伏特高能排斥的废品。</p>
+<p>破局的灵魂，正是本篇方法论的题眼——<strong>把图网络深度集成快筛与第一性原理 DFT 量子力学弛豫首尾咬合成“六轮主动学习飞轮”（Active Learning Loop）</strong>（原刊图 1b–d 与图 2）：</p>
+<p>在每一轮循环里，团队同时训练一组独立初始化的 GNoME 深度集成模型（Deep Ensemble），用它们在几天之内闪电横扫上亿个由结构管道与化学式管道吐出来的候选晶胞：只有集成模型一致判定“预测能量低于当前凸包阈值、且各模型分歧度受控”的顶尖尖子生，才有资格领到昂贵的入场券，被送进装有维也纳从头算模拟软件包（VASP）的超算集群接受严格的量子力学电子云自洽与离子位置几何弛豫（先用与旧库一致的 PBE 泛函定标，再用更高精度的 r<sup>2</sup>SCAN 泛函复核）。最精彩的一步发生在超算验算揭晓之后：无论这批候选晶胞被 DFT 裁判宣布为“真金白银的新稳定晶体”，还是被当场戳穿为“图网络看走眼的假阳性废品”，它们在弛豫过程中走过的每一帧真实量子力学轨迹与终态真值能量，都会被悉数打包回灌进训练集，拿来重训下一代更聪明的 GNoME。假阳性越多的盲区，回灌进去的量子力学纠偏铁证就越密集——模型在上一轮栽过的每一个跟头，都变成了下一轮精准避坑的路标。</p>
+
+<figure class="lab" id="lab-fly">
+<div class="controls">
+  <label>主动学习迭代轮次 Round（0 = 仅离线旧库初训 → 6 = 第六轮飞轮收敛） <input id="fl-r" type="range" min="0" max="6" step="1" value="6"><span id="fl-rv" style="font-weight:700;color:var(--c);margin-left:6px">第 6 轮（飞轮完全成熟）</span></label>
+  <div id="fl-pipe" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-p="str" class="on">结构衍生管道（已知骨架替位拓展：命中率 &lt;10% → 82%）</button>
+    <button type="button" data-p="cmp">纯化学式无模板管道（从零撒原子弛豫：命中率 1% → 33%）</button>
+  </div>
+</div>
+<div class="vis" id="fl-vis"></div>
+<output id="fl-out" aria-live="polite"></output>
+<button type="button" class="reset" id="fl-reset">还原</button>
+<figcaption>图 4　GNoME × 第一性原理 DFT 六轮主动学习飞轮推演：复现原刊图 2 随数据回灌轮次推进，量子力学验算命中率飙升与分布外预测误差收敛的标度律。</figcaption>
+</figure>
+<script>(()=>{
+  const rEl=document.getElementById("fl-r"), rv=document.getElementById("fl-rv");
+  const vis=document.getElementById("fl-vis"), out=document.getElementById("fl-out");
+  const btns=[...document.querySelectorAll("#fl-pipe button")];
+  let pipe="str";
+
+  // Representative progression across Rounds 0..6 grounded in Merchant et al. Fig 2
+  const DATA={
+    str:{
+      hit:[8, 24, 41, 56, 68, 76, 82],
+      mae:[54, 41, 33, 28, 24, 22, 21],
+      cumK:[0, 38, 96, 165, 232, 285, 325],
+      label:"结构衍生管道"
+    },
+    cmp:{
+      hit:[1.2, 4.5, 9.8, 15.6, 22.0, 28.1, 33.0],
+      mae:[82, 64, 51, 43, 37, 33, 30],
+      cumK:[0, 4, 11, 21, 33, 45, 56],
+      label:"纯化学式无模板管道"
+    }
+  };
+
+  function render(){
+    const R=+rEl.value;
+    rv.textContent="第 "+R+" 轮"+(R===0?"（仅靠 6.9 万旧库离线初训）":(R===6?"（六轮闭环满载收敛）":"（DFT 纠偏样本持续回灌中）"));
+    const d=DATA[pipe];
+    const hit=d.hit[R], mae=d.mae[R];
+    const totStable = DATA.str.cumK[R] + DATA.cmp.cumK[R]; // thousands -> 381k at R=6!
+
+    const x0=56, x1=356, yTop=44, yBot=154;
+    const sx=r=>x0+(r/6)*(x1-x0);
+    const sy=h=>yBot-(h/90)*(yBot-yTop);
+
+    let ptsAll="", ptsCur="";
+    for(let i=0;i<=6;i++) ptsAll += sx(i).toFixed(1)+","+sy(d.hit[i]).toFixed(1)+" ";
+    for(let i=0;i<=R;i++) ptsCur += sx(i).toFixed(1)+","+sy(d.hit[i]).toFixed(1)+" ";
+
+    // Compute multiplier vs brute-force baseline (baseline hit rate = d.hit[0])
+    const speedup = (hit / d.hit[0]).toFixed(1);
+
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="六轮主动学习飞轮中DFT验算稳定命中率攀升曲线与累计新增热力学下凸包稳定晶体数量仪表盘">'
+      +'<rect x="14" y="8" width="378" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="203" y="26" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">'+d.label+'：超算 DFT 实测稳定命中率随主动学习轮次跃升</text>'
+      +'<line x1="'+x0+'" y1="'+yTop+'" x2="'+x0+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<text x="48" y="'+(sy(80)+3)+'" text-anchor="end" font-size="6.9" fill="#5a6268">80%</text>'
+      +'<text x="48" y="'+(sy(40)+3)+'" text-anchor="end" font-size="6.9" fill="#5a6268">40%</text>'
+      +'<text x="48" y="'+yBot+'" text-anchor="end" font-size="6.9" fill="#5a6268">0%</text>'
+      +[0,1,2,3,4,5,6].map(i=>'<text x="'+sx(i).toFixed(1)+'" y="168" text-anchor="middle" font-size="6.9" fill="#5a6268">R'+i+'</text>').join("")
+      +'<polyline points="'+ptsAll+'" fill="none" stroke="#c8c2b6" stroke-width="1.8" stroke-dasharray="4 3"/>'
+      +(R>0?'<polyline points="'+ptsCur+'" fill="none" stroke="#2c5a55" stroke-width="2.6"/>':'')
+      +'<circle cx="'+sx(R).toFixed(1)+'" cy="'+sy(hit).toFixed(1)+'" r="5.2" fill="'+(R===0?"#b45521":"#2c5a55")+'"/>'
+      +'<text x="'+Math.min(335,Math.max(85,sx(R))).toFixed(1)+'" y="'+(sy(hit)-10).toFixed(1)+'" text-anchor="middle" font-size="7.4" font-weight="700" fill="'+(R===0?"#b45521":"#2c5a55")+'">命中率 '+hit+'%</text>'
+
+      +'<rect x="404" y="8" width="232" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="520" y="28" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">飞轮闭环算力收益账本 (至 R'+R+')</text>'
+      +'<text x="520" y="50" text-anchor="middle" font-size="7.4" fill="#22303a">分布外形成能误差 (OOD MAE)：</text>'
+      +'<text x="520" y="67" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">'+mae+' meV / atom</text>'
+      +'<text x="520" y="90" text-anchor="middle" font-size="7.4" fill="#22303a">单核时超算有效产出提升倍数：</text>'
+      +'<text x="520" y="107" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">× '+speedup+' 倍（少烧冤枉超算）</text>'
+      +'<line x1="422" y1="118" x2="618" y2="118" stroke="#cde0dd"/>'
+      +'<text x="520" y="136" text-anchor="middle" font-size="7.4" fill="#22303a">两支路累计锁定新凸包稳态晶体：</text>'
+      +'<text x="520" y="157" text-anchor="middle" font-size="10.6" font-weight="700" fill="'+(R===0?"#7c878e":"#2c5a55")+'">'+(totStable/10).toFixed(1)+' 万种</text>'
+      +'<text x="520" y="173" text-anchor="middle" font-size="6.9" fill="#5a6268">（人类此前全部已知稳态晶体仅约 4.8 万种）</text>'
+      +'</svg>';
+
+    out.textContent = R===0
+      ? "第 0 轮起点困境：仅在历史旧库上离线训练的模型一旦踏入陌生的四元/五元化学荒原，常被分布外伪能量低谷欺骗，"+d.label+"送去跑昂贵 VASP 量子力学计算的候选里仅有 "+hit+"% 真正落在凸包上，超过九成超算机时花在了证伪假阳性上。"
+      : "第 "+R+" 轮飞轮加速：把前几轮量子力学 DFT 算出的真值与失败反例悉数喂回等变图网络后，模型对陌生配位环境的能量误差收窄至 "+mae+" meV/atom，"+d.label+"送检命中率跃升至 "+hit+"%（单位超算机时有效新发现效率暴涨 "+speedup+" 倍），双管合计已锁定 "+totStable+" 千种刷新全局下凸包的新稳态晶体。";
+  }
+
+  rEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");pipe=b.dataset.p;render();}));
+  document.getElementById("fl-reset").addEventListener("click",()=>{rEl.value=6;pipe="str";btns.forEach(x=>x.classList.toggle("on",x.dataset.p==="str"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>从预测稳定到实验可合成，中间究竟还差哪些关键证据</h2>
+<p>三十八万一千颗刷新下凸包的“预测稳定新晶体”一经公布，全世界的电池厂、光伏研究所与无机化学系都沸腾了；然而沸腾过后，每一位真正站在高温管式炉、手套箱与 X 射线衍射仪前的实验材料学家都会冷静地抛出那个直击灵魂的工程叩问：<strong>当 GNoME 和 DFT 异口同声宣布一颗新晶体“在热力学凸包上预测稳定（Δ<i>E</i><sub>hull</sub> ≤ 0）”时，是不是意味着研究生照着配方称好粉末塞进炉子就能把它烧出来？从“计算预测稳定”到“实验真正可合成并拿到手”，中间究竟还差哪几环生死攸关的物理、化学与表征证据？</strong></p>
+<p>答案是：零开尔文 DFT 下凸包稳定，仅仅是拿到了一张“不被零温内能当场判死刑”的准生证初稿；想要真正跨进现实物质世界的大门，还必须接连闯过五道严苛的证据关卡：</p>
+<p>第一道缺失的证据，是“零开尔文静态焓”与“真实高温吉布斯自由能及声子动力学稳定性”之间的温差鸿沟。GNoME 与常规高通量 DFT 算出的下凸包，算的是绝对零度（0 K）、原子一动不动钉死在晶格格点上的静态电子内能 Δ<i>H</i>(0 K)。可现实中没人能在绝对零度合成陶瓷——固相烧结动辄要升到八百至一千五百摄氏度，此时的真正裁判是有限温度吉布斯自由能 Δ<i>G</i>(<i>T</i>, <i>P</i>) = Δ<i>H</i> − <i>T</i>(Δ<i>S</i><sub>vib</sub> + Δ<i>S</i><sub>conf</sub>)。一方面，许多在 0 K 静态能量极低的漂亮对称晶格，一算声子色散谱（Phonon Spectrum）就会暴露出致命的“虚频（Imaginary Modes）”——意味着原子只要稍微受热晃动，整座晶格就会像搭歪的积木一样发生无势垒的剪切机械坍塌（动力学失稳）；另一方面，高温下晶格热振动熵 Δ<i>S</i><sub>vib</sub> 与阳离子混排构型熵 Δ<i>S</i><sub>conf</sub> 权重剧增，常常把 0 K 时的凸包高低次序在高温烧结炉里直接颠倒过来，或者刚冷却回室温就在相变应力下碎成别的晶相。</p>
+<p>第二道缺失的证据，是“反应路径上的成核动力学势垒、固相扩散死锁与深谷副产物截胡”。热力学凸包只管比较起点和终点的海拔高低，完全不管中间横着多高的雪山。假设你想合成一颗四元新晶体 A<sub>2</sub>BC<sub>4</sub>，它确实比所有竞争混合物低出微弱的 10 毫电子伏特每原子；可当你把二元氧化物粉末混在一起升温时，界面处扩散最快的离子往往在五百摄氏度就抢先一步反应生成了能量极深、熔点极高的顽固二元或三元中间副产物（遵循奥斯特瓦尔德分步成核规则 Ostwald's Step Rule）——这一下子就把原本好几百毫电子伏特的总反应驱动力吃掉了百分之九十八，只剩下最后那可怜的 10 毫电子伏特残余推力，根本推不动固体颗粒之间缓慢如蜗牛的跨晶界离子扩散与新相临界晶核表面能势垒 Δ<i>G</i><sup>‡</sup>。炉子烧上十天十夜，拿出来照样是一锅死气沉沉的二元副产物杂相。</p>
+<p>第三道与第四道缺失的证据，来自“苛刻的化学势合成窗口与挥发/缺陷失配”以及“DFT 交换关联泛函本身的系统误差”：在真实烧结炉里，氧分压 <i>p</i>(O<sub>2</sub>)、硫分压或酸碱度稍微偏一点，过渡金属元素就会变价跳去另一张相图；若配方里既有难熔的锆、钽（要一千四百摄氏度才肯扩散），又有易挥发的锂、氮、硫或汞（七百摄氏度就飞出坩埚跑光了），常压固相法根本凑不出反应窗口，非得动用高压金刚石对顶砧、熔盐助熔剂或分子束外延薄膜不可。更何况作为“真值裁判”的 PBE 或 r<sup>2</sup>SCAN 泛函终究只是多电子量子力学的近似解，在强关联 3<i>d</i>/4<i>f</i> 过渡金属氧化物（莫特绝缘体）、磁性多晶型竞争与范德华弱层间作用体系里，DFT 自身就有二十到八十毫电子伏特每原子的系统偏差，足以让浅凸包附近的胜负手易主。</p>
+<p>第五道、也是二〇二四年在国际材料学界引发重磅学术大讨论的压轴证据，则是“无可辩驳的单相实验表征铁证”。就在 GNoME 同期，《自然》还刊登了其姊妹合作篇——劳伦斯伯克利国家实验室的自主机器人化学实验室 A-Lab（Szymanski &amp; Ceder et al., 2023），宣称机器手臂根据计算预测配方在十七天里自动配粉烧出了五十八种目标新晶体中的四十一种。然而短短几个月后，伦敦大学学院帕尔格雷夫（Robert Palgrave）与加州大学圣巴巴拉分校奇塔姆、塞沙德里（Cheetham &amp; Seshadri, 2024）等资深实验晶体学家重新逐张核验那些原始数据后指出：机器人只靠自动化软件去拟合嘈杂的多相粉末 X 射线衍射谱（PXRD），结果把许多“早就已知的普通氧化物前驱体混杂无序固溶体”的衍射峰叠加，误判成了“全新三元有序晶体合成成功”。这场教科书级的科学自纠深刻警醒世人：证明一颗预测晶体真被造了出来，绝不能只靠一张多相混杂粉末 XRD 的自动峰位匹配，必须交出高纯相的 Rietveld 全谱结构精修（核实原子占位有序度而非无序固溶）、透射电镜与微区能谱（TEM/EDS）的纳米级成分均匀性证明、乃至单晶衍射与本征物性测量这整套实验铁证链。</p>
+
+<figure class="lab" id="lab-gap">
+<div class="controls">
+  <div id="gp-case" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-g="pass" class="on">案例一：层状固态锂导体（五关全通，经单相精修与电导实测确证）</button>
+    <button type="button" data-g="phon">案例二：0 K 静态下凸包相，但声子谱现虚频且高温振动熵反转</button>
+    <button type="button" data-g="kin">案例三：仅低于凸包 9 meV 的四元相，被深谷二元副产物动力学截胡</button>
+    <button type="button" data-g="xrd">案例四：多相混杂粉末 XRD 峰位撞车，把无序固溶体误判为新有序晶相</button>
+  </div>
+</div>
+<div class="vis" id="gp-vis"></div>
+<output id="gp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="gp-reset">还原</button>
+<figcaption>图 5　从“GNoME + DFT 预测 0 K 凸包稳定”到“实验室真正合成出新材料”必须跨越的五道物理、动力学与实验表征证据关卡。</figcaption>
+</figure>
+<script>(()=>{
+  const GATES=[
+    "1. 声子无虚频 ＆ 高温 ΔG(T) 稳态",
+    "2. 避开深谷副产物动力学截胡",
+    "3. 烧结温区／氧分压／防挥发窗口",
+    "4. 跨泛函强关联电子精度复核",
+    "5. 单相 Rietveld 精修 ＋ 电镜铁证"
+  ];
+  const CASES={
+    pass:{
+      name:"五关全通典范（如 GNoME 命中的 736 种已获外部独立实验单相确证的新晶体）",
+      st:[1,1,1,1,1], // 1=pass, 0=fail
+      verdict:"实验确证合成 ✓",
+      vCol:"#2c5a55",
+      profile:"M46 66 L104 66 Q142 36 176 112 L228 112 Q260 88 296 146 L358 146",
+      pNote:"前驱体 → 温和中间态 → 越过适中成核垒 → 抵达高温自由能真基态且单相纯化",
+      note:"只有当候选相不仅在 0 K 静态 DFT 下低于凸包，而且声子谱全实频（机械稳定）、在合成高温下吉布斯自由能依旧占优、能选对前驱体绕开顽固二元死胡同、控制住锂/硫挥发，并最终拿到无杂峰的单相 Rietveld 精修与电镜元素分布图时，“计算发现新材料”才算真正落地闭环。"
+    },
+    phon:{
+      name:"止步第一关：0 K 静态晶格虽在凸包上，但存在声子虚频或高温 ΔG = ΔH − TΔS 失稳",
+      st:[0,1,1,1,0],
+      verdict:"室温晶格机械／熵失稳 ✕",
+      vCol:"#b45521",
+      profile:"M46 118 Q112 146 168 146 Q226 146 286 72 L358 64",
+      pNote:"0 K 静态算得低能（左谷），一升温算入晶格振动声子熵 −TΔS 后自由能反翘坍塌",
+      note:"零开尔文静态 DFT 把原子冻死在高对称鞍点上，看不见热振动的破坏力：一旦计算有限温度声子谱出现虚频（负刚度剪切模），或高温下竞争无序相凭借巨大振动熵与构型熵反超下凸包，这颗纸面稳定相在真实炉温和室温下根本无法维持该晶体结构。"
+    },
+    kin:{
+      name:"止步第二关：距凸包仅 -9 meV，升温途中被快成核二元副产物吃光化学驱动力",
+      st:[1,0,0,1,0],
+      verdict:"卡死在二元副产物泥潭 ✕",
+      vCol:"#b45521",
+      profile:"M46 54 Q82 44 128 140 L182 140 Q232 48 278 148 L358 148",
+      pNote:"粉末刚升温就跌进左侧深二元副产物坑（-140），残余 9 meV 翻不过右侧高扩散大坡",
+      note:"固相合成最常见的滑铁卢：目标四元相虽是全局最深点（右谷，仅比左谷深 9 meV），但原料在 600°C 就极快成核跌进左侧二元尖晶石或钙钛矿深坑；此时再想让两种坚硬二元固体靠仅剩的 9 meV 微弱推力跨晶界扩散重排翻越高耸成核势垒（中峰），固相烧结几乎绝无可能，必须改换水热、熔盐或薄膜非平衡路线。"
+    },
+    xrd:{
+      name:"止步第五关（A-Lab 2024 学术复盘教训）：把“多相残余前驱体＋无序固溶体”误判为新晶体",
+      st:[1,0,1,1,0],
+      verdict:"表征假阳性（未真正合成）✕",
+      vCol:"#b45521",
+      profile:"M46 62 Q108 48 166 132 L246 132 Q294 94 342 136 L358 136",
+      pNote:"炉内实为阳离子随机混占的已知固溶体多相混合物，粉末衍射峰恰与目标新相近似重叠",
+      note:"极具现实警示的科学计量铁律：多相粉末 X 射线衍射（PXRD）一维谱峰拥挤重叠，用自动化程序强行做多相线性拟合极易“指鹿为马”。若缺少阳离子有序超晶格衍射峰确证、缺少 TEM-EDS 证明同一颗晶粒内四种元素真正按化学计量比均匀共存，“合成成功”的宣称就站不住脚。"
+    }
+  };
+
+  let cur="pass";
+  const vis=document.getElementById("gp-vis"), out=document.getElementById("gp-out");
+  const btns=[...document.querySelectorAll("#gp-case button")];
+
+  function render(){
+    const c=CASES[cur];
+    const rows = GATES.map((g,i)=>{
+      const ok=c.st[i]===1;
+      return '<rect x="394" y="'+(38+i*24)+'" width="236" height="20" rx="3.5" fill="'+(ok?"#e5f0ee":"#faeae3")+'" stroke="'+(ok?"#2c5a55":"#b45521")+'" stroke-width="0.9"/>'
+        +'<text x="403" y="'+(51+i*24)+'" font-size="7.2" font-weight="700" fill="'+(ok?"#2c5a55":"#b45521")+'">'+(ok?"✓ ":"✕ ")+g+'</text>';
+    }).join("");
+
+    vis.innerHTML='<svg viewBox="0 0 650 196" role="img" aria-label="从零温计算预测稳定到实验室可合成的自由能动力学剖面与五道证据核查清单">'
+      +'<rect x="14" y="8" width="364" height="180" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="196" y="26" text-anchor="middle" font-size="8.0" font-weight="700" fill="#2c5a55">'+c.name.slice(0,40)+'</text>'
+      +'<line x1="38" y1="158" x2="362" y2="158" stroke="#8a8275"/>'
+      +'<line x1="38" y1="38" x2="38" y2="158" stroke="#8a8275"/>'
+      +'<text x="44" y="45" font-size="6.9" fill="#5a6268">↑ 自由能 G(T) 与成核势垒</text>'
+      +'<path d="'+c.profile+'" fill="none" stroke="'+c.vCol+'" stroke-width="2.5"/>'
+      +'<text x="196" y="174" text-anchor="middle" font-size="6.9" fill="#22303a">'+c.pNote+'</text>'
+
+      +'<rect x="386" y="8" width="252" height="180" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="512" y="26" text-anchor="middle" font-size="8.3" font-weight="700" fill="#2c5a55">可合成性五环证据链核查单</text>'
+      +rows
+      +'<rect x="412" y="161" width="200" height="20" rx="4" fill="'+c.vCol+'"/>'
+      +'<text x="512" y="174" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">最终判定：'+c.verdict+'</text>'
+      +'</svg>';
+
+    out.textContent = c.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.g;render();}));
+  document.getElementById("gp-reset").addEventListener("click",()=>{cur="pass";btns.forEach(x=>x.classList.toggle("on",x.dataset.g==="pass"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>三十八万新晶体的实战富矿：五万层状材料与固态锂导体</h2>
+<p>尽管从预测目录走向大规模工业炉膛还需要跨越第五节的五道关卡，但这绝不掩盖 GNoME 交付给人类材料学界的那张“超级藏宝图”的含金量。更令人信服的是，原刊团队做了一次极漂亮的时间切片盲测核验（原刊图 3）：他们把 GNoME 训练数据严格截断在某个历史时间点之前，随后去检索在那之后全世界各国实验化学家刚刚在《美国化学会志》《德国应用化学》等实验期刊上真正烧出来、并测出单晶或高纯精修结构的新化合物——结果发现，外部实验室独立合成成功的七百三十六种全新无机晶体，已经被 GNoME 分毫不差地提前预言在稳定名录之中（图 6）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 164" role="img" aria-label="GNoME三十八万稳定新晶体库中的三大高价值工业与实验验证富矿：736种已被全球外部实验团队独立合成验证，5.2万种新型二维层状范德华候选材料（扩充五十倍），以及经从头算分子动力学验证的528种超快锂离子固态电解质导体">
+  <rect x="20" y="14" width="192" height="136" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="116" y="37" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">736 种外部实验盲测命中</text>
+  <text x="116" y="60" text-anchor="middle" font-size="8.1" fill="#22303a">严格对比训练集时间截断后</text>
+  <text x="116" y="78" text-anchor="middle" font-size="8.1" fill="#22303a">全球化学家新发表的实验晶体</text>
+  <text x="116" y="101" text-anchor="middle" font-size="8.1" font-weight="700" fill="#2c5a55">含高压金刚石对顶砧合成新相</text>
+  <text x="116" y="122" text-anchor="middle" font-size="7.7" fill="#5a6268">证实预测名录具备真实物理落地性</text>
+
+  <rect x="229" y="14" width="192" height="136" rx="9" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="37" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">5.2 万种新型层状材料</text>
+  <text x="325" y="60" text-anchor="middle" font-size="8.1" fill="#22303a">此前人类已知层状晶体仅约千种</text>
+  <text x="325" y="78" text-anchor="middle" font-size="8.1" fill="#22303a">类似石墨烯与二硫化钼可剥离结构</text>
+  <text x="325" y="101" text-anchor="middle" font-size="8.1" font-weight="700" fill="#2c5a55">候选总量一口气扩充逾五十倍</text>
+  <text x="325" y="122" text-anchor="middle" font-size="7.7" fill="#5a6268">覆盖二维电子学、插层电极与超导基元</text>
+
+  <rect x="438" y="14" width="192" height="136" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="534" y="37" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">528 种固态锂离子快导体</text>
+  <text x="534" y="60" text-anchor="middle" font-size="8.1" fill="#22303a">进一步用训练出的通用原子间势</text>
+  <text x="534" y="78" text-anchor="middle" font-size="8.1" fill="#22303a">加速分子动力学模拟锂离子迁移</text>
+  <text x="534" y="101" text-anchor="middle" font-size="8.1" font-weight="700" fill="#2c5a55">较前人高通量筛查规模再增 25 倍</text>
+  <text x="534" y="122" text-anchor="middle" font-size="7.7" fill="#2c5a55">直接服务下一代高安全全固态电池</text>
+</svg></div><figcaption>图 6　藏宝图里的三大先导富矿：外部独立实验已验证的新晶相、五万余种二维层状候选材料与五百余种固态锂离子导体。</figcaption></figure>
+<p>除此之外，这场千万级 DFT 轨迹回灌还结出了一枚意外甜美的副产品——通用机器学习原子间势函数（Universal Interatomic Potential）。因为在六轮主动学习里攒下了涵盖整个元素周期表八十多种元素、从歪瓜裂枣高能态到平衡基态的数千万帧量子力学原子受力数据，用这批多样化轨迹训出来的等变图网络力场展现出了惊人的零样本跨体系迁移力：直接拿它去驱动分子动力学模拟（见原刊图 4），无需针对每种新材料重新跑量子力学，就能在毫秒步长里精准算出五百二十八种新型含锂晶体的室温锂离子扩散系数，把过去昂贵无比的第一性原理分子动力学（AIMD）提速了成千上万倍。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>快筛代理模型配昂贵物理裁判：科学计算通用的算力杠杆</h2>
+<p>跳出无机晶体学的具体学科藩篱，把 GNoME 的架构抽象成一张通用系统工程框图，你会发现它其实给出了一切“拥有精确但极昂贵的物理仿真方程、却苦于设计空间组合爆炸”的工科领域共享的黄金破局范式（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 160" role="img" aria-label="科学智能通用主动学习算力杠杆范式：当精确物理方程求解昂贵而搜索空间巨大时，以植入几何对称性的可微代理网络做亿级探路，仅送高潜力低分歧样本接受第一性原理物理裁判核验，并将失败反例悉数回灌修补代理网络盲区">
+  <rect x="20" y="14" width="610" height="132" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c5a55">何时该套用 GNoME 范式？——“昂贵第一性原理仿真器 × 对称性代理快筛”的四行业同构映射</text>
+
+  <rect x="36" y="50" width="272" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.0" font-weight="700" fill="#4e5b64">千万倍速差的双层漏斗结构</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.1" fill="#22303a">上层：等变神经网络集成（毫秒级扫亿级候选）</text>
+  <text x="172" y="109" text-anchor="middle" font-size="8.1" fill="#b45521">下层：精确偏微分方程裁判（专盯边界与反例纠偏）</text>
+
+  <rect x="342" y="50" width="272" height="80" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.0" font-weight="700" fill="#2c5a55">跨学科直接迁徙疆域</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.1" fill="#22303a">• 航空气动翼型：图网络快筛 × 纳维-斯托克斯 CFD</text>
+  <text x="478" y="109" text-anchor="middle" font-size="8.1" fill="#2c5a55">• 小分子新药：扩散对接快筛 × 自由能微扰 (FEP)</text>
+</svg></div><figcaption>图 7　把好钢用在刀刃上的科学计算杠杆：绝不用神经网络取代物理定律，而是让神经网络替昂贵的物理定律去亿万草堆里筛针。</figcaption></figure>
+<p>请牢牢记住图 7 里的定位分寸：GNoME 从来没有妄图用黑箱神经网络去废黜量子力学薛定谔方程的终审裁判权——三十八万一千颗上榜新晶体中的每一颗，最终都实打实通过了第一性原理 DFT 电子结构计算的严格盖章。神经网络扮演的角色，是一位越挫越勇、读得懂三维旋转对称性的“超级探路斥候”，把昂贵的超算核时从百分之九十以上的无效陪跑里解放出来。无论你日后做的是高超声速飞行器流场优化、核聚变托卡马克磁约束位形搜寻、芯片光刻电磁场逆设计还是靶向药自由能微扰筛选，只要手头有一台“算得准但算得慢”的物理求解器，这套主动学习飞轮就是你手里最锋利的算力倍增器。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>四类新材料探索与实验合成验证路线工程能力对账表</h2>
+<p>将两百年无机材料发现史上的四代核心手段放在同一张工程标尺下核对，可以清晰看清计算预言与湿法实验各自不可逾越的职责边界：</p>
+<figure><div class="wrap"><table>
+  <tr><td>材料探索与验证范式</td><td>候选空间吞吐速度</td><td>热力学稳态命中率</td><td>能否预知高温熵与动力学可合成性</td><td>确立“新材料诞生”的终极证据力</td></tr>
+  <tr><td>传统人工经验配粉固相烧结</td><td>极慢（年均数十至数百组）</td><td>依赖老匠人直觉，跨族盲试极低</td><td>天然在真实温度与动力学下直接检验</td><td>结合单晶／精修 XRD 与物性即铁证</td></tr>
+  <tr><td>传统高通量第一性原理穷举 (MP)</td><td>中慢（单晶胞数小时超算核时）</td><td>盲搜新化学式常低于 1%～10%</td><td>仅给 0 K 静态凸包（声子谱另算极贵）</td><td>纯计算零温热力学预言，待实验合成</td></tr>
+  <tr><td>GNoME 图网络 × DFT 主动学习</td><td>极快（毫秒初筛＋定向超算复核）</td><td>结构支路 &gt;80%，纯化学式 33%</td><td>仍限 0 K 凸包（可借通用力场跑动力学）</td><td>高置信理论藏宝图（38.1 万新凸包相）</td></tr>
+  <tr><td>自主合成机器人＋严谨多维表征</td><td>中快（日均数十炉自动配烧）</td><td>受前驱体竞争副产物与挥发制约</td><td>实测真实炉温窗口，但易陷固溶体假象</td><td>须补齐单相精修与电镜均质性方成铁证</td></tr>
+</table></div><figcaption>图 8　从传统坩埚试错、高通量 DFT 穷举、GNoME 主动学习飞轮到自主实验室合成表征的四代工程分工对账表。</figcaption></figure>
+<p>图 8 清晰点明了材料工程的下一座主峰：随着 GNoME、MatterGen 等生成与快筛系统把“零开尔文稳定候选图纸”从稀缺品变成了浩瀚海洋，整个材料科学最紧迫的卡脖子环节，已经正式从“去哪找可能稳定的晶体结构”转移到了“如何精准预测固相合成反应路径（该选哪两种前驱体、升到几百度、通多少氧分压才能绕开副产物截胡）”以及“如何用高通量却绝不含糊的单相表征手段把它们真正造出来”。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>第七卷十篇收官总览：从图灵斑图、遗传密码到科学智能</h2>
+<p>读至此处，第七卷《生命、复杂性与科学发现》的全部十座里程碑已悉数合龙。回望这跨越七十一年（1952—2023）的十篇传世经典，一条关于人类如何一步步读懂复杂物质与生命、并最终造出科学发现新工具的壮阔脉络跃然纸上（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 184" role="img" aria-label="第七卷十篇经典三维思想脉络总览：第一脉为生命底层的物理化学与逻辑机器（7-1图灵斑图、7-2霍奇金赫胥黎神经电脉冲、7-3梅塞尔森斯塔尔DNA半保留复制实验、7-4雅各布莫诺基因调控操纵子开关）；第二脉为多体涌现、混沌与复杂系统边界（7-5罗伯特梅生态稳定性相变、7-6洛伦兹确定性混沌蝴蝶效应、7-7安德森多者异也对称破缺、7-8霍普菲尔德吸引子能量地貌）；第三脉为AI驱动自然科学发现双星（7-9 AlphaFold2破译生物进化折叠结构、7-10 GNoME主动学习开拓无机晶体荒原）">
+  <rect x="18" y="12" width="196" height="158" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="116" y="33" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">第一乐章：生命的物理与逻辑底座</text>
+  <text x="116" y="55" text-anchor="middle" font-size="7.8" fill="#22303a">7-1 图灵 (1952)：反应扩散自发破缺生斑图</text>
+  <text x="116" y="76" text-anchor="middle" font-size="7.8" fill="#22303a">7-2 H-H (1952)：离子通道微分方程算准神经脉冲</text>
+  <text x="116" y="97" text-anchor="middle" font-size="7.8" fill="#22303a">7-3 梅塞尔森-斯塔尔 (1958)：密度梯度判别复制</text>
+  <text x="116" y="118" text-anchor="middle" font-size="7.8" fill="#22303a">7-4 雅各布-莫诺 (1961)：基因操纵子布尔反馈开关</text>
+  <text x="116" y="146" text-anchor="middle" font-size="7.4" font-weight="700" fill="#5a6268">核心洞见：生命不是神秘活力，是精密动力学</text>
+
+  <rect x="227" y="12" width="196" height="158" rx="9" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="33" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">第二乐章：复杂性、混沌与集体涌现</text>
+  <text x="325" y="55" text-anchor="middle" font-size="7.8" fill="#22303a">7-5 罗伯特·梅 (1972)：越庞大稠密越易越界失稳</text>
+  <text x="325" y="76" text-anchor="middle" font-size="7.8" fill="#22303a">7-6 洛伦兹 (1963)：确定性方程内生非周期混沌</text>
+  <text x="325" y="97" text-anchor="middle" font-size="7.8" fill="#22303a">7-7 安德森 (1972)：多者异也，层级涌现新定律</text>
+  <text x="325" y="118" text-anchor="middle" font-size="7.8" fill="#22303a">7-8 霍普菲尔德 (1982)：自旋能量谷涌现联想记忆</text>
+  <text x="325" y="146" text-anchor="middle" font-size="7.4" font-weight="700" fill="#2c5a55">核心洞见：微观还原论有尽头，集体组织出新质</text>
+
+  <rect x="436" y="12" width="196" height="158" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="534" y="33" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">第三乐章：AI for Science 双璧合围</text>
+  <text x="534" y="58" text-anchor="middle" font-size="7.8" fill="#22303a">7-9 AlphaFold 2 (2021)：</text>
+  <text x="534" y="74" text-anchor="middle" font-size="7.6" fill="#2c5a55">借生命共进化账本＋三角几何破译蛋白终点</text>
+  <text x="534" y="99" text-anchor="middle" font-size="7.8" fill="#22303a">7-10 GNoME (2023)：</text>
+  <text x="534" y="115" text-anchor="middle" font-size="7.6" fill="#2c5a55">无进化先验下借图网络×DFT飞轮拓荒百万晶体</text>
+  <text x="534" y="146" text-anchor="middle" font-size="7.4" font-weight="700" fill="#b45521">核心清醒：静态终点／0 K 凸包 ≠ 动力学路径</text>
+</svg></div><figcaption>图 9　第七卷十篇思想版图总览：从破译生命物理机制、揭示多体涌现与混沌边界，到驾驭几何深度学习开拓物质疆域。</figcaption></figure>
+<p>请细细品味最后两篇压轴之作（7-9 AlphaFold 2 与 7-10 GNoME）在思想深处那声惊人一致的回响：在有机生命世界，AlphaFold 2 算准了零点九六埃的静态折叠终点，却提醒我们那不等于解开了水溶液中跨越势垒的真实动力学折叠旅途；在无机矿物世界，GNoME 算准了三十八万颗零开尔文热力学下凸包新基态，同样提醒我们那不等于跨越了高温声子熵、副产物截胡与实验室单相烧结的真实合成旅途。热力学状态函数告诉你“山谷的谷底在哪里”，非平衡动力学与实验物理才决定“你能不能活着穿过风雪走到那座谷底”——同时握紧这两把钥匙的人，才算真正读懂了物质世界。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>给理工科研究者的清醒剂：预言越廉价，物理铁证越珍贵</h2>
+<p>我们正处在一个科学计算生产力发生剧烈相变的年代。在过去两百年里，“提出一个自洽的候选分子或晶体结构猜想”曾经是极其昂贵的脑力劳动，而一旦猜中，后续的实验验证反倒水到渠成；今天，生成式扩散模型与等变图神经网络把“日产十万个高度逼真的分子与晶体预言”变成了只需几百度电的常规操作。</p>
+<p>当计算预言变得空前丰饶甚至廉价时，什么东西的价值反而呈指数级飙升？第一是把物理对称性与第一性原理守恒律铸进算法骨髓的品味（没有 SE(3)/E(3) 等变性与 DFT 闭环锚定，大模型吐出的只是精致的几何幻觉）；第二则是毫厘不苟的动力学机理洞察与实验证伪铁证。越是在人工智能高歌猛进的时代，那个能敏锐指出“你的粉末衍射峰其实是无序固溶体杂相”、能算出“八百摄氏度声子振动熵会让凸包反转”、能设计出巧妙前驱体绕开二元副产物陷阱的实验与物理工程师，就越是整个科学大厦里无可替代的定海神针。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>跨卷路标：面对噪声与混淆，靠什么确立真因果与真证据</h2>
+<p>合上第七卷的最后一页，回想本卷留下的两桩最扣人心弦的“证据公案”——早年生物学家是怎样在看不见单根 DNA 分子的情况下，仅凭离心管里三条清晰的氮同位素密度条带就一锤定音淘汰掉另外两种假说的（第 7-3 篇梅塞尔森—斯塔尔判别性实验）？当代材料学家又是怎样从五十八炉机器人烧结的嘈杂衍射曲线里揪出“多相混杂假阳性”、守住“真合成成功”底线的？</p>
+<p>这把我们自然而然地引向了整部百篇经典文库最冷峻、也最关乎每一位工程师与科学家立身之本的第八卷——《实验、因果与证据》。走出纯净的数学公理与计算机仿真，真实世界是一片充满个体差异、环境噪声、幸存者偏差与混杂干扰的泥泞田野：同一块农田东边比西边多收了两成麦子，到底是因为你施的新化肥真管用，还是东边地势本来就更肥沃湿润？医院里吃某款新药的病人康复率更高，到底是药物治好了病，还是年轻体壮的病人本来就更容易被分进新药组？当我们无法在宇宙里按下“时光倒流键”让同一个人在同一时刻既吃药又不吃药时，人类究竟发明了什么伟大的数学与实验设计武器，硬是从一团乱麻的相关性里提炼出铁板钉钉的因果铁证？请翻开第八卷开篇基石——现代统计学与随机对照试验之父罗纳德·费希尔一九二六年写于洛桑农场的传世名篇《8-1 The Arrangement of Field Experiments》（田间实验的安排）。</p>
+
+<details><summary>判断一颗新无机晶体在热力学上是否稳定，为什么不能只看形成能 ΔE_f &lt; 0，而必须计算相对于相图下凸包的分解能 ΔE_hull ≤ 0？</summary><p>形成能 ΔE_f &lt; 0 仅说明该晶体相对于“纯单质元素”放热；但在真实化学体系中，同样的元素比例往往能拆伙组合成其他已知的二元或三元深谷化合物。只有将该化学体系内所有已知相标注在“组分—每原子能量”空间并连成最低包络底壳（热力学下凸包 Lower Convex Hull），候选相必须位于该底壳之上或把底壳向下拽出新顶点（ΔE_hull ≤ 0），才意味着它相对于任何可能的竞争相组合都不具备自发分解放热的驱动力。反之，哪怕 ΔE_f = -2.0 eV/atom，只要拆成两种邻近已知化合物能达到 -2.1 eV/atom（ΔE_hull = +100 meV/atom），该候选相在平衡态下仍会分解。</p></details>
+<details><summary>为什么不能只拿现有晶体数据库离线训练一次图神经网络就直接去搜索百万新材料，而必须同昂贵的 DFT 接成六轮主动学习飞轮？</summary><p>离线训练的神经网络在已知晶体分布内误差虽小，但一旦被搜索算法推向从未见过的陌生多元素配比与奇异几何构型（分布外区域 OOD），模型极易出现“对抗性虚假能量深坑”——把原子间距严重不合理的高能废品误判为超低能稳定相（第 0 轮送检真实命中率不足 1%～10%）。将图网络深度集成快筛与第一性原理量子力学 DFT（VASP 结构弛豫）接成主动学习闭环后，每一轮被 DFT 证实的新稳定相与被戳穿的假阳性弛豫轨迹都会回灌训练集精准修补模型盲区，历经六轮迭代将分布外预测误差压至约 21 meV/atom，使结构支路命中率跃升至 80% 以上、无模板纯化学式支路命中率达 33%。</p></details>
+<details><summary>当 GNoME 与 DFT 预测某颗新晶体满足 0 K 下凸包稳定（ΔE_hull ≤ 0）后，从“预测稳定”到“实验室真正可合成”，中间还差哪些核心证据？</summary><p>至少还隔着五环关键证据：（1）有限温度动态与热力学稳定性：0 K 静态内能未检验声子谱是否存在虚频（晶格室温机械剪切坍塌），也未计入高温合成炉内晶格振动熵与构型熵 ΔG(T) = ΔH − TΔS 导致的凸包次序反转；（2）成核与扩散动力学路径：固体反应常遵循奥斯特瓦尔德分步规则抢先落入快成核的深谷二元副产物，耗尽化学驱动力导致残余微弱能量差翻不过固相跨晶界扩散与成核势垒；（3）苛刻化学势合成窗口：难熔元素与易挥发元素（如 Li、S、N）温区错位、氧分压敏感变价及本征反位缺陷；（4）DFT 近似泛函在强关联 3d/4f 氧化物与磁性多晶型上的系统误差；（5）严密的实验表征铁证：吸取多相粉末 XRD 自动拟合易将无序固溶体混合物误判为新有序晶相的教训，必须交出单相 Rietveld 全谱精修、TEM/EDS 纳米级成分均质性与本征物性实测证据。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1038/s41586-023-06735-9" target="_blank" rel="noopener">Scaling deep learning for materials discovery</a>　Amil Merchant, Simon Batzner, Samuel S. Schoenholz, Muratahan Aykol, Gowoon Cheon &amp; Ekin Dogus Cubuk · <em>Nature</em>, Vol. 624, pp. 80–85（2023 年 11 月 29 日在线发表）</p>
+<p>对照原刊研读时，图 1 完整勾勒了 GNoME 的结构衍生与纯化学式双生成支路及与 VASP 第一性原理 DFT 咬合的主动学习闭环；图 2 展示了历经六轮迭代后两支路稳态命中率向 80% 与 33% 的攀升及神经网络在晶体规模上的泛化标度律；图 3 汇总了三十八万一千种刷新下凸包的新稳态晶体分布、五万两千种新型层状材料及七百三十六种外部独立实验合成命中案例；图 4 则展示了主动学习副产通用等变原子间势在固态锂离子导体高通量分子动力学筛查中的零样本迁移能力。</p>
+<p>顺着本篇往等变原子间势底层数学、可合成性热力学—动力学理论与自主实验室表征争议延伸，推荐联读团队此前奠定 E(3) 等变图网络势函数的 <em>E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials</em>（Batzner et al. `Nequip`, <em>Nature Communications</em> 2022）、揭示亚稳态无机晶体热力学上限与残余驱动力规律的 <em>The thermodynamic scale of inorganic crystalline metastability</em>（Sun, Dacek, Ong, Hautier &amp; Ceder et al., <em>Science Advances</em> 2016）、同期发表的自主烧结机器人实验室 <em>An autonomous laboratory for the accelerated synthesis of novel materials</em>（Szymanski et al. `A-Lab`, <em>Nature</em> 2023），以及对高通量粉末衍射表征严谨性做出深刻复盘核验的 <em>What is missing in autonomous discovery: open challenges for the community</em> / <em> Guinier-level scrutiny of A-Lab phase claims</em>（Cheetham &amp; Seshadri, <em>Chemistry of Materials</em> 2024; Palgrave 2024）。</p>
+<p class="note">文中的二元体系下凸包竞争分解几何推演器、六轮主动学习飞轮命中率与算力杠杆模拟器、以及零温预测稳定至实验室合成五环证据闯关核查器均为助读所建的材料热力学与动力学原理模型，38.1 万新凸包稳态相、220 万相对旧库稳定结构与 736 种外部实验印证数据均据 2023《自然》原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

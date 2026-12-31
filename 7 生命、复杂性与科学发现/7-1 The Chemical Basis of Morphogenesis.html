@@ -1,0 +1,547 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-1 · 扩散明明是抹平浓度的搅拌勺，为什么加入原本稳定的系统反而能放大扰动长出豹纹？ · The Chemical Basis of Morphogenesis</title><style>
+:root{--c:#2c5a55;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3f1ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="92" cy="112" r="54" stroke="#f3f1ea" stroke-dasharray="4 3" fill="rgba(255,255,255,.06)"/>
+    <circle cx="92" cy="58" r="7" fill="#ffe4af" stroke="none"/>
+    <circle cx="139" cy="85" r="3.5" fill="#f3f1ea" stroke="none"/>
+    <circle cx="139" cy="139" r="7" fill="#ffe4af" stroke="none"/>
+    <circle cx="92" cy="166" r="3.5" fill="#f3f1ea" stroke="none"/>
+    <circle cx="45" cy="139" r="7" fill="#ffe4af" stroke="none"/>
+    <circle cx="45" cy="85" r="3.5" fill="#f3f1ea" stroke="none"/>
+    <text x="92" y="110" text-anchor="middle" font-size="8.1" font-weight="700" fill="#ffe4af" stroke="none">短程慢自激活 u</text>
+    <text x="92" y="124" text-anchor="middle" font-size="7.5" fill="#fff" stroke="none">远程快侧抑制 v</text>
+
+    <rect x="166" y="58" width="136" height="108" rx="8" stroke="#ffe4af" fill="rgba(255,228,175,.1)"/>
+    <line x1="180" y1="128" x2="290" y2="128" stroke="#f3f1ea" stroke-width="1.2"/>
+    <path d="M182 142 Q226 64 268 148" stroke="#ffe4af" stroke-width="2.4" fill="none"/>
+    <circle cx="226" cy="102" r="3.6" fill="#ffe4af" stroke="none"/>
+    <text x="234" y="77" text-anchor="middle" font-size="8.1" font-weight="700" fill="#ffe4af" stroke="none">Re λ(k²) &gt; 0 选频窗</text>
+    <text x="234" y="156" text-anchor="middle" font-size="7.3" fill="#fff" stroke="none">k=0 稳定 · 特定波长 k_c 失稳生长</text>
+
+    <text x="160" y="34" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">反应扩散自组织开山之作 · 图灵 1952 皇家学会哲学会刊</text>
+    <text x="160" y="206" text-anchor="middle" font-size="8.3" fill="#f3f1ea" stroke="none">均匀球形胚胎无需外部画师 · 差速扩散自发打破对称雕刻生命斑纹</text>
+  </g>
+</svg>
+<span class="kicker">7-1　生命、复杂性与科学发现</span>
+<h1>扩散明明是抹平浓度的搅拌勺，<br>为什么加入原本稳定的系统反而能放大扰动长出豹纹？</h1>
+<p>滴一滴墨水进清水，分子扩散总是不知疲倦地削峰填谷，直到整杯水归于死气沉沉的均匀灰白；把两种相互制约的化学物质关进搅拌均匀的烧杯，任何微小的浓度波动也会在片刻间平息归零。可一九五二年夏天，刚刚奠定计算机科学与人工智能基石的艾伦·图灵却用几行偏微分方程推导出了一桩反直觉至极的自然奇迹：把这杯原本绝对稳定的化学浓汤静置铺开，只要其中踩刹车的抑制物质比踩油门的激活物质跑得更快，原本负责抹平一切的扩散就会摇身变成一台空间选频放大器，从杂乱无章的分子热运动噪声里凭空雕刻出猎豹的斑点、斑马的条纹与水螅精密辐射排列的触手。</p>
+<small><a href="https://doi.org/10.1098/rstb.1952.0012" target="_blank" rel="noopener">The Chemical Basis of Morphogenesis ↗</a><br>Alan Mathison Turing · Philosophical Transactions of the Royal Society of London B 237, 37–72 (1952)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>球形胚胎的第一道褶皱：没有画师，对称如何自己打破自己</a>
+<a href="#s1"><span>二</span>形态素与双室细胞的直觉：慢油门留守原地，快刹车流向邻里</a>
+<a href="#s2"><span>三</span>向原本稳定的系统加入扩散，为什么反而能放大某些扰动</a>
+<a href="#s3"><span>四</span>圆斑、迷宫条纹与穆雷尺度律：为什么猎豹有环纹尾巴而斑马无豹点</a>
+<a href="#s4"><span>五</span>曼彻斯特一号机上的手工仿真：计算系统生物学的创世纪</a>
+<a href="#s5"><span>六</span>迟到四十年的实验平反：从淀粉凝胶培养皿到小鼠手指间距</a>
+<a href="#s6"><span>七</span>诚实的物理边界：参数窄窗与沃尔珀特法国国旗模型的合流</a>
+<a href="#s7"><span>八</span>从胚胎斑纹到千机自组装与视觉感受野：控制者手里的图灵算子</a>
+<a href="#s8"><span>九</span>四类生物与工程空间图案成形机制工程对账表</a>
+<a href="#s9"><span>十</span>自发对称破缺的第一声春雷：微观方程对称不等于宏观世界均匀</a>
+<a href="#s10"><span>十一</span>下一站路标：从数小时的化学浓汤，迈向毫秒级的乌贼神经脉冲</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>球形胚胎的第一道褶皱：没有画师，对称如何自己打破自己</h2>
+<p>从上一卷收官处翻开新页，我们与一九五二年的艾伦·图灵再度重逢。彼时四十岁的图灵刚刚在曼彻斯特大学拿到了全世界最早的存储程序电子计算机之一——费兰蒂曼彻斯特一号机（Ferranti Mark 1）的机时权限。身边的同事大多忙着用这台新机器算弹道表或素数，图灵却成天趴在草稿纸上画雏菊花瓣的斐波那契螺旋、奶牛皮毛上的黑白花斑，思考着发育生物学里一道困扰了亚里士多德两千年的头号谜题：一颗几乎呈球形对称的受精卵，究竟靠什么物理机制打破最初的均匀对称，一步步长出头尾、四肢、五根手指和满身规则斑纹的？</p>
+<p>初看之下，人们很容易耸耸肩说：“那还不简单，全写在基因蓝图里嘛。”可只要用工科生的物理逻辑往深处追问半步，这句话根本解释不了对称破缺——胚胎早期的每一个细胞都由同一颗受精卵分裂而来，肚子里装着一模一样的基因图纸，没有任何细胞生来就贴着“我是左手拇指”或“我是第三条黑斑”的门牌号；外头也没有一位微型画师拿着毛笔照着图纸往胚胎球面上点墨水。在完全同质的细胞球内部，物理定律处处平等、化学反应参数处处相等，如果再加上中学生都熟知的菲克扩散定律（Fick's Law of Diffusion）——物质永远从高浓度往低浓度流，直到抹平一切浓度落差——那么一颗均匀的球形细胞团似乎注定只能永远均匀地膨胀成一团更大的圆球（图 1）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 174" role="img" aria-label="发育生物学的对称破缺悖论与图灵1952年破局洞见：传统物理直觉认为稳定化学反应加削峰填谷的菲克扩散必令系统归于死寂均匀，图灵证明快慢差速扩散与局部自催化侧抑制耦合可自发挑选特定空间波长从热噪声中长出宏观周期花纹">
+  <rect x="20" y="14" width="290" height="146" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#4e5b64">经典热力学与扩散直觉的双重枷锁</text>
+  <text x="165" y="58" text-anchor="middle" font-size="8.6" fill="#22303a">条件甲：搅拌均匀时，局部化学反应渐近稳定</text>
+  <text x="165" y="78" text-anchor="middle" font-size="8.6" fill="#22303a">条件乙：菲克扩散 J = -D∇c 专职削峰填谷抹平梯度</text>
+  <text x="165" y="102" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45521">常识推论：“稳定 ＋ 稳定”理应更加均匀死寂</text>
+  <text x="165" y="123" text-anchor="middle" font-size="8.2" fill="#5a6268">若无外部母体预先刻好坐标，均匀胚胎怎会长出五指？</text>
+  <text x="165" y="143" text-anchor="middle" font-size="8.1" fill="#5a6268">一度迫使早期生物学家诉诸神秘的“生命活力论”</text>
+
+  <rect x="340" y="14" width="290" height="146" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="485" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#2c5a55">图灵 1952 反应扩散失稳（Turing Instability）</text>
+  <text x="485" y="58" text-anchor="middle" font-size="8.6" fill="#22303a">保持局部反应自身稳定，仅引入一快一慢双组分扩散</text>
+  <text x="485" y="78" text-anchor="middle" font-size="8.6" fill="#22303a">慢扩散激活素原地筑峰 ＋ 快扩散抑制素跨邻清场</text>
+  <text x="485" y="102" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">反常涌现：“稳定反应 ＋ 耗散扩散 ＝ 空间周期失稳”</text>
+  <text x="485" y="123" text-anchor="middle" font-size="8.2" fill="#22303a">分子布朗热涨落充当火种，特定波长 ℓ* = 2π/k_c 被指数放大</text>
+  <text x="485" y="143" text-anchor="middle" font-size="8.1" fill="#2c5a55">纯靠普通物理化学定律，第一次解释了生物形态自组织</text>
+</svg></div><figcaption>图 1　两桩各自趋向均匀平静的物理化学过程耦合在一起，却自发打破空间平移对称性、雕刻出固定波长的生命花纹。</figcaption></figure>
+<p>图灵在这篇长达三十六页的皇家学会雄文中，完全不借助任何神秘主义假设，单枪匹马发明了一个日后写进每一本发育生物学教科书的新词——<strong>形态素（Morphogen，意为“形态生成者”）</strong>，并给出了石破天惊的数学证明：哪怕局部化学反应本身在均匀搅拌下稳如磐石，只要把两种扩散速度悬殊的形态素放进连续空间或细胞环里自由扩散，这把原本用来抹平一切的“扩散搅拌勺”就会反过来撬翻均匀平衡态，把布朗运动里微不足道的随机热涨落按特定空间波长放大成井然有序的生物图案。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>形态素与双室细胞的直觉：慢油门留守原地，快刹车流向邻里</h2>
+<p>在动用偏微分方程与傅里叶级数之前，图灵在原刊第六节先用只有两间相邻细胞（甲室与乙室）的极简算术模型，把这套看似违背热力学直觉的“扩散致乱”魔术拆解得明明白白。设细胞里住着一对冤家化学信使：第一种叫激活素 u（Activator，相当于油门），它不仅能自我催化造出更多的 u，还会顺带催化造出第二种物质——抑制素 v（Inhibitor，相当于刹车）；而抑制素 v 一旦增多，又会反过来强力压制激活素 u 的合成，同时 v 自身以较快速率自然降解。</p>
+<p>先看把这两种物质关进同一只不透水烧杯（或把甲乙两室中间的隔膜严密封死）时会发生什么：假如某一瞬间，甲室里的热涨落让激活素 u 凭空多冒出了百分之一，油门刚想抬头自我放大，它顺手造出来的刹车片——抑制素 v 也立刻在同一间屋子里积攒起来；只要参数设定令抑制素的压制力与自衰减略强于激活素的自吹自擂，多出来的那点油门不出几秒就会被原地攒起的刹车片一巴掌拍回平衡值。此时单室系统百分之百渐近稳定，风平浪静。</p>
+<p>现在，把甲乙两室之间的细胞膜戳开无数微孔允许分子自由扩散，但规定一条关键的物理速度差——抑制素 v 分子小、跑得飞快，激活素 u 分子大（或易与细胞基质缠结）、挪得极慢（D<sub>v</sub> ≫ D<sub>u</sub>）。再看刚才那百分之一的微小热涨落重演时，戏剧性的反转发生了：甲室里的激活素 u 碰巧比乙室高了一丁点，它立刻开始在甲室里自催化生出新的 u 和新的刹车片 v；由于 u 腿短跑不动，新造出来的油门老老实实全留在甲室里继续添柴加火；可甲室刚造出来的刹车片 v 却脚底抹油，顺着细胞膜微孔飞快地逃往了隔壁浓度较低的乙室。这一逃一灌不得了——甲室因为自家造的刹车片大量外逃，“刹车失灵”导致激活素 u 越烧越旺冲上波峰；隔壁乙室还没来得及点火，就先被甲室倾泻过来的外来刹车片淹了个透心凉，激活素 u 被死死按进波谷。日后控制论与神经科学界将这一机制凝练为八字真言：短程自激活，远程侧抑制（Local Self-Activation and Long-Range Lateral Inhibition）。</p>
+<p>值得顺带点破的是，大自然实现这八字真言还有一套完全等价的镜像化学配方——“激活—底物耗竭模型（Activator-Substrate Depletion，如著名的布鲁塞尔振子与施纳肯贝格方程）”：在这套镜像配方里，跑得飞快的第二种物质 v 并非专门分泌出去毒杀邻居的抑制毒素，而是全村共享的一种高扩散营养底物；当某处慢速激活素 u 偶然冒头疯长时，它会大口吞噬脚下的营养底物，而周围细胞里的营养底物由于扩散飞快，会源源不断流过来填补这座波峰的胃口，结果把周边一圈邻居抽成了“营养荒漠”，使邻近区域再也长不出第二座波峰。一套靠“主动向邻居泼冷水”，一套靠“抽干邻居锅里的米汤”，两套反应网络在下一节的雅可比矩阵迹与行列式面前拥有分毫不差的数学同构性。</p>
+
+<figure class="lab" id="lab-two">
+<div class="controls">
+  <label>抑制素与激活素扩散速率比 D_v / D_u <input id="tw-d" type="range" min="1" max="24" step="1" value="14"><strong id="tw-dv">D_v / D_u = 14（强差速扩散）</strong></label>
+  <div id="tw-mode" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-m="well">封死隔膜（无空间扩散 → 扰动原地熄灭）</button>
+    <button type="button" data-m="eq">等速扩散 D_v = D_u（油门刹车同步流失 → 抹平归零）</button>
+    <button type="button" data-m="tur" class="on">图灵差速扩散（慢油门留守 ＋ 快刹车外溢 → 周期芽点涌现）</button>
+  </div>
+</div>
+<div class="vis" id="tw-vis"></div>
+<output id="tw-out" aria-live="polite"></output>
+<button type="button" class="reset" id="tw-reset">还原</button>
+<figcaption>图 2　十六细胞胚胎环（原刊水螅触手环模型）在 ±1% 初始微小热涨落下的演化终态推演。对比无扩散、等速扩散与大比值差速扩散下浓度分布的平息与周期分峰。</figcaption>
+</figure>
+<script>(()=>{
+  const dEl=document.getElementById("tw-d"), dv=document.getElementById("tw-dv");
+  const vis=document.getElementById("tw-vis"), out=document.getElementById("tw-out");
+  const btns=[...document.querySelectorAll("#tw-mode button")];
+  let mode="tur";
+  const NOISE=[0.012,-0.008,0.005,-0.014,0.011,0.003,-0.009,0.015,-0.011,0.006,-0.007,0.013,-0.012,0.009,-0.004,0.008];
+
+  function render(){
+    let ratio=+dEl.value;
+    if(mode==="eq") ratio=1;
+    dv.textContent = mode==="well" ? "D_u = D_v = 0（隔膜封死）" : "D_v / D_u = "+ratio+(ratio>=8?"（越过图灵失稳阈值）":"（低于临界比值，趋向抹平）");
+
+    const N=16;
+    const uVals=[], vVals=[];
+    const crit=7.5;
+    const amp = (mode==="tur" && ratio>crit) ? Math.min(0.82, 0.22+0.6*(ratio-crit)/16.5) : 0.0;
+    const waves = ratio>=18 ? 3 : (ratio>=11 ? 4 : 5);
+
+    for(let i=0;i<N;i++){
+      if(amp===0){
+        uVals.push(1.0 + NOISE[i]*0.15);
+        vVals.push(1.0 + NOISE[i]*0.12);
+      }else{
+        const ph = 2*Math.PI*waves*i/N + 0.35;
+        uVals.push(1.0 + amp*Math.cos(ph));
+        vVals.push(1.0 + amp*0.46*Math.cos(ph));
+      }
+    }
+
+    let cells="", bars="";
+    const cx=126, cy=104, R=64;
+    for(let i=0;i<N;i++){
+      const ang=2*Math.PI*i/N - Math.PI/2;
+      const x=cx+R*Math.cos(ang), y=cy+R*Math.sin(ang);
+      const u=uVals[i];
+      const rCell = 6.5 + Math.max(0, u-1.0)*6.5;
+      const fill = u>1.25 ? "#b45521" : (u<0.8 ? "#9db6b2" : "#2c5a55");
+      cells += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rCell.toFixed(1)+'" fill="'+fill+'" stroke="#fff" stroke-width="1.2"/>';
+
+      const bx=266 + i*22.5;
+      const hu=Math.round(u*48), hv=Math.round(vVals[i]*48);
+      bars += '<rect x="'+bx.toFixed(1)+'" y="'+(156-hu)+'" width="9" height="'+hu+'" rx="2" fill="'+(u>1.25?"#b45521":"#2c5a55")+'"/>'
+        +'<rect x="'+(bx+9.5).toFixed(1)+'" y="'+(156-hv)+'" width="7" height="'+hv+'" rx="1.5" fill="#d9a45b" fill-opacity=".85"/>'
+        +'<text x="'+(bx+8)+'" y="170" text-anchor="middle" font-size="6.8" fill="#5a6268">'+(i+1)+'</text>';
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 194" role="img" aria-label="十六细胞胚胎环激活素与抑制素空间稳态分布图">'
+      +'<rect x="14" y="8" width="224" height="178" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="126" y="27" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">16 细胞胚胎环（橙大球＝触手芽峰）</text>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#c8c3b6" stroke-dasharray="3 3"/>'
+      +cells
+      +'<text x="126" y="180" text-anchor="middle" font-size="7.5" fill="#5a6268">'+(amp>0?"自发涌现 "+waves+" 个等距形态素波峰":"全环细胞维持全同均匀平衡")+'</text>'
+
+      +'<rect x="248" y="8" width="388" height="178" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="442" y="27" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">各细胞稳态浓度分布（深青/橙柱：激活素 u ｜ 浅金柱：抑制素 v）</text>'
+      +'<line x1="260" y1="108" x2="626" y2="108" stroke="#7c878e" stroke-dasharray="3 3"/>'
+      +'<text x="622" y="44" text-anchor="end" font-size="7.1" fill="#5a6268">--- 虚线：均匀平衡基线 u₀ = v₀ = 1.0</text>'
+      +'<line x1="260" y1="156" x2="626" y2="156" stroke="#7c878e"/>'
+      +bars
+      +'<text x="442" y="182" text-anchor="middle" font-size="7.4" fill="#22303a">细胞序号 1 ～ 16（首尾相连周期边界）</text>'
+      +'</svg>';
+
+    out.textContent = mode==="well"
+      ? "隔膜封死态（无扩散）：每个细胞各自为政，初始 ±1% 热涨落刚抬头就被本地同步生成的抑制素 v 原地扑灭，十六颗细胞最终完全停留在同一平衡浓度 u₀ = 1。"
+      : (mode==="eq" || ratio<=crit
+        ? "扩散比不足（D_v / D_u = "+ratio+" ≤ 临界值 7.5）：油门与刹车以相近速度向邻室逃逸，激活素来不及在本地站稳脚跟便被一并抹平，菲克扩散在此区间依然扮演传统的“均匀搅拌勺”。"
+        : "图灵失稳激发（D_v / D_u = "+ratio+"）：快抑制素跨细胞流向两侧形成宽阔的“禁生护城河”，慢激活素在护城河中央孤峰突起，16 细胞环无需任何外部指令便从热噪声里自动分选出 "+waves+" 颗等间距触手原基。");
+  }
+
+  dEl.addEventListener("input",()=>{if(mode!=="tur"){mode="tur";btns.forEach(x=>x.classList.toggle("on",x.dataset.m==="tur"));}render();});
+  btns.forEach(b=>b.addEventListener("click",()=>{
+    btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.m;
+    if(mode==="tur" && +dEl.value<10) dEl.value=14;
+    render();
+  }));
+  document.getElementById("tw-reset").addEventListener("click",()=>{dEl.value=14;mode="tur";btns.forEach(x=>x.classList.toggle("on",x.dataset.m==="tur"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>向原本稳定的系统加入扩散，为什么反而能放大某些扰动</h2>
+<p>用双室细胞听懂了物理故事，现在请拿出第一卷《反馈、估计与控制》练就的特征值与频域分析基本功，正面拆解本篇最核心的动力学之问：从严格数学上看，一个所有特征值实部原本全都小于零的稳定非线性动力系统，加上纯粹耗散性的拉普拉斯扩散项 D∇<sup>2</sup> 之后，怎么可能无中生有地把某些空间频率的特征值翻成正数？为什么偏偏只放大“某些中间尺度”的扰动，既不放大极长波、也不放大极短波？</p>
+<p>写下含激活素 u(x,t) 与抑制素 v(x,t) 的一般双组分反应扩散偏微分方程，并在均匀平衡态 (u<sub>0</sub>, v<sub>0</sub>) 附近对微小偏移 (ũ, ṽ) 做一阶泰勒线性化：</p>
+<div class="eq">∂/(∂ t)[ũ ; ṽ] = ([f<sub>u</sub>, f<sub>v</sub> ; g<sub>u</sub>, g<sub>v</sub>])<sub>[<b>J</b><sub>0</sub>]</sub> [ũ ; ṽ] + [D<sub>u</sub>, 0 ; 0, D<sub>v</sub>] ∂<sup>2</sup>/(∂ x<sup>2</sup>)[ũ ; ṽ]</div>
+<p>其中雅可比矩阵 <b>J</b><sub>0</sub> 的四个偏导数符号对应第二节的激活—抑制关系：f<sub>u</sub> &gt; 0（自激活）、f<sub>v</sub> &lt; 0（受抑制）、g<sub>u</sub> &gt; 0（促生抑制素）、g<sub>v</sub> &lt; 0（抑制素自降解）。现在把空间任意形状的微小随机热涨落按傅里叶级数拆成不同波数 k（对应空间波长 ℓ = 2π/k）的余弦波分量 cos(kx)e<sup>λ t</sup>。由于二阶空间导数作用在 cos(kx) 上恰好吐出 -k<sup>2</sup>cos(kx)，无穷维偏微分方程瞬间解耦成了每一档波数 k 各自独立的一张二乘二特征矩阵 <b>J</b>(k<sup>2</sup>) = <b>J</b><sub>0</sub> - k<sup>2</sup><b>D</b>：</p>
+<div class="eq"><b>J</b>(k<sup>2</sup>) = [f<sub>u</sub> - D<sub>u</sub> k<sup>2</sup>, f<sub>v</sub> ; g<sub>u</sub>, g<sub>v</sub> - D<sub>v</sub> k<sup>2</sup>]</div>
+<p>请盯紧这张二乘二矩阵的迹 Tr 与行列式 det——回忆第一卷的劳斯—赫尔维茨判据，二阶矩阵渐近稳定的充要条件是“迹严格为负，且行列式严格为正”：</p>
+<p>第一步，检验无扩散（或空间完全均匀的零频扰动 k=0）基准：题目已知原本的均匀系统是稳定的，这意味着在 k=0 时，必有 Tr(<b>J</b><sub>0</sub>) = f<sub>u</sub> + g<sub>v</sub> &lt; 0（抑制素的自衰减 |g<sub>v</sub>| 压过了激活素的自增益 f<sub>u</sub>），同时 det(<b>J</b><sub>0</sub>) = f<sub>u</sub> g<sub>v</sub> - f<sub>v</sub> g<sub>u</sub> &gt; 0。两个特征值实部全部严格为负。</p>
+<p>第二步，合上扩散开关（考察空间弯曲起伏的扰动 k<sup>2</sup> &gt; 0，且 D<sub>u</sub>, D<sub>v</sub> &gt; 0）。先看矩阵的迹怎么变：Tr(<b>J</b>(k<sup>2</sup>)) = (f<sub>u</sub> + g<sub>v</sub>) - (D<sub>u</sub> + D<sub>v</sub>)k<sup>2</sup>。因为原本 f<sub>u</sub> + g<sub>v</sub> 就是负数，再减去一串正数 (D<sub>u</sub> + D<sub>v</sub>)k<sup>2</sup>，加入扩散只会让迹变得更负——这就证明双组分扩散永远不可能靠“让迹变正”诱发振荡型霍普夫失稳。既然迹铁定是负的，特征值要想翻成正实数，全天下只剩唯一一条暗道：让行列式 det(<b>J</b>(k<sup>2</sup>)) 从正数跌破零变成负数（两根之积为负，必有一正实根与一负实根，发生鞍结式分岔失稳）。</p>
+<p>把行列式 det(<b>J</b>(k<sup>2</sup>)) 按 k<sup>2</sup> 展开，真相在阳光下一览无余——它是一条开口朝上的标准抛物线 h(k<sup>2</sup>)：</p>
+<div class="eq">h(k<sup>2</sup>) ≡ det(<b>J</b>(k<sup>2</sup>)) = D<sub>u</sub> D<sub>v</sub> (k<sup>2</sup>)<sup>2</sup> - (D<sub>v</sub> f<sub>u</sub> + D<sub>u</sub> g<sub>v</sub>) k<sup>2</sup> + det(<b>J</b><sub>0</sub>)</div>
+<p>破案的关键全押在中间一次项括号里的系数 (D<sub>v</sub> f<sub>u</sub> + D<sub>u</sub> g<sub>v</sub>) 上：倘若两种物质扩散一样快（D<sub>u</sub> = D<sub>v</sub> = D），括号里就退化成 D(f<sub>u</sub> + g<sub>v</sub>) &lt; 0，前面带个负号变成正的一次项，整条开口朝上的抛物线从 k=0 往右一路单调蹿升、处处严格大于零——这就是为什么等速扩散永远只能稳定系统、绝无可能放大任何扰动。可一旦抑制素跑得比激活素快得多（D<sub>v</sub> ≫ D<sub>u</sub>），奇迹就发生了：巨大的 D<sub>v</sub> 专门去乘正的自激活项 f<sub>u</sub> &gt; 0，而微小的 D<sub>u</sub> 去乘负的自衰减项 g<sub>v</sub> &lt; 0，硬生生把括号里的加权和扭转成了大号正数，从而在抛物线中间砸出了一段深深的负值凹坑。只要扩散比 d = D<sub>v</sub>/D<sub>u</sub> 跨过判别式门槛使得抛物线最低点 h<sub>min</sub> &lt; 0，在凹坑对应的有限波数窗口 k<sub>-</sub><sup>2</sup> &lt; k<sup>2</sup> &lt; k<sub>+</sub><sup>2</sup> 内，主导特征值 λ<sub>+</sub>(k<sup>2</sup>) 便堂堂正正冲破零轴变为正数。</p>
+<p>这条倒扣拱桥形状的色散曲线 λ<sub>+</sub>(k) 也一并解释了为什么“只放大某些特定波长的扰动”：对波长极长的平缓扰动（k → 0），波峰与波谷隔得十万八千里，快抑制素还没来得及跑到邻居家就已经半路降解了，系统退化回原本稳定的单烧杯（h(0) = det<b>J</b><sub>0</sub> &gt; 0 ⇒ λ<sub>+</sub> &lt; 0）；对波长极短的细碎锯齿扰动（k → ∞），波峰挤得太密，连慢吞吞的激活素自身扩散项 D<sub>u</sub> D<sub>v</sub> (k<sup>2</sup>)<sup>2</sup> 都足以瞬间把微小的尖峰抹平（四次方项主宰 ⇒ λ<sub>+</sub> → -∞）；唯独夹在中间、恰好匹配“激活素留得住、抑制素逃得出”空间时间尺度的黄金波段 [k<sub>-</sub>, k<sub>+</sub>] 获得正指数增益，其中位于拱顶的最快增长波数 k<sub>c</sub> 脱颖而出，直接决定了猎豹两颗斑点或小鼠两根手指之间的特征物理间距 ℓ<sup>*</sup> = 2π/k<sub>c</sub>。</p>
+
+<figure class="lab" id="lab-disp">
+<div class="controls">
+  <label>扩散速率比 d = D_v / D_u <input id="dp-d" type="range" min="1" max="28" step="0.5" value="16"><strong id="dp-dv">d = 16.0</strong></label>
+  <label>局部自激活强度 f_u（始终锁死 f_u &lt; |g_v| 保 k=0 稳定） <input id="dp-fu" type="range" min="0.6" max="1.4" step="0.05" value="1.0"><strong id="dp-fuv">f_u = 1.00（均匀态迹 = -0.50 &lt; 0）</strong></label>
+</div>
+<div class="vis" id="dp-vis"></div>
+<output id="dp-out" aria-live="polite"></output>
+<button type="button" class="reset" id="dp-reset">还原</button>
+<figcaption>图 3　图灵色散关系曲线 Re λ₊(k) 与空间带通选频放大器推演。k=0 处（无扩散均匀扰动）始终锁死在零轴下方稳定区；增大扩散比 d 观察中间波段如何拱破零轴形成正增长带。</figcaption>
+</figure>
+<script>(()=>{
+  const dEl=document.getElementById("dp-d"), dv=document.getElementById("dp-dv");
+  const fuEl=document.getElementById("dp-fu"), fuv=document.getElementById("dp-fuv");
+  const vis=document.getElementById("dp-vis"), out=document.getElementById("dp-out");
+
+  function eigMax(fu,fv,gu,gv,Du,Dv,k){
+    const k2=k*k;
+    const a=fu-Du*k2, d=gv-Dv*k2;
+    const tr=a+d;
+    const det=a*d - fv*gu;
+    const disc=tr*tr - 4*det;
+    if(disc>=0) return 0.5*(tr+Math.sqrt(disc));
+    return 0.5*tr;
+  }
+
+  function render(){
+    const ratio=+dEl.value, fu=+fuEl.value;
+    const gv=-1.5, fv=-1.8, gu=1.5; // Tr0 = fu - 1.5 < 0 always (since fu <= 1.4); Det0 = -1.5*fu + 2.7 > 0 always!
+    const Du=1.0, Dv=ratio;
+    const tr0=fu+gv, det0=fu*gv-fv*gu;
+    dv.textContent="d = "+ratio.toFixed(1);
+    fuv.textContent="f_u = "+fu.toFixed(2)+"（k=0 迹 = "+tr0.toFixed(2)+" < 0，行列式 = +"+det0.toFixed(2)+" > 0）";
+
+    const x0=58, x1=438, yTop=38, yBot=156;
+    const yZero=94; // lambda = 0 line
+    const sx=k=>x0+(k/1.6)*(x1-x0);
+    const sy=lam=>Math.max(yTop, Math.min(yBot, yZero - lam*115));
+
+    let pts="", fillPoly="", maxLam=-99, kc=0, kLow=null, kHigh=null;
+    const N=160;
+    for(let i=0;i<=N;i++){
+      const k=1.6*i/N;
+      const lam=eigMax(fu,fv,gu,gv,Du,Dv,k);
+      const px=sx(k), py=sy(lam);
+      pts += px.toFixed(1)+","+py.toFixed(1)+" ";
+      if(lam>maxLam){maxLam=lam;kc=k;}
+      if(lam>0){
+        if(kLow===null) kLow=k;
+        kHigh=k;
+        fillPoly += px.toFixed(1)+","+py.toFixed(1)+" ";
+      }
+    }
+
+    let shade="";
+    if(kLow!==null && kHigh!==null){
+      shade='<polygon points="'+sx(kLow).toFixed(1)+','+yZero+' '+fillPoly+sx(kHigh).toFixed(1)+','+yZero+'" fill="#b45521" fill-opacity=".2"/>';
+    }
+
+    const lam0=eigMax(fu,fv,gu,gv,Du,Dv,0);
+    const wavelen = (maxLam>0 && kc>0.01) ? (2*Math.PI/kc).toFixed(1) : "∞（无花纹）";
+
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="图灵失稳色散关系曲线：横轴为空间波数k，纵轴为主导特征值实部Re lambda">'
+      +'<rect x="14" y="8" width="442" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="235" y="26" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">空间傅里叶模态增长率色散曲线 Re λ₊(k)（零轴上方为指数放大失稳带）</text>'
+      +'<line x1="'+x0+'" y1="'+yZero+'" x2="'+x1+'" y2="'+yZero+'" stroke="#b45521" stroke-width="1.3" stroke-dasharray="4 3"/>'
+      +'<text x="'+(x0-6)+'" y="'+(yZero+3)+'" text-anchor="end" font-size="7.3" font-weight="700" fill="#b45521">λ=0</text>'
+      +'<line x1="'+x0+'" y1="'+yTop+'" x2="'+x0+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<text x="'+x0+'" y="170" text-anchor="middle" font-size="7.2" fill="#5a6268">k=0 (均匀)</text>'
+      +'<text x="'+sx(0.8).toFixed(1)+'" y="170" text-anchor="middle" font-size="7.2" fill="#5a6268">中波段 k</text>'
+      +'<text x="'+x1+'" y="170" text-anchor="middle" font-size="7.2" fill="#5a6268">k=1.6 (极短波)</text>'
+      +shade
+      +'<polyline points="'+pts+'" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+      +'<circle cx="'+x0+'" cy="'+sy(lam0).toFixed(1)+'" r="4" fill="#2c5a55"/>'
+      +'<text x="'+(x0+8)+'" y="'+(yBot-8)+'" font-size="7.3" font-weight="700" fill="#2c5a55">← 左端 k=0 恒稳定 ('+lam0.toFixed(2)+')</text>'
+      +(maxLam>0 ? '<circle cx="'+sx(kc).toFixed(1)+'" cy="'+sy(maxLam).toFixed(1)+'" r="4.2" fill="#b45521"/><text x="'+sx(kc).toFixed(1)+'" y="'+(sy(maxLam)-7).toFixed(1)+'" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b45521">最快生长模 k_c='+kc.toFixed(2)+'</text>' : '')
+
+      +'<rect x="468" y="8" width="168" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="552" y="29" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">动力学诊断面板</text>'
+      +'<text x="552" y="53" text-anchor="middle" font-size="7.8" fill="#22303a">无扩散基准 λ₊(0)：'+lam0.toFixed(3)+'</text>'
+      +'<text x="552" y="75" text-anchor="middle" font-size="7.9" font-weight="700" fill="'+(maxLam>0?"#b45521":"#2c5a55")+'">峰值增长率：'+(maxLam>0?"+":"")+maxLam.toFixed(3)+'</text>'
+      +'<text x="552" y="97" text-anchor="middle" font-size="7.8" fill="#22303a">失稳波数窗：'+(kLow!==null?"["+kLow.toFixed(2)+", "+kHigh.toFixed(2)+"]":"空集（全频衰减）")+'</text>'
+      +'<line x1="484" y1="112" x2="620" y2="112" stroke="#cde0dd"/>'
+      +'<text x="552" y="132" text-anchor="middle" font-size="8" font-weight="700" fill="#2c5a55">选出特征波长 ℓ*</text>'
+      +'<text x="552" y="151" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45521">'+wavelen+'</text>'
+      +'<text x="552" y="170" text-anchor="middle" font-size="7.3" fill="#5a6268">'+(maxLam>0?"空间带通滤波器已激活":"全波段被扩散抹平归于灰白")+'</text>'
+      +'</svg>';
+
+    out.textContent = maxLam<=0
+      ? "当前参数（d="+ratio.toFixed(1)+"，f_u="+fu.toFixed(2)+"）：整条色散曲线全部压在 λ=0 虚线下方，长波、中波与短波扰动尽数指数衰减——此时扩散确实只是一把普通的抹平勺，胚胎表面保持均匀单色。"
+      : "扩散致失稳触发（d="+ratio.toFixed(1)+"）：请注意左端点 k=0 依然稳稳钉在负值 "+lam0.toFixed(2)+"（单烧杯绝不失稳），但差速扩散把中间波段 ["+kLow.toFixed(2)+", "+kHigh.toFixed(2)+"] 顶破了零轴，峰值波数 k_c="+kc.toFixed(2)+" 以 e^(+"+maxLam.toFixed(2)+"t) 指数胜出，自动定格出间距为 "+wavelen+" 的周期生物斑纹。";
+  }
+
+  dEl.addEventListener("input",render);
+  fuEl.addEventListener("input",render);
+  document.getElementById("dp-reset").addEventListener("click",()=>{dEl.value=16;fuEl.value=1.0;render();});
+  render();
+})();</script>
+</section>
+
+<section id="s3"><div class="index">第四节</div><h2>圆斑、迷宫条纹与穆雷尺度律：为什么猎豹有环纹尾巴而斑马无豹点</h2>
+<p>线性特征值 λ<sub>+</sub>(k<sub>c</sub>) &gt; 0 解释了花纹怎样从无到有破土而出，但按指数律 e<sup>λ<sub>+</sub> t</sup> 一直涨下去浓度岂不是要冲向无穷大？在真实生物组织里，一旦波峰浓度升高到一定水位，酶促反应底物耗尽与高阶非线性饱和项（如三次限幅项 -u<sup>3</sup> 或米氏酶动力学上限）便会稳稳接住增长势头，将图案永久冻结在有限幅值的静态空间构型上。</p>
+<p>到了二维动物皮毛表面上，同样是挑选波长 ℓ<sup>*</sup> = 2π/k<sub>c</sub>，为什么猎豹和梅花鹿长出了满身圆斑，而斑马和神仙鱼却长出了平行或迷宫状的条纹？非线性分岔理论揭示这取决于高阶非线性项的对称性：当方程中存在显著的二次不对称耦合项时，三个互成一百二十度夹角、波数模长同为 k<sub>c</sub> 的平面波矢量（<b>k</b><sub>1</sub> + <b>k</b><sub>2</sub> + <b>k</b><sub>3</sub> = <b>0</b>）会发生强烈的三波共振互锁，叠加出蜂窝六角排列的孤立圆斑；而当二次项消失、由正负对称的三次饱和项主宰竞争时，某一方向的单波会把其他角度的交叉波压制下去，从而铺展出平行的条纹阵列。</p>
+<p>更令人称奇的是牛津大学数学生物学家詹姆斯·穆雷（James D. Murray）顺着图灵方程推演出的胚胎几何尺度效应定理：由于固定化学参数选出的本征波长 ℓ<sup>*</sup> 是一把固定的物理尺子，而不同动物胚胎（或同一只动物从宽阔躯干延伸到细长尾巴尖）在图案定型那一刻的几何尺寸 L 却大相径庭——倘若胚胎太小（L &lt; ℓ<sup>*</sup>/2，如小鼠或大象极早期或过大的均匀极限），整个身体连半个失稳波长都容不下，皮毛就只能是纯色无花纹；倘若是一根周长很窄、长度很长的圆锥形尾巴，横向周长容不下一整颗二维圆斑，二维模态全被横向边界掐灭，只剩沿尾巴轴向的一维驻波得以存活，于是满身圆斑的猎豹与花豹到了细尾巴末端都会自然过渡成一圈圈环状条纹，而世上却绝不可能长出“浑身条纹、细尾巴上反倒长二维圆斑”的动物。</p>
+<p>翻回原刊第九节，图灵其实一口气穷举了线性反应扩散系统可能涌现出的全部六类渐近时空波谱系（标记为 a 至 f 类）：除了今天以他名字命名的第四类“有限波长静止驻波（d 类）”之外，他还精准预言了相邻两颗细胞严格一高一低交替的“极限短波椒盐态（b 类，恰与日后分子生物学发现的 Notch-Delta 跨膜接触侧抑制细胞命运分化吻合）”，以及需要三种以上形态素参与才能解锁的第五、第六类“周期行进化学波（e 与 f 类）”。要知道，就在图灵写下这组化学行波预言的同一年，苏联生物物理学家别洛乌索夫刚刚在柠檬酸试管里撞见颜色周期闪烁的振荡化学钟，却被当时权威化学期刊斥为“违背热力学第二定律的荒唐胡话”而屡遭退稿——图灵仅凭几页矩阵特征值分析，就提前替整整一代非平衡化学家写好了理论通行证。</p>
+
+<figure class="lab" id="lab-pat">
+<div class="controls">
+  <label>发育组织相对于本征波长的几何尺度 L / ℓ* <input id="pt-l" type="range" min="0.4" max="5.0" step="0.2" value="3.6"><strong id="pt-lv">L / ℓ* = 3.6（宽阔躯干尺度）</strong></label>
+  <div id="pt-kind" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-k="spot" class="on">二次三波共振（六角豹斑态）</button>
+    <button type="button" data-k="stripe">三次对称饱和（斑马条纹态）</button>
+    <button type="button" data-k="tail">穆雷锥尾过渡（宽躯干圆斑 → 窄尾尖自动转环纹）</button>
+  </div>
+</div>
+<div class="vis" id="pt-vis"></div>
+<output id="pt-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pt-reset">还原</button>
+<figcaption>图 4　二维图灵非线性饱和图案与穆雷胚胎几何尺度律推演。调节组织尺寸与本征波长之比 L/ℓ* 并切换非线性耦合类型，观察亚临界纯色、一维环纹与二维豹斑的几何边界选择。</figcaption>
+</figure>
+<script>(()=>{
+  const lEl=document.getElementById("pt-l"), lv=document.getElementById("pt-lv");
+  const vis=document.getElementById("pt-vis"), out=document.getElementById("pt-out");
+  const btns=[...document.querySelectorAll("#pt-kind button")];
+  let kind="spot";
+
+  function render(){
+    const L=+lEl.value;
+    lv.textContent="L / ℓ* = "+L.toFixed(1)+(L<0.8?"（小于半波长阈值 → 纯色无斑）":(L<1.8?"（窄域仅容一维驻波）":"（宽域充分展开二维模态）"));
+
+    let shapes="";
+    if(kind!=="tail"){
+      const boxW=Math.round(70+L*54), boxH=Math.round(44+Math.min(L,2.4)*46);
+      const x0=Math.round(225-boxW/2), y0=Math.round(96-boxH/2);
+      shapes += '<rect x="'+x0+'" y="'+y0+'" width="'+boxW+'" height="'+boxH+'" rx="10" fill="#efe7d3" stroke="#2c5a55" stroke-width="1.6"/>';
+      if(L>=0.8){
+        const step=34;
+        if(kind==="stripe" || L<1.4){
+          for(let x=x0+18; x<x0+boxW-10; x+=step){
+            shapes += '<rect x="'+(x-6)+'" y="'+(y0+5)+'" width="12" height="'+(boxH-10)+'" rx="5" fill="#2c5a55" fill-opacity=".86"/>';
+          }
+        }else{
+          let row=0;
+          for(let y=y0+18; y<y0+boxH-10; y+=28){
+            const off=(row%2)*17;
+            for(let x=x0+18+off; x<x0+boxW-12; x+=34){
+              shapes += '<circle cx="'+x+'" cy="'+y+'" r="8.2" fill="#2c5a55"/>'
+                +'<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="#b45521"/>';
+            }
+            row++;
+          }
+        }
+      }
+    }else{
+      // Tapered torso-to-tail cone
+      shapes += '<polygon points="40,36 250,48 422,82 422,110 250,144 40,156" fill="#efe7d3" stroke="#2c5a55" stroke-width="1.6"/>';
+      if(L>=0.8){
+        // Wide left region: 2D spots; Narrow right tail: 1D vertical bands!
+        const spots=[[74,64],[74,96],[74,128],[108,80],[108,112],[142,68],[142,96],[142,124],[178,82],[178,110],[214,76],[214,114],[246,96]];
+        spots.forEach(p=>{
+          shapes += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7.5" fill="#2c5a55"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" fill="#b45521"/>';
+        });
+        for(let x=282; x<=406; x+=28){
+          const halfH = Math.max(13, Math.round(48 - (x-250)*0.2));
+          shapes += '<rect x="'+(x-5)+'" y="'+(96-halfH+3)+'" width="10" height="'+(2*halfH-6)+'" rx="4" fill="#2c5a55"/>';
+        }
+      }
+    }
+
+    const lawTitle = kind==="tail"
+      ? "穆雷锥尾几何过滤定理：同一套化学反应参数，在宽躯干长二维圆斑、到窄尾端自动被迫转为一维环纹"
+      : (L<0.8 ? "亚临界几何抑制：组织总长不足半个图灵波长，任何空间起伏均被边界掐灭（纯色皮毛）"
+        : (kind==="spot" ? "二次非线性三波互锁（120° 六角晶格）→ 猎豹/梅花鹿斑点态" : "三次对称非线性抑制交叉波 → 斑马/神仙鱼平行条纹态"));
+
+    vis.innerHTML='<svg viewBox="0 0 650 188" role="img" aria-label="图灵二维斑点条纹选择与穆雷锥形尾巴几何尺度过渡示意图">'
+      +'<rect x="14" y="8" width="436" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="232" y="26" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">'+lawTitle.slice(0,46)+'</text>'
+      +shapes
+      +'<rect x="462" y="8" width="174" height="172" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="549" y="30" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c5a55">几何边界选模诊断</text>'
+      +'<text x="549" y="55" text-anchor="middle" font-size="7.8" fill="#22303a">相对尺度 L / ℓ* = '+L.toFixed(1)+'</text>'
+      +'<text x="549" y="79" text-anchor="middle" font-size="7.9" font-weight="700" fill="'+(L<0.8?"#7c878e":"#2c5a55")+'">允许驻波维数：'+(L<0.8?"0 维（均匀纯色）":(kind==="tail"?"左 2D → 右 1D":(L<1.4||kind==="stripe"?"1 维条纹模态":"2 维六角斑点模态")))+'</text>'
+      +'<line x1="478" y1="96" x2="620" y2="96" stroke="#cde0dd"/>'
+      +'<text x="549" y="117" text-anchor="middle" font-size="7.6" fill="#22303a">图灵波长 ℓ* 由化学速率定死</text>'
+      +'<text x="549" y="136" text-anchor="middle" font-size="7.6" fill="#22303a">物种无需改写不同部位基因</text>'
+      +'<text x="549" y="155" text-anchor="middle" font-size="7.6" font-weight="700" fill="#b45521">单凭器官宽窄即可切换花色</text>'
+      +'</svg>';
+
+    out.textContent = L<0.8
+      ? "当发育器官在形态素活跃期的尺寸 L 小于半个本征波长（L/ℓ* = "+L.toFixed(1)+"）时，最低阶非零空间波数 k₁ = π/L 已经跑出了图 3 的失稳窗口上界 k₊，一切扰动全军覆没——这就解释了为何极小型哺乳动物极少披挂复杂花斑。"
+      : (kind==="tail"
+        ? "穆雷定律的经典印证：猎豹无需专门演化一套“背部圆斑基因”和另一套“尾巴环纹基因”——全躯干流淌着完全相同的反应扩散方程，只是当几何边界往尾尖收窄到不足一个横向波长时，横向波分量自动熄灭，圆斑便天衣无缝地收敛成了环纹。"
+        : (kind==="spot" && L<1.4
+          ? "几何约束强行改写对称性：虽然当前化学非线性项偏好六角圆斑，但因组织宽度过窄（L/ℓ* = "+L.toFixed(1)+"）容不下二维交错晶格，图案被迫退化为一维横纹。"
+          : "在宽裕的二维皮层（L/ℓ* = "+L.toFixed(1)+"）上，"+(kind==="spot"?"三组互成 120° 的临界波矢通过二次共振锁相，凝结成等距分布的孤立豹斑。":"正负对称的三次饱和项淘汰了斜交竞争模态，铺展出间距恒为 ℓ* 的平行斑马纹。")));
+  }
+
+  lEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");kind=b.dataset.k;if(kind==="tail"&&+lEl.value<2.4)lEl.value=3.6;render();}));
+  document.getElementById("pt-reset").addEventListener("click",()=>{lEl.value=3.6;kind="spot";btns.forEach(x=>x.classList.toggle("on",x.dataset.k==="spot"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>曼彻斯特一号机上的手工仿真：计算系统生物学的创世纪</h2>
+<p>翻到原刊第十节《一个数值算例（A Numerical Example）》，工科读者会撞见一段令人肃然起敬的科学史现场：图灵深知，第三节漂亮的傅里叶线性分析只能管住图案刚冒头那一小会儿；一旦浓度振幅长大、跨入催化速率饱和与底物枯竭的强非线性深水区，纸笔解析推导立刻寸步难行。为了亲眼验证二十颗细胞围成的圆环能不能真的从随机噪声收敛成稳定的静止斑纹，图灵亲自编写机器码，在曼彻斯特大学那台用真空管与阴极射线威廉姆斯存储管拼起来的费兰蒂一号计算机上，一步步跑完了人类历史上第一场非线性生物发育偏微分方程数值仿真（图 5）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="图灵1952年在曼彻斯特一号电子计算机上完成的二十细胞环非线性数值仿真历史地位：将线性色散理论与强非线性反应动力学数值时间步进相结合，开创了计算系统生物学">
+  <rect x="20" y="14" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2c5a55">一九五二年的真空管黎明：图灵在曼彻斯特一号机上亲手敲开了“硅基计算模拟碳基发育”的大门</text>
+
+  <rect x="38" y="50" width="268" height="82" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.3" font-weight="700" fill="#4e5b64">纸笔线性稳定性分析（第 7–9 节）</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.4" fill="#22303a">精确预言哪一段空间波数 k 会率先失稳破土</text>
+  <text x="172" y="110" text-anchor="middle" font-size="8.2" fill="#b45521">盲区：振幅长大后多模态竞争与浓度非负截断不可解</text>
+
+  <rect x="344" y="50" width="268" height="82" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2c5a55">费兰蒂一号机离散时间步进（第 10 节表 1–2）</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.4" fill="#22303a">输入五步真实催化化学反应式与随机热噪声初值</text>
+  <text x="478" y="110" text-anchor="middle" font-size="8.3" font-weight="700" fill="#2c5a55">实证 20 细胞环经短暂拉锯后稳稳定格为三峰四谷驻波</text>
+</svg></div><figcaption>图 5　理论解析与电子计算机数值仿真的历史性会师：原刊第十节宣告了现代计算生物学的诞生。</figcaption></figure>
+<p>在原刊最后一段话里，图灵甚至像先知一般补了一句充满遗憾的展望：本篇手算与早期机器只能先对付比较简单的线性段和少数几个离散细胞，至于更复杂的三维胚胎变形与多物质非线性耦合，“唯有留待日后速度更快的数字计算机去大显身手”。鲜为人知的一桩硬件轶事是：当年曼彻斯特大学委托费兰蒂公司制造这台一号电子计算机时，其他数学家只关心加减乘除的确定性精度，唯独图灵坚持要求工程师在机器指令集里专门焊入一颗利用真空管散粒热噪声产生真随机数的硬件指令——而在一九五二年的这场二十细胞环模拟中，这颗硬件噪声源刚好派上了大用场，让图灵得以在每一个积分时间步向模拟细胞注入真实的随机布朗热扰动，并妥善处理了某处催化物浓度跌到零以下时的非负物理截断（这一截断直接打破了线性叠加原理，非靠计算机逐步迭代不可）。遗憾的是，这篇论文刊出仅仅两年后，图灵便英年早逝，留下了一叠尚未算完的向日葵斐波那契叶序手稿，没能亲眼看到半个世纪后超级计算机与实验室荧光显微镜替他补上的满堂彩。</p></section>
+
+<section id="s5"><div class="index">第六节</div><h2>迟到四十年的实验平反：从淀粉凝胶培养皿到小鼠手指间距</h2>
+<p>科学史上很少有哪篇巨著像图灵这篇一九五二年的遗作一样，经历了长达近四十年的“数学家奉若神明、实验化学家与生物学家却将信将疑”的漫长等待。怀疑派揪住了一条非常扎实的物理化学硬伤：在普通水溶液里，常见小分子溶质的扩散系数遵循斯托克斯—爱因斯坦公式，只与分子半径的三次方根成反比——哪怕抑制素分子量比激活素小十倍，扩散速率比 D<sub>v</sub> / D<sub>u</sub> 也不过二点一倍左右，离第三节动辄要求十倍以上的失稳门槛差了一大截。自然界上哪儿去找跑得慢十倍的激活素？</p>
+<figure><div class="pic"><svg viewBox="0 0 650 168" role="img" aria-label="化学界与发育生物学界实现大比值差速扩散Dv远大于Du的精妙物理机制：1990年波尔多CIMA化学实验利用凝胶内不动淀粉大分子可逆钩住碘离子激活素拖慢十倍扩散，活体胚胎利用细胞外基质硫酸乙酰肝素锚定或跨膜接触激活配远程分泌抑制">
+  <rect x="20" y="14" width="610" height="140" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5a55">大自然与化学家如何破解“水中分子扩散速率差不多”的魔咒？给油门套上原地锚链，放刹车自由奔跑</text>
+
+  <rect x="38" y="50" width="268" height="88" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4e5b64">1990 首个化学实证：波尔多 CIMA 反应</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.3" fill="#22303a">在水凝胶里掺入挪不动的高分子淀粉长链</text>
+  <text x="172" y="108" text-anchor="middle" font-size="8.3" fill="#22303a">淀粉频频可逆钩住碘离子激活素，有效 D_u 骤降十倍</text>
+  <text x="172" y="125" text-anchor="middle" font-size="8" font-weight="700" fill="#2c5a55">培养皿中首次肉眼浮现静止不动的图灵六角圆斑晶格</text>
+
+  <rect x="344" y="50" width="268" height="88" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.2" font-weight="700" fill="#2c5a55">1995–2014 活体发育铁证：鱼纹、毛囊与五指</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.3" fill="#22303a">细胞外基质黏多糖选择性吸附 Wnt / Nodal 激活蛋白</text>
+  <text x="478" y="108" text-anchor="middle" font-size="8.3" fill="#22303a">或直接用膜接触短程激活 ＋ 分泌可溶小蛋白远程抑制</text>
+  <text x="478" y="125" text-anchor="middle" font-size="8" font-weight="700" fill="#2c5a55">小鼠肢芽 BMP-Sox9-Wnt 回路确证五根手指按图灵波长排布</text>
+</svg></div><figcaption>图 6　从一九九〇年波尔多化学培养皿破冰到脊椎动物手指发育：通过基质可逆锚定兑现差速扩散条件。</figcaption></figure>
+<p>一九九〇年，法国波尔多大学的德凯佩尔（De Kepper）团队想出了一记绝妙的物理障眼法，终于在亚氯酸盐—碘化物—丙二酸（CIMA）凝胶反应器里造出了人类历史上第一盘肉眼可见的静止图灵斑点（图 6 左）：他们在水凝胶里预先埋入根本跑不动的大分子淀粉链，淀粉会像魔术贴一样不断可逆地拉扯住激活素碘离子，把激活素的有效扩散速度硬生生拖慢了一个数量级，而亚氯酸抑制素则畅通无阻。紧接着，发育生物学家恍然大悟：活体胚胎细胞外头不也铺满了黏糊糊的细胞外基质（ECM，如硫酸乙酰肝素蛋白聚糖）吗？一九九五年，近藤滋在《自然》撰文证实热带神仙鱼身体长大时，体侧黄蓝条纹会严格按照图灵方程预言的方式动态分叉插入新条纹；二〇〇六至二〇一四年间，小鼠皮肤毛囊间距（Wnt/Dkk）、口腔腭皱乃至脊椎动物手掌五根手指的周期排布（BMP-Sox9-Wnt 三元图灵网络，Sheth 与 Raspopovic 等《科学》连发两篇）相继被分子遗传学坐实——当研究者敲除负责微调反应参数的 Hox 基因缩短特征波长 ℓ<sup>*</sup> 时，固定宽度的小鼠手掌上真的像调高了波数 k<sub>c</sub> 一样，整整齐齐长出了七根乃至十几根变细的手指。迟到半个多世纪的实验桂冠，终究落回了图灵墓前。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>诚实的物理边界：参数窄窗与沃尔珀特法国国旗模型的合流</h2>
+<p>当然，如果以为光靠一套原始双组分图灵方程就能包揽整个胚胎从头到脚的一切发育建造，那就又掉进了另一端的教条误区。二十世纪下半叶的发育遗传学同样清楚地揭示了纯图灵自组织机制的两处先天软肋：</p>
+<p>第一处软肋是“相位随机性与器官精确寻址的矛盾”。纯靠分子热噪声激发的图灵图案，只能严格保证两颗斑点之间的<strong>平均间距 ℓ<sup>*</sup></strong> 高度恒定，却管不住第一颗斑点究竟落在左偏一毫米还是右偏一毫米（这就是为什么同卵双胞胎猎豹身上的斑点间距一样、具体每颗斑点的位置却绝不重合）。对于皮毛斑点和皮肤毛囊来说，相位随机无伤大雅；可对于脊椎动物的心脏、眼睛或大拇指而言，位置一旦随机漂移半厘米就是致命畸形。第二处软肋则是“参数鲁棒性窄窗”——经典双物质线性图灵失稳区在参数空间里往往只占一条狭窄楔形带，而真实冷血动物胚胎在十摄氏度到三十摄氏度的剧烈温差波动下依然能稳稳发育出正常比例的器官。</p>
+<p>正是在与路易斯·沃尔珀特一九六九年提出的<strong>位置信息“法国国旗模型”（Positional Information）</strong>长达三十年的学术争鸣与融合中，现代发育生物学拼出了更完整的真相：在大尺度体轴（如决定哪里长头、哪里长尾的果蝇母源 Bicoid 梯度）上，胚胎先由一端固定的母源边界释放单调递减的浓度斜坡，像红白蓝三色法国国旗一样给下游基因（即我们将在第 7-4 篇精读的雅各布—莫诺基因调控开关）提供精确的全局绝对坐标；而在局部需要批量重复建造精细周期结构（如五根手指、几十节脊椎体节、成千上万根羽毛与毛囊）的工地上，全局位置梯度则化作平滑变化的边界条件与调参旋钮，去定向唤醒并锁住图灵反应扩散自组织引擎的相位——全局坐标管“大方向不错位”，局部图灵自组织管“不必为每一根毛囊单独写一行基因代码”，两套机制珠联璧合。</p>
+<p>至于困扰早年理论家的“双组分参数窄窗”难题，也在近年合成生物学与系统生物学的拓扑普查中水落石出：伦敦帝国理工与苏黎世联邦理工等团队对数千种三节点与四节点基因调控电路做全局参数扫描后发现，图灵当年为了手算方便才把方程压缩成极简的“双可溶物质”；真实胚胎往往在两路可扩散信号之外，还耦合了一枚根本不扩散的“胞内固定受体或转录记忆节点”。仅仅增加这第三枚零扩散的胞内锚定节点，不仅令图灵失稳区在动力学参数空间里的体积暴涨了十倍以上，甚至把所需的两个可溶信号分子扩散速率比门槛一路拉低到了接近一比一的宽松区间——生命的演化从来不靠走钢丝般地死磕单一动力学常数，而是靠多加一环网络拓扑反馈来换取跨温度与跨个体扰动的宽广鲁棒性。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>从胚胎斑纹到千机自组装与视觉感受野：控制者手里的图灵算子</h2>
+<p>跳出生物实验室，图灵在本文提炼出的“局部自激 ＋ 远程侧抑”数学算子，早已作为一条跨领域的通用工程母题，悄然贯穿了本套小书的前后好几卷（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="图灵局部激活加远程抑制算子在三大工程与认知领域的跨界同构：生物胚胎形态素周期成斑、第5-1篇哺乳动物视觉皮层墨西哥帽差高斯感受野边缘增强、以及哈佛Kilobot千台无GPS微型机器人分布式反应扩散自组装编队">
+  <rect x="20" y="14" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.7" font-weight="700" fill="#2c5a55">同一道空间算子的三副面孔：“近处抱团点火、远处广播压制”统御了胚胎发育、视觉感知与群体机器人</text>
+
+  <rect x="32" y="50" width="182" height="82" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="123" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#4e5b64">胚胎发育（本篇 1952）</text>
+  <text x="123" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">慢激活蛋白 ＋ 快扩散抑制蛋白</text>
+  <text x="123" y="108" text-anchor="middle" font-size="7.9" fill="#2c5a55">无中心指挥自发排布五指与斑纹</text>
+
+  <rect x="234" y="50" width="182" height="82" rx="7" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">视觉感受野（第 5-1 篇 1962）</text>
+  <text x="325" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">中心兴奋区 ＋ 外周宽环侧抑制区</text>
+  <text x="325" y="108" text-anchor="middle" font-size="7.9" fill="#2c5a55">墨西哥帽核滤除均匀光、凸显边缘</text>
+
+  <rect x="436" y="50" width="182" height="82" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="527" y="70" text-anchor="middle" font-size="8.9" font-weight="700" fill="#2c5a55">千机群体编队（Kilobot 2014）</text>
+  <text x="527" y="89" text-anchor="middle" font-size="8.1" fill="#22303a">近邻红外广播虚拟激活与抑制浓度</text>
+  <text x="527" y="108" text-anchor="middle" font-size="7.9" fill="#2c5a55">零全局定位自发涌现等距巡逻锚点</text>
+</svg></div><figcaption>图 7　从化学形态素、视网膜侧抑制核到无中心多机器人群体覆盖的数学同构。</figcaption></figure>
+<p>回想第五卷开篇第 5-1 篇休伯尔与维泽尔发现的视网膜与初级视觉皮层“中心兴奋—外周抑制”同心圆感受野：为什么我们的眼睛对满墙均匀白光毫无反应（对应 k=0 零响应），却对特定宽度的明暗条纹边缘异常敏感（对应 k<sub>c</sub> 带通峰值）？因为神经元近距离兴奋连接与远距离水平抑制细胞耦合出来的“墨西哥帽核”，在空间频域上正是图灵反应扩散色散曲线的孪生兄弟。而在分布式群体机器人控制前线（如哈佛大学鲁宾斯坦与纳格帕尔二〇一四年登上《科学》封面的 1024 台微型机器人自组装实验），面对没有全局摄像头、没有 GPS 定位、每台小车只能跟身边三厘米邻居通红外短消息的严苛约束，工程师干脆让每台小机器人在内存里模拟虚拟激活素与虚拟抑制素的反应扩散方程并向邻车广播浓度——无需任何主机分配坐标，成百上千台全同机器人便能像水螅长出等距触手一样，在陌生灾区自发涌现出间距均匀的通信中继站阵列，哪怕中途炸毁三成节点，剩余集群也能依靠反应扩散场的自愈特性自动重排补位。</p>
+<p>再往大脑深处的空间导航回路与计算机图形学望去，同一道算子的回响更是无处不在：日本数理神经科学家甘利俊一在一九七七年建立的连续神经网络场方程（Amari Neural Field），正是把图灵的短程化学激活与远程化学抑制替换成了皮层神经元之间的局部兴奋突触与全局抑制中间神经元——哺乳动物海马体与头朝向细胞之所以能在闭上眼睛走夜路时在脑海里稳稳维持一团代表“我当前朝向正北”的孤立放电波包（Bump Attractor），靠的正是图灵驻波在神经电活动流形上的翻版；而在三维数字影视工业里，格雷格·特克一九九一年发表的经典图形学算法直接把反应扩散偏微分方程铺在任意起伏的三维动物网格曲面上积分生长，从此动画师再也不必手工拼贴歪斜撕裂的二维豹纹贴图，而是让虚拟数字生物像真实胚胎一样自己“长”出天衣无缝的全身皮毛纹理。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类生物与工程空间图案成形机制工程对账表</h2>
+<p>在合成生物学组织工程、软体机器人变形材料与分布式多智能体编队设计中，自然界最核心的四类空间构型生成机制工程优劣对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>空间图案与形态生成机制</td><td>是否需外部预先打破对称</td><td>随器官长大花纹如何变化</td><td>切割损伤后的自愈再生力</td><td>对动力学参数漂移敏感度</td></tr>
+  <tr><td>图灵反应扩散自组织 (Turing RD)</td><td>否（全同初态借热噪声自破缺）</td><td>保持波长恒定、动态插入新条纹</td><td>极强（局部破坏后自动重排补峰）</td><td>偏高（纯双组分失稳窗口较窄）</td></tr>
+  <tr><td>位置信息阈值 (法国国旗模型)</td><td>是（须母体在一端预设源头梯度）</td><td>按比例拉伸三色区，条纹数不变</td><td>中等（若源头端被切需先重建极性）</td><td>较稳健（配合负反馈缓冲易校准）</td></tr>
+  <tr><td>力学差异生长屈曲 (大脑皮层沟回)</td><td>否（表层快长受基底约束自褶皱）</td><td>波长正比于表层厚度与模量比根号</td><td>弱（宏观弹塑性形变定型后难逆）</td><td>极稳健（纯连续介质几何刚度决定）</td></tr>
+  <tr><td>细胞趋化迁移聚集 (Keller-Segel)</td><td>否（细胞分泌引诱剂并向高处爬）</td><td>聚集成高密度孤立团块或血管网</td><td>强（游离细胞持续向就近峰归拢）</td><td>低（易发生过度坍缩需体积排斥限幅）</td></tr>
+</table></div><figcaption>图 8　四类经典生物与软物质空间形态生成机制在对称破缺前提、尺度生长行为、再生自愈力与参数稳健性上的对账表。</figcaption></figure>
+<p>对照图 8 第二列，读者以后去水族馆或动物园只需看一眼幼体到成体的花纹变化，就能当场辨别它底层跑的是哪套算法：像果蝇体节那样从小到大条数死死固定、只随身体等比例变宽的，背后必有位置信息坐标轴统领；而像神仙鱼、斑马局部交界或指纹沟壑那样随着表皮面积扩大不断在旧条纹中间分叉挤入新条纹以维持条纹物理宽度恒定的，底下一定跳动着图灵自组织失稳的脉搏。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>自发对称破缺的第一声春雷：微观方程对称不等于宏观世界均匀</h2>
+<p>把《形态发生的化学基础》放进整个二十世纪科学思想史的长河里端详，它在生命科学腹地敲响了与凝聚态物理学家菲利普·安德森二十年后在本卷第 7-7 篇《多者异也（More Is Different，1972）》遥相呼应的第一声春雷——<strong>自发对称破缺（Spontaneous Symmetry Breaking）</strong>（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 158" role="img" aria-label="物理学与生命科学中自发对称破缺的普适法则：无论是受压细柱欧拉屈曲、居里温度以下铁磁体自发磁化还是图灵反应扩散胚胎环，底层控制方程均具备严格旋转或平移对称性，但当均匀对称解失稳时宏观真实态必然通过放大涨落跌入破缺有序态">
+  <rect x="20" y="14" width="610" height="130" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#2c5a55">贯穿物理与生命的涌现铁律：底层定律完全对称，不代表它所支配的宏观世界只能是一碗均匀白开水</text>
+
+  <rect x="38" y="50" width="268" height="78" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="71" text-anchor="middle" font-size="9.3" font-weight="700" fill="#4e5b64">力学屈曲与铁磁相变（物理界）</text>
+  <text x="172" y="91" text-anchor="middle" font-size="8.4" fill="#22303a">竖直圆杆受压方程左右全对称、自旋哈密顿量各向同性</text>
+  <text x="172" y="110" text-anchor="middle" font-size="8.2" fill="#5a6268">越过临界载荷或降温过居里点，必选定某一方向弯折磁化</text>
+
+  <rect x="344" y="50" width="268" height="78" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="71" text-anchor="middle" font-size="9.3" font-weight="700" fill="#2c5a55">耗散结构与形态发生（图灵 1952 → 普里戈金）</text>
+  <text x="478" y="91" text-anchor="middle" font-size="8.4" fill="#22303a">反应扩散方程在空间每一毫米都平移与旋转对称</text>
+  <text x="478" y="110" text-anchor="middle" font-size="8.3" font-weight="700" fill="#2c5a55">远离热平衡持续耗散能量时，均匀态失稳涌现时空秩序</text>
+</svg></div><figcaption>图 9　连接图灵形态发生、普里戈金非平衡耗散结构与安德森凝聚态对称破缺的物理学脊梁。</figcaption></figure>
+<p>在图灵之前，人们总习惯用线性还原论的眼光看世界，默认“对称的原因必定产生对称的结果，无序的热噪声只会破坏秩序”。图灵第一次在远离热力学平衡的开放化学系统里向人类展示：只要系统持续吞吐物质与能量（底物源源不断喂入、降解产物不断排出），底层偏微分方程哪怕在空间每一点都高度对称，那个平庸的均匀对称解也会变得像针尖上倒立的铅笔一样不稳定；此时微观分子热涨落不再是捣乱的噪音，而是扣动对称破缺扳机的第一粒火种，引领系统跌入宏伟壮丽的非平衡耗散空间秩序（十余年后伊利亚·普里戈金正是顺着这一脉络建立耗散结构理论并摘得诺贝尔化学奖）。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：从数小时的化学浓汤，迈向毫秒级的乌贼神经脉冲</h2>
+<p>合上一九五二年八月曼彻斯特的这册皇家学会期刊，请把怀表拨到同一年、同一个夏天的英格兰南岸普利茅斯海洋生物实验室：</p>
+<p>如果说图灵的反应扩散方程揭示了生命如何在数小时到数天的慢时间尺度上，靠慢条斯理的化学扩散搭建起躯体的空间骨架与美丽花斑；那么对于一只需要在千分之一秒内躲开天敌捕食的动物来说，靠分子自由扩散传信简直慢如蜗牛（扩散走一米要花上好几个月）。为了突破分子扩散的速度极限，生命演化出了另一套惊世骇俗的非线性偏微分传播引擎——神经轴突膜上的全或无动作电位脉冲（Action Potential）。</p>
+<p>就在一九五二年同一个夏天，剑桥大学的艾伦·霍奇金与安德鲁·赫胥黎把两根极细的银丝穿进枪乌贼巨大的神经轴突里，用自制的“电压钳（Voltage Clamp）”负反馈放大器硬生生锁死细胞膜电位，第一次把纠缠在一起的钠离子内流与钾离子外流拆解得清清楚楚，写下了与图灵方程并称二十世纪数学生物学双璧的<strong>霍奇金—赫胥黎四维非线性常/偏微分方程组</strong>。更值得每一位工科建模者深思的是：用四条带十几个经验拟合参数的微分方程把神经脉冲波形拟合得丝毫不差并不算完——当你的数学模型漂亮地重现了实验波形时，你究竟该怎样设计下一步实验，去严苛检验模型假设的“内部门控粒子机制”是真的物理实体，而不是一场凑巧的参数曲线拟合？翻开下一篇，《Hodgkin-Huxley Membrane Current》即将登场。</p>
+
+<details><summary>在图灵反应扩散模型中，局部化学反应在无扩散时明明是渐近稳定的，为什么加入纯耗散性的扩散项后反而会放大某些空间扰动？</summary><p>设双组分系统在均匀平衡态处的局部反应雅可比矩阵为 J₀，无扩散稳定要求迹 Tr(J₀) = f_u + g_v &lt; 0 且行列式 det(J₀) = f_u g_v - f_v g_u &gt; 0。对空间波数为 k 的傅里叶扰动 cos(kx)，有效矩阵变为 J(k²) = J₀ - k²D。虽然扩散始终使迹变得更负（排除振荡失稳），但行列式 det(J(k²)) = D_u D_v k⁴ - (D_v f_u + D_u g_v)k² + det(J₀) 是关于 k² 的开口向上抛物线。在自激活（f_u &gt; 0）与强抑制自衰减（g_v &lt; 0）耦合下，若抑制素扩散远快于激活素（D_v ≫ D_u），巨大 D_v 与正项 f_u 的乘积会压倒微弱的 D_u g_v，使中间有限波段 [k_-, k_+] 内的行列式跌破零变为负数，从而产生一个严格为正的实特征值 λ₊(k²) &gt; 0（鞍型扩散驱动失稳）。极长波（k→0）来不及跨区扩散、极短波（k→∞）被 D_u D_v k⁴ 强力抹平，唯有匹配特征尺度 ℓ* = 2π/k_c 的中间波长扰动被选择性指数放大。</p></details>
+<details><summary>既然普通水溶液中不同小分子的自由扩散系数差距很小，真实化学系统与生物胚胎是如何实现 D_v ≫ D_u 这一严苛差速扩散条件的？</summary><p>无论是 1990 年首个证实静止图灵斑的 CIMA 化学凝胶实验，还是活体胚胎的形态素网络，核心策略都是“给激活素施加选择性可逆空间锚定”：（1）在化学水凝胶中掺入固定不动的高分子淀粉长链，淀粉频繁可逆地结合碘离子激活素，使其有效表观扩散系数降低一个数量级以上，而抑制素自由穿行；（2）在活体组织（如 Nodal/Lefty、Wnt/Dkk 及肢芽 BMP-Sox9-Wnt 回路）中，细胞外基质（ECM）中的硫酸乙酰肝素黏多糖对激活蛋白具有更高的结合亲和力与滞留效应，或者直接采用细胞间膜接触/伪足实施极短程激活、同时向胞外分泌快速扩散的可溶性抑制因子。</p></details>
+<details><summary>为什么猎豹身上满是圆斑而细尾巴末端却变成环状条纹，自然界却不存在“躯干长条纹、细尾巴尖长二维圆斑”的动物？</summary><p>这是詹姆斯·穆雷由图灵方程边值问题推导出的几何尺度过滤效应：化学反应与扩散速率共同锁定了图案的物理本征波长 ℓ*。在宽阔的躯干表面（两个方向尺寸均远大于 ℓ*），二维六角交错波矢得以充分展开并借二次非线性共振锁相形成二维圆斑；当同一套化学系统延伸至周长狭窄（横向尺寸不足以容纳一个完整波长 ℓ*）的锥形尾端时，横向波模态因越过失稳波数上界 k₊ 而全部衰减熄灭，唯有沿尾巴长轴方向的一维驻波得以存活并显现为环状条纹。反之若某物种躯干本身已由三次对称非线性锁定为一维条纹或整个尾部更窄，收窄边界只会进一步削减可用模态维数，绝无可能在更窄的尾尖反而激发出更高维的二维圆斑。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1098/rstb.1952.0012" target="_blank" rel="noopener">The Chemical Basis of Morphogenesis</a>　Alan Mathison Turing · <em>Philosophical Transactions of the Royal Society of London. Series B, Biological Sciences</em>, Vol. 237, No. 641, pp. 37–72（1952 年 8 月刊出）</p>
+<p>对照原刊研读时，第 1–5 节定义了形态素（Morphogen）与理想化细胞环反应扩散数学框架；第 6 节以精妙绝伦的双细胞离散算例直观揭示了原本稳定的系统在接通差速扩散薄膜后如何发生对称破缺；第 7–9 节展开连续圆环傅里叶模态分解，归纳出包括静止固定波长驻波与三物质化学行波在内的六类渐近失稳谱系；第 10 节则展示了图灵在曼彻斯特一号电子计算机上完成的二十细胞环非线性数值仿真数据表。</p>
+<p>顺着本篇往数学生物学、实验发育学与群体机器人自组织延伸，必读提出“局部自激活与远程侧抑制”一般非线性公式的 <em>A Theory of Biological Pattern Formation</em>（Gierer &amp; Meinhardt, <em>Kybernetik</em> 1972）、系统推导动物皮毛几何尺度律的巨著 <em>Mathematical Biology II: Spatial Models and Biomedical Applications</em>（James D. Murray）、首次在化学凝胶中拍到静止图灵斑的 <em>Experimental Evidence of a Sustained Standing Turing-Type Nonequilibrium Chemical Pattern</em>（Castets et al., <em>PRL</em> 1990），以及将反应扩散用于千台微型机器人自组装的 <em>Programmable Self-Assembly in a Thousand-Robot Swarm</em>（Rubenstein, Cornejo &amp; Nagpal, <em>Science</em> 2014）。</p>
+<p class="note">文中的十六细胞胚胎环差速扩散对称破缺模拟器、锁死零频稳定前提下的图灵色散曲线带通放大推演器、以及二维斑点条纹耦合与穆雷锥尾几何过滤模拟器均为助读所建的反应扩散线性与弱非线性原理模型，历史史实与活体分子发育实证均按原刊及《自然》《科学》后续经典文献据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>

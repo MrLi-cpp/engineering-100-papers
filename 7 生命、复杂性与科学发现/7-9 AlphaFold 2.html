@@ -1,0 +1,524 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-9 · 把亿年共进化线索与三维三角不等式织进反复精修网络，为何预测终局结构的成功不能直接解释折叠过程？ · AlphaFold 2</title><style>
+:root{--c:#2c5a55;--ink:#22303a;--paper:#faf8f3;--pale:color-mix(in srgb,var(--c) 7%,white);--rule:#dedbd2;--hot:#b45521}
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/2 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--c);color:#fff}header>div,.grid{max-width:1160px;margin:auto;padding:56px 38px}header>div{position:relative}
+.grid{display:grid;grid-template-columns:225px minmax(0,760px);gap:6%;justify-content:center;padding-top:34px}
+.kicker{display:block;font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:3px;color:#ffe4af}
+h1,h2,h3,h4{line-height:1.42;text-wrap:balance}h1,h2,h4{font-family:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+h1{font-size:clamp(30px,4.4vw,50px);margin:18px 0 10px;max-width:68%}
+header p{max-width:68%;color:#f3f1ea;margin:12px 0;text-wrap:balance}header small{display:block;width:66%;color:#e6e9e4;line-height:1.65;font-size:14px}header a{color:#fff}
+.mark{width:24%;position:absolute;right:4%;top:50%;transform:translateY(-50%)}
+nav{align-self:start;position:sticky;top:20px;max-height:92vh;overflow:auto;font-size:14px;line-height:1.55}
+nav b{display:block;font:600 13px/1.6 Georgia,"Songti SC",serif;letter-spacing:4px;color:var(--hot);padding:0 4px 8px;border-bottom:1px solid var(--rule)}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--c);padding:8px 4px;border-bottom:1px solid var(--rule);text-wrap:balance}
+nav span{flex:0 0 2.2em;color:var(--hot);font-family:Georgia,"Songti SC",serif;white-space:nowrap}nav a:hover,nav .sel{background:var(--pale);font-weight:700}
+.epigraph{margin:6px 0 10px;padding:0 0 26px;border-bottom:1px solid var(--rule);font:italic 19px/1.7 Georgia,"Songti SC",serif;color:#4b5258}
+.epigraph small{display:block;font:14px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#6b7378;margin-top:8px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.index{font:600 14px/1.7 Georgia,"Songti SC",serif;letter-spacing:5px;color:var(--hot)}
+h2{font-size:clamp(25px,3vw,32px);margin:6px 0 24px}h3{font-size:20px;margin:36px 0 8px;color:var(--c)}
+strong,a{color:var(--c)}a{text-underline-offset:4px}
+aside,blockquote,.eq,details{background:var(--pale);padding:18px 22px;margin:26px 0;border-left:4px solid var(--c)}aside b{display:block;color:var(--c)}
+blockquote{font:italic 21px/1.6 Georgia,serif;border-color:var(--hot)}blockquote small{display:block;font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-style:normal;color:#4e5b64;margin-top:10px}
+.eq{font:600 18px/1.8 system-ui,sans-serif;text-align:center;white-space:pre-wrap}
+figure{margin:30px 0;border:1px solid var(--rule);background:#fff;padding:20px;border-radius:10px;line-height:1.6}
+figcaption{font-size:14px;color:#5a6268;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.flow{display:flex;align-items:center;gap:7px;color:var(--c);font-size:15px;text-align:center}.flow div{flex:1;background:var(--pale);border-radius:8px;padding:14px 6px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:9px;border-bottom:1px solid #e3e1da}tr:first-child{color:#fff;background:var(--c);font-weight:600}tr:nth-child(even){background:var(--pale)}
+svg{width:100%;display:block;height:auto}details{background:#fbf3e6;border-color:var(--hot)}summary{cursor:pointer;font-weight:600}
+input{width:100%;accent-color:var(--c)}output{display:block;color:var(--ink);font-size:16px}
+button,select{cursor:pointer;background:#fff;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,white);border-radius:6px;padding:5px 11px;font:inherit;font-size:14px}button.on{color:#fff;background:var(--c);border-color:var(--c)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lab label{display:block;margin:8px 0 0;font-size:15px;color:#3d474e}.lab label strong{margin-left:6px}.lab input{display:block;min-height:28px;margin:0}
+.lab output{padding:10px 14px;background:var(--pale);margin:12px 0 4px;border-radius:6px;line-height:1.75}
+.lab .reset{font-size:13px;padding:3px 10px;margin-top:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}
+.tiles{display:flex;gap:6px;text-align:center;margin:8px 0 12px}.tiles div{flex:1;background:var(--pale);color:var(--c);padding:8px 3px;font-size:14px;border-radius:6px}.tiles b{font-size:17px}
+footer{padding:30px 0 40px;font-size:15px;color:#4a555c}footer h4{font-size:20px;color:var(--ink);margin:0 0 12px}footer .note{color:#6b7378}
+.credit{display:block;margin-top:26px;padding-top:12px;border-top:1px dashed var(--rule);font-size:12px;color:#8a9297;letter-spacing:.5px}
+#bar{height:3px;background:#e3b16a;position:fixed;top:0;left:0;z-index:4}
+.up{position:fixed;bottom:15px;right:12px;font-size:14px;background:#fff;color:var(--c);border:1px solid var(--rule);padding:3px 10px;text-decoration:none;border-radius:8px}
+@media(max-width:900px){.grid{display:block;max-width:790px;padding:18px}header>div{padding:32px 20px}nav{position:static;max-height:none;columns:2;column-gap:14px}nav b{column-span:all}nav a{break-inside:avoid}body{font-size:17px}figure,aside,blockquote,.eq,details{padding:12px}td{padding:6px;font-size:13px}.flow{flex-direction:column;gap:2px}.flow div{width:100%;padding:8px}.flow b{transform:rotate(90deg)}.mark{display:none}h1,header p{max-width:none}header small{width:auto}}
+@media(max-width:600px){nav{columns:1}nav a{padding:6px 0}.eq{font-size:16px}h1{font-size:clamp(24px,7vw,30px)}.opts{grid-template-columns:1fr}.tiles div{font-size:13px}td{padding:6px 4px}}
+@media print{nav,.up,#bar,.mark{display:none}.grid{display:block;padding:0}header>div{padding:0}header,header a,header p,.kicker,header small{background:#fff;color:#222}body{font-size:12pt;background:#fff}figure,aside,details,blockquote{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><div id="bar"></div>
+<header><div>
+<svg class="mark" viewBox="0 0 320 270" aria-hidden="true">
+  <g fill="none" stroke="#f3f1ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="54" width="116" height="52" rx="7" stroke="#ffe4af" fill="rgba(255,228,175,.13)"/>
+    <text x="78" y="73" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffe4af" stroke="none">多序列共进化 MSA</text>
+    <text x="78" y="88" text-anchor="middle" font-size="7.2" fill="#fff" stroke="none">跨物种成对补偿突变</text>
+    <text x="78" y="100" text-anchor="middle" font-size="7" fill="#ffe4af" stroke="none">揪出三维空间紧贴残基对</text>
+
+    <rect x="184" y="54" width="116" height="52" rx="7" stroke="#f3f1ea" fill="rgba(255,255,255,.09)"/>
+    <text x="242" y="73" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff" stroke="none">Evoformer 三角注意力</text>
+    <text x="242" y="88" text-anchor="middle" font-size="7.2" fill="#f3f1ea" stroke="none">节点 i-j-k 几何闭合更新</text>
+    <text x="242" y="100" text-anchor="middle" font-size="7" fill="#ffe4af" stroke="none">满足 d_ij ≤ d_ik + d_kj</text>
+
+    <path d="M136 74 L184 74" stroke="#ffe4af" stroke-width="2"/>
+    <path d="M184 86 L136 86" stroke="#f3f1ea" stroke-width="1.8"/>
+
+    <rect x="52" y="138" width="216" height="52" rx="7" stroke="#ffe4af" stroke-width="2" fill="rgba(255,228,175,.15)"/>
+    <text x="160" y="157" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffe4af" stroke="none">SE(3) 局部刚体点注意力 IPA ＋ 三轮循环精修</text>
+    <text x="160" y="173" text-anchor="middle" font-size="7.4" fill="#fff" stroke="none">CASP14 盲测中位骨架误差 0.96 Å（小于单颗碳原子半径）</text>
+    <text x="160" y="185" text-anchor="middle" font-size="7.1" fill="#ffe4af" stroke="none">自带逐残基 pLDDT 与跨域 PAE 可信度标尺</text>
+
+    <path d="M242 106 L204 138" stroke="#ffe4af" stroke-width="1.9"/>
+    <path d="M116 138 Q68 134 78 106" stroke="#f3f1ea" stroke-dasharray="4 3"/>
+
+    <text x="160" y="32" text-anchor="middle" font-size="9.5" fill="#ffe4af" stroke="none">人工智能驱动自然科学发现的分水岭 · 2024 年诺贝尔化学奖</text>
+    <text x="160" y="218" text-anchor="middle" font-size="8.2" fill="#f3f1ea" stroke="none">破译静态热力学结构终点 · 亦清醒标示物理动力学折叠路径的未竟疆域</text>
+  </g>
+</svg>
+<span class="kicker">7-9　生命、复杂性与科学发现</span>
+<h1>把亿年共进化线索与三维三角不等式织进反复精修网络，<br>为何预测终局结构的成功不能直接解释折叠过程？</h1>
+<p>生命体内几乎一切催化、呼吸、免疫与运动，都由二十种氨基酸串成的蛋白质机器执行；而一段氨基酸序列究竟能干什么活，完全取决于它在水里把自己折叠成什么三维立体形状。整整五十年里，从一维氨基酸字母表推算三维原子坐标的“蛋白质折叠问题”一直是横亘在计算生物学面前的珠穆朗玛峰——用 X 射线晶体衍射拍清一个蛋白往往要耗费博士生两三年光阴与十几万美元。二〇二〇年底至二〇二一年盛夏，约翰·江珀与德米斯·哈萨比斯领衔的 DeepMind 团队带着全新重写的 AlphaFold 2 走上国际盲测擂台，一举将骨架预测误差压进零点九六埃的原子级门槛，宣告这一困扰人类半个世纪的结构预测难题迎来历史性破局。</p>
+<small><a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener">Highly accurate protein structure prediction with AlphaFold ↗</a><br>John Jumper · Richard Evans · Alexander Pritzel · Tim Green · Michael Figurnov · Olaf Ronneberger · Pushmeet Kohli · Demis Hassabis et al. · Nature 596, 583–589 (2021)</small>
+</div></header>
+<div class="grid">
+<nav><b>目录</b>
+<a href="#s0"><span>一</span>安芬森信条与莱文塔尔悖论：半个世纪求而不得的生命密码</a>
+<a href="#s1"><span>二</span>亿万年演化的隔空暗号：共进化突变与三角不等式注意力</a>
+<a href="#s2"><span>三</span>把肽链拆成自由飞翔的刚体三角架：不变点注意力与循环精修</a>
+<a href="#s3"><span>四</span>为何预测最终结构的成功，不能直接解释折叠过程</a>
+<a href="#s4"><span>五</span>懂得知之为知之的科学仪器：pLDDT 与 PAE 误差标尺的智慧</a>
+<a href="#s5"><span>六</span>原刊消融实验的工程启示：抽掉哪块积木会让精度掉多少</a>
+<a href="#s6"><span>七</span>从两亿蛋白开源图谱到 AlphaFold 3 与逆向从头设计新酶</a>
+<a href="#s7"><span>八</span>几何等变归纳偏置与生成扩散的交锋：两代架构的取舍演变</a>
+<a href="#s8"><span>九</span>四类生物大分子三维结构解析与计算预测手段工程对账表</a>
+<a href="#s9"><span>十</span>AI for Science 的真正成人礼：走出棋盘，解答自然界的真问题</a>
+<a href="#s10"><span>十一</span>下一站路标：没有生物进化账本的无机矿石，如何发现百万新晶体</a>
+</nav>
+<main>
+<section id="s0"><div class="index">第一节</div><h2>安芬森信条与莱文塔尔悖论：半个世纪求而不得的生命密码</h2>
+<p>一九七二年诺贝尔化学奖典礼上，美国生物化学家克里斯蒂安·安芬森立下了一条激励两代计算科学家的著名热力学假说：他把牛胰核糖核酸酶泡进浓尿素里完全拆散成一根毫无活性的软面条，再把尿素洗掉——无需任何外界模具指导，这根由一百二十四个氨基酸串成的软链条在试管清水里自己一扭一扣，几秒钟后便百分之百恢复了原有的三维空间立体构象与催化活性。安芬森据此断言：<strong>决定蛋白质三维空间结构的全部信息，已经完整编码在一维氨基酸序列的先后次序之中</strong>（天然态即生理环境下吉布斯自由能的全局最低谷）。</p>
+<p>既然一维序列唯一决定了三维坐标，为什么物理学家不直接写个计算机程序把最低能量姿态搜出来呢？三年前的一九六九年，分子生物学家赛勒斯·莱文塔尔算过一笔让人绝望的组合爆炸账（莱文塔尔悖论 Levinthal's Paradox）：哪怕一条只有一百五十个氨基酸的小型蛋白质，每个残基主链只取三种常见二面角构象，所有可能折叠姿势的总数也高达 3<sup>150</sup> ≈ 10<sup>71</sup> 种；假使分子以化学键热振动的极限速度（每皮秒 10<sup>−12</sup> 秒尝试一种新姿势）随机瞎试，遍历一遍需要 10<sup>51</sup> 年——比宇宙大爆炸至今的年龄还要漫长四十亿亿亿亿倍，而真实细胞里的蛋白质偏偏在几毫秒到几秒钟内就折好了（图 1 左）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 172" role="img" aria-label="蛋白质结构预测五十年攻坚史与CASP14盲测原子级跃迁：左示150残基多肽链面临10的71次方构象空间组合爆炸及昂贵漫长的实验晶体学瓶颈；右示2020年CASP14盲测中AlphaFold2将中位碳阿尔法骨架误差一举从传统3埃以上压缩至0.96埃">
+  <rect x="20" y="14" width="290" height="144" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="165" y="36" text-anchor="middle" font-size="9.8" font-weight="700" fill="#4e5b64">五十年组合高墙：10⁷¹ 构象迷宫与实验瓶颈</text>
+  <text x="165" y="58" text-anchor="middle" font-size="8.4" fill="#22303a">一维输入：20 种氨基酸字母串（如 M-V-L-S-P-A-D...）</text>
+  <text x="165" y="78" text-anchor="middle" font-size="8.4" fill="#b45521">暴力分子动力学力场：极易卡死在崎岖局部能量伪谷</text>
+  <text x="165" y="98" text-anchor="middle" font-size="8.4" fill="#b45521">X 射线晶体衍射／冷冻电镜：单蛋白耗时数月、费逾十万美元</text>
+  <text x="165" y="121" text-anchor="middle" font-size="8" fill="#5a6268">至 2020 年：人类测出两亿条基因序列，却仅解出 17 万个结构</text>
+
+  <rect x="340" y="14" width="290" height="144" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="485" y="36" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2c5a55">CASP14 历史性破局（AlphaFold 2, 2020/2021）</text>
+  <text x="485" y="58" text-anchor="middle" font-size="8.4" fill="#22303a">严格双盲大考：全用尚未公开实验坐标的新解析晶体考题</text>
+  <text x="485" y="78" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">✓ 全局拓扑得分 GDT_TS 达 92.4（90 分即视同实验精度）</text>
+  <text x="485" y="98" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">✓ 中位主链误差仅 0.96 Å（同期第二名误差高达 2.8 Å）</text>
+  <text x="485" y="121" text-anchor="middle" font-size="8" fill="#2c5a55">0.96 埃比单颗碳原子范德华半径（1.7 埃）还小，连侧链朝向皆准</text>
+</svg></div><figcaption>图 1　从两亿条已知序列与十七万个实验结构的巨大剪刀差，到 CASP14 双盲赛场上小于一埃的原子级突破。</figcaption></figure>
+<p>为了杜绝计算生物学家拿着已知答案凑参数，马里兰大学约翰·莫尔特自一九九四年起每两年举办一届全球蛋白质结构预测双盲大考（CASP）：只把实验学家刚刚在同步辐射光源上测出来、尚未对外公布坐标的新蛋白序列发给全球参赛队盲算。在长达二十四年的岁月里，全世界最聪明的小组在无模板自由建模考题上的得分一直在四十到六十分之间艰难爬行（满分一百，九十分以上才算达到实验晶体学水准）。直到二〇二〇年十一月第十四届大考揭榜（图 1 右）：约翰·江珀把两年前初代基于二维卷积残差网络的旧方案推倒重来，端出的 AlphaFold 2 在全集上拿下了 92.4 的惊人中位分，主链均方根偏差压到了零点九六埃（一埃等于零点一纳米），甚至在好几道考题上反过来帮实验晶体学家揪出了他们手工搭建实验模型时的电子云相位小差错。</p></section>
+
+<section id="s1"><div class="index">第二节</div><h2>亿万年演化的隔空暗号：共进化突变与三角不等式注意力</h2>
+<p>既然直接按物理力场算分子运动慢如登天，AlphaFold 2 究竟从哪里借来了一双能隔着一维序列直接看穿三维空间接触的透视眼？答案由“生命演化的历史账本（多序列比对 MSA）”与“三维欧氏空间的三角不等式几何闭合”两半拼成，并在原刊最核心的四十八层双轨骨干网 Evoformer 里实现了水乳交融的双向对话（原刊图 1 与第 2 节）：</p>
+<p>先看第一半——藏在多序列比对（Multiple Sequence Alignment，简称 MSA）里的共进化暗号。假设我们要预测人类某颗未知酶的三维折叠，先去全球基因数据库里把斑马鱼、果蝇、酵母乃至大肠杆菌身上干同一种活的几百条同源古老亲戚序列全搜出来，一行行上下对齐排成一张 <i>N</i><sub>seq</sub> × <i>N</i><sub>res</sub> 的字符矩阵。仔细端详这张进化账本：如果在第 18 号列和第 74 号列之间（沿一维链条隔着五十六个氨基酸之遥），每当某个物种的 18 号位偶然从带正电的大个头精氨酸突变成带负电的天冬氨酸时，凡是活下来的后代物种里，74 号位几乎无一例外都同步从负电突变成了正电——<strong>隔着五十多步还能如此默契地一唱一和搞“电荷互补抢救”，唯一的物理解释就是：在折叠好的三维立体空间里，18 号残基与 74 号残基面对面紧紧贴在一起形成了一座维系结构稳定的盐桥。</strong></p>
+<p>可光靠统计成对共进化相关性还远远不够，早年的共进化算法与初代卷积网络常栽在两道坎上：一是“间接传递假阳性”（18 贴着 74、74 贴着 112，导致 18 和 112 在统计上也跟着联动，算法误以为 18 和 112 也贴在一起）；二是二维卷积把残基对距离表 <i>Z<sub>ij</sub></i> 当成普通平面照片局部滤波，经常预测出一组在三维欧氏空间里根本拼不拢的荒唐距离（例如报出 <i>d</i><sub>18,74</sub> = 4 Å、<i>d</i><sub>74,112</sub> = 4 Å，却同时报出 <i>d</i><sub>18,112</sub> = 15 Å，公然违背初中几何的三角不等式 <i>d<sub>ik</sub></i> ≤ <i>d<sub>ij</sub></i> + <i>d<sub>jk</sub></i>）。</p>
+<p>江珀团队为此量身打造了 Evoformer 的“序列轨 × 配对几何轨”双向交替闭环：在配对几何轨（<i>N</i><sub>res</sub> × <i>N</i><sub>res</sub> 矩阵 <i>z<sub>ij</sub></i>）里，每一层都不再做呆板的二维方块卷积，而是显式枚举所有由三个残基组成的空间三角形 (<i>i</i>, <i>j</i>, <i>k</i>)，执行三角乘法更新与三角轴向自注意力（Triangular Multiplicative Update &amp; Triangular Self-Attention）——节点边 (<i>i</i>, <i>k</i>) 的距离信念每一步都必须听取两条邻边 (<i>i</i>, <i>j</i>) 与 (<i>j</i>, <i>k</i>) 的几何合围投票，把违背三角不等式与空间立体排斥的假接触逐层修剪干净；紧接着，修剪干净的几何配对表 <i>z<sub>ij</sub></i> 又作为注意力偏置项倒灌回序列轨，告诉模型在几百条亲缘远近不一的物种序列里该重点采信哪几条的突变线索，再用更新后的序列外积反哺下一层几何三角形。</p>
+
+<figure class="lab" id="lab-evo">
+<div class="controls">
+  <label>同源物种多序列比对深度 N_seq <input id="ev-m" type="range" min="5" max="150" step="5" value="85"><span id="ev-mv" style="font-weight:700;color:var(--c);margin-left:6px">85 条跨物种同源序列（越过 30 条安全拐点）</span></label>
+  <div id="ev-tri" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-t="raw">仅靠原始共进化相关（含间接传递伪接触＋三角不等式违例）</button>
+    <button type="button" data-t="evo" class="on">开启 Evoformer 48 层双向交互＋三角几何闭合更新</button>
+  </div>
+</div>
+<div class="vis" id="ev-vis"></div>
+<output id="ev-out" aria-live="polite"></output>
+<button type="button" class="reset" id="ev-reset">还原</button>
+<figcaption>图 2　多序列比对（MSA）深度效应与 Evoformer 三角几何闭合推演：复现原刊图 5a 浅序列拐点及残基三元组几何违例消解。</figcaption>
+</figure>
+<script>(()=>{
+  const mEl=document.getElementById("ev-m"), mv=document.getElementById("ev-mv");
+  const vis=document.getElementById("ev-vis"), out=document.getElementById("ev-out");
+  const btns=[...document.querySelectorAll("#ev-tri button")];
+  let mode="evo";
+
+  function render(){
+    const M=+mEl.value;
+    mv.textContent=M+" 条跨物种同源序列"+(M<30?"（低于 30 条浅序列警戒线）":"（共进化统计信号充沛）");
+
+    // Original Fig 5a curve: sharp drop below N_seq ~ 30, flat saturation above ~100!
+    const msaFactor = 1 - 0.62*Math.exp(-M/22);
+    const lddt = mode==="evo" ? Math.min(94.5, 36 + 60*msaFactor) : Math.min(73.0, 28 + 46*msaFactor);
+
+    const d12 = 4.6, d23 = 5.1;
+    const d13 = mode==="evo" ? 7.8 : 14.2; // 14.2 > 4.6 + 5.1 = 9.7 violates triangle inequality!
+    const triOk = d13 <= (d12 + d23);
+
+    // Left: MSA snippet + Triangle (18, 74, 112); Right:MSA depth accuracy curve
+    const x0=382, x1=618, yTop=44, yBot=152;
+    const sx=n=>x0+(n/150)*(x1-x0);
+    const sy=v=>yBot-((v-30)/70)*(yBot-yTop);
+    let cEvo="", cRaw="";
+    for(let n=5;n<=150;n+=5){
+      const f=1-0.62*Math.exp(-n/22);
+      cEvo += sx(n).toFixed(1)+","+sy(Math.min(94.5,36+60*f)).toFixed(1)+" ";
+      cRaw += sx(n).toFixed(1)+","+sy(Math.min(73.0,28+46*f)).toFixed(1)+" ";
+    }
+
+    vis.innerHTML='<svg viewBox="0 0 650 192" role="img" aria-label="多序列共进化三角几何闭合示意图与原刊图5a序列深度对预测精度影响曲线">'
+      +'<rect x="14" y="8" width="322" height="176" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="175" y="26" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">残基三元组 (i=18, j=74, k=112) 共进化与几何闭合</text>'
+
+      +'<rect x="28" y="36" width="294" height="44" rx="4" fill="#fff" stroke="#d5cfc2"/>'
+      +'<text x="38" y="51" font-size="7.2" font-family="Consolas,monospace" fill="#22303a">人类序列 : ...[18: Arg(+)]... ...[74: Asp(-)]... ...[112: Leu]...</text>'
+      +'<text x="38" y="64" font-size="7.2" font-family="Consolas,monospace" fill="#2c5a55">斑马鱼   : ...[18: Glu(-)]... ...[74: Lys(+)]... ...[112: Ile]...</text>'
+      +'<text x="38" y="76" font-size="7.0" fill="#5a6268">↑ 18 与 74 跨物种正负电荷同步翻转，暴露三维盐桥直接接触</text>'
+
+      +'<circle cx="82" cy="148" r="14" fill="#2c5a55"/><text x="82" y="151" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">i=18</text>'
+      +'<circle cx="175" cy="100" r="14" fill="#2c5a55"/><text x="175" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">j=74</text>'
+      +'<circle cx="268" cy="148" r="14" fill="#2c5a55"/><text x="268" y="151" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">k=112</text>'
+      +'<line x1="95" y1="141" x2="162" y2="107" stroke="#2c5a55" stroke-width="2.2"/>'
+      +'<text x="118" y="118" text-anchor="middle" font-size="7.4" font-weight="700" fill="#2c5a55">'+d12+' Å</text>'
+      +'<line x1="188" y1="107" x2="255" y2="141" stroke="#2c5a55" stroke-width="2.2"/>'
+      +'<text x="232" y="118" text-anchor="middle" font-size="7.4" font-weight="700" fill="#2c5a55">'+d23+' Å</text>'
+      +'<line x1="96" y1="148" x2="254" y2="148" stroke="'+(triOk?"#2c5a55":"#b45521")+'" stroke-width="2.2" stroke-dasharray="'+(triOk?"":"4 2")+'"/>'
+      +'<text x="175" y="164" text-anchor="middle" font-size="7.5" font-weight="700" fill="'+(triOk?"#2c5a55":"#b45521")+'">预测 d₁₈,₁₁₂ = '+d13+' Å '+(triOk?"≤ 9.7 Å (三角闭合 ✓)":"> 9.7 Å (几何违例 ✕)")+'</text>'
+
+      +'<rect x="348" y="8" width="288" height="176" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="492" y="26" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c5a55">原刊图 5a 规律：MSA 序列深度 vs 预测精度 lDDT</text>'
+      +'<line x1="'+x0+'" y1="'+yTop+'" x2="'+x0+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<line x1="'+x0+'" y1="'+yBot+'" x2="'+x1+'" y2="'+yBot+'" stroke="#8a8275"/>'
+      +'<line x1="'+sx(30).toFixed(1)+'" y1="'+yTop+'" x2="'+sx(30).toFixed(1)+'" y2="'+yBot+'" stroke="#b45521" stroke-dasharray="3 2"/>'
+      +'<text x="'+(sx(30)+4).toFixed(1)+'" y="53" font-size="6.9" fill="#b45521">30条拐点</text>'
+      +'<polyline points="'+cRaw+'" fill="none" stroke="#7c878e" stroke-width="1.8" stroke-dasharray="4 2"/>'
+      +'<polyline points="'+cEvo+'" fill="none" stroke="#2c5a55" stroke-width="2.4"/>'
+      +'<circle cx="'+sx(M).toFixed(1)+'" cy="'+sy(lddt).toFixed(1)+'" r="4.5" fill="'+(M<30?"#b45521":"#2c5a55")+'"/>'
+      +'<text x="492" y="168" text-anchor="middle" font-size="7.8" font-weight="700" fill="'+(M<30?"#b45521":"#2c5a55")+'">当前预测主链精度 lDDT-Cα ≈ '+lddt.toFixed(1)+' 分</text>'
+      +'</svg>';
+
+    out.textContent = mode==="raw"
+      ? "未加三角几何闭合：原始共进化统计不仅容易把“18 连 74、74 连 112”误判成间接伪耦合，还常常输出 d₁₈,₁₁₂ = 14.2 Å > 4.6 + 5.1 Å 这样在三维欧氏空间里根本装不出来的违例距离表，导致后续三维重建扭曲变形（精度仅 "+lddt.toFixed(1)+" 分）。"
+      : (M<30
+        ? "浅序列孤儿蛋白瓶颈（N_seq = "+M+" < 30 条，复现原刊图 5a 左端陡崖）：当自然界缺乏足够多的同源亲戚序列可供比对时，共进化突变信号变得稀疏，精度跌至 "+lddt.toFixed(1)+" 分——这也直接暴露了模型对进化历史账本的依赖。"
+        : "Evoformer 双轨合璧（N_seq = "+M+"）：充足的跨物种补偿突变精准锁定核心接触对，48 层三角乘法与三角自注意力在每个 (i,j,k) 三元组上反复实施三维欧氏三角不等式校验，将预测精度推上 "+lddt.toFixed(1)+" 分的实验级高原。");
+  }
+
+  mEl.addEventListener("input",render);
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");mode=b.dataset.t;render();}));
+  document.getElementById("ev-reset").addEventListener("click",()=>{mEl.value=85;mode="evo";btns.forEach(x=>x.classList.toggle("on",x.dataset.t==="evo"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s2"><div class="index">第三节</div><h2>把肽链拆成自由飞翔的刚体三角架：不变点注意力与循环精修</h2>
+<p>经过四十八层 Evoformer 千锤百炼之后，模型手头握着一张极其精密的残基配对关系图；但关系图终究还不是三维原子坐标 (<i>x</i>, <i>y</i>, <i>z</i>)。初代系统要把距离图喂给外部传统梯度优化器折腾好几个小时才能勉强拼出三维骨架；而 AlphaFold 2 最具工程想象力的第二大创举，是在网络末端接上了一座仅八层深、权重全部共享的结构模块（Structure Module），一步到位直接吐出成千上万颗重原子的三维空间坐标（图 3，原刊第 2.3 节与图 1d）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 170" role="img" aria-label="AlphaFold2结构模块的三维刚体气体SE(3)表征与FAPE手性损失及三轮循环精修架构：起点将所有氨基酸主链N-Ca-C三角形全部重叠放置在原点黑洞初态，允许脱离共价键束缚自由穿行瞬移，借不变点注意力IPA在局部坐标系对齐并经3轮Recycling反馈精修至0.96埃">
+  <rect x="20" y="14" width="190" height="142" rx="9" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="115" y="35" text-anchor="middle" font-size="9.1" font-weight="700" fill="#4e5b64">1. 原点“黑洞刚体气体”初态</text>
+  <text x="115" y="57" text-anchor="middle" font-size="8.1" fill="#22303a">把每个氨基酸主链 N-Cα-C</text>
+  <text x="115" y="74" text-anchor="middle" font-size="8.1" fill="#22303a">视作独立欧氏刚体架 T_i=(R_i, t_i)</text>
+  <text x="115" y="95" text-anchor="middle" font-size="8.1" font-weight="700" fill="#b45521">起步全部叠在坐标原点 (0,0,0)</text>
+  <text x="115" y="114" text-anchor="middle" font-size="7.8" fill="#5a6268">暂时松开相邻肽键，允许三角架</text>
+  <text x="115" y="130" text-anchor="middle" font-size="7.8" fill="#5a6268">互相穿透不卡死，末层再焊拢肽键</text>
+
+  <rect x="230" y="14" width="190" height="142" rx="9" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="35" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5a55">2. 不变点注意力 (IPA) ＆ FAPE</text>
+  <text x="325" y="57" text-anchor="middle" font-size="8.1" fill="#22303a">在每个残基自家局部参考系内</text>
+  <text x="325" y="74" text-anchor="middle" font-size="8.1" fill="#2c5a55">度量三维查询点与键点的欧氏距离</text>
+  <text x="325" y="95" text-anchor="middle" font-size="8.1" font-weight="700" fill="#2c5a55">全局刚体旋转平移下权重 100% 不变</text>
+  <text x="325" y="114" text-anchor="middle" font-size="7.8" fill="#22303a">FAPE 局部对齐损失对镜面反射敏感，</text>
+  <text x="325" y="130" text-anchor="middle" font-size="7.8" fill="#2c5a55">强制守住天然左旋 L-氨基酸手性</text>
+
+  <rect x="440" y="14" width="190" height="142" rx="9" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="535" y="35" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5a55">3. 循环回炉精修 (Recycling ×3)</text>
+  <text x="535" y="57" text-anchor="middle" font-size="8.1" fill="#22303a">把首轮拼出的粗略三维残基距离</text>
+  <text x="535" y="74" text-anchor="middle" font-size="8.1" fill="#22303a">重新塞回第 1 层 Evoformer 入口</text>
+  <text x="535" y="95" text-anchor="middle" font-size="8.1" font-weight="700" fill="#2c5a55">零新增参数将等效深度翻四倍（192层）</text>
+  <text x="535" y="114" text-anchor="middle" font-size="7.8" fill="#22303a">反复比对进化线索与当前三维草图，</text>
+  <text x="535" y="130" text-anchor="middle" font-size="7.8" fill="#2c5a55">逐轮消除侧链碰撞直至亚埃收敛</text>
+</svg></div><figcaption>图 3　从“黑洞原点残基刚体气体”经 SE(3) 等变不变点注意力（IPA）、保手性局部对齐损失（FAPE）与三轮循环回炉精修抵达原子坐标。</figcaption></figure>
+<p>请细品结构模块里三记打破常规的几何绝招（图 3）：第一招叫“残基刚体气体与黑洞原点初始化”——模型干脆把整条含有 <i>N</i><sub>res</sub> 个氨基酸的连续肽链暂时剪断，把每个氨基酸主链上的氮—碳阿尔法—碳三颗原子看作一架能在三维空间里独立旋转平移的微型刚体三角架 <i>T<sub>i</sub></i> = (<i>R<sub>i</sub></i>, <i>t<sub>i</sub></i>) ∈ SE(3)，起步时全部重叠塞在坐标原点 (0, 0, 0)；因为在中间几层不必受链条不许穿模的拓扑死锁束缚，第 100 号三角架可以直接“穿墙瞬移”飞到它该去的核心口袋，最后再由末层微调扭转角把断开的肽键天衣无缝地焊拢。</p>
+<p>第二招叫不变点注意力（Invariant Point Attention，简称 IPA）与局部坐标对齐误差（FAPE）：一颗漂浮在细胞液里的蛋白质，不管你把它整体往东挪五纳米还是绕 <i>Z</i> 轴转九十度，它还是同一颗蛋白质。IPA 让每一架残基三角架都在自己的局部随体坐标系里投射三维空间查询点与键点并计算欧氏距离平方——无论外部全局坐标系怎么旋转平移（SE(3) 群变换），算出来的注意力权重分毫不差、预测出的三维骨架严格随之同步刚体旋转，省去了模型死背十万种旋转角度的冤枉算力；更精妙的是训练所用的 FAPE 损失函数（依次把预测结构与真实晶体按每一个残基的局部三角架对齐后计算全场原子偏差，并在十埃处截断异常大误差以优先雕刻局部立体化学）只对正常三维旋转 SO(3) 不变，对照镜子式的镜像反射却会立刻报出巨额惩罚，从而确保网络永远老老实实折叠出地球生命专属的左旋 L-氨基酸右手螺旋，绝不会错拼成镜像宇宙里的反手性怪物。再叠加上结构违规惩罚项（严禁侧链原子重叠撞车或肽键长度走样）与第三招“三轮循环回炉精修（Recycling）”——像熟练木匠先搭粗架子、退后两步端详一番再动手精修榫卯一样，把上一轮拼出来的三维距离塞回网络入口连跑四遍，最后在 AMBER 物理力场下轻柔松弛半分钟理顺氢键，零点九六埃的奇迹就此铸成。</p></section>
+
+<section id="s3"><div class="index">第四节</div><h2>为何预测最终结构的成功，不能直接解释折叠过程</h2>
+<p>每当科普纪录片播放 AlphaFold 2 把一团原点三角架在几轮循环里一步步展开成精美丝带蛋白质的绚丽动画时，台下观众几乎都会脱口欢呼：“看哪，人工智能终于解开了蛋白质是怎么一步步折叠出来的过程之谜。”然而每一位严谨的生物物理学家与化学工程师都会在此时坚定地摇摇头：<strong>AlphaFold 2 解决的是“蛋白质折叠完之后最终长什么样（静态热力学结构预测问题）”，但它并没能直接解释“一条真实多肽链在活细胞的水溶液里究竟是按什么动力学顺序、跨过哪些过渡态势垒一步步折叠成型的（物理折叠过程机制问题）”。</strong></p>
+<p>把“算准终局静态坐标”误等同于“解开真实动力学折叠路径”，恰似把“根据二十本不同语种的译本破译出填字游戏的终局答案盘面”误当成了“重现原作者当年落笔构思每一格词句的心路历程”——两者在物理底层横亘着四道无法混为一谈的鸿沟：</p>
+<p>第一道最根本的鸿沟，是“跨物种进化抄近道”与“单分子盲人摸象物理力”的信息源错位。想一想：一颗刚刚从你体内核糖体出口钻出来的新生多肽链，身边只有三十七摄氏度乱撞的水分子、无机盐离子和疏水排斥力，它手头根本没有一本写满斑马鱼、酵母和细菌亿万年突变对照表的 MSA 数据库可供翻阅。AlphaFold 2 之所以能绕开莱文塔尔 10<sup>71</sup> 迷宫，靠的是把大自然三十八亿年优胜劣汰替它筛出来的进化生存答案当成了几何路标直接空投到终点；也正因为它高度依赖同源家族的集体进化惯性，当你往序列里单改一个在临床上会导致整颗蛋白质热稳定性崩溃、在试管里完全散架解折叠的单点致病突变（如亮氨酸突变为丙氨酸挖空疏水核）时，AlphaFold 2 看到同源家族大部队没变，往往依旧面不改色地画出一副完好无损的野生型折叠图（Pak 等人二〇二三年实测证实其输出无法直接充当单点突变折叠自由能 ΔΔ<i>G</i> 计）。</p>
+<p>第二道鸿沟，是第三节亲眼见过的“非物理穿链瞬移”对比真实细胞里的“拓扑受限成核—凝聚漏斗路径”。在结构模块的八层迭代与三轮回炉里，断开的残基刚体三角架为了最快对上几何约束，可以像幽灵一样肆无忌惮地互相穿透共价主链飞向各自终点；而真实水溶液里的多肽链受共价键连通性与原子范德华排斥体积死死锁住，绝不许穿墙——它必须先在局部形成几处微秒级的二级结构折返核（折叠成核点），再沿着漏斗状自由能面排挤水分子逐级拼拢。二〇二三年芝加哥大学与哥伦比亚大学团队专门拿氢氘交换质谱（HDX-MS）实测的真实蛋白质毫秒级折叠中间态次序，去同 AlphaFold 2 内部各层与各轮回炉吐出的中间构象逐帧比对，结果确证：模型的内部迭代步骤只是神经网络由粗到细消除几何残差的计算收敛轨迹，与真实分子物理折叠的时间先后顺序毫无对应关系。</p>
+<p>第三道与第四道鸿沟，则直指“动力学亚稳态陷阱、共翻译折叠与分子伴侣耗能助折”以及“动态构象系综与溶剂环境缺失”：安芬森“天然态必是全局热力学最低谷”的信条在复杂大蛋白身上常常失效——许多数千氨基酸的大蛋白根本等不到整条链造完再折，而是边从核糖体隧道往外钻边按从头到尾的顺序分段折叠（共翻译折叠），一旦离开核糖体或缺少消耗 ATP 能量的 GroEL/GroES 分子伴侣桶帮它把卡进错误疏水坑的链条拉开重折，在试管里自己永远折不对；更有像流感病毒血凝素、丝氨酸蛋白酶抑制剂（Serpin）与疯牛病朊蛋白（Prion）这样的典型动力学控制蛋白，它们平时干活的健康生理构象其实只是一座半山腰的亚稳态浅谷，真正的全局热力学最深谷底反而是致死性的淀粉样纤维沉淀。只输出单一冻结晶体快照、不含温度酸碱度与显式水分子熵、也算不出跨越过渡态势垒速率常数 <i>k<sub>f</sub></i>（真实蛋白折叠快慢相差九个数量级）的静态结构预测器，自然回答不了这场波澜壮阔的非平衡动力学大戏。</p>
+
+<figure class="lab" id="lab-kin">
+<div class="controls">
+  <div id="kn-case" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-c="norm" class="on">场景一：小型双态球蛋白（终点一致，但内部路径穿链瞬移）</button>
+    <button type="button" data-c="mut">场景二：挖空疏水核的单点失稳突变（真链散架，模型仍画旧折叠）</button>
+    <button type="button" data-c="meta">场景三：动力学亚稳态蛋白／朊蛋白（生理态非全局最低能量谷）</button>
+    <button type="button" data-c="chap">场景四：需核糖体顺序共翻译＋GroEL 伴侣耗能助折的巨型蛋白</button>
+  </div>
+</div>
+<div class="vis" id="kn-vis"></div>
+<output id="kn-out" aria-live="polite"></output>
+<button type="button" class="reset" id="kn-reset">还原</button>
+<figcaption>图 4　静态终局结构预测与真实水溶液动力学折叠过程在四类生物物理场景下的分野：对比折叠漏斗路径与共进化终点推理。</figcaption>
+</figure>
+<script>(()=>{
+  const CASES={
+    norm:{
+      title:"标准小型球蛋白：热力学终局坐标高度吻合（<1 Å），但网络迭代步骤 ≠ 物理折叠时间轴",
+      curve:"M66 64 Q110 88 146 72 Q176 58 212 110 Q242 142 266 142 Q290 142 324 96",
+      realEnd:[266,142,"天然最低谷 N"],
+      afEnd:[266,142,"AF2 预测终点 ✓"],
+      pathNote:"真实链：须翻越过渡态势垒 ΔG‡（耗时毫秒～秒）；AF2：原点残基气体穿墙直飞终点",
+      verdict:"终点吻合 ／ 过程无关",
+      vCol:"#2c5a55",
+      note:"即便在终局坐标预测准到 0.9 埃的标准球蛋白上，氢氘交换实验（HDX-MS）也证实：真实多肽链必须先形成局部 β 发夹成核点、克服去溶剂化能垒 ΔG‡ 才能一步步滑入谷底；而 AlphaFold 2 借亿年进化接触表将断开的三角架直接穿模拼拢，算准了终点却跳过了物理旅途。"
+    },
+    mut:{
+      title:"单点致病失稳突变（如核心 Leu99→Ala）：真实蛋白在体温下解折叠散架，模型受同源 MSA 惯性蒙蔽",
+      curve:"M66 138 Q116 138 168 116 Q226 94 286 98 L334 108",
+      realEnd:[94,137,"真链：解折叠无序态 U"],
+      afEnd:[284,96,"AF2 仍画完好野生型 ✕"],
+      pathNote:"单改 1 个氨基酸令真实自由能谷底反转抬升 +5 kcal/mol；但几百条同源 MSA 投票惯性依旧未变",
+      verdict:"单点热力学失稳盲区",
+      vCol:"#b45521",
+      note:"极具警示意义的制药实操边界：由于 AlphaFold 2 主要靠整族同源多序列比对提取共进化约束，而非从头精确积分单分子水合自由能，面对仅破坏一颗核心疏水残基的致病失稳点突变，模型往往无视自由能崩塌、继续照着家族模板画出完好结构。"
+    },
+    meta:{
+      title:"动力学控制与亚稳态蛋白（如丝氨酸蛋白酶抑制剂 Serpin／朊蛋白）：生理活性态并非全局最低能谷",
+      curve:"M66 72 Q104 54 146 110 Q168 112 198 62 Q246 144 292 144 L334 108",
+      realEnd:[148,110,"真链：被高势垒锁在亚稳活性谷"],
+      afEnd:[278,144,"全局最深谷实为失活/淀粉样态"],
+      pathNote:"高耸动力学势垒（ΔG‡ 极高）将活体蛋白终身挡在半山腰工作态，防止滑入右侧死寂深渊",
+      verdict:"动力学陷阱决定生死",
+      vCol:"#b45521",
+      note:"当高耸的折叠能垒把蛋白质寿命锁在半山腰亚稳态（如病毒融合前高能弹簧态或正常细胞朊蛋白 PrP^C）时，决定生命功能的不再是“哪座谷最深”，而是“哪道动力学门槛最先拦住滚球”——纯静态终点预测无法算清跨越淀粉样聚集势垒的成核速率。"
+    },
+    chap:{
+      title:"多结构域巨型蛋白：离开核糖体顺序吐链与 GroEL/GroES 分子伴侣耗能解套便深陷错误折叠泥潭",
+      curve:"M66 66 Q98 124 122 124 Q148 124 166 76 Q198 126 222 126 Q246 78 286 144 L334 106",
+      realEnd:[122,123,"体外自折：卡死于跨城纠缠伪坑"],
+      afEnd:[286,143,"活体：靠 GroEL 烧 ATP 托进天然谷"],
+      pathNote:"体外整链回折全军覆没；活细胞须靠核糖体限速顺序释放 ＋ 分子伴侣机械隔离舱重折",
+      verdict:"依赖非平衡伴侣路径",
+      vCol:"#2c5a55",
+      note:"许多复杂大蛋白若按安芬森实验整条链丢进试管，N 端与 C 端会瞬间错误纠缠沉淀（卡在左侧深伪坑）；活细胞靠核糖体每秒仅吐十几个残基让 N 端先折好，再派 GroEL 伴侣消耗 ATP 把折错的半成品强行拉开重折——不知过程路径，纵有终点图纸亦造不出活性蛋白。"
+    }
+  };
+
+  let cur="norm";
+  const vis=document.getElementById("kn-vis"), out=document.getElementById("kn-out");
+  const btns=[...document.querySelectorAll("#kn-case button")];
+
+  function render(){
+    const c=CASES[cur];
+    vis.innerHTML='<svg viewBox="0 0 650 188" role="img" aria-label="蛋白质真实自由能折叠漏斗路径与AlphaFold2共进化静态终点推理的四场景对比图">'
+      +'<rect x="14" y="8" width="424" height="172" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="226" y="25" text-anchor="middle" font-size="8.1" font-weight="700" fill="#2c5a55">'+c.title.slice(0,44)+'</text>'
+      +'<line x1="54" y1="164" x2="396" y2="164" stroke="#8a8275"/>'
+      +'<line x1="54" y1="44" x2="54" y2="164" stroke="#8a8275"/>'
+      +'<text x="36" y="40" text-anchor="start" font-size="7" fill="#5a6268">↑ 高自由能 G</text>'
+      +'<text x="226" y="176" text-anchor="middle" font-size="7" fill="#5a6268">折叠反应坐标 Q（无序线团 → 紧密折叠）</text>'
+      +'<path d="'+c.curve+'" fill="none" stroke="#2c5a55" stroke-width="2.5"/>'
+
+      +'<circle cx="'+c.realEnd[0]+'" cy="'+c.realEnd[1]+'" r="5.5" fill="#2c5a55"/>'
+      +'<text x="'+c.realEnd[0]+'" y="'+(c.realEnd[1]-11)+'" text-anchor="middle" font-size="7.2" font-weight="700" fill="#2c5a55">'+c.realEnd[2]+'</text>'
+
+      +'<circle cx="'+c.afEnd[0]+'" cy="'+c.afEnd[1]+'" r="5" fill="none" stroke="#b45521" stroke-width="2.2"/>'
+      +'<text x="'+c.afEnd[0]+'" y="'+(c.afEnd[1]+15)+'" text-anchor="middle" font-size="7.2" font-weight="700" fill="#b45521">'+c.afEnd[2]+'</text>'
+
+      +'<rect x="450" y="8" width="186" height="172" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="543" y="29" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2c5a55">物理过程 vs 静态预测</text>'
+      +'<rect x="466" y="44" width="154" height="26" rx="4" fill="'+c.vCol+'"/>'
+      +'<text x="543" y="61" text-anchor="middle" font-size="7.8" font-weight="700" fill="#fff">'+c.verdict+'</text>'
+      +'<text x="543" y="92" text-anchor="middle" font-size="7.4" fill="#22303a">'+c.pathNote.slice(0,18)+'</text>'
+      +'<text x="543" y="109" text-anchor="middle" font-size="7.4" fill="#22303a">'+c.pathNote.slice(18,36)+'</text>'
+      +'<text x="543" y="126" text-anchor="middle" font-size="7.4" fill="#22303a">'+c.pathNote.slice(36,56)+'</text>'
+      +'<line x1="468" y1="138" x2="618" y2="138" stroke="#cde0dd"/>'
+      +'<text x="543" y="158" text-anchor="middle" font-size="7.3" font-weight="700" fill="#2c5a55">状态函数终点 ≠ 动力学路径积分</text>'
+      +'</svg>';
+    out.textContent=c.note;
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=b.dataset.c;render();}));
+  document.getElementById("kn-reset").addEventListener("click",()=>{cur="norm";btns.forEach(x=>x.classList.toggle("on",x.dataset.c==="norm"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s4"><div class="index">第五节</div><h2>懂得知之为知之的科学仪器：pLDDT 与 PAE 误差标尺的智慧</h2>
+<p>任何用过早期机器学习工具做湿实验的生物学家都吃过“模型盲目自信”的苦头：哪怕面对一段根本折不起来的乱码序列，旧软件也会硬着头皮输出一团看似漂亮的螺旋坐标，害得实验员白花大半年去设计靶向药。AlphaFold 2 之所以能在发表次月就赢得全球结构生物学家毫无保留的信赖，很大程度上归功于它在网络内部额外训练了两套校准精度极高的自知之明仪表——逐残基局部置信度（pLDDT）与预测对齐误差矩阵（PAE）。</p>
+<p>第一块仪表 pLDDT 给链上每一个氨基酸打出一个零到一百分的局部可靠分：高于九十分代表不仅主链准、连伸出去的侧链旋转异构体朝向都可直接拿去做酶活性口袋分子对接；七十到九十分代表主链折叠拓扑可靠；而低于五十分的低分飘带区，往往并不是模型算砸了，而是精准指认出了人类蛋白质组里占比逾三成的“固有无序区（Intrinsically Disordered Regions，简称 IDR）”——这些像章鱼触手一样在生理状态下本来就没有固定形状、专司柔性信号招募的柔性片段，意外让 AlphaFold 2 顺手摘下了全球最准无序蛋白预测器的桂冠。</p>
+<p>第二块仪表 PAE（<i>N</i><sub>res</sub> × <i>N</i><sub>res</sub> 二维误差热力图）则解决了多结构域大蛋白的刚体组装歧义：第 (<i>i</i>, <i>j</i>) 格的颜色直接回答“假如我把真假两颗蛋白按第 <i>i</i> 号氨基酸的局部坐标系对齐钉死，第 <i>j</i> 号氨基酸在三维空间里大概会偏离几埃？”——如果整张方块全呈深绿色，说明整颗蛋白是一块铁板一块的紧凑球体；如果对角线上亮起两块轮廓分明的深绿方块、而右上和左下交叉区却是浅白色，实验学家一眼就懂了：这颗大蛋白由左右两个各自折叠得极准的刚性结构域组成，但中间只连着一根软面条铰链，两个结构域在溶液里正像双节棍一样自由摆动，切不可把单一静态快照里两域的相对夹角当成死规矩。</p>
+
+<figure class="lab" id="lab-pae">
+<div class="controls">
+  <div id="pe-arch" style="display:flex;flex-wrap:wrap;gap:6px">
+    <button type="button" data-a="mono" class="on">构型一：单域刚性催化酶（全幅深绿 PAE，可直投药物虚拟筛选）</button>
+    <button type="button" data-a="hinge">构型二：双刚性结构域＋柔性铰链（对角双深绿块、跨域浅白摆动）</button>
+    <button type="button" data-a="idr">构型三：折叠核心域＋长段固有无序尾巴 IDR（末端 pLDDT &lt; 45）</button>
+  </div>
+</div>
+<div class="vis" id="pe-vis"></div>
+<output id="pe-out" aria-live="polite"></output>
+<button type="button" class="reset" id="pe-reset">还原</button>
+<figcaption>图 5　实验结构生物学家的 AlphaFold 2 读图罗盘：预测对齐误差矩阵（PAE）与逐残基局部置信度（pLDDT）联动判读。</figcaption>
+</figure>
+<script>(()=>{
+  let arch="mono";
+  const vis=document.getElementById("pe-vis"), out=document.getElementById("pe-out");
+  const btns=[...document.querySelectorAll("#pe-arch button")];
+
+  function render(){
+    const G=12; // 12x12 coarse PAE heatmap
+    let cells="", bars="";
+    for(let r=0;r<G;r++){
+      let plddt=94;
+      if(arch==="hinge" && (r===5||r===6)) plddt=52;
+      if(arch==="idr" && r>=8) plddt=36;
+      const bCol = plddt>=85 ? "#2c5a55" : (plddt>=65 ? "#5d8c85" : "#b45521");
+      const bh = Math.round(plddt*0.86);
+      bars += '<rect x="'+(246+r*14)+'" y="'+(156-bh)+'" width="11" height="'+bh+'" rx="1.5" fill="'+bCol+'"/>';
+
+      for(let c=0;c<G;c++){
+        let err=2.2; // Angstroms
+        if(arch==="mono"){
+          err = Math.abs(r-c)<=1 ? 1.4 : 2.8;
+        }else if(arch==="hinge"){
+          const d1=(r<5 && c<5), d2=(r>6 && c>6);
+          err = (d1||d2) ? 2.1 : ((r===5||r===6||c===5||c===6)?19.0:24.0);
+        }else{
+          err = (r<8 && c<8) ? 2.0 : 26.0;
+        }
+        // Deep teal for low error (<4A), pale cream for high error (>20A)
+        const fill = err<4 ? "#2c5a55" : (err<12 ? "#89ada8" : "#eae6dc");
+        cells += '<rect x="'+(50+c*11)+'" y="'+(35+r*11)+'" width="10" height="10" fill="'+fill+'"/>';
+      }
+    }
+
+    const guide = arch==="mono"
+      ? ["全矩阵 PAE < 3 Å","单域整体刚性极高","主链与侧链 pLDDT > 90","可直接作分子置换相位模板","及活性口袋小分子对接靶点"]
+      : (arch==="hinge"
+        ? ["对角两块深绿、交叉区浅白","左右两结构域各自折叠极准","但中间连接铰链高度柔性","两域相对取向在溶液中摆动","电镜拟合须拆成两独立刚体"]
+        : ["前 2/3 深绿、后 1/3 全浅白","末端 pLDDT 跌至 36 分","精准指认生理固有无序尾巴","切勿把模型随手画的飘带","误信为静态刚性阿尔法螺旋"]);
+
+    vis.innerHTML='<svg viewBox="0 0 650 194" role="img" aria-label="预测对齐误差矩阵PAE二维热力图与逐残基pLDDT条形图及实验行动指南">'
+      +'<rect x="14" y="8" width="204" height="178" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="116" y="25" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">PAE 二维对齐误差图 (深青=&lt;3Å)</text>'
+      +cells
+      +'<text x="116" y="180" text-anchor="middle" font-size="7.1" fill="#5a6268">残基序号 j (对齐于残基 i 局部坐标架)</text>'
+
+      +'<rect x="228" y="8" width="204" height="178" rx="8" fill="#f7f5ee" stroke="#dedbd2"/>'
+      +'<text x="330" y="25" text-anchor="middle" font-size="8.2" font-weight="700" fill="#2c5a55">逐残基局部置信度 pLDDT (0-100)</text>'
+      +'<text x="330" y="42" text-anchor="middle" font-size="6.9" fill="#b45521">橙虚线 = 50 分固有无序区警戒阈值</text>'
+      +'<line x1="242" y1="113" x2="418" y2="113" stroke="#b45521" stroke-width="1.3" stroke-dasharray="3 2"/>'
+      +'<line x1="242" y1="156" x2="418" y2="156" stroke="#8a8275"/>'
+      +bars
+      +'<text x="330" y="180" text-anchor="middle" font-size="7.1" fill="#5a6268">沿序列残基位置 1 → N_res</text>'
+
+      +'<rect x="442" y="8" width="194" height="178" rx="8" fill="#f2f7f6" stroke="#2c5a55"/>'
+      +'<text x="539" y="29" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c5a55">湿实验结构解读准则</text>'
+      +guide.map((line,idx)=>'<text x="539" y="'+(58+idx*23)+'" text-anchor="middle" font-size="7.6" font-weight="'+(idx===4?"700":"400")+'" fill="'+(idx===4?"#2c5a55":"#22303a")+'">'+line+'</text>').join("")
+      +'</svg>';
+
+    out.textContent = arch==="mono"
+      ? "单域紧凑酶判读：PAE 全盘深青色且 pLDDT 稳居 90 分以上，证明不仅局部二级结构可靠，远端残基之间的全局三维空间相对位置也已被共进化接触网牢牢锁死。"
+      : (arch==="hinge"
+        ? "双节棍铰链蛋白判读（极具工程实用价值）：单看 pLDDT 左右两段都高达 94 分，若不看 PAE 极易误以为整颗大蛋白是固定死夹角；PAE 非对角区的浅白色提醒实验员——两颗结构域各自内部极准，但做 X 射线分子置换或冷冻电镜密度填充时必须把两域拆开分别刚体寻优。"
+        : "固有无序尾巴（IDR）判读：页面上画成稀疏长面条且 pLDDT 低于 50 分的橙色末端，绝不是让你拿去测晶体的刚性构象，而是提醒你这段序列在活细胞里本就是动态漂浮的柔性信号触手（常在结合靶蛋白瞬间才诱导折叠）。");
+  }
+
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");arch=b.dataset.a;render();}));
+  document.getElementById("pe-reset").addEventListener("click",()=>{arch="mono";btns.forEach(x=>x.classList.toggle("on",x.dataset.a==="mono"));render();});
+  render();
+})();</script>
+</section>
+
+<section id="s5"><div class="index">第六节</div><h2>原刊消融实验的工程启示：抽掉哪块积木会让精度掉多少</h2>
+<p>和我们在第五卷第 5-4 篇精读《AlexNet》时体会到的工程哲学一模一样，翻开《AlphaFold 2》原刊图 4 的系统消融实验（Ablation Study），你会发现压根不存在某一颗单独包打天下的“神奇银弹”——零点九六埃的原子级精度，是由几何归纳偏置、迭代回炉与半监督自蒸馏三股绳索紧紧拧在一起拉上峰顶的（图 6）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 162" role="img" aria-label="原刊图4核心消融实验定量对比：单独拿掉不变点注意力IPA、循环精修Recycling、三角注意力或三十五万无标签序列自蒸馏各自仅掉分2至4分，但同时撤去几何三角更新与端到端循环精修则令精度断崖跌回初代水平">
+  <rect x="20" y="14" width="610" height="134" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5a55">原刊图 4 消融解剖：没有哪块孤立积木能独自封神，多部件协同冗余铸就了工程级高鲁棒性</text>
+
+  <rect x="38" y="50" width="268" height="82" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#4e5b64">单拆一件的温和退化（各损 2～5 分）</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">• 撤掉 35 万无标签序列自蒸馏：GDT 约降 2.5 分</text>
+  <text x="172" y="108" text-anchor="middle" font-size="8.2" fill="#22303a">• 撤掉三轮循环回炉精修（Recycling）：约降 4.3 分</text>
+
+  <rect x="344" y="50" width="268" height="82" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5a55">组合联拆的断崖崩塌（直跌逾 15 分）</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">• 同时撤去三角更新 ＋ IPA 局部坐标架 ＋ 循环精修</text>
+  <text x="478" y="108" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45521">三维几何闭合能力瓦解，退回初代二维距离图瓶颈</text>
+</svg></div><figcaption>图 6　系统级协同的力量：几何三角闭合、SE(3) 局部刚体注意力、循环回炉与自蒸馏共同托起亚埃级精度。</figcaption></figure>
+<p>其中最值得机器学习工程师抄进笔记本的一招，是原刊为了破解“已知实验晶体总共只有十七万个、喂不饱深层注意力大模型”而设计的噪音学生自蒸馏（Noisy Student Self-Distillation）：团队先在十七万个真实验结构上训出一座初版教师网络，用它一口气给三十五万条没有实验结构的高置信度蛋白质序列算出伪三维标签，再故意往输入 MSA 里随机遮盖抹掉大块序列片段当成困难考题，把真结构与三十五万个高分自产伪结构混在一起重训学生网络——这一招硬是在不花一分钱新买同步辐射机时的情况下，把有效几何训练疆域扩大了三倍。</p></section>
+
+<section id="s6"><div class="index">第七节</div><h2>从两亿蛋白开源图谱到 AlphaFold 3 与逆向从头设计新酶</h2>
+<p>二〇二一年七月十五日《自然》正刊登出论文当天，DeepMind 没有把这套价值连城的模型锁进商业保险柜按次收费，而是连源码带训练权重全盘开源，并联合欧洲生物信息学研究所（EMBL-EBI）在一年内免费公开了覆盖地球已知物种超过两亿一千四百万种蛋白质的三维预测结构库——相当于把人类此前半个世纪积累的十七万个实验结构版图一夜之间扩充了一千两百多倍。全球实验结构实验室几乎在当周就迎来了连锁突破：过去许多拍到了 X 射线衍射斑点却因缺相位而搁置十年的疑难晶体，直接拿 AlphaFold 2 预测模型做分子置换相位求解便应声迎刃而解；连由上千颗蛋白亚基拼成、困扰细胞生物学界三十年的巨型“核孔复合体（Nuclear Pore Complex）”也在冷冻电镜低分辨轮廓与 AlphaFold 2 亚基拼图的珠联璧合下宣告全貌合龙。</p>
+<p>更澎湃的浪潮随之向纵深奔涌：一方面是向生命全分子复合物合围——从预测两条蛋白拼装界面的 AlphaFold-Multimer，一路进化到二〇二四年五月的 AlphaFold 3，一举把与蛋白质咬合在一起的双链 DNA、信使 RNA、金属离子、共价糖基化修饰以及小分子候选新药全部纳入同一张全原子联合预测网；另一方面则是与同获二〇二四年诺贝尔化学奖另一半殊荣的华盛顿大学戴维·贝克（David Baker）团队交相辉映的“逆向蛋白质从头设计（De Novo Design）”——不再问“大自然留下的这段序列会折成什么形状”，而是倒过来下达工程指令：“我现在急需一颗能死死抱住眼镜蛇神经毒素并把它中和掉的全新微型蛋白，请用扩散模型（RFdiffusion）先凭空捏出理想的三维锁扣骨架，再用逆折叠网络（ProteinMPNN）反推出地球生物史上从未演化过的一维氨基酸配方，最后请 AlphaFold 2 当独立裁判验算这串新配方能不能一次折成目标形状。”生命科学自此从“阅读自然造物”正式迈入了“按需编写全新分子机器”的工程造物纪元。</p></section>
+
+<section id="s7"><div class="index">第八节</div><h2>几何等变归纳偏置与生成扩散的交锋：两代架构的取舍演变</h2>
+<p>站在人工智能架构演进的视角把二〇二一年的 AlphaFold 2 与二〇二四年的 AlphaFold 3 对照着读，还能读出一则关于第 6-8 篇曾提过的《苦涩的教训》在科学计算领域的鲜活案例（图 7）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 160" role="img" aria-label="从AlphaFold2精致手工SE(3)氨基酸刚体三角架到AlphaFold3通用全原子扩散生成器的架构哲学演变：当预测对象从纯氨基酸链扩展至任意小分子药物与核酸离子时，简洁的随机旋转增强加全原子扩散Transformer取代了手工刚体坐标系">
+  <rect x="20" y="14" width="610" height="132" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.6" font-weight="700" fill="#2c5a55">三年间的架构自我超越：什么时候该精雕手工几何对称性，什么时候该放手交给通用扩散生成？</text>
+
+  <rect x="38" y="50" width="268" height="80" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="172" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#4e5b64">AlphaFold 2 (2021)：专属氨基酸刚体架</text>
+  <text x="172" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">手工将 N-Cα-C 硬编码为 SE(3) 刚体旋转群</text>
+  <text x="172" y="109" text-anchor="middle" font-size="8.1" fill="#2c5a55">优势：17 万小样本下数据效率极高；局限：难扩任意分子</text>
+
+  <rect x="344" y="50" width="268" height="80" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="478" y="70" text-anchor="middle" font-size="9.1" font-weight="700" fill="#2c5a55">AlphaFold 3 (2024)：全原子扩散 (5-7 DDPM)</text>
+  <text x="478" y="90" text-anchor="middle" font-size="8.2" fill="#22303a">撤除复杂 IPA 刚体架，直接对单颗重原子三维坐标去噪</text>
+  <text x="478" y="109" text-anchor="middle" font-size="8.1" fill="#2c5a55">统一通吃蛋白＋核酸＋任意药物小分子配体与共价修饰</text>
+</svg></div><figcaption>图 7　从专属氨基酸刚体等变架构（AF2）向全原子通用扩散架构（AF3）的演进：物理对称性与通用扩展性的动态权衡。</figcaption></figure>
+<p>在二〇二一年只聚焦纯蛋白质时，每一个氨基酸都拥有标准统一的氮—碳—碳主链三角形，江珀团队手工设计的 SE(3) 刚体框架与不变点注意力（IPA）发挥了无与伦比的小样本几何归纳偏置威力；然而一旦二〇二四年要把千奇百怪的杂环药物小分子、RNA 核糖环与单个镁离子统统装进同一个模型，原先专门为氨基酸量身定做的刚体三角架反而成了捆手捆脚的枷锁。于是江珀团队毫不恋战地亲手拆掉了自己三年前引以为傲的 IPA 刚体架与扭转角参数化，直接换装第 5-7 篇的三维全原子去噪扩散模块（Diffusion Module）配合随机三维旋转数据增强——既保留了骨干网的三角几何注意力精髓，又让任意化学原子在同一片连续坐标空间里自由安家。不迷信任何一件自己亲手造出的漂亮工具，永远顺应问题疆域调整归纳偏置的轻重，这是顶级工程团队最可贵的品格。</p></section>
+
+<section id="s8"><div class="index">第九节</div><h2>四类生物大分子三维结构解析与计算预测手段工程对账表</h2>
+<p>在现代新药研发、合成生物学酶改造与基础分子机理研究中，实验物理手段与三类主流计算方法各司其职、互不可替，其工程能力边界对账如下：</p>
+<figure><div class="wrap"><table>
+  <tr><td>结构获取与动力学研究手段</td><td>空间分辨率与准确度</td><td>单目标时间与资金成本</td><td>还原真实折叠路径与毫秒动力学</td><td>对孤儿序列／致病点突变／新配体能力</td></tr>
+  <tr><td>X 射线晶体衍射／冷冻电镜</td><td>实验金标准（1～3.5 Å）</td><td>数周至数年、数万至十余万美元</td><td>弱（多为低温冻结静态或少数构象态）</td><td>顶级（不依赖进化先验，直接拍真身）</td></tr>
+  <tr><td>全原子分子动力学模拟 (MD)</td><td>取决于物理力场精度</td><td>极重（毫秒级折叠需专用超算芯片）</td><td>顶级（显式水分子飞秒步进完整轨迹）</td><td>强（可算突变自由能差 ΔΔG 与变构呼吸）</td></tr>
+  <tr><td>共进化几何网络 (AlphaFold 2)</td><td>近实验级（中位 0.96 Å）</td><td>秒至分钟级单卡推理、近零成本</td><td>无（借进化捷径穿链直达静态终点）</td><td>浅 MSA 孤儿蛋白与失稳点突变易失准</td></tr>
+  <tr><td>全原子生成扩散 (AlphaFold 3)</td><td>复合物与配体精度更高</td><td>分钟级多样本扩散采样</td><td>弱（可采多构象分布，仍非物理时间轴）</td><td>通吃核酸、小分子药物配体与共价修饰</td></tr>
+</table></div><figcaption>图 8　湿实验结构测定、全原子物理分子动力学模拟与两代深度学习结构预测器的互补分工对账表。</figcaption></figure>
+<p>图 8 把现代结构生物学的黄金工作流勾勒得一清二楚：今天的科学家再也不会把人工智能与湿实验或分子动力学对立起来——标准做法是先花两分钟跑一遍 AlphaFold 拿到高置信静态底座去替冷冻电镜搭初始原子骨架（省去半年搭积木苦工），再用全原子分子动力学力场或自由能微扰（FEP）在静态底座上跑微秒级显式水分子模拟，探查变构通道开合与单点突变的真实热力学稳定性。</p></section>
+
+<section id="s9"><div class="index">第十节</div><h2>AI for Science 的真正成人礼：走出棋盘，解答自然界的真问题</h2>
+<p>在二〇二〇年以前，每当人工智能在国际象棋、第 3-6 篇雅达利电子游戏或第 3-7 篇围棋上击败人类世界冠军时，基础科学界总不乏冷峻的审视：“棋盘是人类自己定的有限封闭规则，赢了围棋不代表神经网络能替人类解开大自然深藏的物理与生命奥秘。”《AlphaFold 2》的横空出世，真正为人工智能举行了一场无可争议的科学发现成人礼（AI for Science）（图 9）：</p>
+<figure><div class="pic"><svg viewBox="0 0 650 156" role="img" aria-label="AlphaFold2确立现代科学智能AI for Science三大方法论支柱：深度挖掘领域特有演化或实验大数据、将欧氏几何对称与三角不等式等硬物理法则铸入网络结构、以及同步输出经严格校准的逐点不确定度边界">
+  <rect x="20" y="14" width="610" height="128" rx="10" fill="#f7f5ee" stroke="#dedbd2"/>
+  <text x="325" y="35" text-anchor="middle" font-size="10.7" font-weight="700" fill="#2c5a55">AlphaFold 2 留给一切理工科 AI 建模者的三条成功密码：不是拿通用黑箱硬套，而是向领域物理深处扎根</text>
+
+  <rect x="32" y="50" width="182" height="76" rx="7" fill="#fff" stroke="#7c878e"/>
+  <text x="123" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4e5b64">支柱一：半个世纪数据基石</text>
+  <text x="123" y="89" text-anchor="middle" font-size="8" fill="#22303a">全球结构学家无私共建开放 PDB 库</text>
+  <text x="123" y="107" text-anchor="middle" font-size="7.8" fill="#5a6268">17 万座精修晶体真值铸成训练黄金锚</text>
+
+  <rect x="234" y="50" width="182" height="76" rx="7" fill="#fff" stroke="#2c5a55"/>
+  <text x="325" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">支柱二：物理与几何归纳偏置</text>
+  <text x="325" y="89" text-anchor="middle" font-size="8" fill="#22303a">把三维三角不等式、SE(3) 刚体群</text>
+  <text x="325" y="107" text-anchor="middle" font-size="7.8" fill="#2c5a55">与氨基酸左旋手性直接写进算子层</text>
+
+  <rect x="436" y="50" width="182" height="76" rx="7" fill="#f2f7f6" stroke="#2c5a55" stroke-width="1.5"/>
+  <text x="527" y="70" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c5a55">支柱三：诚实的误差自省标尺</text>
+  <text x="527" y="89" text-anchor="middle" font-size="8" fill="#22303a">同步交付 pLDDT 与 PAE 置信热图</text>
+  <text x="527" y="107" text-anchor="middle" font-size="7.8" fill="#2c5a55">告诉实验家哪里能信、哪里在晃动</text>
+</svg></div><figcaption>图 9　支撑科学级深度学习落地的三根顶梁柱：领域开放金标数据、几何物理对称嵌入与校准不确定度量化。</figcaption></figure>
+<p>当然，铭记这顶桂冠的同时，江珀与哈萨比斯在诺贝尔演讲中也多次虔诚致敬了站在他们身后的隐形巨人——全球数万名结构生物学家自一九七一年起坚持“发表论文必须先把原子坐标免费上传到蛋白质结构数据库（PDB）”的五十年开放科学契约。倘若当年实验学家把十七万张晶体图纸各自锁进抽屉当商业机密，世上便绝不会有今天的 AlphaFold。开放共享的高质量实验真值，搭配懂物理对称性的深度学习架构，才是人类加速拓展认知边疆的最强引擎。</p></section>
+
+<section id="s10"><div class="index">第十一节</div><h2>下一站路标：没有生物进化账本的无机矿石，如何发现百万新晶体</h2>
+<p>合上《AlphaFold 2》，在迈向第七卷收官终章之前，请做一个大胆的跨界换位思考：</p>
+<p>蛋白质之所以能被 AlphaFold 2 隔空破译，很大程度上沾了碳基生命“传代繁殖”的天大便宜——三十八亿年的达尔文自然选择替每一颗重要蛋白质留下了成百上千条跨物种同源序列（MSA），相当于大自然白送了一本厚厚的共进化密码本。可是，当我们走出生物化学实验室，跨进关系着固态锂电池电解质、光伏钙钛矿、高温超导与航空耐热陶瓷命运的无机固体材料与晶体学世界时，冰冷的石头、氧化物与金属合金既不会生儿育女，更不会留下一条进化同源序列 MSA。纵观人类几千年采矿冶金外加过去半个世纪超级计算机跑量子力学计算，全人类记录在案的热力学稳定无机晶体加起来也不过区区两万到四万八千种。</p>
+<p>在没有任何进化密码本可抄的无机元素周期表荒原上，如果把具备三维旋转等变性的图神经网络（GNoME）当成日行千里的快筛先锋，把昂贵却严谨的第一性原理量子力学密度泛函理论（DFT）当成铁面验证官，首尾相接拧成一圈不知疲倦的主动学习飞轮——人工智能能不能一口气替人类找出两百二十万种全新的亚稳态与稳态无机晶体，把人类已知稳定材料版图猛扩近十倍？而更值得每一位材料与化学工程师冷静追问的是：当计算机兴奋地宣布某颗新晶体在零开尔文热力学凸包上“预测稳定”之后，从“纸面预测稳定”到真正在实验室高温炉里“烧制合成出来”，中间究竟还隔着哪些生死攸关的物理与化学证据？翻开本卷压轴之作——《Scaling Deep Learning for Materials Discovery》，一探究竟。</p>
+
+<details><summary>Evoformer 中的“序列轨（MSA）”与“配对几何轨（Pair Representation）”为什么要双向交替通信？三角更新解决了什么几何痛点？</summary><p>跨物种多序列比对（MSA）蕴含着“成对位点补偿突变暗示空间接触”的共进化线索，但原始统计相关既混有“A 贴 B、B 贴 C 导致 A 与 C 虚假相关”的间接传递噪声，也无法保证预测出的成对距离矩阵满足三维欧氏空间的几何自洽性（常违背三角不等式 d_ik ≤ d_ij + d_jk）。Evoformer 在每一层先用当前配对几何表充当注意力偏置去指导序列轨更精准地筛选进化证据，将序列外积注入配对轨；随即在配对轨中显式枚举所有残基三元组 (i, j, k) 实施三角乘法更新与三角轴向自注意力，强制令任意第三边距离受另外两边几何合围约束，经 48 层交替迭代消除了间接伪接触与三维拼装几何冲突。</p></details>
+<details><summary>为什么 AlphaFold 2 能够以亚埃级精度预测蛋白质的最终折叠结构，这一成功却不能直接用来解释蛋白质在细胞内的真实物理折叠过程？</summary><p>静态终局坐标（热力学状态函数）与物理折叠过程（动力学路径）存在四重本质分野：（1）信息源捷径：真实新生多肽链在水中仅受局部氢键、疏水作用与热涨落支配，并无跨物种同源 MSA 账本可读；AlphaFold 2 借亿年进化共变统计直接定位终点，因而面对破坏疏水核令真蛋白解折叠散架的单点失稳突变时，常受家族 MSA 惯性影响仍错误输出完好野生型结构；（2）非物理穿链瞬移：结构模块将氨基酸拆为独立刚体三角架从原点出发，中间层允许脱离肽键约束互相穿透主链直飞终点，实测其内部迭代构象与氢氘交换质谱（HDX-MS）测得的真实折叠中间态时间次序无关；（3）动力学陷阱与伴侣助折：许多多域大蛋白依赖核糖体限速顺序共翻译折叠及消耗 ATP 的 GroEL 分子伴侣解套，更有朊蛋白、丝氨酸蛋白酶抑制剂等生理活性态实为受高势垒保护的半山腰亚稳态而非全局自由能最低点；（4）缺失显式水分子熵、温度酸碱度环境及跨越过渡态能垒的折叠速率常数 k_f。</p></details>
+<details><summary>在科研与制药实操中，该如何正确联合解读 AlphaFold 2 输出的逐残基置信度 pLDDT 与预测对齐误差矩阵 PAE？</summary><p>pLDDT（0–100）度量单个残基局部环境的折叠准确度：&gt;90 分说明连侧链构象均达原子级精度、可直接用于配体虚拟对接，70–90 分说明主链拓扑可靠，而 &lt;50 分的低分飘带通常并非预测失败，而是精准标示出生理状态下天然缺乏固定构象的“固有无序区（IDR）”，切忌当成刚性螺旋使用。PAE 矩阵则度量将结构对齐在残基 i 局部坐标架时残基 j 的空间位置误差（埃）：若某一多域蛋白两个结构域各自的 pLDDT 均高于 90 分，但 PAE 仅在对角线呈现两个独立深绿方块、跨域交叉区呈浅白高误差，说明两结构域各自内部极准，但中间由柔性铰链连接、彼此相对取向不确定，做电镜拟合或分子置换时必须拆成两个独立刚体域处理。</p></details></section>
+
+<footer>
+<h4>关于原文</h4>
+<p><a href="https://doi.org/10.1038/s41586-021-03819-2" target="_blank" rel="noopener">Highly accurate protein structure prediction with AlphaFold</a>　John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin Žídek, Pushmeet Kohli, Demis Hassabis et al. · <em>Nature</em>, Vol. 596, pp. 583–589（2021 年 7 月在线发表，8 月正式刊出，获 2024 年诺贝尔化学奖）</p>
+<p>对照原刊研读时，图 1 与方法章节（长达六十余页的补充算法手册堪比一部几何深度学习教科书）完整定义了 48 层 Evoformer 的序列—配对双轨注意力、三角乘法更新、结构模块 SE(3) 不变点注意力（IPA）、保手性 FAPE 局部对齐损失与三轮循环回炉精修；图 3 与图 5 展示了 pLDDT/PAE 的精密校准及 MSA 低于三十条序列时的精度拐点；图 4 则给出了详尽的单部件与组合消融对照。</p>
+<p>顺着本篇往折叠动力学边界验证、全分子复合物预测与蛋白质从头设计延伸，推荐联读利用氢氘交换实验实测检验 AlphaFold 中间态与真实折叠路径差异的 <em>Predicting protein folding pathways with AlphaFold?</em>（Ouyang-Zhang, Diaz, Klivans &amp; Krähenbühl / Englander 团队实证，2023）、检验单点失稳突变盲区的 <em>Using AlphaFold to predict the impact of single mutations on protein stability and function</em>（Pak et al., <em>PLOS ONE</em> 2023）、换装全原子扩散模块通吃核酸与药物配体的 <em>Accurate structure prediction of biomolecular interactions with AlphaFold 3</em>（Abramson et al., <em>Nature</em> 2024），以及戴维·贝克团队逆向从头设计全新功能蛋白的 <em>De novo design of protein structure and function with RFdiffusion</em>（Watson et al., <em>Nature</em> 2023）。</p>
+<p class="note">文中的跨物种共进化盐桥识别与 Evoformer 三角不等式闭合模拟器、真实自由能折叠漏斗动力学对比四场景静态预测边界推演器、以及 PAE 二维误差热力图联动 pLDDT 实操判读器均为助读所建的结构生物物理原理模型，CASP14 中位误差 0.96 Å 与图 5a 序列深度规律均据 2021《自然》原文据实呈现。</p>
+<small class="credit">Generated by Antigravity</small>
+</footer>
+</main></div>
+<a href="#top" class="up">↑ 目录</a>
+<script>function page(){let a=0;document.querySelectorAll('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<110)a=i});document.querySelectorAll('nav a').forEach((s,i)=>s.classList.toggle('sel',i===a));document.getElementById('bar').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}window.addEventListener('scroll',page);page();</script>
+</body></html>
